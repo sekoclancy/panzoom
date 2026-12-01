@@ -122,13 +122,15 @@ async function checkNavbar(browser, base, phone) {
   const problems = [];
   await page.tap(".navbar-toggler");
   await wait(600);
-  await page.tap("#navbarCollapse .dropdown-toggle");
+  await page.tap("#nav-menu-examples");
   await wait(400);
-  const items = await page.$$eval("#navbarCollapse .dropdown-menu a.dropdown-item[href]",
+  // The Examples menu only (the GitHub menu holds links off the site).
+  const menu = '#navbarCollapse .dropdown-menu[aria-labelledby="nav-menu-examples"]';
+  const items = await page.$$eval(`${menu} a.dropdown-item[href]`,
     (as) => as.map((a) => a.getAttribute("href")));
   if (items.length === 0) problems.push("no menu items");
   for (const [i, href] of items.entries()) {
-    const spot = await reach(page, `#navbarCollapse .dropdown-menu a.dropdown-item[href="${href}"]`);
+    const spot = await reach(page, `${menu} a.dropdown-item[href="${href}"]`);
     if (!spot.tappable) problems.push(`${path.basename(href)} at ${spot.top}–${spot.bottom} of ${spot.vh}, out of reach`);
     else if (i === items.length - 1 && !(await tapOpens(page, spot, path.basename(href)))) {
       problems.push(`tapping ${path.basename(href)} opened nothing`);
