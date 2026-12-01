@@ -6,7 +6,8 @@ format:
     toc: true
 ---
 
-Enable the extension with `filters: [panzoom]`. Set options under `panzoom:` in
+Enable the extension by adding panzoom to the `filters:` list in the YAML
+header, or in `_quarto.yml` for a whole project. Set options under `panzoom:` in
 the document header, under `#| panzoom:` in a code cell, or as attributes on a
 selected markdown image. Cell and image options override document options.
 
@@ -16,6 +17,42 @@ plain images and the panzoom options ignored.
 
 See [controls](index.qmd#controls) for the mouse, trackpad, touch screen, and
 keyboard controls of the viewer.
+
+## Defaults
+
+Every document option, at its default. Options in comments have no default value
+to write, so each comment shows an example value and the default.
+
+```yaml
+---
+filters:
+  - panzoom
+panzoom:
+  # match: auto              # default: selected images only
+  max-zoom: 4
+  hint: true
+  caption: true
+  loop: false
+  fit: auto
+  # desc-position: bottom    # default: fig-cap-location of the figure
+  # css-class: my-viewer     # default: none
+  backdrop: rgba(0, 0, 0, 0.7)
+  # panel-background: white  # default: page background
+  # panel-color: black       # default: page text color
+  # link-color: blue         # default: page link color
+  keys:
+    caption: c
+    hint: h
+    close: Escape
+    reset: "0"
+    zoom-in: ["+", "="]
+    zoom-out: "-"
+---
+```
+
+The sections below explain each option. A map under `panzoom:` selects only the
+images marked for panzoom. Add `match: auto` to the map, or write
+`panzoom: true` with no options, to select every figure.
 
 ## Selecting images
 
