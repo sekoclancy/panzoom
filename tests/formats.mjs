@@ -8,7 +8,7 @@
     a hidden fragment can't be clicked and opens once shown;
   - the frame on U: the slides load in it, an image there opens in the
     viewer inside the frame, and the Full screen button asks for full screen
-    on the frame;
+    on the frame, and is hidden in a browser without full screen;
   - dashboard (V): images open from a card, the viewer covers an expanded
     card and Escape closes the viewer first, then the card, an image on a tab
     opens once the tab is selected, Back closes the viewer and keeps the
@@ -275,6 +275,18 @@ async function checkFrame(browser, base) {
   check(`${name}: Full screen asks for the frame`, (await page.evaluate(() => window.__full)) === "slides");
   check(`${name}: no page errors`, errors.length === 0, errors);
   await page.close();
+
+  // A browser with no full screen for pages (iPhone Safari) gets no button.
+  const phone = await browser.newPage();
+  await phone.evaluateOnNewDocument(() => {
+    for (const k of ["fullscreenEnabled", "webkitFullscreenEnabled"]) {
+      Object.defineProperty(Document.prototype, k, { get: () => false });
+    }
+  });
+  await phone.goto(base + `formats/${name}.html`, { waitUntil: "load" });
+  check(`${name}: no Full screen button without full screen`,
+    await phone.evaluate(() => !document.getElementById("slides-full-screen").checkVisibility()));
+  await phone.close();
 }
 
 const server = await serve(SITE);

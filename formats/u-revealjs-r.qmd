@@ -11,13 +11,26 @@ own](revealjs-slides.html), it covers the whole screen.
 <iframe id="slides" class="slides-frame" src="revealjs-slides.html"
   title="panzoom in revealjs slides" allow="fullscreen" allowfullscreen
   width="100%" style="aspect-ratio: 3 / 2; border: 1px solid #ccc;"></iframe>
-<p>
-  <button id="slides-full-screen" type="button" class="btn btn-outline-secondary btn-sm"
-    onclick="document.getElementById('slides').requestFullscreen()">
+<p id="slides-full-screen-row" hidden>
+  <button id="slides-full-screen" type="button" class="btn btn-outline-secondary btn-sm">
     Full screen
   </button>
 </p>
+<script>
+  // The button shows only where a page can go full screen (not on an iPhone).
+  (() => {
+    const frame = document.getElementById("slides");
+    if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    document.getElementById("slides-full-screen-row").hidden = false;
+    document.getElementById("slides-full-screen").onclick = () =>
+      frame.requestFullscreen ? frame.requestFullscreen() : frame.webkitRequestFullscreen();
+  })();
+</script>
 ```
+
+An iPhone has no full screen for web pages, so there the button is hidden and
+the full screen item in the slide menu does nothing. The [slides on their
+own](revealjs-slides.html) fill the screen instead.
 
 The slides are a page of their own, with the resources embedded, so the frame
 loads one file. The YAML header:
