@@ -77,8 +77,14 @@ website:
         text: Changelog
     right:
       - icon: github
-        href: https://github.com/sekoclancy/panzoom
-        aria-label: GitHub repository
+        aria-label: GitHub
+        menu:
+          - text: Source code
+            href: https://github.com/sekoclancy/panzoom
+          - text: Releases
+            href: https://github.com/sekoclancy/panzoom/releases
+          - text: Report an issue
+            href: https://github.com/sekoclancy/panzoom/issues/new
   # The sidebar names the page, so no breadcrumbs above the title.
   bread-crumbs: false
   # Previous and next buttons at the end of each example, in sidebar order.
