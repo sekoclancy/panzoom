@@ -49,7 +49,12 @@ execute:
 
 website:
   title: "panzoom"
+  description: "A full-screen pan and zoom viewer for Quarto figures."
   site-url: https://sekoclancy.github.io/panzoom/
+  # Link previews: the title, the description, and the first image of the
+  # page.
+  open-graph: true
+  twitter-card: true
   repo-url: https://github.com/sekoclancy/panzoom
   # The crater of R's volcano dataset, as on the examples' heatmaps.
   favicon: assets/favicon.png
