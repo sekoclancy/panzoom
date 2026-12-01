@@ -22,7 +22,7 @@ With `fit: auto`, the default, a figure opens by its shape:
   | ---                                                                                              | ---                                       |
   | Most images, photos and plots, portrait or landscape                                             | whole, never larger than its real size    |
   | Wide strip: at least 3 times wider than tall, and under a quarter of the screen tall when whole  | at screen height, at the spot you clicked |
-  | Tall strip: at least 3 times taller than wide, and under a quarter of the screen wide when whole | at screen width, from the top             |
+  | Tall strip: at least 3 times taller than wide, and under a quarter of the screen wide when whole | at screen width, at the spot you clicked  |
 
 `fit: contain`, `height`, or `width` sets this for one figure. A small image
 opens at its own size, and scrolling still zooms it in, up to `max-zoom`.
