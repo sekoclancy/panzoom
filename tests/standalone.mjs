@@ -19,6 +19,8 @@
     css-class.qmd             css-class and the viewer's CSS variables
     desc-position.qmd         desc-position: document, image, gallery
     keys.qmd                  keys: rebound, added, and switched-off keys
+    other-formats.qmd         also rendered to docx, epub, and gfm: no
+                              warnings, and plain images in the gfm output
 
   Usage, from tests/:
     node standalone.mjs              # render
@@ -66,5 +68,27 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
   const warnings = log.split("\n").filter((l) => /WARN/.test(l)).map((l) => l.replace(/\x1b\[[0-9;]*m/g, "").trim());
   console.log(`${page}: rendered${OFFLINE ? " offline" : ""}, ${warnings.length} warnings` +
     warnings.map((w) => `\n  ${w}`).join(""));
+}
+// Formats without JavaScript leave the images alone. One at a time: they
+// share the page and its _files folder.
+const OTHER = "other-formats.qmd";
+for (const to of ["docx", "epub", "gfm"]) {
+  const r = spawnSync("quarto", ["render", OTHER, "--to", to], { cwd: DIR, encoding: "utf8" });
+  const log = (r.stdout || "") + (r.stderr || "");
+  const warnings = log.split("\n").filter((l) => /WARN|ERROR/.test(l));
+  if (r.status !== 0 || warnings.length) {
+    failed = true;
+    console.log(`${OTHER} to ${to}: FAILED (exit ${r.status})\n${log}`);
+    continue;
+  }
+  if (to === "gfm") {
+    const md = fs.readFileSync(path.join(DIR, "other-formats.md"), "utf8");
+    const imgs = (md.match(/<img /g) || []).length;
+    const ok = imgs === 3 && !/panzoom-link|panzoom\.js|PANZOOM_OPTIONS/.test(md);
+    if (!ok) failed = true;
+    console.log(`${OTHER} to ${to}: rendered, ${imgs} plain images${ok ? "" : ", FAILED"}`);
+  } else {
+    console.log(`${OTHER} to ${to}: rendered, 0 warnings`);
+  }
 }
 if (failed) process.exit(1);

@@ -88,6 +88,10 @@ filters:
 
 The other YAML examples below work in either place.
 
+panzoom works in HTML output, revealjs slides and dashboards included. Formats
+without JavaScript, such as PDF, Word, epub, and Markdown, render as usual, with
+plain images and the panzoom options ignored.
+
 ### Global Panzoom
 
 Add `panzoom: true` to the same header to open every figure in the viewer, and

@@ -10,6 +10,10 @@ Enable the extension with `filters: [panzoom]`. Set options under `panzoom:` in
 the document header, under `#| panzoom:` in a code cell, or as attributes on a
 selected markdown image. Cell and image options override document options.
 
+panzoom works in HTML output, revealjs slides and dashboards included. Formats
+without JavaScript, such as PDF, Word, epub, and Markdown, render as usual, with
+plain images and the panzoom options ignored.
+
 ## Selecting images
 
   | Setting                                                    | Applies to                                                               |

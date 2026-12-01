@@ -31,7 +31,7 @@ cd tests && npm run all
   | `npm run contrast`   | Text contrast in light and dark mode, and that the viewer follows the theme                                                                                                                                                    | ~7 s   |
   | `npm run lightbox`   | Caption text, band colors, and backdrop the same as lightbox, light and dark                                                                                                                                                   | ~5 s   |
   | `npm run a11y`       | axe-core at WCAG 2.2 AAA plus best practices, on each page and with the viewer open, light and dark. Only panzoom's own markup fails it; theme and content findings, and results axe can't decide ("needs review"), are listed | ~80 s  |
-  | `npm run standalone` | Renders and checks the pages outside the site (self-contained, math, `panzoom:` forms)                                                                                                                                         | ~25 s  |
+  | `npm run standalone` | Renders and checks the pages outside the site (self-contained, math, `panzoom:` forms, other formats)                                                                                                                          | ~25 s  |
   | `npm run offline`    | The standalone and site pages with no network                                                                                                                                                                                  | ~70 s  |
   | `npm run bench`      | Weight and speed against a saved baseline (`bench:save` saves a new one)                                                                                                                                                       | ~1 min |
   | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                                        | ~15 s  |
@@ -75,8 +75,8 @@ The example pages are in [examples/](../examples/), rendered with the site and
 published at <https://sekoclancy.github.io/panzoom/>. Each starts with a note
 describing the expected result.
 
-**R (knitr).** A–D render the same 12 cases four ways (B adds a 13th, a cell with both
-options):
+**R (knitr).** A–D render the same 12 cases four ways (B adds a 13th, a cell
+with both options):
 
   | Page                                                     | Description                                                               | panzoom | Lightbox      |
   | -------------------------------------------------------- | ------------------------------------------------------------------------- | ------- | ------------- |

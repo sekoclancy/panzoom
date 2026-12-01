@@ -1,0 +1,29 @@
+---
+title: "panzoom in formats other than HTML"
+subtitle: "docx, epub, and gfm"
+filters:
+  - panzoom
+panzoom:
+  max-zoom: 8
+  backdrop: black
+  keys:
+    close: [Escape, q]
+---
+
+::: {.callout-note}
+## About this page
+
+This page **tests formats other than HTML**: rendered to docx, epub, and gfm, it
+renders with no warnings, and its images come through as plain images. It is not
+part of the website.
+:::
+
+## Marked image {expect-open="panzoom"}
+
+![Sunset at Chilmark Beach, Martha's Vineyard.](../../images/mv-0.jpg){.panzoom description="Seen from the beach at low tide."}
+
+## Gallery {expect-open="panzoom"}
+
+![Aquinnah](../../images/mv-1.jpg){.panzoom group="g"}
+
+![Edgartown Lighthouse](../../images/mv-2.jpg){.panzoom group="g" backdrop="white"}

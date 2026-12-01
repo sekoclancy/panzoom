@@ -11,6 +11,10 @@
 /tests/node_modules/
 /tests/results/
 /tests/standalone/*.html
+/tests/standalone/other-formats.docx
+/tests/standalone/other-formats.epub
+/tests/standalone/other-formats.md
+/tests/standalone/.quarto/
 /tests/bench/*.html
 /tests/options/*.html
 
