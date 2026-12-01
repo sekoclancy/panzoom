@@ -6,6 +6,7 @@ project:
   render:
     - index.qmd
     - reference.qmd
+    - changelog.qmd
     - examples/*.qmd
     - formats/*.qmd
   preview:
@@ -72,6 +73,8 @@ website:
             text: "Theme"
           - href: formats/u-revealjs-r.qmd
             text: "Formats"
+      - href: changelog.qmd
+        text: Changelog
     right:
       - icon: github
         href: https://github.com/sekoclancy/panzoom

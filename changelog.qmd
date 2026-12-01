@@ -1,0 +1,31 @@
+---
+title: "Changelog"
+sidebar: false
+toc: true
+# CHANGELOG.md changes without this file changing, so it is read on every
+# render.
+freeze: false
+execute:
+  echo: false
+---
+
+```{r}
+#| output: asis
+
+# CHANGELOG.md without its "# Changelog" heading (the page title), and with
+# its shortcodes shown, not run.
+lines <- readLines("CHANGELOG.md")
+lines <- lines[-seq_len(match("# Changelog", lines))]
+lines <- gsub("{{<", "{{</*", lines, fixed = TRUE)
+lines <- gsub(">}}", "*/>}}", lines, fixed = TRUE)
+# Version headings get ids such as #v0-3-0 (a heading that starts with a digit
+# gets none of its own).
+version <- grepl("^## [0-9]", lines)
+lines[version] <- paste0(
+  lines[version],
+  " {#v",
+  gsub(".", "-", sub("^## ", "", lines[version]), fixed = TRUE),
+  "}"
+)
+cat(lines, sep = "\n")
+```
