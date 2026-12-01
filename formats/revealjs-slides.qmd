@@ -77,7 +77,7 @@ for (i in 1:12) {
 
 ## Fragment {expect-open="panzoom"}
 
-The image shows on the next key press, and opens once it shows.
+The image appears on the next key press, and only then opens on a click.
 
 ::: {.fragment}
 ![A sailboat off Edgartown](../images/mv-4.jpg){fig-alt="A sailboat with a flag-striped sail off a sandy beach" height="360"}
