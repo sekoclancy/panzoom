@@ -14,6 +14,9 @@ panzoom works in HTML output, revealjs slides and dashboards included. Formats
 without JavaScript, such as PDF, Word, epub, and Markdown, render as usual, with
 plain images and the panzoom options ignored.
 
+See [controls](index.qmd#controls) for the mouse, trackpad, touch screen, and
+keyboard controls of the viewer.
+
 ## Selecting images
 
   | Setting                                                    | Applies to                                                               |

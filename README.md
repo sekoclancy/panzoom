@@ -30,20 +30,25 @@ Ctrl/Cmd+arrow keys.](images/demo.gif)
 
 ## Viewer controls
 
-  | Action                                 | Mouse or touch                                                                          | Keyboard             |
-  | -------------------------------------- | --------------------------------------------------------------------------------------- | -------------------- |
-  | Zoom                                   | scroll or pinch, toward the cursor                                                      | + or =, and -        |
-  | Pan                                    | drag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)             | Ctrl/Cmd+arrow keys  |
-  | Go back to the opening view            | double-click or double-tap                                                              | 0                    |
-  | Change image in a gallery              | the previous and next buttons, or swipe                                                 | left and right arrow |
-  | Hide or show captions and descriptions |                                                                                         | c                    |
-  | Hide or show hints                     |                                                                                         | h                    |
-  | Close                                  | the × button, a click on the background, a swipe up or down, or the browser Back button | Esc                  |
+  | Action                                 | Mouse or trackpad                                                                                   | Touch screen                                                                          | Keyboard                       |
+  | -------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------ |
+  | Zoom                                   | scroll or pinch, toward the pointer                                                                 | pinch                                                                                 | + or =, and -                  |
+  | Pan                                    | drag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)                         | drag                                                                                  | Ctrl+arrow keys (Cmd on a Mac) |
+  | Go back to the opening view            | double-click                                                                                        | double-tap                                                                            | 0                              |
+  | Change image in a gallery              | the previous and next buttons, or a drag sideways on the image                                      | the previous and next buttons, or a swipe sideways                                    | left and right arrow           |
+  | Hide or show captions and descriptions |                                                                                                     |                                                                                       | c                              |
+  | Hide or show hints                     |                                                                                                     |                                                                                       | h                              |
+  | Close                                  | the × button, a click on the background, a drag up or down on the image, or the browser Back button | the × button, a tap on the background, a swipe up or down, or the browser Back button | Esc                            |
+
+On a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never
+changes the image or closes the viewer. A two-finger double tap (smart zoom on a
+Mac) is not a double-click and leaves the view as it is.
 
 The [`keys`](#keys) option changes the keys for zooming, resetting, hiding
 captions or hints, and closing. Zoom goes up to `max-zoom`. Left and Right
-always change the gallery image; Ctrl/Cmd+arrow pans instead, in any direction,
-while the image is larger than the screen (zoomed in, or a wide figure).
+always change the gallery image; Ctrl+arrow (Cmd on a Mac) pans instead, in any
+direction, while the image is larger than the screen (zoomed in, or a wide
+figure).
 
 From the keyboard, selected images can be reached with Tab and opened with Enter
 or Space; Tab moves between the viewer's buttons, links, and any caption or
