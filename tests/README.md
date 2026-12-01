@@ -36,6 +36,7 @@ cd tests && npm run all
   | `npm run bench`      | Weight and speed against a saved baseline (`bench:save` saves a new one)                                                                                                                                                       | ~1 min |
   | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                                        | ~15 s  |
   | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; printing with the viewer open                                                                                                                     | ~3 s   |
+  | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                                             | ~30 s  |
   | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last                                                                                                                                    | ~1 s   |
   | `npm run all`        | Every suite above, in `package.json` order, except `offline` and `bench`; stops at the first that fails                                                                                                                        | ~7 min |
 
@@ -123,8 +124,19 @@ callouts uncovered first:
   | [s-renderings-r](../examples/s-renderings-r.qmd)           | `renderings: [light, dark]`: opaque and transparent plots, and a gallery                       |
   | [t-renderings-python](../examples/t-renderings-python.qmd) | The cases from S, in Python                                                                    |
 
+**Formats** ([formats/](../formats/)), checked by `npm run formats`, and by
+`npm run a11y` and `npm run contrast` (U and V):
+
+  | Page                                              | Description                                                                                                 |
+  | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+  | [u-revealjs-r](../formats/u-revealjs-r.qmd)       | The slides in a frame, with a Full screen button (hidden where a page cannot go full screen)                |
+  | [revealjs-slides](../formats/revealjs-slides.qmd) | The slides U frames: an image, a gallery, a plot, a wide figure (`fit: height`), and an image in a fragment |
+  | [v-dashboard-r](../formats/v-dashboard-r.qmd)     | A dashboard: cards, a gallery and a wide figure on tabs, and an image on a second page                      |
+
 **Outside the site** ([standalone/](standalone/)), rendered by
-`npm run standalone` as plain documents:
+`npm run standalone` as plain documents. Each needs a YAML header or an output
+of its own (a single file, another math method, a `panzoom:` form, another
+format), so none of them fits in the site:
 
   | Page                                                              | Description                                                                                              |
   | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -134,6 +146,21 @@ callouts uncovered first:
   | [switch-&lt;value&gt;](standalone/switch-true.qmd)                | `panzoom: true`, `auto`, and `false`                                                                     |
   | [css-class](standalone/css-class.qmd)                             | `css-class` and the CSS variables, set by a rule loaded before panzoom's stylesheet                      |
   | [desc-position](standalone/desc-position.qmd)                     | `desc-position` for the document, and on images in a gallery                                             |
+  | [keys](standalone/keys.qmd)                                       | `keys`: rebound, added, and switched-off keys                                                            |
+  | [other-formats](standalone/other-formats.qmd)                     | Also rendered to docx, epub, and gfm: no warnings, and plain images                                      |
+
+**Options** ([options/](options/)), rendered by `npm run options`. Most pages
+hold mistakes that stop the render, which no site page can do. The rest must
+render:
+
+  | Page                                                                                                 | Description                                                       |
+  | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+  | [document](options/document.qmd), [top-level](options/top-level.qmd)                                 | Mistakes under `panzoom:` in the YAML header                      |
+  | [cells-r](options/cells-r.qmd), [cells-python](options/cells-python.qmd)                             | Mistakes in cell options, div options, and image attributes       |
+  | [keys](options/keys.qmd)                                                                             | Mistakes in `keys:`                                               |
+  | [aliases](options/aliases.qmd)                                                                       | British spellings (`panel-colour`) and brand colors, which render |
+  | [descriptions-r](options/descriptions-r.qmd), [descriptions-python](options/descriptions-python.qmd) | Descriptions that look like options, which render whole           |
+  | [valid](options/valid.qmd)                                                                           | Every option with a valid value, which renders                    |
 
 ## Checks
 
