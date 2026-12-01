@@ -35,11 +35,14 @@ expect-errors:
   - "ℹ Did you mean group?"
   - 'Field "description" has 3 items, which must instead be at most 2, one for each plot'
   - "ℹ The error happened in location panzoom:description, in the cell starting `plot(4)`."
+  - "property name keys is invalid"
+  - "ℹ The error happened in location panzoom:keys, in the cell starting `plot(6)`."
+  - "ℹ keys applies to the whole document. Set it under panzoom: in the YAML header."
 ---
 
 Mistakes in `#| panzoom:` cell options (also in a cell inside a `.panzoom` div),
 in a div's `panzoom=`, and in an image's styling, `desc-position`, and `hint`
-attributes.
+attributes. The last cell sets `keys`, a document option.
 
 ```{r}
 #| panzoom:
@@ -85,4 +88,12 @@ plot(3)
 
 plot(4)
 plot(5)
+```
+
+```{r}
+#| panzoom:
+#|   keys:
+#|     close: q
+
+plot(6)
 ```

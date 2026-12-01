@@ -139,11 +139,17 @@ local function closest(key, known)
   return best
 end
 
-local function unknown_key(key, known, where)
+-- `document_only`: the key is a document option given in a cell or on an
+-- image, so the message says where it goes instead of guessing.
+local function unknown_key(key, known, where, document_only)
   local lines = { "property name " .. key .. " is invalid",
     "\u{2139} The error happened in location " .. where .. "." }
-  local guess = closest(key, known)
-  if guess then table.insert(lines, "\u{2139} Did you mean " .. guess .. "?") end
+  local guess = not document_only and closest(key, known)
+  if document_only then
+    table.insert(lines, "\u{2139} " .. key .. " applies to the whole document. Set it under panzoom: in the YAML header.")
+  elseif guess then
+    table.insert(lines, "\u{2139} Did you mean " .. guess .. "?")
+  end
   problem(lines)
 end
 
@@ -463,7 +469,7 @@ local function validate_cell(cfg, raw, el)
     local where = "panzoom:" .. key .. ", in " .. place(el)
     local spec = CELL_OPTIONS[key]
     if spec == nil then
-      unknown_key(key, known, where)
+      unknown_key(key, known, where, DOCUMENT_OPTIONS[key] ~= nil)
       cfg[key] = nil
     else
       local text = tostring(v)
