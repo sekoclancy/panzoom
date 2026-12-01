@@ -7,6 +7,20 @@ slides, then move between them with the arrow keys. In the frame, the viewer
 covers the slides only; in full screen, or with the [slides on their
 own](revealjs-slides.html), it covers the whole screen.
 
+The following YAML header turns panzoom on for all images in the slides. With
+`embed-resources: true`, the slides are one file for the frame to load.
+
+```yaml
+---
+format:
+  revealjs:
+    embed-resources: true
+filters:
+  - panzoom
+panzoom: true
+---
+```
+
 ```{=html}
 <iframe id="slides" class="slides-frame" src="revealjs-slides.html"
   title="panzoom in revealjs slides" allow="fullscreen" allowfullscreen
@@ -31,17 +45,3 @@ own](revealjs-slides.html), it covers the whole screen.
 An iPhone has no full screen for web pages, so there the button is hidden and
 the full screen item in the slide menu does nothing. The [slides on their
 own](revealjs-slides.html) fill the screen instead.
-
-The slides are a page of their own, with the resources embedded, so the frame
-loads one file. The YAML header:
-
-```yaml
----
-format:
-  revealjs:
-    embed-resources: true
-filters:
-  - panzoom
-panzoom: true
----
-```
