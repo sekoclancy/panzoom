@@ -137,6 +137,6 @@ website:
       - section: "Formats"
         contents:
           - href: formats/u-revealjs-r.qmd
-            text: "U. Slides (revealjs)"
+            text: "U. Revealjs Slides"
           - href: formats/v-dashboard-r.qmd
             text: "V. Dashboard"

@@ -1,5 +1,5 @@
 ---
-title: "Slides (revealjs)"
+title: "Revealjs Slides"
 ---
 
 A revealjs presentation with panzoom on every image, shown in a frame. Click the

@@ -1,5 +1,5 @@
 ---
-title: "Slides (revealjs)"
+title: "Revealjs Slides"
 format:
   revealjs:
     slide-number: true
