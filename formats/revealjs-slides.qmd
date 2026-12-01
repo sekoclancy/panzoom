@@ -13,8 +13,8 @@ execute:
 
 ## Setup
 
-panzoom works in revealjs slides as on any HTML page. The YAML header turns it
-on for every image:
+panzoom works in revealjs slides as well. The following YAML header turns it on
+for all images in the slides:
 
 ```yaml
 ---

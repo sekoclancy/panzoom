@@ -60,8 +60,8 @@ for (i in 1:12) {
 ## Row
 
 ::: {.card title="Setup"}
-panzoom works in dashboards as on any HTML page. The YAML header turns it on for
-every image:
+panzoom works in HTML dashboards as well. The following YAML header turns it on
+for all images on the page:
 
 ```yaml
 ---
