@@ -9,8 +9,8 @@
   - the frame on U: the slides load in it, an image there opens in the
     viewer inside the frame, and the Full screen button asks for full screen
     on the frame, and is hidden in a browser without full screen;
-  - dashboard (V): images open from a card, the viewer covers an expanded
-    card and Escape closes the viewer first, then the card, an image on a tab
+  - dashboard (V): images open from a card, no card has an expand button
+    (`expandable: false`), an image on a tab
     opens once the tab is selected, Back closes the viewer and keeps the
     dashboard page.
   Every image on both pages has alt text, which the viewer copies.
@@ -186,32 +186,17 @@ async function checkDashboard(browser, base) {
   await page.goto(base + `formats/${name}.html`, { waitUntil: "load" });
   await wait(1000);
   const n = await checkImages(page, name);
-  const card = '.card[data-title="Single image"]';
-  const photo = `${card} img`;
-  const expanded = () => page.evaluate((c) => document.querySelector(c).dataset.fullScreen === "true", card);
+  const plot = '.card[data-title="Plot"] img';
 
-  await open(page, photo);
+  await open(page, plot);
   check(`${name}: opens`, await isOpen(page));
-  check(`${name}: viewer alt`, (await viewerAlt(page)) === "Sunset over a sandy beach, with a tall rock stack against the sun",
+  check(`${name}: viewer alt`,
+    (await viewerAlt(page)) === "Heat map of the Maunga Whau volcano's heights, in yellow, orange, and red",
     await viewerAlt(page));
   await close(page);
   check(`${name}: Escape closes`, !(await isOpen(page)));
-
-  // Expand the card from its corner badge, which shows on hover.
-  await page.hover(card);
-  await wait(300);
-  await page.click(`${card} .bslib-full-screen-enter`);
-  await wait(500);
-  check(`${name}: card expands`, await expanded());
-  await open(page, photo);
-  const onTop = await page.evaluate(() =>
-    !!document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest(".panzoom-overlay"));
-  check(`${name}: viewer covers the expanded card`, (await isOpen(page)) && onTop);
-  await close(page);
-  check(`${name}: Escape closes the viewer first`, !(await isOpen(page)) && (await expanded()));
-  await page.keyboard.press("Escape");
-  await wait(500);
-  check(`${name}: second Escape closes the card`, !(await expanded()));
+  // `expandable: false`: no card has an expand button.
+  check(`${name}: no expand buttons`, await page.evaluate(() => !document.querySelector(".bslib-full-screen-enter")));
 
   const gallery = 'img[alt^="Waves breaking"]';
   await open(page, gallery);
@@ -224,22 +209,22 @@ async function checkDashboard(browser, base) {
   // The wide figure is on the tab not selected.
   await page.click('a[data-value="Wide figure"]');
   await wait(500);
-  await open(page, 'img[alt^="A row of 12"]');
+  await open(page, 'img[alt^="Eight line plots"]');
   check(`${name}: image on a tab opens`, await isOpen(page));
   await close(page);
 
   // The page scrolls (`scrolling: true`), and the page tabs with it.
   await page.evaluate(() => window.scrollTo(0, 0));
   await wait(300);
-  await page.click("#tab-setup");
+  await page.click("#tab-photos");
   await wait(500);
-  await open(page, 'img[alt^="A sailboat"]');
+  await open(page, 'img[alt^="Sunset over a sandy beach"]');
   check(`${name}: image on a second page opens`, await isOpen(page));
   await page.goBack();
   await wait(500);
-  const onSetup = await page.evaluate(() => document.querySelector("#setup").classList.contains("active"));
+  const onPhotos = await page.evaluate(() => document.querySelector("#photos").classList.contains("active"));
   check(`${name}: Back closes`, !(await isOpen(page)));
-  check(`${name}: Back keeps the dashboard page`, onSetup);
+  check(`${name}: Back keeps the dashboard page`, onPhotos);
 
   check(`${name}: no page errors`, errors.length === 0, errors);
   await page.close();
