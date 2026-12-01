@@ -40,8 +40,8 @@ This will install the extension under the `_extensions` subdirectory. If you're
 using version control, you will want to check in this directory.
 
 This page was rendered with Quarto {{< version >}} and panzoom
-{{< panzoom-version >}}. Write `{{</* panzoom-version */>}}` in your own
-documents to show the installed version.
+{{< panzoom-version >}}. The `{{</* panzoom-version */>}}` shortcode prints the
+installed version of panzoom.
 
 ## Demo
 
