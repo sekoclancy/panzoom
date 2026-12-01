@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The hint line in the viewer meets 7:1 contrast on a white page (80% of
+  the text color, was 70%).
+
 ## 0.3.0
 
 ### Added

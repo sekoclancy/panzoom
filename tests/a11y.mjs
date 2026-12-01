@@ -29,7 +29,7 @@
   an image is opened.
 
   Usage: render first, then from tests/:
-    npm run a11y                                  # every test page and index
+    npm run a11y                                  # index, the examples, U, and V
     node a11y.mjs ../docs/examples/h-wide-and-tall-r.html ...
 */
 import fs from "node:fs";
@@ -54,7 +54,9 @@ const PAGES = process.argv.length > 2
   ? process.argv.slice(2).map((p) => path.resolve(p))
   : [path.join(SITE, "index.html"),
     ...fs.readdirSync(path.join(SITE, "examples"))
-      .filter((f) => f.endsWith(".html")).map((f) => path.join(SITE, "examples", f))];
+      .filter((f) => f.endsWith(".html")).map((f) => path.join(SITE, "examples", f)),
+    // The Formats pages; the slides they frame are checked by formats.mjs.
+    path.join(SITE, "formats", "u-revealjs-r.html"), path.join(SITE, "formats", "v-dashboard-r.html")];
 
 // Minimal static file server for the rendered site, as in browser.mjs.
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",

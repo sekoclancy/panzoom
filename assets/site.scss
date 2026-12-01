@@ -32,3 +32,21 @@
   background-color: transparent !important;
   box-shadow: inset 0 -3px 0 $link-color;
 }
+/* Tabs in a dashboard card header: the link color is under 7:1 on the gray
+   header. */
+.bslib-navs-card-title .nav-link {
+  color: $body-color;
+}
+
+/* Outline buttons in page text color: the theme gray is 1.6:1 on the dark
+   background and under 7:1 on the light one. */
+.btn-outline-secondary {
+  --bs-btn-color: #{$body-color};
+  --bs-btn-border-color: #{$body-color};
+}
+
+/* Previous and next page labels: the Quarto gray (#6c757d) is 4.7:1 on the
+   light background and 3.4:1 on the dark one. */
+.nav-page .nav-page-text {
+  color: var(--bs-secondary-color);
+}

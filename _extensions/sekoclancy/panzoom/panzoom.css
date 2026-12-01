@@ -47,7 +47,7 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-counter-fg: var(--panzoom-button-fg);
   --panzoom-status-bg: var(--panzoom-button-bg);
   --panzoom-status-fg: var(--panzoom-button-fg);
-  --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 70%, var(--panzoom-panel-bg));
+  --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
   /* A side panel (desc-position left or right) is as wide as its text
      needs, between these. */
   --panzoom-panel-min-width: min(12rem, 32vw);

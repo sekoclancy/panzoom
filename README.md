@@ -450,7 +450,7 @@ These variables have no option, only CSS:
   | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, text, focus ring   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                          | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
-  | `--panzoom-hint-fg`                            | Hint line text                                       | 70% `--panzoom-panel-fg`                               |
+  | `--panzoom-hint-fg`                            | Hint line text                                       | 80% `--panzoom-panel-fg`                               |
   | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)       | `min(12rem, 32vw)`                                     |
   | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs       | `min(22rem, 32vw)`                                     |
 

@@ -18,7 +18,7 @@
   KaTeX), and Quarto's page chrome (navbar, sidebar, footer).
 
   Usage: render first, then from tests/:
-    npm run contrast                                  # every test page and index
+    npm run contrast                                  # index, the examples, U, and V
     node contrast.mjs ../docs/examples/h-wide-and-tall-r.html ...
 */
 import fs from "node:fs";
@@ -37,7 +37,9 @@ const PAGES = process.argv.length > 2
   ? process.argv.slice(2).map((p) => path.resolve(p))
   : [path.join(SITE, "index.html"),
     ...fs.readdirSync(path.join(SITE, "examples"))
-      .filter((f) => f.endsWith(".html")).map((f) => path.join(SITE, "examples", f))];
+      .filter((f) => f.endsWith(".html")).map((f) => path.join(SITE, "examples", f)),
+    // The Formats pages; the slides they frame are checked by formats.mjs.
+    path.join(SITE, "formats", "u-revealjs-r.html"), path.join(SITE, "formats", "v-dashboard-r.html")];
 
 // Minimal static file server for the rendered site, as in browser.mjs.
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",

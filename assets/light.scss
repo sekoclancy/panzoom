@@ -15,6 +15,10 @@ $body-secondary: #4f5963;
 /* The "</> Code" button (4.7:1). */
 .code-tools-button { color: #52595f; }
 
+/* Previous and next page labels (see site.scss) in the secondary text color
+   above: the Bootstrap one is under 7:1 here. */
+.nav-page .nav-page-text { color: $body-secondary; }
+
 /* Fold summaries use page text to meet the site's 7:1 contrast target. */
 details.code-fold > summary { color: var(--bs-body-color); }
 
