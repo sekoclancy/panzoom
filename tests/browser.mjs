@@ -660,6 +660,13 @@ async function checkKeyboard(page, handle) {
   out.enterOpens = (await state(page)).opened === "panzoom";
   if (!out.enterOpens) return out;
   out.focusMovesIn = (await focusState()).inViewer;
+  // Opened from the keyboard, the hint names keys, not the mouse (when the
+  // hint is shown at all).
+  out.hintNamesPanKeys = await page.evaluate(() => {
+    const h = document.querySelector(".panzoom-hint");
+    const t = h.querySelector(".panzoom-hint-keys").textContent;
+    return h.hidden || (/(Ctrl|Cmd)\+arrows to pan/.test(t) && !/scroll to zoom/.test(t));
+  });
 
   // Ctrl/Cmd+arrow pans in each direction the image is larger than the
   // screen (in a direction where it fits, containment holds it still). A
@@ -961,6 +968,7 @@ const KEYBOARD_CHECKS = [
   ["oneTabStop", "One Tab stop per image"],
   ["enterOpens", "Enter on the image opens the viewer"],
   ["focusMovesIn", "Focus moves into the viewer"],
+  ["hintNamesPanKeys", "Opened from the keyboard, the hint names the zoom and pan keys"],
   ["bareDownDoesNothing", "Bare ArrowDown does nothing"],
   ["arrowsPan", "Ctrl/Cmd+arrow pans (Right, Down)"],
   ["arrowsPanBack", "Ctrl/Cmd+arrow pans back (Left, Up)"],

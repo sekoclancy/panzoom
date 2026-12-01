@@ -254,13 +254,22 @@
   // the image has a caption or description, to hide it or, once hidden, to
   // show it. "captions"/"hints", not "the caption"/"the hint": both keys
   // stay in effect for as long as the page is open (see hideCaption),
-  // not just this image.
+  // not just this image. Opened from the keyboard, the hint names the keys
+  // for zooming, panning, and resetting in place of the mouse.
   function hintParts(captioned) {
     var named = function (a) {
       return keys()[a].map(function (k) { return k === "Escape" ? "Esc" : k; }).join(" or ");
     };
     var cap = captioned ? named("caption") : "", hin = named("hint"), shut = named("close");
     var parts = ["scroll to zoom", "drag to pan", "double-click to reset"];
+    if (!byPointer) {
+      var zin = keys()["zoom-in"][0], zout = keys()["zoom-out"][0], reset = named("reset");
+      var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+      parts = [];
+      if (zin || zout) parts.push([zin, zout].filter(Boolean).join(" and ") + " to zoom");
+      parts.push((mac ? "Cmd" : "Ctrl") + "+arrows to pan");
+      if (reset) parts.push(reset + " to reset");
+    }
     if (cap) parts.push(cap + (hideCaption ? " to show" : " to hide") + " captions");
     if (hin) parts.push(hin + " to hide hints");
     if (shut) parts.push(shut + " to close");

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- Opened from the keyboard, the hint line names the keys for zooming, panning,
+  and resetting ("+ and - to zoom", "Ctrl+arrows to pan", "0 to reset") in
+  place of the mouse actions.
+
 ### Fixed
 
 - The hint line in the viewer meets 7:1 contrast on a white page (80% of
