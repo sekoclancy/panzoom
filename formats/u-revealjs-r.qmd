@@ -41,7 +41,3 @@ panzoom: true
   })();
 </script>
 ```
-
-An iPhone has no full screen for web pages, so there the button is hidden and
-the full screen item in the slide menu does nothing. The [slides on their
-own](revealjs-slides.html) fill the screen instead.
