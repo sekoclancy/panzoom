@@ -124,7 +124,7 @@ function defineTexClass() {
   window.__texClass = (el) => {
     if (!el) return "clean";
     const c = el.cloneNode(true);
-    c.querySelectorAll("annotation, mjx-assistive-mml, script, style").forEach((n) => n.remove());
+    c.querySelectorAll("annotation, mjx-assistive-mml, script, style").forEach((n) => { n.remove(); });
     const t = c.textContent;
     return /\\[(\[]/.test(t) ? "delimited" : /\\[a-zA-Z]/.test(t) ? "raw" : "clean";
   };

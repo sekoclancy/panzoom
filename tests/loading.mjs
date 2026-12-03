@@ -52,7 +52,7 @@ const hold = (p) => held.set(p, []);
 function release(p) {
   const waiting = held.get(p) || [];
   held.delete(p);
-  waiting.forEach((send) => send());
+  waiting.forEach((send) => { send(); });
   return waiting.length;
 }
 
@@ -93,7 +93,7 @@ async function fitted(page, ms = 3000) {
 async function open(page, selector) {
   await page.$eval(selector, (el) => {
     el.scrollIntoView({ block: "center" });
-    document.querySelectorAll("[data-test-id]").forEach((x) => delete x.dataset.testId);
+    document.querySelectorAll("[data-test-id]").forEach((x) => { delete x.dataset.testId; });
     (el.closest("a.panzoom-link") || el).dataset.testId = "opened";
   });
   await page.click(selector);
