@@ -21,12 +21,17 @@ $navbar-fg: #ffffff;
   background-color: rgba(var(--bs-body-color-rgb), 0.12) !important;
 }
 
-/* Dark mode: the search box keeps a light background. */
+/* Dark mode: the search box takes the page background, and its text and
+   magnifying glass the page text color (the glass was #2d2d2d on #222,
+   1.1:1). */
 .quarto-dark .aa-Form {
   background-color: var(--bs-body-bg);
 }
 .quarto-dark .aa-Input {
   color: var(--bs-body-color) !important;
+}
+.quarto-dark .aa-Form .aa-InputWrapperPrefix :is(.aa-Label, .aa-LoadingIndicator) svg {
+  color: var(--bs-body-color);
 }
 
 /* Dark mode: the "</> Code" button's gray is 3.4:1 on the background. */
