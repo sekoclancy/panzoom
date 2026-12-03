@@ -243,7 +243,7 @@ async function record(browser, base, mode) {
   await page.setViewport(VIEWPORT);
   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: mode }]);
   await page.evaluateOnNewDocument((dark) => {
-    try { localStorage.setItem("quarto-color-scheme", dark ? "alternate" : "default"); } catch (e) {}
+    try { localStorage.setItem("quarto-color-scheme", dark ? "alternate" : "default"); } catch {}
   }, mode === "dark");
   await page.goto(`${base}index.html`, { waitUntil: "networkidle0" });
   await page.evaluate(addPointer);

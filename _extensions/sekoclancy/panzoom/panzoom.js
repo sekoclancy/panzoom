@@ -173,7 +173,7 @@
     for (var w = window; w.parent !== w; w = w.parent) {
       framedIn.push({ doc: w.parent.document, frame: w.frameElement });
     }
-  } catch (e) {}
+  } catch {}
   // In full screen: this page, or a frame (or element) around it.
   function isFullscreen() {
     return !!document.fullscreenElement || framedIn.some((f) => {

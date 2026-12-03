@@ -58,7 +58,7 @@ async function styles(browser, url, dark, which) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 800 });
   await page.evaluateOnNewDocument((d) => {
-    try { localStorage.setItem("quarto-color-scheme", d ? "alternate" : "default"); } catch (e) {}
+    try { localStorage.setItem("quarto-color-scheme", d ? "alternate" : "default"); } catch {}
   }, dark);
   await page.goto(url, { waitUntil: "networkidle0" });
   await page.evaluate(() => document.querySelector("section[data-number='3'] img").click());

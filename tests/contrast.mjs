@@ -108,7 +108,7 @@ async function checkPage(browser, base, file, dark) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.evaluateOnNewDocument((d) => {
-    try { localStorage.setItem("quarto-color-scheme", d ? "alternate" : "default"); } catch (e) {}
+    try { localStorage.setItem("quarto-color-scheme", d ? "alternate" : "default"); } catch {}
   }, dark);
   await page.goto(base + path.relative(SITE, file).split(path.sep).join("/"), { waitUntil: "networkidle0" });
   const scheme = await page.evaluate(() => document.body.classList.contains("quarto-dark") ? "dark" : "light");
