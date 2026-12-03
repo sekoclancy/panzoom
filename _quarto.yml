@@ -84,7 +84,7 @@ website:
       - icon: github
         aria-label: GitHub
         menu:
-          - text: Source code
+          - text: Source
             href: https://github.com/sekoclancy/panzoom
           - text: Releases
             href: https://github.com/sekoclancy/panzoom/releases
