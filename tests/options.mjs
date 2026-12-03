@@ -25,6 +25,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(HERE, "options");
@@ -59,7 +60,7 @@ function render(page) {
     let log = "";
     p.stdout.on("data", (d) => (log += d));
     p.stderr.on("data", (d) => (log += d));
-    p.on("close", (code) => resolve({ page, code, log: log.replace(/\x1b\[[0-9;]*m/g, "") }));
+    p.on("close", (code) => resolve({ page, code, log: stripVTControlCharacters(log) }));
   });
 }
 

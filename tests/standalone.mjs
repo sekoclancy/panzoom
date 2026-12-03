@@ -35,6 +35,7 @@ import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "standalone");
 const OFFLINE = process.argv.includes("--offline");
@@ -65,7 +66,7 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
     console.log(`${page}: RENDER FAILED (exit ${code})\n${log}`);
     continue;
   }
-  const warnings = log.split("\n").filter((l) => /WARN/.test(l)).map((l) => l.replace(/\x1b\[[0-9;]*m/g, "").trim());
+  const warnings = log.split("\n").filter((l) => /WARN/.test(l)).map((l) => stripVTControlCharacters(l).trim());
   console.log(`${page}: rendered${OFFLINE ? " offline" : ""}, ${warnings.length} warnings` +
     warnings.map((w) => `\n  ${w}`).join(""));
 }
