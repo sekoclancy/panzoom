@@ -7,8 +7,10 @@
     within the slide, Back closes the viewer and keeps the slide, an image in
     a hidden fragment can't be clicked and opens once shown;
   - the frame on U: the slides load in it, an image there opens in the
-    viewer inside the frame, and the Full screen button asks for full screen
-    on the frame, and is hidden in a browser without full screen;
+    viewer inside the frame, with the frame in full screen it adds no
+    history entry and closes when full screen ends, and the Full screen
+    button asks for full screen on the frame, and is hidden in a browser
+    without full screen;
   - dashboard (V): images open from a card, no card has an expand button
     (`expandable: false`), an image on a tab
     opens once the tab is selected, Back closes the viewer and keeps the
@@ -131,10 +133,11 @@ async function checkDeck(browser, base) {
   await go("single-image");
   await page.keyboard.press("f");
   await wait(500);
-  const entries = await page.evaluate(() => history.length);
   await open(page, "#single-image img");
   check(`${name}: opens in full screen`, (await isOpen(page)) && (await page.evaluate(() => !!document.fullscreenElement)));
-  check(`${name}: no history entry in full screen`, (await page.evaluate(() => history.length)) === entries);
+  // The viewer's own entry, not history.length: the entry an earlier
+  // viewer left as a forward entry still counts in the length.
+  check(`${name}: no history entry in full screen`, !(await page.evaluate(() => history.state?.panzoom)));
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
   check(`${name}: leaving full screen closes`, !(await isOpen(page)));
@@ -251,6 +254,22 @@ async function checkFrame(browser, base) {
   await page.keyboard.press("Escape");
   await wait(400);
   check(`${name}: Escape closes`, !(await frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open"))));
+
+  // The frame in full screen, from this page (what the Full screen button
+  // does): only this page sees full screen end, so the viewer in the frame
+  // must close along with it. exitFullscreen() stands in for Escape.
+  const inFrame = () => frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
+  await page.evaluate(() => document.getElementById("slides").requestFullscreen());
+  await wait(500);
+  await (await frame.$("#single-image img")).click();
+  await wait(800);
+  check(`${name}: opens in the full-screen frame`,
+    (await inFrame()) && (await page.evaluate(() => document.fullscreenElement?.id === "slides")));
+  check(`${name}: no history entry in the full-screen frame`,
+    !(await frame.evaluate(() => history.state?.panzoom)));
+  await page.evaluate(() => document.exitFullscreen());
+  await wait(500);
+  check(`${name}: leaving full screen closes the viewer in the frame`, !(await inFrame()));
 
   // Headless Chrome may refuse full screen, so record the request itself.
   await page.evaluate(() => {

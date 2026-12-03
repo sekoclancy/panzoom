@@ -164,6 +164,23 @@
   // listener). It adds no history entry then: Firefox leaves full screen
   // when a framed page changes its history.
   var inFullscreen = false;
+  // The pages this one is framed in, as far up as the same origin allows,
+  // each with the frame that holds the page below it. A page around this
+  // one may put that frame in full screen (a Full screen button on it), and
+  // then only that page sees full screen start and end.
+  var framedIn = [];
+  try {
+    for (var w = window; w.parent !== w; w = w.parent) {
+      framedIn.push({ doc: w.parent.document, frame: w.frameElement });
+    }
+  } catch (e) {}
+  // In full screen: this page, or a frame (or element) around it.
+  function isFullscreen() {
+    return !!document.fullscreenElement || framedIn.some(function (f) {
+      var full = f.doc.fullscreenElement;
+      return !!full && full.contains(f.frame);
+    });
+  }
   // The page's scroll position right as the viewer opened. The viewer's
   // pushState keeps the page's URL, including any #anchor, so stepping back
   // over it returns to an entry with that same #anchor: the browser
@@ -826,7 +843,7 @@
         inerted.push({ el: el, was: el.inert });
         el.inert = true;
       });
-      inFullscreen = !!document.fullscreenElement;
+      inFullscreen = isFullscreen();
     }
     if (!inHistory && !stepping && !inFullscreen) {
       history.pushState({ panzoom: true }, "");
@@ -1207,8 +1224,10 @@
   });
   // Full screen ended while a viewer opened in it is open: Escape, most
   // likely (see `inFullscreen`), so close the viewer too.
-  document.addEventListener("fullscreenchange", function () {
-    if (inFullscreen && !document.fullscreenElement && overlay && overlay.classList.contains("open")) close();
+  [document].concat(framedIn.map(function (f) { return f.doc; })).forEach(function (doc) {
+    doc.addEventListener("fullscreenchange", function () {
+      if (inFullscreen && !isFullscreen() && overlay && overlay.classList.contains("open")) close();
+    });
   });
   // Reloaded with the viewer open: its entry stays, but the viewer doesn't.
   if (history.state && history.state.panzoom) history.replaceState(null, "");
