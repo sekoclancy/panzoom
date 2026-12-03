@@ -134,7 +134,7 @@ function viewerState() {
   const img = box.querySelector("img");
   const cs = getComputedStyle(box);
   const op = (el) => { let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
-  const r = img && img.getBoundingClientRect();
+  const r = img?.getBoundingClientRect();
   const shown = cs.display !== "none" && cs.visibility !== "hidden" && op(box) > 0.01;
   return {
     shown,

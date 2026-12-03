@@ -141,7 +141,7 @@
   // With "reduce motion" set, a pan that runs into an end stops there and
   // a drag past an end snaps back, instead of bouncing or sliding.
   var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  function reducedMotion() { return !!(motion && motion.matches); }
+  function reducedMotion() { return !!motion?.matches; }
   // Where the image's center is held, on screen, along an axis where it is
   // smaller than the screen ({ x, y }; null: centered). Only zooming sets
   // it (see zoomAt()); opening, reset and zooming out to the whole image
@@ -206,7 +206,7 @@
   // Document-wide options, overridden by the image's data attributes.
   function options(el) {
     var o = window.PANZOOM_OPTIONS || {};
-    var d = (el && el.dataset) || {};
+    var d = el?.dataset || {};
     // `hint`: true or "show" (the default), "hide" (starts hidden), or
     // false (none: the hint key does nothing).
     var hintMode = function (v) {
@@ -236,14 +236,14 @@
   // which a right-to-left page puts on the left. A subfigure looks at its
   // own caption, then its parent figure's.
   function pagePosition(el) {
-    var fig = el && el.closest("figure");
+    var fig = el?.closest("figure");
     for (var i = 0; fig && i < 2; i++) {
       var cap = fig.querySelector(":scope > figcaption");
-      if (cap && cap.classList.contains("quarto-float-caption-top")) return "top";
-      if (cap && cap.classList.contains("margin-caption")) {
+      if (cap?.classList.contains("quarto-float-caption-top")) return "top";
+      if (cap?.classList.contains("margin-caption")) {
         return getComputedStyle(fig).direction === "rtl" ? "left" : "right";
       }
-      fig = fig.parentElement && fig.parentElement.closest("figure");
+      fig = fig.parentElement?.closest("figure");
     }
     return "bottom";
   }
@@ -252,7 +252,7 @@
   // none; panzoom.lua has checked them), else the defaults.
   function keys() {
     if (bindings) return bindings;
-    var o = (window.PANZOOM_OPTIONS || {}).keys || {};
+    var o = window.PANZOOM_OPTIONS?.keys || {};
     bindings = {};
     Object.keys(KEYS).forEach(function (a) {
       bindings[a] = o[a] === false ? [] : Array.isArray(o[a]) ? o[a] : KEYS[a];
@@ -314,7 +314,7 @@
 
   // The <figcaption> of `fig` itself (not of a nested subfigure), as HTML.
   function figcaption(fig) {
-    var cap = fig && fig.querySelector(":scope > figcaption");
+    var cap = fig?.querySelector(":scope > figcaption");
     return cap ? cap.innerHTML.trim() : "";
   }
 
@@ -330,7 +330,7 @@
   function captionOf(el) {
     var fig = el.closest("figure");
     var html = figcaption(fig);
-    var parent = fig && fig.parentElement && fig.parentElement.closest("figure");
+    var parent = fig?.parentElement?.closest("figure");
     var outer = figcaption(parent);
     if (outer) html += `<div class="panzoom-caption-parent">${outer}</div>`;
     return html;
@@ -360,10 +360,10 @@
   // colors, replacing the previous image's. Inline variables beat the
   // document's, which are set on `.panzoom-overlay` and its classes.
   function restyle(el) {
-    var d = (el && el.dataset) || {};
+    var d = el?.dataset || {};
     imageClasses.forEach(function (c) { overlay.classList.remove(c); });
     // Classes the viewer already has from the document stay as they are.
-    var page = classList((window.PANZOOM_OPTIONS || {}).cssClass).concat("panzoom-overlay");
+    var page = classList(window.PANZOOM_OPTIONS?.cssClass).concat("panzoom-overlay");
     imageClasses = classList(d.panzoomCssClass).filter(function (c) {
       return page.indexOf(c) < 0;
     });
@@ -910,7 +910,7 @@
     // returns to, though a key (Esc) may have closed the viewer, until the
     // next key press.
     if (byPointer) document.documentElement.classList.add("panzoom-no-ring");
-    if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+    if (returnFocus?.focus) returnFocus.focus({ preventScroll: true });
     returnFocus = null;
     closed();
   }
@@ -971,7 +971,7 @@
   function build() {
     overlay = document.createElement("div");
     overlay.className = "panzoom-overlay";
-    classList((window.PANZOOM_OPTIONS || {}).cssClass).forEach(function (c) {
+    classList(window.PANZOOM_OPTIONS?.cssClass).forEach(function (c) {
       overlay.classList.add(c);
     });
     overlay.setAttribute("role", "dialog");
@@ -1160,7 +1160,7 @@
   // Browser shortcuts with Ctrl/Cmd/Alt, and function keys, pass through,
   // except Ctrl/Cmd+arrow (pan; see KEYS_PAN below).
   function onKey(e) {
-    if (!overlay || !overlay.classList.contains("open")) return;
+    if (!overlay?.classList.contains("open")) return;
     var pan = KEYS_PAN.indexOf(e.key) >= 0 && (e.ctrlKey || e.metaKey) && !e.altKey;
     if (!pan && (e.ctrlKey || e.metaKey || e.altKey)) return;
     // Function keys are browser features (F5 reload, F3 find, F7 caret
@@ -1201,11 +1201,11 @@
   window.addEventListener("keyup", onKey, true);
 
   window.addEventListener("popstate", function (e) {
-    var ours = e.state && e.state.panzoom;
+    var ours = e.state?.panzoom;
     // A viewer opened in full screen has no entry (see `inFullscreen`), so
     // Back or Forward moves the page under it, such as to another revealjs
     // slide: close the viewer too.
-    if (inFullscreen && !inHistory && overlay && overlay.classList.contains("open")) {
+    if (inFullscreen && !inHistory && overlay?.classList.contains("open")) {
       close(true);
       return;
     }
@@ -1233,17 +1233,17 @@
   // likely (see `inFullscreen`), so close the viewer too.
   [document].concat(framedIn.map(function (f) { return f.doc; })).forEach(function (doc) {
     doc.addEventListener("fullscreenchange", function () {
-      if (inFullscreen && !isFullscreen() && overlay && overlay.classList.contains("open")) close();
+      if (inFullscreen && !isFullscreen() && overlay?.classList.contains("open")) close();
     });
   });
   // Reloaded with the viewer open: its entry stays, but the viewer doesn't.
-  if (history.state && history.state.panzoom) history.replaceState(null, "");
+  if (history.state?.panzoom) history.replaceState(null, "");
 
   // Whether a marked image opens the viewer: not one inside the viewer, and
   // not one inside an author's link, which keeps its link. panzoom.lua's
   // own `a.panzoom-link` (the no-JS fallback) doesn't count.
   function opens(t) {
-    if (overlay && overlay.contains(t)) return false;
+    if (overlay?.contains(t)) return false;
     var link = t.closest("a[href]");
     return !link || link.classList.contains("panzoom-link");
   }
@@ -1252,8 +1252,8 @@
   // keyboard clicks on an `a.panzoom-link` target the link, not its image.
   function target(e) {
     var el = e.target;
-    if (el.matches && el.matches("a.panzoom-link")) el = el.querySelector(SELECTOR) || el;
-    var t = el.closest && el.closest(SELECTOR);
+    if (el.matches?.("a.panzoom-link")) el = el.querySelector(SELECTOR) || el;
+    var t = el.closest?.(SELECTOR);
     return t && opens(t) ? t : null;
   }
 
@@ -1299,7 +1299,7 @@
   function makeFocusable(root) {
     root = root || document;
     var found = Array.prototype.slice.call(root.querySelectorAll(SELECTOR));
-    if (root.matches && root.matches(SELECTOR)) found.unshift(root);
+    if (root.matches?.(SELECTOR)) found.unshift(root);
     found.forEach(function (img) {
       if (img.dataset.panzoomAttached || !opens(img)) return;
       img.dataset.panzoomAttached = "true";
@@ -1336,7 +1336,7 @@
   window.QuartoPanzoom = {
     open: function (el, o) {
       o = o || {};
-      if (!(el instanceof HTMLImageElement) || (overlay && overlay.contains(el))) return false;
+      if (!(el instanceof HTMLImageElement) || overlay?.contains(el)) return false;
       // Opened over an open viewer: that one is done, and focus still
       // returns to where it was before either opened.
       var was = isOpen() ? returnFocus : null;
@@ -1351,7 +1351,7 @@
     },
     observe: function (root, o) {
       root = root || document.body;
-      var match = o && o.match, queued = false;
+      var match = o?.match, queued = false;
       function accepts(img) {
         return typeof match === "function" ? match(img) : img.matches(match);
       }
@@ -1359,7 +1359,7 @@
         queued = false;
         if (match) {
           root.querySelectorAll("img:not(.panzoom):not(.nopanzoom)").forEach(function (img) {
-            if (!(overlay && overlay.contains(img)) && accepts(img)) img.classList.add("panzoom");
+            if (!overlay?.contains(img) && accepts(img)) img.classList.add("panzoom");
           });
         }
         makeFocusable(root);

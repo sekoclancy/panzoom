@@ -62,19 +62,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function state(page) {
   return page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay");
-    const img = o && o.querySelector("img");
+    const img = o?.querySelector("img");
     const a = document.activeElement;
     return {
-      open: !!(o && o.classList.contains("open")),
-      loading: !!(o && o.classList.contains("panzoom-loading")),
-      error: !!(o && o.classList.contains("panzoom-error")),
+      open: !!o?.classList.contains("open"),
+      loading: !!o?.classList.contains("panzoom-loading"),
+      error: !!o?.classList.contains("panzoom-error"),
       status: o?.querySelector(".panzoom-status")?.textContent || "",
       imgShown: !!img && getComputedStyle(img).visibility === "visible",
       fit: img?.dataset.fit || null,
       transform: img?.style.transform || "",
       src: img?.getAttribute("src") ? new URL(img.src).pathname : null,
       counter: o?.querySelector(".panzoom-counter")?.textContent || "",
-      focusIn: !!(o && o.contains(a)),
+      focusIn: !!o?.contains(a),
       focusOn: a?.dataset?.testId || null,
     };
   });

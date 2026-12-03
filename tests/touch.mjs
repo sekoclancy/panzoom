@@ -128,7 +128,7 @@ async function background(page, s) {
   const p = s.h - s.bottom > 30 ? { x: s.w / 2, y: (s.bottom + s.h) / 2 } : { x: s.w / 2, y: Math.max(70, s.top / 2) };
   const hit = await page.evaluate((x, y) => {
     const el = document.elementFromPoint(x, y);
-    return el && el.classList.contains("panzoom-overlay");
+    return el?.classList.contains("panzoom-overlay");
   }, p.x, p.y);
   if (!hit) throw new Error(`no background at ${Math.round(p.x)}, ${Math.round(p.y)}: the image covers it`);
   return p;
@@ -284,7 +284,7 @@ try {
   s = await openImage(page, cdp, "section#caption-beside-the-image img.panzoom");
   const side = await page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay.open");
-    const f = o && o.querySelector(".panzoom-panel").getBoundingClientRect();
+    const f = o?.querySelector(".panzoom-panel").getBoundingClientRect();
     return o && { bottom: o.classList.contains("panzoom-desc-bottom"), atBottom: Math.abs(f.bottom - o.clientHeight) < 1 };
   });
   check("caption below the image on a phone", s.open && side.bottom && side.atBottom,

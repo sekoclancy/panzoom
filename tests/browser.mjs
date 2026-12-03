@@ -178,13 +178,13 @@ async function settle(page, quiet = 60, timeout = 5000) {
   await page.evaluate(() => { window.__settle = null; });
   await page.waitForFunction((quiet) => {
     const o = document.querySelector(".panzoom-overlay");
-    const open = !!(o && o.classList.contains("open"));
-    const img = o && o.querySelector("img");
+    const open = !!o?.classList.contains("open");
+    const img = o?.querySelector("img");
     if (open && img && !img.complete) return false;           // still loading
-    if (open && img && img.naturalWidth && !img.style.transform) return false;  // Panzoom not started
-    if (o && o.classList.contains("panzoom-moving")) return false;   // bounce running
+    if (open && img?.naturalWidth && !img.style.transform) return false;  // Panzoom not started
+    if (o?.classList.contains("panzoom-moving")) return false;   // bounce running
     const g = document.querySelector(".glightbox-container");
-    const slide = g && g.querySelector(".gslide.current");
+    const slide = g?.querySelector(".gslide.current");
     if (g && slide && !slide.classList.contains("loaded")) return false;
     const box = (el) => {
       if (!el) return null;
@@ -192,10 +192,10 @@ async function settle(page, quiet = 60, timeout = 5000) {
       return [r.x, r.y, r.width, r.height].map((v) => Math.round(v));
     };
     const snap = JSON.stringify([
-      open, box(open && img), img && img.style.transform,
-      o && o.querySelector(".panzoom-counter")?.textContent,
-      !!g, g && g.className, box(slide), slide && getComputedStyle(slide).opacity,
-      document.activeElement && document.activeElement.className,
+      open, box(open && img), img?.style.transform,
+      o?.querySelector(".panzoom-counter")?.textContent,
+      !!g, g?.className, box(slide), slide && getComputedStyle(slide).opacity,
+      document.activeElement?.className,
     ]);
     const now = performance.now();
     if (!window.__settle || window.__settle.snap !== snap) window.__settle = { snap, since: now };
@@ -298,7 +298,7 @@ async function state(page) {
         // The hint names the caption key only when there is a caption or
         // description to hide or show (and a key bound to it).
         hintCaptionOk: /to (hide|show) captions/.test(pz.querySelector(".panzoom-hint-keys").textContent) ===
-          ((window.PANZOOM_OPTIONS?.keys || {}).caption !== false &&
+          (window.PANZOOM_OPTIONS?.keys?.caption !== false &&
             (!!caption.innerHTML || !!pz.querySelector(".panzoom-description").innerHTML.trim())),
         overlayClass: pz.className,
         overlayBg: getComputedStyle(pz).backgroundColor,
@@ -573,7 +573,7 @@ async function checkIsolation(page, box) {
   out.widgetBelow = await page.evaluate(() => {
     const r = document.getElementById("test-fixed-widget").getBoundingClientRect();
     const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    return !!(top && top.closest(".panzoom-overlay"));
+    return !!top?.closest(".panzoom-overlay");
   });
 
   // The page behind is inert while the viewer is open, and not after.
@@ -625,7 +625,7 @@ async function checkIsolation(page, box) {
   // checkPage() records where it would go.
   out.modifiedClick = await page.evaluate((x, y) => {
     const el = document.elementFromPoint(x, y);
-    const link = el && el.closest("a.panzoom-link[href]");
+    const link = el?.closest("a.panzoom-link[href]");
     if (!link) return null;
     window.__navigatedTo = null;
     el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true, detail: 1, clientX: x, clientY: y }));
@@ -645,8 +645,8 @@ async function checkKeyboard(page, handle) {
   const focusState = () => page.evaluate(() => {
     const a = document.activeElement;
     return {
-      inViewer: !!(a && a.closest(".panzoom-overlay")),
-      onClose: !!(a && a.classList.contains("panzoom-close")),
+      inViewer: !!a?.closest(".panzoom-overlay"),
+      onClose: !!a?.classList.contains("panzoom-close"),
       onImage: !!(a && (a.dataset.testIdx !== undefined ||
         (a.matches("a.panzoom-link") && a.querySelector("[data-test-idx]")))),
     };
@@ -721,7 +721,7 @@ async function checkKeyboard(page, handle) {
   // caption band goes, and the image, still at its opening view, fits the
   // room it leaves. A key set to false does nothing, and c and h then
   // stand in for it, doing nothing either.
-  const bound = await page.evaluate(() => (window.PANZOOM_OPTIONS || {}).keys || {});
+  const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys || {});
   const first = (a, dflt) => (bound[a] === false ? null : (bound[a] || [dflt])[0]);
   const capKey = first("caption", "c"), hintKey = first("hint", "h");
   const named = (a, dflt) => (bound[a] === false ? [] : bound[a] || dflt).map((k) => (k === "Escape" ? "Esc" : k)).join(" or ");
@@ -812,7 +812,7 @@ async function checkGallery(page, handle) {
   out.size = n;
   // Left on the first image: without `loop`, nothing happens, not even a
   // nudge; with `loop`, it goes to the last image (and back with Right).
-  out.loop = await page.evaluate(() => !!(window.PANZOOM_OPTIONS || {}).loop);
+  out.loop = await page.evaluate(() => !!window.PANZOOM_OPTIONS?.loop);
   const t0 = await viewerTransform(page);
   await page.keyboard.press("ArrowLeft");
   await settle(page);
@@ -995,7 +995,7 @@ async function checkBack(page, handle, galleryHandle, linkHandle) {
   const r = {};
   const where = () => page.evaluate(() => ({
     open: !!document.querySelector(".panzoom-overlay.open"), href: location.href, y: Math.round(scrollY),
-    ours: !!(history.state && history.state.panzoom),
+    ours: !!history.state?.panzoom,
   }));
   const back = async () => { await page.evaluate(() => history.back()); await new Promise((f) => setTimeout(f, 300)); await settle(page); };
   const forward = async () => { await page.evaluate(() => history.forward()); await new Promise((f) => setTimeout(f, 300)); await settle(page); };
@@ -1062,7 +1062,7 @@ async function checkBack(page, handle, galleryHandle, linkHandle) {
       await settle(page);
       const followed = await page.evaluate((hash) => {
         const t = document.getElementById(decodeURIComponent(hash.slice(1)));
-        const box = t && t.getBoundingClientRect();
+        const box = t?.getBoundingClientRect();
         return { open: !!document.querySelector(".panzoom-overlay.open"), hash: location.hash,
           inView: !!box && box.bottom > 0 && box.top < innerHeight };
       }, hash);
@@ -1153,7 +1153,7 @@ async function checkPage(browser, base, file) {
   // sees clicks that nothing else (panzoom, GLightbox) has claimed.
   await page.evaluate(() => {
     window.addEventListener("click", (e) => {
-      const a = e.target.closest && e.target.closest("a[href]");
+      const a = e.target.closest?.("a[href]");
       if (!a || e.defaultPrevented) return;
       window.__navigatedTo = a.href;
       e.preventDefault();
@@ -1179,7 +1179,7 @@ async function checkPage(browser, base, file) {
       const h = sec.querySelector("h2");
       // Numbered by Quarto (`number-sections`, the example pages), or by hand
       // ("## 1. Title", the standalone pages).
-      const num = h && h.querySelector(".header-section-number");
+      const num = h?.querySelector(".header-section-number");
       let m = num ? [null, num.textContent.trim(), h.textContent.trim().slice(num.textContent.trim().length).trim()]
         : h && /^(\d+)\.\s*(.*)$/.exec(h.textContent.trim());
       if (!m && h && Object.keys(sec.dataset).some((d) => d.startsWith("expect"))) m = [null, String(k + 1), h.textContent.trim()];
@@ -1232,7 +1232,7 @@ async function checkPage(browser, base, file) {
           // id, their number and a working cross-reference, with panzoom on.
           anchors: (sec.dataset.expectAnchors || "").split(/\s+/).filter(Boolean).map((id) => {
             const fig = document.getElementById(id);
-            const cap = fig && fig.querySelector("figcaption");
+            const cap = fig?.querySelector("figcaption");
             return {
               id,
               exists: !!fig,
@@ -1240,7 +1240,7 @@ async function checkPage(browser, base, file) {
               marked: !!fig && !!fig.querySelector("img.panzoom:not(.nopanzoom)"),
               // Quarto's script turns cross-reference links into full URLs.
               linked: [...document.querySelectorAll("a[href]")].some((a) => a.hash === `#${id}` &&
-                a.pathname === location.pathname && (!fig || !fig.contains(a))),
+                a.pathname === location.pathname && !fig?.contains(a)),
             };
           }),
           hasDescription: !!img.dataset.panzoomDesc,
@@ -1759,7 +1759,7 @@ async function checkPage(browser, base, file) {
   const keyCases = results.filter((r) => r.opened === "panzoom" && r.expectHintKey)
     .sort((a, b) => (a.expectHintKey === "nothing" ? 0 : 1) - (b.expectHintKey === "nothing" ? 0 : 1));
   if (keyCases.length) {
-    const bound = await page.evaluate(() => ((window.PANZOOM_OPTIONS || {}).keys || {}).hint);
+    const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys?.hint);
     const key = bound === false ? null : (bound || ["h"])[0];
     const hintShown = () => page.evaluate(() => !document.querySelector(".panzoom-overlay .panzoom-hint").hidden);
     const withHint = results.find((r) => r.opened === "panzoom" && r.expectHint === "shown");
