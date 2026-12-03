@@ -3,12 +3,13 @@
   - revealjs (the slides U embeds): images open from a slide, the slide keys go to the viewer
     while it is open, Escape closes the viewer without the slide overview,
     the arrows move between slides again after it closes, in full screen
-    the viewer adds no history entry and closes when full screen ends, a gallery steps
+    the viewer adds no history entry and closes when full screen ends or on
+    Back, which keeps full screen, a gallery steps
     within the slide, Back closes the viewer and keeps the slide, an image in
     a hidden fragment can't be clicked and opens once shown;
   - the frame on U: the slides load in it, an image there opens in the
     viewer inside the frame, with the frame in full screen it adds no
-    history entry and closes when full screen ends, and the Full screen
+    history entry and closes when full screen ends or on Back, and the Full screen
     button asks for full screen on the frame, and is hidden in a browser
     without full screen;
   - dashboard (V): images open from a card, no card has an expand button
@@ -142,6 +143,20 @@ async function checkDeck(browser, base) {
   await wait(500);
   check(`${name}: leaving full screen closes`, !(await isOpen(page)));
 
+  // Back in full screen: the viewer has no entry there, so Back moves to the
+  // slide before (revealjs keeps an entry per slide) and closes the viewer,
+  // and full screen stays.
+  await go("single-image");
+  await page.keyboard.press("f");
+  await wait(500);
+  await open(page, "#single-image img");
+  await page.evaluate(() => history.back());
+  await wait(600);
+  check(`${name}: Back in full screen closes`, !(await isOpen(page)));
+  check(`${name}: Back in full screen keeps full screen`, await page.evaluate(() => !!document.fullscreenElement));
+  await page.evaluate(() => document.exitFullscreen());
+  await wait(500);
+
   await go("gallery");
   const gallery = await slide();
   await open(page, "#gallery img");
@@ -270,6 +285,20 @@ async function checkFrame(browser, base) {
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
   check(`${name}: leaving full screen closes the viewer in the frame`, !(await inFrame()));
+
+  // Back with the frame in full screen: the slide in the frame changes, and
+  // the viewer closes with it.
+  await page.evaluate(() => document.getElementById("slides").requestFullscreen());
+  await wait(500);
+  await (await frame.$("#single-image img")).click();
+  await wait(800);
+  await page.evaluate(() => history.back());
+  await wait(600);
+  check(`${name}: Back in the full-screen frame closes`, !(await inFrame()));
+  check(`${name}: Back in the full-screen frame keeps full screen`,
+    await page.evaluate(() => document.fullscreenElement?.id === "slides"));
+  await page.evaluate(() => document.exitFullscreen());
+  await wait(500);
 
   // Headless Chrome may refuse full screen, so record the request itself.
   await page.evaluate(() => {

@@ -1202,6 +1202,13 @@
 
   window.addEventListener("popstate", function (e) {
     var ours = e.state && e.state.panzoom;
+    // A viewer opened in full screen has no entry (see `inFullscreen`), so
+    // Back or Forward moves the page under it, such as to another revealjs
+    // slide: close the viewer too.
+    if (inFullscreen && !inHistory && overlay && overlay.classList.contains("open")) {
+      close(true);
+      return;
+    }
     if (stepping && !ours) {
       stepping = false;
       // Opened again before the step back landed: add its entry now.

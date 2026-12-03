@@ -17,6 +17,8 @@
 - In a frame put in full screen by the page around it, such as slides with a
   Full screen button, leaving full screen closes the viewer too, and the
   viewer adds no history entry.
+- Back or Forward in full screen closes the viewer. It used to stay open while
+  the page under it moved, such as to another revealjs slide.
 
 ## 0.3.0
 
