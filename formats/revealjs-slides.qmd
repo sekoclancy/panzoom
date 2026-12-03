@@ -57,8 +57,8 @@ image(z = volcano)
 
 ## Wide figure {expect-open="panzoom"}
 
-With `fit: height`, it opens at the screen height, at the clicked spot. Click
-the highlighted panel, and the viewer opens right on it.
+With `fit: height`, it opens at the screen height, up to its real size, at the
+clicked spot. Click the highlighted panel, and the viewer opens right on it.
 
 ```{r}
 #| panzoom:

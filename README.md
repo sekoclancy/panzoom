@@ -333,9 +333,11 @@ panzoom opens each figure according to its shape:
 
   | Figure                                | Opens                                     | Same as        |
   | ------------------------------------- | ----------------------------------------- | -------------- |
-  | Most images                           | whole, never larger than real size        | `fit: contain` |
+  | Most images                           | whole                                     | `fit: contain` |
   | Very wide (e.g. a row of many panels) | at screen height, at the spot you clicked | `fit: height`  |
   | Very tall                             | at screen width, at the spot you clicked  | `fit: width`   |
+
+No figure opens larger than its real size.
 
 The [wide and tall figures
 example](https://sekoclancy.github.io/panzoom/examples/h-wide-and-tall-r.html)

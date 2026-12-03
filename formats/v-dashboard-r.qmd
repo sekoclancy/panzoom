@@ -55,8 +55,9 @@ image(z = volcano)
 :::
 
 ::: {.card title="Wide figure"}
-With `fit: height`, the figure opens at the screen height, at the clicked spot.
-Click the highlighted panel, and the viewer opens right on it.
+With `fit: height`, the figure opens at the screen height, up to its real size,
+at the clicked spot. Click the highlighted panel, and the viewer opens right on
+it.
 
 ```{r}
 #| panzoom:
