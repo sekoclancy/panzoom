@@ -57,21 +57,32 @@ image(z = volcano)
 
 ## Wide figure {expect-open="panzoom"}
 
-With `fit: height`, it opens at the screen height, at the clicked spot.
+With `fit: height`, it opens at the screen height, at the clicked spot. Click
+the highlighted panel, and the viewer opens right on it.
 
 ```{r}
 #| panzoom:
 #|   fit: height
-#| fig-width: 24
+#| fig-width: 16
 #| fig-height: 2
 #| fig-alt: >-
-#|   A row of 12 small line plots of random walks, each in its own color
-#| fig-cap: "A 24 × 2 inch strip of 12 random walks."
+#|   Eight line plots of random walks side by side; the sixth, titled Click
+#|   here, is highlighted in yellow and pink
+#| fig-cap: >-
+#|   Eight simulated random walks of 200 steps each, with the sixth highlighted.
 
 set.seed(1)
-par(mfrow = c(1, 12), mar = c(2, 2, 1, 0.5))
-for (i in 1:12) {
-  plot(cumsum(rnorm(100)), type = "l", col = hcl.colors(12)[i], main = i)
+par(mfrow = c(1, 8), mar = c(3, 3, 2, 1), cex.main = 1.3)
+for (i in 1:8) {
+  y <- cumsum(rnorm(200))
+  if (i == 6) {
+    plot(y, type = "n", main = "Click here", col.main = "#c2185b")
+    usr <- par("usr")
+    rect(usr[1], usr[3], usr[2], usr[4], col = "#fff3b0", border = NA)
+    lines(y, col = "#c2185b", lwd = 3)
+  } else {
+    plot(y, type = "l", main = paste("Panel", i))
+  }
 }
 ```
 
