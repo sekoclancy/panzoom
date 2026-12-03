@@ -9,6 +9,7 @@
   place of the mouse actions.
 - `match`, `loop`, or `keys` in a cell stops the render with a note to set it
   in the YAML header, not a guess at another option.
+- The bundled panzoom license file has been renamed to LICENSE.
 
 ### Fixed
 
