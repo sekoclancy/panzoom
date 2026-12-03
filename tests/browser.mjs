@@ -445,7 +445,8 @@ async function exercisePanzoom(page) {
     const next = await imageRect();
     const d = [fp[0] * next.width + next.left - px, fp[1] * next.height + next.top - py];
     const fl = await flush();
-    (out.anchorSteps ??= []).push({ d: d.map(Math.round), flush: fl, w: Math.round(next.width), h: Math.round(next.height), left: Math.round(next.left), top: Math.round(next.top) });
+    out.anchorSteps ??= [];
+    out.anchorSteps.push({ d: d.map(Math.round), flush: fl, w: Math.round(next.width), h: Math.round(next.height), left: Math.round(next.left), top: Math.round(next.top) });
     if ((Math.abs(d[0]) > 3 && !fl[0]) || (Math.abs(d[1]) > 3 && !fl[1])) out.anchorOk = false;
     prev = next;
   }
@@ -1417,7 +1418,8 @@ async function checkPage(browser, base, file) {
   const galleryCollage = results.find((r) => r.opened === "panzoom" && r.fit === "height" && r.overX && r.counter && r.counter !== "1 / 1");
   if (collage || whole || galleryCollage) containment = {};
   if (collage) {
-    const c = (containment.collage = { image: `${collage.case}. ${collage.caseTitle}` });
+    const c = { image: `${collage.case}. ${collage.caseTitle}` };
+    containment.collage = c;
     await openImage(page, collage);
     const edges = () => page.evaluate(() => {
       const o = document.querySelector(".panzoom-overlay");
@@ -1501,13 +1503,15 @@ async function checkPage(browser, base, file) {
     await closeAll(page);
   }
   if (galleryCollage) {
-    const g = (containment.galleryCollage = { image: `${galleryCollage.case}. ${galleryCollage.caseTitle}` });
+    const g = { image: `${galleryCollage.case}. ${galleryCollage.caseTitle}` };
+    containment.galleryCollage = g;
     await openImage(page, galleryCollage);
     Object.assign(g, await pinchInOut(page));
     await closeAll(page);
   }
   if (whole) {
-    const w = (containment.whole = { image: `${whole.case}. ${whole.caseTitle}` });
+    const w = { image: `${whole.case}. ${whole.caseTitle}` };
+    containment.whole = w;
     await openImage(page, whole);
     const t0 = await viewerTransform(page);
     await page.keyboard.down("Control");
@@ -1605,7 +1609,8 @@ async function checkPage(browser, base, file) {
   const tall = results.find((r) => r.opened === "panzoom" && r.fit === "width" && r.overY && (r.counter || "1 / 1") === "1 / 1");
   if (strip || tall) clickOpen = {};
   if (strip) {
-    const c = (clickOpen.collage = { image: `${strip.case}. ${strip.caseTitle}` });
+    const c = { image: `${strip.case}. ${strip.caseTitle}` };
+    clickOpen.collage = c;
     await clickAt(strip, 0.5, 0.5);
     const mid = await viewAt();
     c.middle = +mid.fx.toFixed(3);
@@ -1630,7 +1635,8 @@ async function checkPage(browser, base, file) {
     c.ok = Math.abs(c.middle - 0.5) < 0.01 && c.resetBack && c.rightFlush && c.keyboardLeft;
   }
   if (tall) {
-    const c = (clickOpen.tall = { image: `${tall.case}. ${tall.caseTitle}` });
+    const c = { image: `${tall.case}. ${tall.caseTitle}` };
+    clickOpen.tall = c;
     await clickAt(tall, 0.5, 0.5);
     c.middle = +(await viewAt()).fy.toFixed(3);
     await closeAll(page);

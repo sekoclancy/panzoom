@@ -68,7 +68,7 @@ function measure(rootSelector) {
     return { c: v.slice(0, 3).map((x) => x * k), a: v.length > 3 ? v[3] : 1 };
   };
   const over = (top, bottom) => bottom.map((x, i) => x * (1 - top.a) + top.c[i] * top.a);
-  const lum = (rgb) => { const f = (c) => (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]); };
+  const lum = (rgb) => { const f = (v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]); };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const background = (el) => {
     const chain = []; for (let e = el; e; e = e.parentElement) chain.unshift(e);
