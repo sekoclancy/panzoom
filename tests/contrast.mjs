@@ -18,7 +18,7 @@
   KaTeX), and Quarto's page chrome (navbar, sidebar, footer).
 
   Usage: render first, then from tests/:
-    npm run contrast                                  # index, the examples, U, and V
+    npm run contrast                                  # the front page, Reference, Changelog, the examples, U, and V
     node contrast.mjs ../docs/examples/h-wide-and-tall-r.html ...
 */
 import fs from "node:fs";
@@ -35,7 +35,7 @@ const CHROME = process.env.CHROME || path.join(os.homedir(),
   ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell");
 const PAGES = process.argv.length > 2
   ? process.argv.slice(2).map((p) => path.resolve(p))
-  : [path.join(SITE, "index.html"),
+  : [path.join(SITE, "index.html"), path.join(SITE, "reference.html"), path.join(SITE, "changelog.html"),
     ...fs.readdirSync(path.join(SITE, "examples"))
       .filter((f) => f.endsWith(".html")).map((f) => path.join(SITE, "examples", f)),
     // The Formats pages; the slides they frame are checked by formats.mjs.
