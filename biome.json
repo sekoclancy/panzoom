@@ -2,6 +2,11 @@
   "files": {
     "includes": ["tests/*.mjs", "_extensions/sekoclancy/panzoom/panzoom.js"]
   },
+  "linter": {
+    "rules": {
+      "suspicious": { "noVar": "error" }
+    }
+  },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2
