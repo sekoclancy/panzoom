@@ -22,11 +22,42 @@ caddy run        # serve docs/ on port 4242 (or $CADDYPORT)
 
 See [tests/README.md](tests/README.md) for the suites and their setup.
 
-## Publish
+## Release
 
-```bash
-quarto publish gh-pages --no-prompt --no-browser
-```
+1. Render the whole site and run every suite:
+
+   ```bash
+   quarto render
+   (cd tests && npm run all)
+   ```
+
+2. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
+   `version:` in `_extensions/sekoclancy/panzoom/_extension.yml`, and commit as
+   "Bump version to 0.3.1".
+
+3. Render the pages that show the version, and check the front page:
+
+   ```bash
+   quarto render index.qmd
+   quarto render changelog.qmd
+   ```
+
+4. Push, tag, and release, with the version section of `CHANGELOG.md` as the
+   notes:
+
+   ```bash
+   git push
+   git tag -a v0.3.1 -m "Release v0.3.1"
+   git push origin v0.3.1
+   awk '/^## /{p = ($2 == "0.3.1")} p' CHANGELOG.md > notes.md
+   gh release create v0.3.1 --title v0.3.1 --notes-file notes.md
+   ```
+
+5. Publish the site as rendered:
+
+   ```bash
+   quarto publish gh-pages --no-render --no-prompt --no-browser
+   ```
 
 The first publish needs a `gh-pages` branch. Create it once, without touching
 the working tree:
