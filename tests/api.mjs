@@ -146,6 +146,11 @@ const observed = await page.evaluate(async () => {
   const fn = window.QuartoPanzoom.observe(root, { match: (img) => img === after });
   out.byFunction = state(after);
   fn.disconnect();
+  // Options that aren't an object are ignored, as if none were given.
+  out.notObject = ["", "img"].map((o) => {
+    try { window.QuartoPanzoom.observe(root, o).disconnect(); return null; } catch (e) { return String(e); }
+  });
+  out.notObjectOther = state(other);
   root.remove();
   return out;
 });
@@ -158,6 +163,8 @@ check("observe: .nopanzoom left alone", !observed.nopanzoom.marked && observed.n
 check("observe: set up once", observed.rescan === null, observed.rescan);
 check("observe: disconnect", !observed.afterDisconnect.marked, observed.afterDisconnect);
 check("observe: match function", ready(observed.byFunction), observed.byFunction);
+check("observe: options not an object ignored",
+  observed.notObject.every((e) => e === null) && !observed.notObjectOther.marked, observed);
 
 // Print with the viewer open.
 await page.evaluate(() => window.__open());

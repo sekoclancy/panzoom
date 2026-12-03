@@ -1343,7 +1343,7 @@
     },
     observe: (root, o) => {
       root = root || document.body;
-      var match = o?.match, queued = false;
+      var match = o && typeof o === "object" ? o.match : undefined, queued = false;
       function accepts(img) {
         return typeof match === "function" ? match(img) : img.matches(match);
       }
