@@ -58,7 +58,7 @@ let failed = 0;
 function check(name, ok, detail) {
   if (ok) return;
   failed++;
-  console.log(`  FAILED ${name}${detail === undefined ? "" : ": " + JSON.stringify(detail)}`);
+  console.log(`  FAILED ${name}${detail === undefined ? "" : `: ${JSON.stringify(detail)}`}`);
 }
 
 // Clicks an image and waits for the viewer.
@@ -95,7 +95,7 @@ async function checkDeck(browser, base) {
   await page.setViewport({ width: 1280, height: 800 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(base + `formats/${name}.html`, { waitUntil: "load" });
+  await page.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
   await page.waitForFunction(() => window.Reveal?.isReady(), { timeout: 10000 });
   const n = await checkImages(page, name);
 
@@ -201,7 +201,7 @@ async function checkDashboard(browser, base) {
   await page.setViewport({ width: 1280, height: 800 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(base + `formats/${name}.html`, { waitUntil: "load" });
+  await page.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
   await wait(1000);
   const n = await checkImages(page, name);
   const plot = '.card[data-title="Plot"] img';
@@ -255,7 +255,7 @@ async function checkFrame(browser, base) {
   await page.setViewport({ width: 1280, height: 900 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(base + `formats/${name}.html`, { waitUntil: "load" });
+  await page.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
   const frame = await (await page.$("iframe#slides")).contentFrame();
   await frame.waitForFunction(() => window.Reveal?.isReady(), { timeout: 15000 });
   await frame.evaluate(() => {
@@ -316,7 +316,7 @@ async function checkFrame(browser, base) {
       Object.defineProperty(Document.prototype, k, { get: () => false });
     }
   });
-  await phone.goto(base + `formats/${name}.html`, { waitUntil: "load" });
+  await phone.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
   check(`${name}: no Full screen button without full screen`,
     await phone.evaluate(() => !document.getElementById("slides-full-screen").checkVisibility()));
   await phone.close();

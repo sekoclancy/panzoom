@@ -76,8 +76,8 @@ function measure(rootSelector) {
     for (const e of chain) bg = over(parse(getComputedStyle(e).backgroundColor), bg);
     return bg;
   };
-  const name = (el) => el.tagName.toLowerCase() + [...el.classList].slice(0, 2).map((c) => "." + c).join("") +
-    (el.parentElement ? " in " + el.parentElement.tagName.toLowerCase() + [...el.parentElement.classList].slice(0, 1).map((c) => "." + c).join("") : "");
+  const name = (el) => el.tagName.toLowerCase() + [...el.classList].slice(0, 2).map((c) => `.${c}`).join("") +
+    (el.parentElement ? ` in ${el.parentElement.tagName.toLowerCase()}${[...el.parentElement.classList].slice(0, 1).map((c) => `.${c}`).join("")}` : "");
   const groups = new Map();
   let checked = 0;
   for (const root of document.querySelectorAll(rootSelector)) {

@@ -106,10 +106,10 @@ function addPointer() {
   window.__hidePointer = () => { ptr.style.left = "-50px"; ptr.style.top = "-50px"; };
   document.documentElement.append(ring, ptr, label);
   window.addEventListener("pointermove", (e) => {
-    ptr.style.left = e.clientX + "px"; ptr.style.top = e.clientY + "px";
+    ptr.style.left = `${e.clientX}px`; ptr.style.top = `${e.clientY}px`;
   }, true);
   window.addEventListener("pointerdown", (e) => {
-    ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px";
+    ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`;
     ring.style.transition = "none"; ring.style.opacity = 1; ring.style.transform = "scale(0.5)";
     ring.offsetWidth;
     ring.style.transition = ""; ring.style.opacity = 0; ring.style.transform = "scale(1.4)";

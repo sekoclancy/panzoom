@@ -84,7 +84,7 @@ async function tapOpens(page, spot, file) {
     page.touchscreen.tap(spot.x, spot.y),
   ]);
   // Not the hash: the revealjs page adds one for its slide (#/).
-  return new URL(page.url()).pathname.endsWith("/" + file);
+  return new URL(page.url()).pathname.endsWith(`/${file}`);
 }
 
 async function newPhonePage(browser, base, phone) {
@@ -148,9 +148,9 @@ try {
   for (const phone of PHONES) {
     const size = `${phone.width}×${phone.height}`;
     const side = await checkSidebar(browser, base, phone);
-    console.log(`${size} sidebar: ${side.length ? side.join("; ") + ", FAILED" : "last link reached and opened, page still, ok"}`);
+    console.log(`${size} sidebar: ${side.length ? `${side.join("; ")}, FAILED` : "last link reached and opened, page still, ok"}`);
     const nav = await checkNavbar(browser, base, phone);
-    console.log(`${size} navbar Examples menu: ${nav.count} items, ${nav.problems.length ? nav.problems.join("; ") + ", FAILED" : "all on screen, last opened, ok"}`);
+    console.log(`${size} navbar Examples menu: ${nav.count} items, ${nav.problems.length ? `${nav.problems.join("; ")}, FAILED` : "all on screen, last opened, ok"}`);
     failed += side.length + nav.problems.length;
   }
 } finally {

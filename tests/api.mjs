@@ -44,7 +44,7 @@ let failed = 0;
 function check(name, ok, detail) {
   if (ok) return;
   failed++;
-  console.log(`  FAILED ${name}${detail === undefined ? "" : ": " + JSON.stringify(detail)}`);
+  console.log(`  FAILED ${name}${detail === undefined ? "" : `: ${JSON.stringify(detail)}`}`);
 }
 
 const server = await serve(SITE);

@@ -118,7 +118,7 @@ function altRepeatsCaption() {
 
 function lines(where, violations) {
   return violations.map((v) =>
-    `  ${v.review ? where + ", needs review" : where}: ${v.id} (${v.impact}), ${v.count}x: ${v.help}; e.g. ${v.example}`);
+    `  ${v.review ? `${where}, needs review` : where}: ${v.id} (${v.impact}), ${v.count}x: ${v.help}; e.g. ${v.example}`);
 }
 
 async function checkPage(browser, base, file, dark) {

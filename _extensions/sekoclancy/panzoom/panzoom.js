@@ -283,13 +283,13 @@
       var zin = keys()["zoom-in"][0], zout = keys()["zoom-out"][0], reset = named("reset");
       var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
       parts = [];
-      if (zin || zout) parts.push([zin, zout].filter(Boolean).join(" and ") + " to zoom");
-      parts.push((mac ? "Cmd" : "Ctrl") + "+arrows to pan");
-      if (reset) parts.push(reset + " to reset");
+      if (zin || zout) parts.push(`${[zin, zout].filter(Boolean).join(" and ")} to zoom`);
+      parts.push(`${mac ? "Cmd" : "Ctrl"}+arrows to pan`);
+      if (reset) parts.push(`${reset} to reset`);
     }
-    if (cap) parts.push(cap + (hideCaption ? " to show" : " to hide") + " captions");
-    if (hin) parts.push(hin + " to hide hints");
-    if (shut) parts.push(shut + " to close");
+    if (cap) parts.push(`${cap} to ${hideCaption ? "show" : "hide"} captions`);
+    if (hin) parts.push(`${hin} to hide hints`);
+    if (shut) parts.push(`${shut} to close`);
     return parts;
   }
 
@@ -332,7 +332,7 @@
     var html = figcaption(fig);
     var parent = fig && fig.parentElement && fig.parentElement.closest("figure");
     var outer = figcaption(parent);
-    if (outer) html += '<div class="panzoom-caption-parent">' + outer + "</div>";
+    if (outer) html += `<div class="panzoom-caption-parent">${outer}</div>`;
     return html;
   }
 
@@ -484,8 +484,8 @@
       hintParts(!!caption.innerHTML || !!desc.innerHTML.trim()));
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
-    overlay.style.setProperty("--panzoom-band-height", footer.offsetHeight + "px");
-    overlay.style.setProperty("--panzoom-band-width", footer.offsetWidth + "px");
+    overlay.style.setProperty("--panzoom-band-height", `${footer.offsetHeight}px`);
+    overlay.style.setProperty("--panzoom-band-width", `${footer.offsetWidth}px`);
     markScrollable();
   }
 
@@ -495,9 +495,9 @@
   function place() {
     var p = opts.descPosition;
     if ((p === "left" || p === "right") && window.innerWidth < NARROW) p = "bottom";
-    overlay.classList.remove("panzoom-desc-" + side);
+    overlay.classList.remove(`panzoom-desc-${side}`);
     side = p;
-    overlay.classList.add("panzoom-desc-" + side);
+    overlay.classList.add(`panzoom-desc-${side}`);
   }
 
   // c and h ("caption" and "hint"): hide or show the caption or the hint.
@@ -593,7 +593,7 @@
   // in an animation frame, so the image is only ever drawn where it shows.
   function paint(el, v) {
     var p = shown(v.x, v.y, v.scale);
-    el.style.transform = "scale(" + v.scale + ") translate(" + p.x + "px, " + p.y + "px)";
+    el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
   }
 
   // Runs after every Panzoom change and moves Panzoom's own pan inside too,
@@ -754,14 +754,14 @@
       var other = focused === nextBtn ? prevBtn : nextBtn;
       (other.disabled ? overlay : other).focus();
     }
-    counter.textContent = (i + 1) + " / " + n;
+    counter.textContent = `${i + 1} / ${n}`;
     caption.innerHTML = opts.caption ? captionOf(el) : "";
     desc.innerHTML = opts.caption ? descriptionOf(el) : "";
     overlay.querySelector(".panzoom-hint-gallery").hidden = !many;
     caption.scrollTop = desc.scrollTop = 0;
     place();
     showFooter();
-    overlay.setAttribute("aria-label", "Image viewer" + (many ? ", image " + (i + 1) + " of " + n : ""));
+    overlay.setAttribute("aria-label", `Image viewer${many ? `, image ${i + 1} of ${n}` : ""}`);
     if (pz) { pz.destroy(); pz = null; }
     img.style.transform = "";
     delete img.dataset.fit;
@@ -854,7 +854,7 @@
     // so the page behind doesn't shift sideways, and cover that space too.
     var bar = window.innerWidth - html.clientWidth;
     if (bar > 0) html.style.scrollbarGutter = "stable";
-    overlay.style.right = -bar + "px";
+    overlay.style.right = `${-bar}px`;
     html.style.overflow = "hidden";
     // Firefox paints the page in the kept space, over the viewer (a point
     // there hits the page, where Chrome finds nothing): stop the viewer at
@@ -1307,7 +1307,7 @@
       el.tabIndex = 0;
       el.setAttribute("role", "button");
       el.setAttribute("aria-haspopup", "dialog");
-      el.setAttribute("aria-label", (img.alt ? img.alt + ": " : "") + "open in zoom viewer");
+      el.setAttribute("aria-label", `${img.alt ? `${img.alt}: ` : ""}open in zoom viewer`);
     });
   }
   if (document.readyState === "loading") {

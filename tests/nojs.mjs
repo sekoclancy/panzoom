@@ -74,7 +74,7 @@ function serve(root) {
 // A file:// link to a file that doesn't exist.
 const dead = (href) => href.startsWith("file:") && !fs.existsSync(fileURLToPath(href));
 
-const short = (u) => (u && u.length > 80 ? u.slice(0, 80) + "..." : u);
+const short = (u) => (u && u.length > 80 ? `${u.slice(0, 80)}...` : u);
 
 async function checkPage(browser, base, file) {
   const url = selfContained(file)

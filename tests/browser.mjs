@@ -507,7 +507,7 @@ async function exercisePanzoom(page) {
           target.dispatchEvent(new WheelEvent("wheel", {
             deltaY: -100, clientX: qx, clientY: qy, bubbles: true, cancelable: true }));
         }
-        return target.tagName + "." + target.className;
+        return `${target.tagName}.${target.className}`;
       }, qx, qy);
       await afterWheel(page, beforeBurst);
       const after = await imageRect();
@@ -1110,7 +1110,7 @@ async function checkPage(browser, base, file) {
   const external = new Set();
   const isLocal = (u) => /^(data|blob|about|file):/.test(u) || new URL(u).hostname === "127.0.0.1";
   const failed = new Set();
-  const short = (u) => (u.length > 120 ? u.slice(0, 120) + "..." : u);
+  const short = (u) => (u.length > 120 ? `${u.slice(0, 120)}...` : u);
   page.on("requestfailed", (req) => {
     if (OFFLINE && !isLocal(req.url())) return;
     failed.add(`${isLocal(req.url()) ? "" : "external: "}${short(req.url())} (${req.failure()?.errorText})`);
@@ -1124,7 +1124,7 @@ async function checkPage(browser, base, file) {
   });
 
   const url = selfContained(file)
-    ? "file://" + file
+    ? `file://${file}`
     : base + path.relative(ROOT, file).split(path.sep).join("/");
   await page.goto(url, { waitUntil: "load" });
   // MathJax 4 in a self-contained page (Quarto 1.10) never finishes
@@ -1569,9 +1569,9 @@ async function checkPage(browser, base, file) {
       await page.keyboard.up(mod);
       const t1 = await viewerTransform(page);
       const dx = Math.abs(t1.x - t0.x), dy = Math.abs(t1.y - t0.y);
-      r[key + "ed"] = t1.s !== t0.s ? "zoomed" : dx > 1 && dy < 0.5 ? "x" : dy > 1 && dx < 0.5 ? "y" :
+      r[`${key}ed`] = t1.s !== t0.s ? "zoomed" : dx > 1 && dy < 0.5 ? "x" : dy > 1 && dx < 0.5 ? "y" :
         dx < 0.5 && dy < 0.5 ? "none" : "both";
-      r[key + "Ok"] = r[key + "ed"] === r[key].replace(/^zoomed-/, "");
+      r[`${key}Ok`] = r[`${key}ed`] === r[key].replace(/^zoomed-/, "");
       await closeAll(page);
     }
   }
@@ -1882,14 +1882,14 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
     `Failed requests${network.offline ? " (besides the blocked ones)" : ""}: ${network.failed.length ? "" : "none"}`,
     ...network.failed.map((u) => {
       const k = KNOWN_FAILED_REQUESTS.find((k) => k.url.test(u) && (!k.page || k.page.test(path.basename(file, ".html"))));
-      return `- \`${u}\`` + (k ? ` (expected: ${k.why})` : u.startsWith("external: ") ? " (another site: not counted)" : " **(unexpected)**");
+      return `- \`${u}\`${k ? ` (expected: ${k.why})` : u.startsWith("external: ") ? " (another site: not counted)" : " **(unexpected)**"}`;
     }), "",
     `Math on the page: ${network.pageTeX ? TEX_LABEL[network.pageTeX] : "none"}`,
     ...(network.mathjaxStalled ? ["MathJax's startup never finished (its speech worker failed to load); waited 10 s."] : []), "",
     `Console and page errors: ${errors.length ? "" : "none"}`,
     ...errors.map((e) => {
       const k = KNOWN_ERRORS.find((k) => k.text.test(e) && (!k.page || k.page.test(path.basename(file, ".html"))) && (!k.offline || OFFLINE));
-      return `- \`${e}\`` + (k ? ` (expected: ${k.why})` : " **(unexpected)**");
+      return `- \`${e}\`${k ? ` (expected: ${k.why})` : " **(unexpected)**"}`;
     }), "",
     "| Case | Img | Classes | Wrapper | Opened | Details | Zoom× | Anchor px | Drag px | Reset | Esc | Bg click |",
     "|---|---|---|---|---|---|---|---|---|---|---|---|",
@@ -1900,15 +1900,15 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
       : r.opened === "panzoom" ? (r.revealed ? "tab or callout opened first; " : "") + `caption: ${r.caption || "—"}; ${r.counter || "1 / 1"}; ${r.size}; ` +
         `opens: ${r.fit || "—"}` + (r.fitBySize ? (fitMisses(r).length ? `, but ${fitMisses(r).join(", ")}` : `, the same in ${Object.keys(r.fitBySize).length} other windows`) : "") + (r.expectFit ? (fitOk(r) ? " (as expected)" : ` (**expected ${r.expectFit}${r.expectZoomOut ? `, zoom-out ${r.expectZoomOut}` : ""}**)`) : "") +
         (r.zoomOut ? `; zooms out from ${+r.zoomOut.open.toFixed(3)} to ${+r.zoomOut.min.toFixed(3)}` : "") +
-        (r.expectScale ? `; opening scale ${+r.fitScale.toFixed(3)}` + (scaleOk(r) ? " (as expected)" : ` (**expected ${r.expectScale}**)`) : "") +
-        (r.panelScroll ? `; long ${r.expectScroll} scrolls by keyboard: ` + (panelScrollOk(r) ? "yes" : `**NO** (${Object.entries(r.panelScroll).filter(([, v]) => !v).map(([k]) => k).join(", ")})`) : "") +
-        (r.shiftScroll ? `; Shift+scroll: ${r.shiftScrolled}` + (r.shiftScrollOk ? " (as expected)" : ` (**expected ${r.shiftScroll}**)`) : "") +
-        (r.altScroll ? `; Alt+scroll: ${r.altScrolled}` + (r.altScrollOk ? " (as expected)" : ` (**expected ${r.altScroll}**)`) : "") +
+        (r.expectScale ? `; opening scale ${+r.fitScale.toFixed(3)}${scaleOk(r) ? " (as expected)" : ` (**expected ${r.expectScale}**)`}` : "") +
+        (r.panelScroll ? `; long ${r.expectScroll} scrolls by keyboard: ${panelScrollOk(r) ? "yes" : `**NO** (${Object.entries(r.panelScroll).filter(([, v]) => !v).map(([k]) => k).join(", ")})`}` : "") +
+        (r.shiftScroll ? `; Shift+scroll: ${r.shiftScrolled}${r.shiftScrollOk ? " (as expected)" : ` (**expected ${r.shiftScroll}**)`}` : "") +
+        (r.altScroll ? `; Alt+scroll: ${r.altScrolled}${r.altScrollOk ? " (as expected)" : ` (**expected ${r.altScroll}**)`}` : "") +
         (r.captionHasMath ? ` (caption math ${TEX_LABEL[r.captionTeX]})` : "") +
         (r.citations ? `; ${r.citations} citations` : "") + (r.crossrefs ? `; ${r.crossrefs} cross-references` : "") +
         (r.unresolved?.length ? `; **unresolved: ${r.unresolved.join(", ")}**` : "") +
         (r.brokenLinks?.length ? `; **broken links: ${r.brokenLinks.join(", ")}**` : "") +
-        (r.description ? `; description: ${r.description}` + (r.descriptionHasMath ? ` (math ${TEX_LABEL[r.descriptionTeX]})` : "") : "") +
+        (r.description ? `; description: ${r.description}${r.descriptionHasMath ? ` (math ${TEX_LABEL[r.descriptionTeX]})` : ""}` : "") +
         (r.opened === "panzoom" ? `; hint ${r.hintShown ? "shown" : "hidden"}` : "") +
         (r.maxScaleReached ? `; zoom stops at ${+r.maxScaleReached.toFixed(3)}` : "")
       : r.opened === "navigation" ? r.navigatedTo : "";
@@ -1942,7 +1942,7 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
   if (!back) lines.push("No image opens the viewer on this page; skipped.");
   else {
     const yes = (v) => (v ? "yes" : "**NO**");
-    lines.push(`Opened on case ${back.image}` + (back.link ? `; the caption link is \`${back.link}\`` : "") + ".", "",
+    lines.push(`Opened on case ${back.image}${back.link ? `; the caption link is \`${back.link}\`` : ""}.`, "",
       ...BACK_CHECKS.filter(([k]) => k in back).map(([k, label]) => `- ${label}: ${yes(back[k])}`));
   }
   lines.push("", "## Gallery navigation", "");
@@ -2050,7 +2050,7 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
       `- Left arrow stops at the left end: ${yes(containment.collage.stopsAtLeftEnd)}`,
       `- Up/Down don't move it (it fits vertically): ${yes(containment.collage.heldVertically)}`,
       `- A key press at the end bounces ${containment.collage.bounceOut} px past it and back: ${yes(containment.collage.bounces)}`,
-      `- A held scroll into the end bounces once, then holds at the end: ${yes(containment.collage.scrollHolds)} (${containment.collage.scrollPast === null ? "no frames" : containment.collage.scrollPast.toFixed(1) + " px past it"})`,
+      `- A held scroll into the end bounces once, then holds at the end: ${yes(containment.collage.scrollHolds)} (${containment.collage.scrollPast === null ? "no frames" : `${containment.collage.scrollPast.toFixed(1)} px past it`})`,
       `- A drag past the end stretches ${containment.collage.stretch} px and springs back: ${yes(containment.collage.stretches)}`,
       `- A pinch in and out moves it one way along each axis: ${yes(containment.collage.pinchSteady)} (${containment.collage.pinchReversals} reversals)`,
       `- The pinch out eases into the whole image, without a jump: ${yes(containment.collage.pinchSmooth)} (${containment.collage.pinchLeaps} jumps)`, "");
@@ -2063,7 +2063,7 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
       `- Arrow keys don't move it, and after a drag it springs back: ${yes(containment.whole.stays)}`,
       `- A drag past the end moves it one way, without shaking: ${yes(containment.whole.steady)} (${containment.whole.reversals} reversals)`);
   }
-  return lines.join("\n") + "\n";
+  return `${lines.join("\n")}\n`;
 }
 
 // The page behind the viewer stays still. Opening the viewer hides the
@@ -2083,7 +2083,7 @@ async function checkStill(base, file) {
         ? req.continue() : req.abort("internetdisconnected")));
     }
     const url = selfContained(file)
-      ? "file://" + file
+      ? `file://${file}`
       : base + path.relative(ROOT, file).split(path.sep).join("/");
     await page.goto(url, { waitUntil: "load" });
     await settle(page);
@@ -2263,7 +2263,7 @@ try {
     // A check that failed is in capitals (FIT FAILED, CAPTION OVERLAP, ...).
     if ([errText, iso, gal, bk, fit, ...extra].some((t) => /[A-Z]{3,}/.test(t))) failedPages++;
     console.log(`${name}: ${results.length} images, ${JSON.stringify(counts)}, ` +
-      `${errText}, ${iso}, ${gal}, ${bk}, ${fit}${wide ? ", " + wide : ""} -> ${path.relative(process.cwd(), outDir)}/report.md`);
+      `${errText}, ${iso}, ${gal}, ${bk}, ${fit}${wide ? `, ${wide}` : ""} -> ${path.relative(process.cwd(), outDir)}/report.md`);
   }
 } finally {
   await Promise.all(browsers.map((b) => b.close()));

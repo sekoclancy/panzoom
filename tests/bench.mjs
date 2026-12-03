@@ -315,7 +315,9 @@ for (const [name, { value, kind }] of Object.entries(now)) {
   if (value === null) verdict = "**no value**";
   else if (b !== undefined && b !== null) {
     const d = value - b, lim = LIMITS[kind];
-    change = `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), kind)}` + (b ? ` (${d >= 0 ? "+" : "−"}${Math.abs(Math.round(100 * d / b))}%)` : "");
+    const sign = d >= 0 ? "+" : "−";
+    const pct = b ? ` (${sign}${Math.abs(Math.round(100 * d / b))}%)` : "";
+    change = `${sign}${fmt(Math.abs(d), kind)}${pct}`;
     const worse = value > b * lim.ratio && d > lim.abs;
     verdict = worse ? "**REGRESSION**" : "ok";
     if (worse) regressions.push(name);
@@ -344,7 +346,7 @@ if (SAVE) {
     console.error("Not saved as the baseline: the viewer never settled in some runs.");
     process.exit(1);
   }
-  fs.writeFileSync(BASELINE, JSON.stringify(result, null, 2) + "\n");
+  fs.writeFileSync(BASELINE, `${JSON.stringify(result, null, 2)}\n`);
   console.log(`Saved as the baseline: ${path.relative(process.cwd(), BASELINE)}`);
 }
 process.exit(failed && !SAVE ? 1 : 0);
