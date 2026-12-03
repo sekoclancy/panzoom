@@ -30,35 +30,68 @@ import puppeteer from "puppeteer-core";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
-const CHROME = process.env.CHROME || path.join(os.homedir(),
-  ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell");
+const CHROME =
+  process.env.CHROME ||
+  path.join(
+    os.homedir(),
+    ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
+  );
 
 function serve(root) {
-  const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png",
-    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".woff": "font/woff",
-    ".woff2": "font/woff2", ".ttf": "font/ttf", ".json": "application/json" };
+  const TYPES = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".woff": "font/woff",
+    ".woff2": "font/woff2",
+    ".ttf": "font/ttf",
+    ".json": "application/json",
+  };
   const server = http.createServer((req, res) => {
-    const f = path.join(root, decodeURIComponent(new URL(req.url, "http://localhost").pathname));
-    if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) {
-      res.writeHead(404); return res.end();
+    const f = path.join(
+      root,
+      decodeURIComponent(new URL(req.url, "http://localhost").pathname),
+    );
+    if (
+      !f.startsWith(root + path.sep) ||
+      !fs.existsSync(f) ||
+      !fs.statSync(f).isFile()
+    ) {
+      res.writeHead(404);
+      return res.end();
     }
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(f)] || "application/octet-stream",
+    });
     fs.createReadStream(f).pipe(res);
   });
-  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+  return new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve(server)),
+  );
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const isOpen = (page) => page.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
+const isOpen = (page) =>
+  page.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
 // The viewer's label names the image's place in a gallery.
-const label = (page) => page.evaluate(() => document.querySelector(".panzoom-overlay")?.getAttribute("aria-label"));
-const viewerAlt = (page) => page.evaluate(() => document.querySelector(".panzoom-overlay img")?.alt);
+const label = (page) =>
+  page.evaluate(() =>
+    document.querySelector(".panzoom-overlay")?.getAttribute("aria-label"),
+  );
+const viewerAlt = (page) =>
+  page.evaluate(() => document.querySelector(".panzoom-overlay img")?.alt);
 
 let failed = 0;
 function check(name, ok, detail) {
   if (ok) return;
   failed++;
-  console.log(`  FAILED ${name}${detail === undefined ? "" : `: ${JSON.stringify(detail)}`}`);
+  console.log(
+    `  FAILED ${name}${detail === undefined ? "" : `: ${JSON.stringify(detail)}`}`,
+  );
 }
 
 // Clicks an image and waits for the viewer.
@@ -67,20 +100,37 @@ async function open(page, selector) {
   await img.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await wait(200);
   await img.click();
-  await page.waitForFunction(() => document.querySelector(".panzoom-overlay.open"), { timeout: 3000 }).catch(() => {});
+  await page
+    .waitForFunction(() => document.querySelector(".panzoom-overlay.open"), {
+      timeout: 3000,
+    })
+    .catch(() => {});
   await wait(300);
 }
 
 async function close(page) {
   await page.keyboard.press("Escape");
-  await page.waitForFunction(() => !document.querySelector(".panzoom-overlay.open"), { timeout: 3000 }).catch(() => {});
+  await page
+    .waitForFunction(() => !document.querySelector(".panzoom-overlay.open"), {
+      timeout: 3000,
+    })
+    .catch(() => {});
   await wait(300);
 }
 
 // Every image is marked for panzoom and has alt text.
 async function checkImages(page, name) {
-  const imgs = await page.evaluate(() => [...document.querySelectorAll("main img, #quarto-content img, .reveal .slides img")]
-    .map((img) => ({ src: img.getAttribute("src"), panzoom: img.classList.contains("panzoom"), alt: img.alt })));
+  const imgs = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll(
+        "main img, #quarto-content img, .reveal .slides img",
+      ),
+    ].map((img) => ({
+      src: img.getAttribute("src"),
+      panzoom: img.classList.contains("panzoom"),
+      alt: img.alt,
+    })),
+  );
   check(`${name}: images found`, imgs.length > 0);
   for (const img of imgs) {
     check(`${name}: ${img.src} marked`, img.panzoom);
@@ -96,12 +146,16 @@ async function checkDeck(browser, base) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
-  await page.waitForFunction(() => window.Reveal?.isReady(), { timeout: 10000 });
+  await page.waitForFunction(() => window.Reveal?.isReady(), {
+    timeout: 10000,
+  });
   const n = await checkImages(page, name);
 
   const go = async (id) => {
     await page.evaluate((id) => {
-      const i = [...document.querySelectorAll(".reveal .slides > section")].findIndex((s) => s.id === id);
+      const i = [
+        ...document.querySelectorAll(".reveal .slides > section"),
+      ].findIndex((s) => s.id === id);
       window.Reveal.slide(i);
     }, id);
     await wait(500);
@@ -112,22 +166,40 @@ async function checkDeck(browser, base) {
   const here = await slide();
   await open(page, "#single-image img");
   check(`${name}: opens`, await isOpen(page));
-  check(`${name}: viewer alt`, (await viewerAlt(page)) === "Sunset over a sandy beach, with a tall rock stack against the sun",
-    await viewerAlt(page));
-  const fonts = await page.evaluate(() => [".reveal", ".panzoom-overlay .panzoom-caption"]
-    .map((s) => getComputedStyle(document.querySelector(s)).fontFamily));
+  check(
+    `${name}: viewer alt`,
+    (await viewerAlt(page)) ===
+      "Sunset over a sandy beach, with a tall rock stack against the sun",
+    await viewerAlt(page),
+  );
+  const fonts = await page.evaluate(() =>
+    [".reveal", ".panzoom-overlay .panzoom-caption"].map(
+      (s) => getComputedStyle(document.querySelector(s)).fontFamily,
+    ),
+  );
   check(`${name}: caption in the slide font`, fonts[0] === fonts[1], fonts);
   for (const key of ["ArrowRight", "ArrowLeft", " ", "PageDown", "o"]) {
     await page.keyboard.press(key);
     await wait(200);
   }
-  check(`${name}: keys stay in the viewer`, (await slide()) === here && (await isOpen(page)), await slide());
+  check(
+    `${name}: keys stay in the viewer`,
+    (await slide()) === here && (await isOpen(page)),
+    await slide(),
+  );
   await close(page);
   check(`${name}: Escape closes`, !(await isOpen(page)));
-  check(`${name}: no overview`, !(await page.evaluate(() => window.Reveal.isOverview())));
+  check(
+    `${name}: no overview`,
+    !(await page.evaluate(() => window.Reveal.isOverview())),
+  );
   await page.keyboard.press("ArrowRight");
   await wait(500);
-  check(`${name}: arrows move between slides after closing`, (await slide()) === here + 1, await slide());
+  check(
+    `${name}: arrows move between slides after closing`,
+    (await slide()) === here + 1,
+    await slide(),
+  );
 
   // Full screen: the browser takes Escape to leave it, so the page never
   // sees the key; exitFullscreen() stands in for that.
@@ -135,10 +207,17 @@ async function checkDeck(browser, base) {
   await page.keyboard.press("f");
   await wait(500);
   await open(page, "#single-image img");
-  check(`${name}: opens in full screen`, (await isOpen(page)) && (await page.evaluate(() => !!document.fullscreenElement)));
+  check(
+    `${name}: opens in full screen`,
+    (await isOpen(page)) &&
+      (await page.evaluate(() => !!document.fullscreenElement)),
+  );
   // The viewer's own entry, not history.length: the entry an earlier
   // viewer left as a forward entry still counts in the length.
-  check(`${name}: no history entry in full screen`, !(await page.evaluate(() => history.state?.panzoom)));
+  check(
+    `${name}: no history entry in full screen`,
+    !(await page.evaluate(() => history.state?.panzoom)),
+  );
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
   check(`${name}: leaving full screen closes`, !(await isOpen(page)));
@@ -153,21 +232,36 @@ async function checkDeck(browser, base) {
   await page.evaluate(() => history.back());
   await wait(600);
   check(`${name}: Back in full screen closes`, !(await isOpen(page)));
-  check(`${name}: Back in full screen keeps full screen`, await page.evaluate(() => !!document.fullscreenElement));
+  check(
+    `${name}: Back in full screen keeps full screen`,
+    await page.evaluate(() => !!document.fullscreenElement),
+  );
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
 
   await go("gallery");
   const gallery = await slide();
   await open(page, "#gallery img");
-  check(`${name}: gallery opens`, /image 1 of 3/.test(await label(page)), await label(page));
+  check(
+    `${name}: gallery opens`,
+    /image 1 of 3/.test(await label(page)),
+    await label(page),
+  );
   await page.keyboard.press("ArrowRight");
   await wait(400);
-  check(`${name}: gallery steps`, /image 2 of 3/.test(await label(page)) && (await slide()) === gallery, await label(page));
+  check(
+    `${name}: gallery steps`,
+    /image 2 of 3/.test(await label(page)) && (await slide()) === gallery,
+    await label(page),
+  );
   await page.goBack();
   await wait(500);
   check(`${name}: Back closes`, !(await isOpen(page)));
-  check(`${name}: Back keeps the slide`, (await slide()) === gallery, await slide());
+  check(
+    `${name}: Back keeps the slide`,
+    (await slide()) === gallery,
+    await slide(),
+  );
 
   for (const id of ["plot", "wide-figure"]) {
     await go(id);
@@ -180,8 +274,14 @@ async function checkDeck(browser, base) {
   const hidden = await page.evaluate(() => {
     const img = document.querySelector("#fragment img");
     const r = img.getBoundingClientRect();
-    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-    return getComputedStyle(img.closest(".fragment")).visibility === "hidden" || top !== img;
+    const top = document.elementFromPoint(
+      r.x + r.width / 2,
+      r.y + r.height / 2,
+    );
+    return (
+      getComputedStyle(img.closest(".fragment")).visibility === "hidden" ||
+      top !== img
+    );
   });
   check(`${name}: hidden fragment can't be clicked`, hidden);
   await page.evaluate(() => window.Reveal.next());
@@ -208,20 +308,36 @@ async function checkDashboard(browser, base) {
 
   await open(page, plot);
   check(`${name}: opens`, await isOpen(page));
-  check(`${name}: viewer alt`,
-    (await viewerAlt(page)) === "Heat map of the Maunga Whau volcano's heights, in yellow, orange, and red",
-    await viewerAlt(page));
+  check(
+    `${name}: viewer alt`,
+    (await viewerAlt(page)) ===
+      "Heat map of the Maunga Whau volcano's heights, in yellow, orange, and red",
+    await viewerAlt(page),
+  );
   await close(page);
   check(`${name}: Escape closes`, !(await isOpen(page)));
   // `expandable: false`: no card has an expand button.
-  check(`${name}: no expand buttons`, await page.evaluate(() => !document.querySelector(".bslib-full-screen-enter")));
+  check(
+    `${name}: no expand buttons`,
+    await page.evaluate(
+      () => !document.querySelector(".bslib-full-screen-enter"),
+    ),
+  );
 
   const gallery = 'img[alt^="Waves breaking"]';
   await open(page, gallery);
-  check(`${name}: gallery opens`, /image 1 of 3/.test(await label(page)), await label(page));
+  check(
+    `${name}: gallery opens`,
+    /image 1 of 3/.test(await label(page)),
+    await label(page),
+  );
   await page.keyboard.press("ArrowRight");
   await wait(400);
-  check(`${name}: gallery steps`, /image 2 of 3/.test(await label(page)), await label(page));
+  check(
+    `${name}: gallery steps`,
+    /image 2 of 3/.test(await label(page)),
+    await label(page),
+  );
   await close(page);
 
   // The wide figure is on the tab not selected.
@@ -240,7 +356,9 @@ async function checkDashboard(browser, base) {
   check(`${name}: image on a second page opens`, await isOpen(page));
   await page.goBack();
   await wait(500);
-  const onPhotos = await page.evaluate(() => document.querySelector("#photos").classList.contains("active"));
+  const onPhotos = await page.evaluate(() =>
+    document.querySelector("#photos").classList.contains("active"),
+  );
   check(`${name}: Back closes`, !(await isOpen(page)));
   check(`${name}: Back keeps the dashboard page`, onPhotos);
 
@@ -257,55 +375,90 @@ async function checkFrame(browser, base) {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
   const frame = await (await page.$("iframe#slides")).contentFrame();
-  await frame.waitForFunction(() => window.Reveal?.isReady(), { timeout: 15000 });
+  await frame.waitForFunction(() => window.Reveal?.isReady(), {
+    timeout: 15000,
+  });
   await frame.evaluate(() => {
-    const i = [...document.querySelectorAll(".reveal .slides > section")].findIndex((s) => s.id === "single-image");
+    const i = [
+      ...document.querySelectorAll(".reveal .slides > section"),
+    ].findIndex((s) => s.id === "single-image");
     window.Reveal.slide(i);
   });
   await wait(500);
   await (await frame.$("#single-image img")).click();
   await wait(800);
-  check(`${name}: opens in the frame`, await frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open")));
+  check(
+    `${name}: opens in the frame`,
+    await frame.evaluate(
+      () => !!document.querySelector(".panzoom-overlay.open"),
+    ),
+  );
   await page.keyboard.press("Escape");
   await wait(400);
-  check(`${name}: Escape closes`, !(await frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open"))));
+  check(
+    `${name}: Escape closes`,
+    !(await frame.evaluate(
+      () => !!document.querySelector(".panzoom-overlay.open"),
+    )),
+  );
 
   // The frame in full screen, from this page (what the Full screen button
   // does): only this page sees full screen end, so the viewer in the frame
   // must close along with it. exitFullscreen() stands in for Escape.
-  const inFrame = () => frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
-  await page.evaluate(() => document.getElementById("slides").requestFullscreen());
+  const inFrame = () =>
+    frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
+  await page.evaluate(() =>
+    document.getElementById("slides").requestFullscreen(),
+  );
   await wait(500);
   await (await frame.$("#single-image img")).click();
   await wait(800);
-  check(`${name}: opens in the full-screen frame`,
-    (await inFrame()) && (await page.evaluate(() => document.fullscreenElement?.id === "slides")));
-  check(`${name}: no history entry in the full-screen frame`,
-    !(await frame.evaluate(() => history.state?.panzoom)));
+  check(
+    `${name}: opens in the full-screen frame`,
+    (await inFrame()) &&
+      (await page.evaluate(() => document.fullscreenElement?.id === "slides")),
+  );
+  check(
+    `${name}: no history entry in the full-screen frame`,
+    !(await frame.evaluate(() => history.state?.panzoom)),
+  );
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
-  check(`${name}: leaving full screen closes the viewer in the frame`, !(await inFrame()));
+  check(
+    `${name}: leaving full screen closes the viewer in the frame`,
+    !(await inFrame()),
+  );
 
   // Back with the frame in full screen: the slide in the frame changes, and
   // the viewer closes with it.
-  await page.evaluate(() => document.getElementById("slides").requestFullscreen());
+  await page.evaluate(() =>
+    document.getElementById("slides").requestFullscreen(),
+  );
   await wait(500);
   await (await frame.$("#single-image img")).click();
   await wait(800);
   await page.evaluate(() => history.back());
   await wait(600);
   check(`${name}: Back in the full-screen frame closes`, !(await inFrame()));
-  check(`${name}: Back in the full-screen frame keeps full screen`,
-    await page.evaluate(() => document.fullscreenElement?.id === "slides"));
+  check(
+    `${name}: Back in the full-screen frame keeps full screen`,
+    await page.evaluate(() => document.fullscreenElement?.id === "slides"),
+  );
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
 
   // Headless Chrome may refuse full screen, so record the request itself.
   await page.evaluate(() => {
-    Element.prototype.requestFullscreen = function () { window.__full = this.id; return Promise.resolve(); };
+    Element.prototype.requestFullscreen = function () {
+      window.__full = this.id;
+      return Promise.resolve();
+    };
   });
   await page.click("#slides-full-screen");
-  check(`${name}: Full screen asks for the frame`, (await page.evaluate(() => window.__full)) === "slides");
+  check(
+    `${name}: Full screen asks for the frame`,
+    (await page.evaluate(() => window.__full)) === "slides",
+  );
   check(`${name}: no page errors`, errors.length === 0, errors);
   await page.close();
 
@@ -317,17 +470,31 @@ async function checkFrame(browser, base) {
     }
   });
   await phone.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
-  check(`${name}: no Full screen button without full screen`,
-    await phone.evaluate(() => !document.getElementById("slides-full-screen").checkVisibility()));
+  check(
+    `${name}: no Full screen button without full screen`,
+    await phone.evaluate(
+      () => !document.getElementById("slides-full-screen").checkVisibility(),
+    ),
+  );
   await phone.close();
 }
 
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
-const counts = [await checkDeck(browser, base), await checkDashboard(browser, base)];
+const browser = await puppeteer.launch({
+  executablePath: CHROME,
+  args: ["--no-sandbox"],
+});
+const counts = [
+  await checkDeck(browser, base),
+  await checkDashboard(browser, base),
+];
 await checkFrame(browser, base);
 await browser.close();
 server.close();
-console.log(failed ? `${failed} check(s) FAILED` : `formats: ok (${counts.join(" + ")} images)`);
+console.log(
+  failed
+    ? `${failed} check(s) FAILED`
+    : `formats: ok (${counts.join(" + ")} images)`,
+);
 process.exit(failed ? 1 : 0);

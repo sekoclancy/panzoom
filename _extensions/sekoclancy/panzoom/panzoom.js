@@ -79,16 +79,19 @@
   // them: px sideways that switch images, and down or up that close the
   // viewer, with a mouse (its `dragToleranceX` and `dragToleranceY`); with
   // a finger, more px sideways, and a share of the screen height down or up.
-  const SWIPE = 40, SWIPE_CLOSE = 65;
-  const SWIPE_TOUCH = 31, SWIPE_CLOSE_TOUCH = 0.3;
-  const DOUBLETAP_MS = 350;  // max gap between two taps counted as a double-tap
-  const DOUBLETAP_PX = 60;   // max distance between them, a finger being imprecise
-  const THIN = 0.25;  // fit: auto fills the screen below this fraction of it
-  const STRIP = 3;    // ...but only for images at least this many times wider than tall (or vice versa)
-  const BOUNCE = 40;  // px a key or scroll pan overshoots an image's end
+  const SWIPE = 40,
+    SWIPE_CLOSE = 65;
+  const SWIPE_TOUCH = 31,
+    SWIPE_CLOSE_TOUCH = 0.3;
+  const DOUBLETAP_MS = 350; // max gap between two taps counted as a double-tap
+  const DOUBLETAP_PX = 60; // max distance between them, a finger being imprecise
+  const THIN = 0.25; // fit: auto fills the screen below this fraction of it
+  const STRIP = 3; // ...but only for images at least this many times wider than tall (or vice versa)
+  const BOUNCE = 40; // px a key or scroll pan overshoots an image's end
   const STRETCH = 80; // px a drag can pull an image past its end, at most
-  const OUT = 120, BACK = 200;  // ms out past the end, and back
-  const RUN = 200;    // ms: wheel events closer than this are one held scroll
+  const OUT = 120,
+    BACK = 200; // ms out past the end, and back
+  const RUN = 200; // ms: wheel events closer than this are one held scroll
   const FITS = ["auto", "contain", "height", "width"];
   const POSITIONS = ["bottom", "top", "left", "right"];
   // Arrow keys Ctrl/Cmd makes pan instead of switching gallery images (or,
@@ -100,19 +103,39 @@
     panzoomBackdrop: "--panzoom-backdrop",
     panzoomPanelBackground: "--panzoom-panel-bg",
     panzoomPanelColor: "--panzoom-panel-fg",
-    panzoomLinkColor: "--panzoom-link"
+    panzoomLinkColor: "--panzoom-link",
   };
   // The default keys of the actions `keys:` can rebind (KeyboardEvent.key
   // values; as in panzoom.lua). Tab, Enter, Space, the arrows, Page Up/Down,
   // Home and End stay fixed.
   const KEYS = {
-    caption: ["c"], hint: ["h"], close: ["Escape"], reset: ["0"],
-    "zoom-in": ["+", "="], "zoom-out": ["-"]
+    caption: ["c"],
+    hint: ["h"],
+    close: ["Escape"],
+    reset: ["0"],
+    "zoom-in": ["+", "="],
+    "zoom-out": ["-"],
   };
 
-  let overlay, img, closeBtn, prevBtn, nextBtn, counter, status, footer, caption, desc, hint;
-  let loadId = 0, loadTimer = null;
-  let pz = null, opts, press = null, returnFocus = null, margin = 0, marginX = 0;
+  let overlay,
+    img,
+    closeBtn,
+    prevBtn,
+    nextBtn,
+    counter,
+    status,
+    footer,
+    caption,
+    desc,
+    hint;
+  let loadId = 0,
+    loadTimer = null;
+  let pz = null,
+    opts,
+    press = null,
+    returnFocus = null,
+    margin = 0,
+    marginX = 0;
   // The last touch tap that could start a double-tap (a single, stationary
   // touch release; see release()), or null. Desktop already gets a reset
   // from the browser's own "dblclick" event; this is only for touch, where
@@ -124,7 +147,8 @@
   let side = "bottom";
   // Whether the viewer was opened with the mouse or a tap (see close()),
   // and whether by a tap (no hint line; see showFooter()).
-  let byPointer = false, byTouch = false;
+  let byPointer = false,
+    byTouch = false;
   // The page's own inline overflow and scrollbar-gutter, put back on close.
   let pageStyle = null;
   // The page behind the open viewer is inert, so focus, Tab, and screen
@@ -134,14 +158,20 @@
   // The kind of pointer last pressed: a click doesn't say whether it came
   // from a tap in every browser.
   let lastPointer = "";
-  let bouncing = false, bounceTimer = null;
+  let bouncing = false,
+    bounceTimer = null;
   // A held scroll or key sends a run of pans (see panPx()): whether this
   // run already bounced off an end, and when the last wheel pan came.
-  let runBounced = false, lastWheel = -Infinity;
+  let runBounced = false,
+    lastWheel = -Infinity;
   // With "reduce motion" set, a pan that runs into an end stops there and
   // a drag past an end snaps back, instead of bouncing or sliding.
-  const motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  function reducedMotion() { return !!motion?.matches; }
+  const motion = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+  function reducedMotion() {
+    return !!motion?.matches;
+  }
   // Where the image's center is held, on screen, along an axis where it is
   // smaller than the screen ({ x, y }; null: centered). Only zooming sets
   // it (see zoomAt()); opening, reset and zooming out to the whole image
@@ -151,13 +181,16 @@
   // of its width and height ({ el, fx, fy }), or null (opened from the
   // keyboard).
   let clicked = null;
-  let gallery = [], index = 0;
+  let gallery = [],
+    index = 0;
   // Back closes the viewer: opening adds a history entry (same URL), which
   // Back leaves, and closing any other way steps back over it (see
   // close()). `leaving` is a link's address to follow once that step is
   // done. `stepping`: that step hasn't landed yet (history.back() is
   // asynchronous); a viewer opened meanwhile adds its entry once it has.
-  let inHistory = false, leaving = null, stepping = false;
+  let inHistory = false,
+    leaving = null,
+    stepping = false;
   // Opened in full screen (e.g. revealjs `f`). Escape there belongs to the
   // browser: it leaves full screen and never reaches the page, so the
   // viewer closes along with full screen (see the fullscreenchange
@@ -176,10 +209,13 @@
   } catch {}
   // In full screen: this page, or a frame (or element) around it.
   function isFullscreen() {
-    return !!document.fullscreenElement || framedIn.some((f) => {
-      const full = f.doc.fullscreenElement;
-      return !!full && full.contains(f.frame);
-    });
+    return (
+      !!document.fullscreenElement ||
+      framedIn.some((f) => {
+        const full = f.doc.fullscreenElement;
+        return !!full && full.contains(f.frame);
+      })
+    );
   }
   // The page's scroll position right as the viewer opened. The viewer's
   // pushState keeps the page's URL, including any #anchor, so stepping back
@@ -193,7 +229,8 @@
   // for as long as the page is open, so a gallery stays that way. For the
   // hint, h flips each image's own start (shown, or hidden with `hint:
   // hide`); an image with no hint ignores it.
-  let hideCaption = false, flipHint = false;
+  let hideCaption = false,
+    flipHint = false;
   // The document's keys (see keys()): action -> list of keys.
   let bindings = null;
   // The opening view fit() set ({ s, x, y }), to tell whether the reader
@@ -213,18 +250,24 @@
       if (v === false || v === "false") return "none";
       return v === "hide" ? "hide" : "show";
     };
-    const flag = (v, dflt) => v !== undefined ? v !== "false" && v !== false : dflt;
-    const maxZoom = d.panzoomMaxZoom !== undefined ? Number(d.panzoomMaxZoom) : o.maxZoom;
+    const flag = (v, dflt) =>
+      v !== undefined ? v !== "false" && v !== false : dflt;
+    const maxZoom =
+      d.panzoomMaxZoom !== undefined ? Number(d.panzoomMaxZoom) : o.maxZoom;
     const fit = d.panzoomFit !== undefined ? d.panzoomFit : o.fit;
-    const pos = d.panzoomDescPosition !== undefined ? d.panzoomDescPosition :
-      o.descPosition !== undefined ? o.descPosition : pagePosition(el);
+    const pos =
+      d.panzoomDescPosition !== undefined
+        ? d.panzoomDescPosition
+        : o.descPosition !== undefined
+          ? o.descPosition
+          : pagePosition(el);
     return {
       fit: FITS.indexOf(fit) >= 0 ? fit : "auto",
       descPosition: POSITIONS.indexOf(pos) >= 0 ? pos : "bottom",
       maxZoom: typeof maxZoom === "number" && maxZoom > 0 ? maxZoom : 4,
       hint: hintMode(d.panzoomHint !== undefined ? d.panzoomHint : o.hint),
       caption: flag(d.panzoomCaption, flag(o.caption, true)),
-      loop: flag(o.loop, false)
+      loop: flag(o.loop, false),
     };
   }
 
@@ -272,14 +315,24 @@
   // not just this image. Opened from the keyboard, the hint names the keys
   // for zooming, panning, and resetting in place of the mouse.
   function hintParts(captioned) {
-    const named = (a) => keys()[a].map((k) => k === "Escape" ? "Esc" : k).join(" or ");
-    const cap = captioned ? named("caption") : "", hin = named("hint"), shut = named("close");
+    const named = (a) =>
+      keys()
+        [a].map((k) => (k === "Escape" ? "Esc" : k))
+        .join(" or ");
+    const cap = captioned ? named("caption") : "",
+      hin = named("hint"),
+      shut = named("close");
     let parts = ["scroll to zoom", "drag to pan", "double-click to reset"];
     if (!byPointer) {
-      const zin = keys()["zoom-in"][0], zout = keys()["zoom-out"][0], reset = named("reset");
-      const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+      const zin = keys()["zoom-in"][0],
+        zout = keys()["zoom-out"][0],
+        reset = named("reset");
+      const mac = /Mac|iPhone|iPad/.test(
+        navigator.platform || navigator.userAgent,
+      );
       parts = [];
-      if (zin || zout) parts.push(`${[zin, zout].filter(Boolean).join(" and ")} to zoom`);
+      if (zin || zout)
+        parts.push(`${[zin, zout].filter(Boolean).join(" and ")} to zoom`);
       parts.push(`${mac ? "Cmd" : "Ctrl"}+arrows to pan`);
       if (reset) parts.push(`${reset} to reset`);
     }
@@ -316,7 +369,8 @@
 
   // The image's description, as rendered on the page (see the header).
   function descriptionOf(el) {
-    const d = el.dataset.panzoomDesc && document.getElementById(el.dataset.panzoomDesc);
+    const d =
+      el.dataset.panzoomDesc && document.getElementById(el.dataset.panzoomDesc);
     return d ? d.innerHTML : "";
   }
 
@@ -357,11 +411,19 @@
   // document's, which are set on `.panzoom-overlay` and its classes.
   function restyle(el) {
     const d = el?.dataset || {};
-    imageClasses.forEach((c) => { overlay.classList.remove(c); });
+    imageClasses.forEach((c) => {
+      overlay.classList.remove(c);
+    });
     // Classes the viewer already has from the document stay as they are.
-    const page = classList(window.PANZOOM_OPTIONS?.cssClass).concat("panzoom-overlay");
-    imageClasses = classList(d.panzoomCssClass).filter((c) => page.indexOf(c) < 0);
-    imageClasses.forEach((c) => { overlay.classList.add(c); });
+    const page = classList(window.PANZOOM_OPTIONS?.cssClass).concat(
+      "panzoom-overlay",
+    );
+    imageClasses = classList(d.panzoomCssClass).filter(
+      (c) => page.indexOf(c) < 0,
+    );
+    imageClasses.forEach((c) => {
+      overlay.classList.add(c);
+    });
     for (const key in STYLES) {
       if (d[key]) overlay.style.setProperty(STYLES[key], d[key]);
       else overlay.style.removeProperty(STYLES[key]);
@@ -377,15 +439,20 @@
   // (a cell with `renderings: [light, dark]` writes both).
   function otherRendering(el) {
     const body = document.body.classList;
-    return (body.contains("quarto-light") && !!el.closest(".dark-content")) ||
-      (body.contains("quarto-dark") && !!el.closest(".light-content"));
+    return (
+      (body.contains("quarto-light") && !!el.closest(".dark-content")) ||
+      (body.contains("quarto-dark") && !!el.closest(".light-content"))
+    );
   }
 
   // The images the viewer can step through from `el`, in page order.
   function galleryOf(el) {
     const g = groupOf(el);
     if (!g) return [el];
-    return Array.prototype.filter.call(document.querySelectorAll(SELECTOR), (x) => groupOf(x) === g && opens(x) && !otherRendering(x));
+    return Array.prototype.filter.call(
+      document.querySelectorAll(SELECTOR),
+      (x) => groupOf(x) === g && opens(x) && !otherRendering(x),
+    );
   }
 
   // Which way to open the image (see the header): "contain", "height" or
@@ -410,8 +477,11 @@
   function fit() {
     stopBounce();
     held = { x: null, y: null };
-    const a = area(), vw = a.w, vh = a.h;
-    const w = img.naturalWidth, h = img.naturalHeight;
+    const a = area(),
+      vw = a.w,
+      vh = a.h;
+    const w = img.naturalWidth,
+      h = img.naturalHeight;
     if (!w || !h) return;
     // Screen points below are in the overlay; the space starts at (a.x, a.y).
     // No opening view enlarges an image past its real size (1 image px per
@@ -420,27 +490,40 @@
     // In a gallery the sides leave room for the previous and next buttons,
     // so an image shown whole, or panned to an end, stays clear of them.
     margin = 0.025 * Math.min(vw, vh);
-    marginX = gallery.length > 1 ? Math.max(margin, prevBtn.offsetWidth + 16) : margin;
-    const whole = Math.min((vw - 2 * Math.max(marginX, 0.025 * vw)) / w, 0.95 * vh / h, 1);
+    marginX =
+      gallery.length > 1 ? Math.max(margin, prevBtn.offsetWidth + 16) : margin;
+    const whole = Math.min(
+      (vw - 2 * Math.max(marginX, 0.025 * vw)) / w,
+      (0.95 * vh) / h,
+      1,
+    );
     const mode = fitMode(w, h, vw, vh, whole);
-    let s = whole, cx = a.x + vw / 2, cy = a.y + vh / 2;
+    let s = whole,
+      cx = a.x + vw / 2,
+      cy = a.y + vh / 2;
     // A strip starts at its left end (or top), or, if it was clicked on the
     // page, with the clicked spot in the middle of the screen (as far as
     // its ends allow).
     const at = clicked && clicked.el === gallery[index] ? clicked : null;
     if (mode === "height") {
       s = Math.min((vh - 2 * margin) / h, 1);
-      if (w * s > vw) cx = a.x + (at ? vw / 2 + (0.5 - at.fx) * w * s : marginX + w * s / 2);
+      if (w * s > vw)
+        cx =
+          a.x + (at ? vw / 2 + (0.5 - at.fx) * w * s : marginX + (w * s) / 2);
     } else if (mode === "width") {
       s = Math.min((vw - 2 * marginX) / w, 1);
-      if (h * s > vh) cy = a.y + (at ? vh / 2 + (0.5 - at.fy) * h * s : margin + h * s / 2);
+      if (h * s > vh)
+        cy = a.y + (at ? vh / 2 + (0.5 - at.fy) * h * s : margin + (h * s) / 2);
     }
     img.dataset.fit = mode;
     // Clear `pz` first: Panzoom fires change events while it starts up, and
     // contain() must not act on the old, destroyed instance.
-    if (pz) { pz.destroy(); pz = null; }
+    if (pz) {
+      pz.destroy();
+      pz = null;
+    }
     pz = Panzoom(img, {
-      canvas: true,             // drag anywhere on the overlay, not just the image
+      canvas: true, // drag anywhere on the overlay, not just the image
       cursor: "grab",
       setTransform: paint,
       startScale: s,
@@ -448,7 +531,7 @@
       startX: containAxis((cx - w / 2) / s, s, w, vw, null, a.x, marginX),
       startY: containAxis((cy - h / 2) / s, s, h, vh, null, a.y, margin),
       minScale: Math.min(whole, s),
-      maxScale: Math.max(opts.maxZoom, s)
+      maxScale: Math.max(opts.maxZoom, s),
     });
     // Panzoom applies startX/startY on a timer after it starts; apply them
     // now, so the image doesn't show at (0, 0) for a frame and an
@@ -462,8 +545,11 @@
   function atOpening() {
     if (!pz || !opening) return false;
     const p = pz.getPan();
-    return Math.abs(pz.getScale() - opening.s) < 1e-6 &&
-      Math.abs(p.x - opening.x) < 0.5 && Math.abs(p.y - opening.y) < 0.5;
+    return (
+      Math.abs(pz.getScale() - opening.s) < 1e-6 &&
+      Math.abs(p.x - opening.x) < 0.5 &&
+      Math.abs(p.y - opening.y) < 0.5
+    );
   }
 
   // Shows or hides the caption band's parts (see hideCaption), and the band
@@ -471,13 +557,22 @@
   function showFooter() {
     caption.hidden = hideCaption || !caption.innerHTML;
     desc.hidden = hideCaption || !desc.innerHTML.trim();
-    hint.hidden = opts.hint === "none" || byTouch || (opts.hint === "hide") !== flipHint;
-    fillHint(hint.querySelector(".panzoom-hint-keys"),
-      hintParts(!!caption.innerHTML || !!desc.innerHTML.trim()));
+    hint.hidden =
+      opts.hint === "none" || byTouch || (opts.hint === "hide") !== flipHint;
+    fillHint(
+      hint.querySelector(".panzoom-hint-keys"),
+      hintParts(!!caption.innerHTML || !!desc.innerHTML.trim()),
+    );
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
-    overlay.style.setProperty("--panzoom-band-height", `${footer.offsetHeight}px`);
-    overlay.style.setProperty("--panzoom-band-width", `${footer.offsetWidth}px`);
+    overlay.style.setProperty(
+      "--panzoom-band-height",
+      `${footer.offsetHeight}px`,
+    );
+    overlay.style.setProperty(
+      "--panzoom-band-width",
+      `${footer.offsetWidth}px`,
+    );
     markScrollable();
   }
 
@@ -486,7 +581,8 @@
   // image on a narrow screen.
   function place() {
     let p = opts.descPosition;
-    if ((p === "left" || p === "right") && window.innerWidth < NARROW) p = "bottom";
+    if ((p === "left" || p === "right") && window.innerWidth < NARROW)
+      p = "bottom";
     overlay.classList.remove(`panzoom-desc-${side}`);
     side = p;
     overlay.classList.add(`panzoom-desc-${side}`);
@@ -502,13 +598,15 @@
     else flipHint = !flipHint;
     const refit = atOpening();
     showFooter();
-    if (refit) fit(); else contain();
+    if (refit) fit();
+    else contain();
   }
 
   // The space the image is shown in: the overlay less the caption band,
   // starting at (x, y) in the overlay.
   function area() {
-    const w = overlay.clientWidth, h = overlay.clientHeight;
+    const w = overlay.clientWidth,
+      h = overlay.clientHeight;
     if (side === "left" || side === "right") {
       const bw = footer.offsetWidth;
       return { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
@@ -522,7 +620,8 @@
   // size where containAxis() lets it pan. Drags on such an image pan
   // rather than swipe.
   function overflow() {
-    const a = area(), s = pz ? pz.getScale() : 0;
+    const a = area(),
+      s = pz ? pz.getScale() : 0;
     const x = img.naturalWidth * s > a.w - 2 * marginX + 1;
     const y = img.naturalHeight * s > a.h - 2 * margin + 1;
     return { x: x, y: y, any: x || y };
@@ -546,7 +645,7 @@
       h = Math.min(avail - mg - size / 2, Math.max(mg + size / 2, h));
       return (off + h - n / 2) / s;
     }
-    let c = n / 2 + s * t - off;                       // image center in the space
+    let c = n / 2 + s * t - off; // image center in the space
     c = Math.min(mg + size / 2, Math.max(avail - mg - size / 2, c));
     return (off + c - n / 2) / s;
   }
@@ -556,14 +655,18 @@
     const a = area();
     return {
       x: containAxis(x, s, img.naturalWidth, a.w, held.x, a.x, marginX),
-      y: containAxis(y, s, img.naturalHeight, a.h, held.y, a.y, margin)
+      y: containAxis(y, s, img.naturalHeight, a.h, held.y, a.y, margin),
     };
   }
 
   // How far a drag `over` px past an image's end shows: it follows with
   // growing resistance, never more than STRETCH px.
   function stretch(over) {
-    return (over < 0 ? -1 : 1) * STRETCH * (1 - Math.exp(-Math.abs(over) / (2 * STRETCH)));
+    return (
+      (over < 0 ? -1 : 1) *
+      STRETCH *
+      (1 - Math.exp(-Math.abs(over) / (2 * STRETCH)))
+    );
   }
 
   // Where pan (x, y) at scale s shows: moved back inside, or, during a
@@ -576,9 +679,15 @@
     const c = contained(x, y, s);
     if (!press) return c;
     if (!press.pans && !press.multi) {
-      return { x: press.axis === "x" ? x : c.x, y: press.axis === "y" ? y : c.y };
+      return {
+        x: press.axis === "x" ? x : c.x,
+        y: press.axis === "y" ? y : c.y,
+      };
     }
-    return { x: c.x + stretch((x - c.x) * s) / s, y: c.y + stretch((y - c.y) * s) / s };
+    return {
+      x: c.x + stretch((x - c.x) * s) / s,
+      y: c.y + stretch((y - c.y) * s) / s,
+    };
   }
 
   // Panzoom draws every change (drag, pinch, zoom, pan, reset) through this,
@@ -595,7 +704,9 @@
   // resistance; it springs back when released (settle()).
   function contain() {
     if (!pz || bouncing || press) return;
-    const s = pz.getScale(), p = pz.getPan(), c = contained(p.x, p.y, s);
+    const s = pz.getScale(),
+      p = pz.getPan(),
+      c = contained(p.x, p.y, s);
     if (Math.abs(c.x - p.x) > 1e-6 || Math.abs(c.y - p.y) > 1e-6) {
       pz.pan(c.x, c.y, { animate: false, force: true, silent: true });
     }
@@ -621,7 +732,8 @@
     pz.pan(x, y, { animate: true, duration: ms, easing: easing, force: true });
     bounceTimer = setTimeout(() => {
       bounceTimer = null;
-      if (then) then(); else setBouncing(false);
+      if (then) then();
+      else setBouncing(false);
     }, ms);
   }
 
@@ -638,7 +750,9 @@
   // After a drag: slide back inside if it was pulled past an end.
   function settle() {
     if (!pz) return;
-    const s = pz.getScale(), p = pz.getPan(), c = contained(p.x, p.y, s);
+    const s = pz.getScale(),
+      p = pz.getPan(),
+      c = contained(p.x, p.y, s);
     if (Math.abs(c.x - p.x) * s < 0.5 && Math.abs(c.y - p.y) * s < 0.5) return;
     slideTo(c.x, c.y, BACK, "ease-out");
   }
@@ -667,19 +781,36 @@
     if (!pz) return;
     stopBounce();
     const o = pz.getOptions();
-    const s0 = pz.getScale(), p = pz.getPan(), a = area();
+    const s0 = pz.getScale(),
+      p = pz.getPan(),
+      a = area();
     const s = Math.min(o.maxScale, Math.max(o.minScale, s0 * factor));
     const box = overlay.getBoundingClientRect();
-    const w = img.naturalWidth, h = img.naturalHeight;
-    const fx = px - box.left, fy = py - box.top, f = s / s0;
+    const w = img.naturalWidth,
+      h = img.naturalHeight;
+    const fx = px - box.left,
+      fy = py - box.top,
+      f = s / s0;
     const whole = s <= o.minScale + 1e-9;
-    const k = s < s0 && !whole ? Math.log(s / o.minScale) / Math.log(s0 / o.minScale) : 1;
+    const k =
+      s < s0 && !whole
+        ? Math.log(s / o.minScale) / Math.log(s0 / o.minScale)
+        : 1;
     const toward = (at, mid) => mid + (at - mid) * k;
     held = {
-      x: whole || w * s > a.w ? null : toward(fx - (fx - (w / 2 + s0 * p.x)) * f, a.x + a.w / 2),
-      y: whole || h * s > a.h ? null : toward(fy - (fy - (h / 2 + s0 * p.y)) * f, a.y + a.h / 2)
+      x:
+        whole || w * s > a.w
+          ? null
+          : toward(fx - (fx - (w / 2 + s0 * p.x)) * f, a.x + a.w / 2),
+      y:
+        whole || h * s > a.h
+          ? null
+          : toward(fy - (fy - (h / 2 + s0 * p.y)) * f, a.y + a.h / 2),
     };
-    pz.zoom(s, { animate: false, focal: { x: (fx - w / 2) * s, y: (fy - h / 2) * s } });
+    pz.zoom(s, {
+      animate: false,
+      focal: { x: (fx - w / 2) * s, y: (fy - h / 2) * s },
+    });
   }
 
   // Back to the opening view, without Panzoom's default animation: it
@@ -702,13 +833,19 @@
   function panPx(dx, dy, more) {
     if (!pz) return;
     if (!more) runBounced = false;
-    const s = pz.getScale(), o = overflow();
+    const s = pz.getScale(),
+      o = overflow();
     // During a bounce Panzoom's pan is the point past the end it slides to.
-    const p = pz.getPan(), from = contained(p.x, p.y, s);
-    const tx = from.x - dx / s, ty = from.y - dy / s, c = contained(tx, ty, s);
-    const ex = o.x ? (tx - c.x) * s : 0, ey = o.y ? (ty - c.y) * s : 0;  // px past the end
+    const p = pz.getPan(),
+      from = contained(p.x, p.y, s);
+    const tx = from.x - dx / s,
+      ty = from.y - dy / s,
+      c = contained(tx, ty, s);
+    const ex = o.x ? (tx - c.x) * s : 0,
+      ey = o.y ? (ty - c.y) * s : 0; // px past the end
     const past = Math.abs(ex) >= 0.5 || Math.abs(ey) >= 0.5;
-    const still = Math.abs(c.x - from.x) * s < 0.5 && Math.abs(c.y - from.y) * s < 0.5;
+    const still =
+      Math.abs(c.x - from.x) * s < 0.5 && Math.abs(c.y - from.y) * s < 0.5;
     if (bouncing && more && past && still) return;
     stopBounce();
     if (!past) runBounced = false;
@@ -736,7 +873,8 @@
     index = i;
     opts = options(el);
     restyle(el);
-    const n = gallery.length, many = n > 1;
+    const n = gallery.length,
+      many = n > 1;
     prevBtn.hidden = nextBtn.hidden = counter.hidden = !many;
     prevBtn.disabled = !opts.loop && i === 0;
     nextBtn.disabled = !opts.loop && i === n - 1;
@@ -753,8 +891,14 @@
     caption.scrollTop = desc.scrollTop = 0;
     place();
     showFooter();
-    overlay.setAttribute("aria-label", `Image viewer${many ? `, image ${i + 1} of ${n}` : ""}`);
-    if (pz) { pz.destroy(); pz = null; }
+    overlay.setAttribute(
+      "aria-label",
+      `Image viewer${many ? `, image ${i + 1} of ${n}` : ""}`,
+    );
+    if (pz) {
+      pz.destroy();
+      pz = null;
+    }
     img.style.transform = "";
     delete img.dataset.fit;
     img.alt = el.alt || "";
@@ -762,7 +906,10 @@
     load(el.currentSrc || el.src);
     // Vector images stay sharp when zoomed only if the browser may redraw
     // them at the new scale (see panzoom.css).
-    img.classList.toggle("panzoom-vector", /\.svg([?#]|$)/i.test(img.src) || /^data:image\/svg/i.test(img.src));
+    img.classList.toggle(
+      "panzoom-vector",
+      /\.svg([?#]|$)/i.test(img.src) || /^data:image\/svg/i.test(img.src),
+    );
   }
 
   // Loads `src` into the viewer and fits it once it has loaded. Each load
@@ -779,8 +926,12 @@
     loadTimer = setTimeout(() => {
       if (id === loadId) status.textContent = "Loading image\u2026";
     }, 300);
-    img.onload = () => { if (id === loadId) loaded(); };
-    img.onerror = () => { if (id === loadId) failed(); };
+    img.onload = () => {
+      if (id === loadId) loaded();
+    };
+    img.onerror = () => {
+      if (id === loadId) failed();
+    };
     img.src = src;
     if (img.complete && img.naturalWidth) loaded();
   }
@@ -807,7 +958,8 @@
   // Stepping away from the clicked image drops its remembered click spot,
   // so coming back to it also fits afresh, like every other image.
   function step(delta, swiped) {
-    let n = gallery.length, i = index + delta;
+    let n = gallery.length,
+      i = index + delta;
     if (n < 2) return false;
     if (i < 0 || i >= n) {
       if (!opts.loop || swiped) return false;
@@ -828,7 +980,10 @@
     gallery = galleryOf(el);
     const html = document.documentElement;
     if (!overlay.classList.contains("open")) {
-      pageStyle = { overflow: html.style.overflow, gutter: html.style.scrollbarGutter };
+      pageStyle = {
+        overflow: html.style.overflow,
+        gutter: html.style.scrollbarGutter,
+      };
       inerted = [];
       Array.prototype.forEach.call(document.body.children, (el) => {
         if (el === overlay) return;
@@ -851,7 +1006,13 @@
     // Firefox paints the page in the kept space, over the viewer (a point
     // there hits the page, where Chrome finds nothing): stop the viewer at
     // it, so the image is centered on the part that shows.
-    if (bar > 0 && document.elementFromPoint(window.innerWidth - Math.ceil(bar / 2), window.innerHeight / 2) === html) {
+    if (
+      bar > 0 &&
+      document.elementFromPoint(
+        window.innerWidth - Math.ceil(bar / 2),
+        window.innerHeight / 2,
+      ) === html
+    ) {
       overlay.style.right = "0px";
     }
     show(Math.max(0, gallery.indexOf(el)));
@@ -873,11 +1034,16 @@
       // `leaving` case below).
       if (openScroll) {
         const pos = openScroll;
-        setTimeout(() => { window.scrollTo(pos.x, pos.y); }, 0);
+        setTimeout(() => {
+          window.scrollTo(pos.x, pos.y);
+        }, 0);
       }
     }
     stopBounce();
-    if (pz) { pz.destroy(); pz = null; }
+    if (pz) {
+      pz.destroy();
+      pz = null;
+    }
     // Forget the image being loaded (see load()), and stop downloading it.
     loadId++;
     clearTimeout(loadTimer);
@@ -888,7 +1054,9 @@
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
     restyle(null);
     status.textContent = "";
-    inerted.forEach((o) => { o.el.inert = o.was; });
+    inerted.forEach((o) => {
+      o.el.inert = o.was;
+    });
     inerted = [];
     if (pageStyle) {
       document.documentElement.style.overflow = pageStyle.overflow;
@@ -914,16 +1082,21 @@
     if (f) f();
   }
   // Capture phase, before the key moves focus (Tab).
-  document.addEventListener("keydown", () => {
-    document.documentElement.classList.remove("panzoom-no-ring");
-  }, true);
+  document.addEventListener(
+    "keydown",
+    () => {
+      document.documentElement.classList.remove("panzoom-no-ring");
+    },
+    true,
+  );
 
   // The controls Tab moves between: visible, enabled buttons, caption links,
   // and a caption or description panel that scrolls (see markScrollable()).
   function focusables() {
     return Array.prototype.filter.call(
       overlay.querySelectorAll("button, a[href], .panzoom-scrollable"),
-      (x) => !x.disabled && x.offsetParent !== null);
+      (x) => !x.disabled && x.offsetParent !== null,
+    );
   }
 
   // A caption or description longer than its panel scrolls; make it a Tab
@@ -941,7 +1114,8 @@
         p.removeAttribute("tabindex");
         p.removeAttribute("role");
         p.removeAttribute("aria-label");
-        if (document.activeElement === p) overlay.focus({ preventScroll: true });
+        if (document.activeElement === p)
+          overlay.focus({ preventScroll: true });
       }
     });
   }
@@ -950,9 +1124,15 @@
   // the browser would (its own scrolling is prevented, see onKey()).
   // Returns false for other keys.
   function scrollPanel(p, e) {
-    const line = 40, page = Math.max(line, p.clientHeight - line);
-    const by = { ArrowDown: line, ArrowUp: -line, PageDown: page, PageUp: -page,
-      " ": e.shiftKey ? -page : page }[e.key];
+    const line = 40,
+      page = Math.max(line, p.clientHeight - line);
+    const by = {
+      ArrowDown: line,
+      ArrowUp: -line,
+      PageDown: page,
+      PageUp: -page,
+      " ": e.shiftKey ? -page : page,
+    }[e.key];
     if (e.key === "Home") p.scrollTop = 0;
     else if (e.key === "End") p.scrollTop = p.scrollHeight;
     else if (by !== undefined) p.scrollTop += by;
@@ -984,7 +1164,7 @@
       '<div class="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
       '<span class="panzoom-hint-part">previous/next buttons for other images</span></span></div>' +
-      '</div>';
+      "</div>";
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
     closeBtn = overlay.querySelector(".panzoom-close");
@@ -996,18 +1176,27 @@
     caption = overlay.querySelector(".panzoom-caption");
     desc = overlay.querySelector(".panzoom-description");
     hint = overlay.querySelector(".panzoom-hint");
-    closeBtn.addEventListener("click", () => { close(); });
+    closeBtn.addEventListener("click", () => {
+      close();
+    });
     img.addEventListener("panzoomchange", contain);
-    prevBtn.addEventListener("click", () => { step(-1); });
-    nextBtn.addEventListener("click", () => { step(1); });
+    prevBtn.addEventListener("click", () => {
+      step(-1);
+    });
+    nextBtn.addEventListener("click", () => {
+      step(1);
+    });
     // A link in the caption or description (e.g. a cross-reference) leaves
     // the viewer. A plain click follows it once the viewer's history entry
     // is gone, so Back from there returns to the page, not the viewer.
     footer.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]");
       if (!a) return;
-      const plain = e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) &&
-        (!a.target || a.target === "_self") && !a.hasAttribute("download");
+      const plain =
+        e.button === 0 &&
+        !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) &&
+        (!a.target || a.target === "_self") &&
+        !a.hasAttribute("download");
       if (plain && inHistory) {
         e.preventDefault();
         leaving = a.href;
@@ -1020,28 +1209,39 @@
     // Over the caption, the wheel scrolls a long caption instead.
     // Shift+wheel, and sideways trackpad scrolling, pan sideways instead;
     // Alt+wheel (Option on a Mac) pans up and down.
-    overlay.addEventListener("wheel", (e) => {
-      if (footer.contains(e.target)) return;
-      e.preventDefault();
-      if (e.ctrlKey && gesture) return;
-      const unit = e.deltaMode === 1 ? 16 : 1;
-      const more = e.timeStamp - lastWheel < RUN;
-      if (e.altKey && !e.ctrlKey) {
-        lastWheel = e.timeStamp;
-        panPx(0, (e.deltaY || e.deltaX) * unit, more);
-        return;
-      }
-      if (!e.ctrlKey && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) {
-        lastWheel = e.timeStamp;
-        // Some browsers turn Shift+wheel into deltaX, others keep deltaY.
-        panPx((e.deltaX || e.deltaY) * unit, 0, more);
-        return;
-      }
-      lastWheel = -Infinity;
-      const dy = e.deltaY * unit;
-      // ctrlKey = trackpad pinch (small deltas), so it gets a higher gain
-      zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
-    }, { passive: false });
+    overlay.addEventListener(
+      "wheel",
+      (e) => {
+        if (footer.contains(e.target)) return;
+        e.preventDefault();
+        if (e.ctrlKey && gesture) return;
+        const unit = e.deltaMode === 1 ? 16 : 1;
+        const more = e.timeStamp - lastWheel < RUN;
+        if (e.altKey && !e.ctrlKey) {
+          lastWheel = e.timeStamp;
+          panPx(0, (e.deltaY || e.deltaX) * unit, more);
+          return;
+        }
+        if (
+          !e.ctrlKey &&
+          (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))
+        ) {
+          lastWheel = e.timeStamp;
+          // Some browsers turn Shift+wheel into deltaX, others keep deltaY.
+          panPx((e.deltaX || e.deltaY) * unit, 0, more);
+          return;
+        }
+        lastWheel = -Infinity;
+        const dy = e.deltaY * unit;
+        // ctrlKey = trackpad pinch (small deltas), so it gets a higher gain
+        zoomAt(
+          Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)),
+          e.clientX,
+          e.clientY,
+        );
+      },
+      { passive: false },
+    );
 
     // Desktop Safari reports a trackpad pinch as gesture events (scale since
     // the pinch began), not as ctrlKey wheel events; while one runs, any
@@ -1084,16 +1284,31 @@
         press.multi = true;
         return;
       }
-      const touch = e.pointerType === "touch", onImg = e.target === img, pans = overflow().any;
-      press = { id: e.pointerId, ids: [e.pointerId], multi: false, sx: e.clientX, sy: e.clientY,
-        onImg: onImg, pans: pans, touch: touch, swipes: !pans && (touch || onImg), axis: null };
+      const touch = e.pointerType === "touch",
+        onImg = e.target === img,
+        pans = overflow().any;
+      press = {
+        id: e.pointerId,
+        ids: [e.pointerId],
+        multi: false,
+        sx: e.clientX,
+        sy: e.clientY,
+        onImg: onImg,
+        pans: pans,
+        touch: touch,
+        swipes: !pans && (touch || onImg),
+        axis: null,
+      };
       overlay.classList.add("dragging");
     });
     document.addEventListener("pointermove", (e) => {
-      if (!press || press.multi || !press.swipes || e.pointerId !== press.id) return;
-      const dx = e.clientX - press.sx, dy = e.clientY - press.sy;
+      if (!press || press.multi || !press.swipes || e.pointerId !== press.id)
+        return;
+      const dx = e.clientX - press.sx,
+        dy = e.clientY - press.sy;
       if (!dx && !dy) return;
-      if (press.touch || !press.axis) press.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      if (press.touch || !press.axis)
+        press.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
     });
     function release(e) {
       const i = press ? press.ids.indexOf(e.pointerId) : -1;
@@ -1101,22 +1316,36 @@
       press.ids.splice(i, 1);
       if (press.ids.length) return;
       const single = !press.multi && e.type === "pointerup";
-      const dx = e.clientX - press.sx, dy = e.clientY - press.sy;
+      const dx = e.clientX - press.sx,
+        dy = e.clientY - press.sy;
       const moved = Math.abs(dx) + Math.abs(dy) > 3;
       const clickedBackground = single && !moved && !press.onImg;
       const swiped = single && press.swipes;
-      const swipe = swiped && press.axis === "x" && Math.abs(dx) >= (press.touch ? SWIPE_TOUCH : SWIPE);
-      const swipeClose = swiped && press.axis === "y" &&
-        Math.abs(dy) >= (press.touch ? SWIPE_CLOSE_TOUCH * window.innerHeight : SWIPE_CLOSE);
+      const swipe =
+        swiped &&
+        press.axis === "x" &&
+        Math.abs(dx) >= (press.touch ? SWIPE_TOUCH : SWIPE);
+      const swipeClose =
+        swiped &&
+        press.axis === "y" &&
+        Math.abs(dy) >=
+          (press.touch ? SWIPE_CLOSE_TOUCH * window.innerHeight : SWIPE_CLOSE);
       // A second same-spot tap within DOUBLETAP_MS resets the view, as
       // "dblclick" below does for a mouse. WebKit never synthesizes a
       // "dblclick" from two taps once Panzoom's own pointerdown handler has
       // called preventDefault() on them (needed for its drag/pinch
       // gesture), so touch needs its own detection instead of that event.
       const tap = single && !moved && e.pointerType === "touch";
-      const doubleTap = tap && lastTap && e.timeStamp - lastTap.time < DOUBLETAP_MS &&
-        Math.abs(e.clientX - lastTap.x) < DOUBLETAP_PX && Math.abs(e.clientY - lastTap.y) < DOUBLETAP_PX;
-      lastTap = tap && !doubleTap ? { time: e.timeStamp, x: e.clientX, y: e.clientY } : null;
+      const doubleTap =
+        tap &&
+        lastTap &&
+        e.timeStamp - lastTap.time < DOUBLETAP_MS &&
+        Math.abs(e.clientX - lastTap.x) < DOUBLETAP_PX &&
+        Math.abs(e.clientY - lastTap.y) < DOUBLETAP_PX;
+      lastTap =
+        tap && !doubleTap
+          ? { time: e.timeStamp, x: e.clientX, y: e.clientY }
+          : null;
       press = null;
       overlay.classList.remove("dragging");
       if (doubleTap) resetView();
@@ -1153,7 +1382,8 @@
   // except Ctrl/Cmd+arrow (pan; see KEYS_PAN below).
   function onKey(e) {
     if (!overlay?.classList.contains("open")) return;
-    const pan = KEYS_PAN.indexOf(e.key) >= 0 && (e.ctrlKey || e.metaKey) && !e.altKey;
+    const pan =
+      KEYS_PAN.indexOf(e.key) >= 0 && (e.ctrlKey || e.metaKey) && !e.altKey;
     if (!pan && (e.ctrlKey || e.metaKey || e.altKey)) return;
     // Function keys are browser features (F5 reload, F3 find, F7 caret
     // browsing), not page shortcuts, so they pass through too.
@@ -1161,18 +1391,24 @@
     e.stopImmediatePropagation();
     e.preventDefault();
     if (e.type !== "keydown") return;
-    const cx = overlay.clientWidth / 2, cy = overlay.clientHeight / 2;
+    const cx = overlay.clientWidth / 2,
+      cy = overlay.clientHeight / 2;
     const active = document.activeElement;
     const onControl = active !== overlay && overlay.contains(active);
     const action = actionOf(e.key);
     if (e.key === "Tab") {
       // Focus trap: cycle through the viewer's own controls.
-      const list = focusables(), i = list.indexOf(active), n = list.length;
+      const list = focusables(),
+        i = list.indexOf(active),
+        n = list.length;
       if (n) list[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
-    }
-    else if (action === "close") close();
+    } else if (action === "close") close();
     // A focused caption or description panel takes the scrolling keys.
-    else if (active.classList.contains("panzoom-scrollable") && scrollPanel(active, e)) return;
+    else if (
+      active.classList.contains("panzoom-scrollable") &&
+      scrollPanel(active, e)
+    )
+      return;
     else if ((e.key === "Enter" || e.key === " ") && onControl) active.click();
     // Bare Left/Right always switch gallery images (doing nothing at
     // either end without `loop`, or at all without a gallery); bare
@@ -1216,7 +1452,9 @@
       leaving = null;
       // After the browser puts back the scroll position for this entry,
       // which would undo a jump to an anchor on the page.
-      setTimeout(() => { location.assign(href); }, 0);
+      setTimeout(() => {
+        location.assign(href);
+      }, 0);
     }
     // Forward into the entry of a viewer since closed: step back over it.
     else if (ours && !inHistory) history.back();
@@ -1225,7 +1463,12 @@
   // likely (see `inFullscreen`), so close the viewer too.
   [document].concat(framedIn.map((f) => f.doc)).forEach((doc) => {
     doc.addEventListener("fullscreenchange", () => {
-      if (inFullscreen && !isFullscreen() && overlay?.classList.contains("open")) close();
+      if (
+        inFullscreen &&
+        !isFullscreen() &&
+        overlay?.classList.contains("open")
+      )
+        close();
     });
   });
   // Reloaded with the viewer open: its entry stays, but the viewer doesn't.
@@ -1249,30 +1492,48 @@
     return t && opens(t) ? t : null;
   }
 
-  document.addEventListener("pointerdown", (e) => {
-    lastPointer = e.pointerType;
-  }, true);
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      lastPointer = e.pointerType;
+    },
+    true,
+  );
 
   // Capture phase, so this runs before other click handlers on the page;
   // preventDefault stops the `a.panzoom-link` around the image.
-  document.addEventListener("click", (e) => {
-    const t = target(e);
-    if (!t) return;
-    // A modified click on the fallback link does what it does on any link
-    // (a new tab or window, a download).
-    if ((e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && t.closest("a.panzoom-link[href]")) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const r = t.getBoundingClientRect();
-    const frac = (v) => Math.min(1, Math.max(0, v));
-    // A click from the mouse or a tap counts one or more clicks in
-    // `detail`; one made from the keyboard or a script, none, and has no
-    // clicked spot: a strip opens at its start, as with Enter or Space.
-    open(t, e.detail > 0 && r.width && r.height ? {
-      fx: frac((e.clientX - r.left) / r.width),
-      fy: frac((e.clientY - r.top) / r.height)
-    } : null, e.detail > 0);
-  }, true);
+  document.addEventListener(
+    "click",
+    (e) => {
+      const t = target(e);
+      if (!t) return;
+      // A modified click on the fallback link does what it does on any link
+      // (a new tab or window, a download).
+      if (
+        (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) &&
+        t.closest("a.panzoom-link[href]")
+      )
+        return;
+      e.preventDefault();
+      e.stopPropagation();
+      const r = t.getBoundingClientRect();
+      const frac = (v) => Math.min(1, Math.max(0, v));
+      // A click from the mouse or a tap counts one or more clicks in
+      // `detail`; one made from the keyboard or a script, none, and has no
+      // clicked spot: a strip opens at its start, as with Enter or Space.
+      open(
+        t,
+        e.detail > 0 && r.width && r.height
+          ? {
+              fx: frac((e.clientX - r.left) / r.width),
+              fy: frac((e.clientY - r.top) / r.height),
+            }
+          : null,
+        e.detail > 0,
+      );
+    },
+    true,
+  );
 
   // Enter or Space on a focused marked image opens it, like a button.
   document.addEventListener("keydown", (e) => {
@@ -1299,11 +1560,16 @@
       el.tabIndex = 0;
       el.setAttribute("role", "button");
       el.setAttribute("aria-haspopup", "dialog");
-      el.setAttribute("aria-label", `${img.alt ? `${img.alt}: ` : ""}open in zoom viewer`);
+      el.setAttribute(
+        "aria-label",
+        `${img.alt ? `${img.alt}: ` : ""}open in zoom viewer`,
+      );
     });
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => { makeFocusable(); });
+    document.addEventListener("DOMContentLoaded", () => {
+      makeFocusable();
+    });
   } else makeFocusable();
 
   function isOpen() {
@@ -1328,7 +1594,8 @@
   window.QuartoPanzoom = {
     open: (el, o) => {
       o = o || {};
-      if (!(el instanceof HTMLImageElement) || overlay?.contains(el)) return false;
+      if (!(el instanceof HTMLImageElement) || overlay?.contains(el))
+        return false;
       // Opened over an open viewer: that one is done, and focus still
       // returns to where it was before either opened.
       const was = isOpen() ? returnFocus : null;
@@ -1343,16 +1610,20 @@
     },
     observe: (root, o) => {
       root = root || document.body;
-      let match = o && typeof o === "object" ? o.match : undefined, queued = false;
+      let match = o && typeof o === "object" ? o.match : undefined,
+        queued = false;
       function accepts(img) {
         return typeof match === "function" ? match(img) : img.matches(match);
       }
       function scan() {
         queued = false;
         if (match) {
-          root.querySelectorAll("img:not(.panzoom):not(.nopanzoom)").forEach((img) => {
-            if (!overlay?.contains(img) && accepts(img)) img.classList.add("panzoom");
-          });
+          root
+            .querySelectorAll("img:not(.panzoom):not(.nopanzoom)")
+            .forEach((img) => {
+              if (!overlay?.contains(img) && accepts(img))
+                img.classList.add("panzoom");
+            });
         }
         makeFocusable(root);
       }
@@ -1364,7 +1635,12 @@
       });
       observer.observe(root, { childList: true, subtree: true });
       scan();
-      return { scan: scan, disconnect: () => { observer.disconnect(); } };
-    }
+      return {
+        scan: scan,
+        disconnect: () => {
+          observer.disconnect();
+        },
+      };
+    },
   };
 })();

@@ -36,22 +36,53 @@ import puppeteer from "puppeteer-core";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
-const CHROME = process.env.CHROME || path.join(os.homedir(),
-  ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell");
-const PHONE = { width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
+const CHROME =
+  process.env.CHROME ||
+  path.join(
+    os.homedir(),
+    ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
+  );
+const PHONE = {
+  width: 390,
+  height: 844,
+  deviceScaleFactor: 3,
+  isMobile: true,
+  hasTouch: true,
+};
 
 function serve(root) {
-  const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png",
-    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
+  const TYPES = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
+    ".json": "application/json",
+  };
   const server = http.createServer((req, res) => {
-    const f = path.join(root, decodeURIComponent(new URL(req.url, "http://localhost").pathname));
-    if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) {
-      res.writeHead(404); return res.end();
+    const f = path.join(
+      root,
+      decodeURIComponent(new URL(req.url, "http://localhost").pathname),
+    );
+    if (
+      !f.startsWith(root + path.sep) ||
+      !fs.existsSync(f) ||
+      !fs.statSync(f).isFile()
+    ) {
+      res.writeHead(404);
+      return res.end();
     }
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(f)] || "application/octet-stream",
+    });
     fs.createReadStream(f).pipe(res);
   });
-  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+  return new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve(server)),
+  );
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -60,7 +91,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // touchEnd with fewer points lifts the missing ones.
 async function touch(cdp, type, fingers) {
   await cdp.send("Input.dispatchTouchEvent", {
-    type, touchPoints: fingers.map((f) => ({ x: f.x, y: f.y, id: f.id, radiusX: 4, radiusY: 4, force: 1 })),
+    type,
+    touchPoints: fingers.map((f) => ({
+      x: f.x,
+      y: f.y,
+      id: f.id,
+      radiusX: 4,
+      radiusY: 4,
+      force: 1,
+    })),
   });
 }
 async function tap(cdp, x, y) {
@@ -71,9 +110,15 @@ async function tap(cdp, x, y) {
 // Moves the fingers from `from` to `to` (same ids) in `steps` steps.
 async function move(cdp, from, to, steps = 10) {
   for (let i = 1; i <= steps; i++) {
-    await touch(cdp, "touchMove", from.map((f, k) => ({
-      id: f.id, x: f.x + (to[k].x - f.x) * i / steps, y: f.y + (to[k].y - f.y) * i / steps,
-    })));
+    await touch(
+      cdp,
+      "touchMove",
+      from.map((f, k) => ({
+        id: f.id,
+        x: f.x + ((to[k].x - f.x) * i) / steps,
+        y: f.y + ((to[k].y - f.y) * i) / steps,
+      })),
+    );
     await wait(16);
   }
 }
@@ -84,13 +129,24 @@ async function state(page) {
   return page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay.open");
     if (!o) return { open: false };
-    const img = o.querySelector("img"), r = img.getBoundingClientRect();
+    const img = o.querySelector("img"),
+      r = img.getBoundingClientRect();
     const m = /scale\(([-\d.e]+)\)/.exec(img.style.transform);
     const c = o.querySelector(".panzoom-counter");
     const h = o.clientHeight - o.querySelector(".panzoom-panel").offsetHeight;
-    return { open: true, counter: c.hidden ? "" : c.textContent, scale: m ? +m[1] : null,
-      left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: o.clientWidth, h,
-      margin: 0.025 * Math.min(o.clientWidth, h), moving: o.classList.contains("panzoom-moving") };
+    return {
+      open: true,
+      counter: c.hidden ? "" : c.textContent,
+      scale: m ? +m[1] : null,
+      left: r.left,
+      right: r.right,
+      top: r.top,
+      bottom: r.bottom,
+      w: o.clientWidth,
+      h,
+      margin: 0.025 * Math.min(o.clientWidth, h),
+      moving: o.classList.contains("panzoom-moving"),
+    };
   });
 }
 async function settle(page) {
@@ -104,10 +160,13 @@ async function settle(page) {
 // it is wholly inside.
 function contained(s) {
   const tol = 1.5;
-  const axis = (lo, hi, size, m) => (hi - lo > size
-    ? lo <= m + tol && hi >= size - m - tol
-    : lo >= -tol && hi <= size + tol);
-  return axis(s.left, s.right, s.w, s.margin) && axis(s.top, s.bottom, s.h, s.margin);
+  const axis = (lo, hi, size, m) =>
+    hi - lo > size
+      ? lo <= m + tol && hi >= size - m - tol
+      : lo >= -tol && hi <= size + tol;
+  return (
+    axis(s.left, s.right, s.w, s.margin) && axis(s.top, s.bottom, s.h, s.margin)
+  );
 }
 
 async function openImage(page, cdp, selector) {
@@ -125,12 +184,22 @@ async function openImage(page, cdp, selector) {
 // or failing that above it (clear of the counter and close button).
 // Checked in the page: what is at the point must be the overlay itself.
 async function background(page, s) {
-  const p = s.h - s.bottom > 30 ? { x: s.w / 2, y: (s.bottom + s.h) / 2 } : { x: s.w / 2, y: Math.max(70, s.top / 2) };
-  const hit = await page.evaluate((x, y) => {
-    const el = document.elementFromPoint(x, y);
-    return el?.classList.contains("panzoom-overlay");
-  }, p.x, p.y);
-  if (!hit) throw new Error(`no background at ${Math.round(p.x)}, ${Math.round(p.y)}: the image covers it`);
+  const p =
+    s.h - s.bottom > 30
+      ? { x: s.w / 2, y: (s.bottom + s.h) / 2 }
+      : { x: s.w / 2, y: Math.max(70, s.top / 2) };
+  const hit = await page.evaluate(
+    (x, y) => {
+      const el = document.elementFromPoint(x, y);
+      return el?.classList.contains("panzoom-overlay");
+    },
+    p.x,
+    p.y,
+  );
+  if (!hit)
+    throw new Error(
+      `no background at ${Math.round(p.x)}, ${Math.round(p.y)}: the image covers it`,
+    );
   return p;
 }
 // Back to the opening view (the 0 key; a phone would double-tap).
@@ -145,7 +214,11 @@ const check = (name, ok, detail) => results.push({ name, ok, detail });
 
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/examples/`;
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-gpu"] });
+const browser = await puppeteer.launch({
+  executablePath: CHROME,
+  headless: true,
+  args: ["--no-sandbox", "--disable-gpu"],
+});
 try {
   const page = await browser.newPage();
   await page.setViewport(PHONE);
@@ -156,39 +229,77 @@ try {
   // A standard plot (page B, case 9): tap, pinch, drag, double-tap, tap outside.
   await page.goto(`${base}b-mixed-r.html`, { waitUntil: "networkidle0" });
   let s = await openImage(page, cdp, "section[data-number='9'] img.panzoom");
-  check("tap opens the viewer", s.open, s.open ? `scale ${s.scale?.toFixed(3)}` : "viewer not open");
+  check(
+    "tap opens the viewer",
+    s.open,
+    s.open ? `scale ${s.scale?.toFixed(3)}` : "viewer not open",
+  );
   const opening = s.scale;
-  const cx = s.w / 2, cy = (s.top + s.bottom) / 2;
-  await touch(cdp, "touchStart", [{ id: 1, x: cx - 30, y: cy }, { id: 2, x: cx + 30, y: cy }]);
-  await move(cdp, [{ id: 1, x: cx - 30, y: cy }, { id: 2, x: cx + 30, y: cy }],
-    [{ id: 1, x: cx - 150, y: cy }, { id: 2, x: cx + 150, y: cy }]);
+  const cx = s.w / 2,
+    cy = (s.top + s.bottom) / 2;
+  await touch(cdp, "touchStart", [
+    { id: 1, x: cx - 30, y: cy },
+    { id: 2, x: cx + 30, y: cy },
+  ]);
+  await move(
+    cdp,
+    [
+      { id: 1, x: cx - 30, y: cy },
+      { id: 2, x: cx + 30, y: cy },
+    ],
+    [
+      { id: 1, x: cx - 150, y: cy },
+      { id: 2, x: cx + 150, y: cy },
+    ],
+  );
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  check("pinch zooms in", s.open && s.scale > opening * 1.5, `scale ${opening?.toFixed(3)} -> ${s.scale?.toFixed(3)}`);
-  check("pinch keeps the image on screen", s.open && contained(s),
-    `image ${Math.round(s.left)}..${Math.round(s.right)} × ${Math.round(s.top)}..${Math.round(s.bottom)} in ${s.w} × ${Math.round(s.h)}`);
+  check(
+    "pinch zooms in",
+    s.open && s.scale > opening * 1.5,
+    `scale ${opening?.toFixed(3)} -> ${s.scale?.toFixed(3)}`,
+  );
+  check(
+    "pinch keeps the image on screen",
+    s.open && contained(s),
+    `image ${Math.round(s.left)}..${Math.round(s.right)} × ${Math.round(s.top)}..${Math.round(s.bottom)} in ${s.w} × ${Math.round(s.h)}`,
+  );
 
   const before = s;
   await touch(cdp, "touchStart", [{ id: 1, x: cx, y: cy }]);
-  await move(cdp, [{ id: 1, x: cx, y: cy }], [{ id: 1, x: cx + 80, y: cy + 40 }]);
+  await move(
+    cdp,
+    [{ id: 1, x: cx, y: cy }],
+    [{ id: 1, x: cx + 80, y: cy + 40 }],
+  );
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  const dx = s.left - before.left, dy = s.top - before.top;
-  check("one-finger drag pans", s.open && (Math.abs(dx) > 20 || Math.abs(dy) > 20) && contained(s),
-    `moved ${Math.round(dx)}, ${Math.round(dy)} px`);
+  const dx = s.left - before.left,
+    dy = s.top - before.top;
+  check(
+    "one-finger drag pans",
+    s.open && (Math.abs(dx) > 20 || Math.abs(dy) > 20) && contained(s),
+    `moved ${Math.round(dx)}, ${Math.round(dy)} px`,
+  );
 
-  await tap(cdp, cx, cy); await wait(120); await tap(cdp, cx, cy);
+  await tap(cdp, cx, cy);
+  await wait(120);
+  await tap(cdp, cx, cy);
   await settle(page);
   s = await state(page);
-  check("double-tap resets", s.open && Math.abs(s.scale - opening) < 1e-3,
-    `scale ${s.scale?.toFixed(3)}, opening ${opening?.toFixed(3)}`);
+  check(
+    "double-tap resets",
+    s.open && Math.abs(s.scale - opening) < 1e-3,
+    `scale ${s.scale?.toFixed(3)}, opening ${opening?.toFixed(3)}`,
+  );
 
   // Pinch with one finger resting on the background, lifted first.
   s = await reset(page);
   const rest = await background(page, s);
-  const a0 = { id: 2, x: cx, y: cy }, a1 = { id: 2, x: cx, y: Math.max(rest.y < cy ? cy + 120 : cy - 120, 10) };
+  const a0 = { id: 2, x: cx, y: cy },
+    a1 = { id: 2, x: cx, y: Math.max(rest.y < cy ? cy + 120 : cy - 120, 10) };
   await touch(cdp, "touchStart", [{ id: 1, ...rest }]);
   await touch(cdp, "touchStart", [{ id: 1, ...rest }, a0]);
   await move(cdp, [{ id: 1, ...rest }, a0], [{ id: 1, ...rest }, a1]);
@@ -197,12 +308,16 @@ try {
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  check("pinch with a resting finger (down first) keeps the viewer open", s.open,
-    s.open ? `scale ${s.scale?.toFixed(3)}` : "the viewer closed");
+  check(
+    "pinch with a resting finger (down first) keeps the viewer open",
+    s.open,
+    s.open ? `scale ${s.scale?.toFixed(3)}` : "the viewer closed",
+  );
 
   // The same, the resting finger down second: the viewer tracks the last
   // finger down, so this is the order that could read as a tap outside.
-  if (!s.open) s = await openImage(page, cdp, "section[data-number='9'] img.panzoom");
+  if (!s.open)
+    s = await openImage(page, cdp, "section[data-number='9'] img.panzoom");
   s = await reset(page);
   await background(page, s);
   await touch(cdp, "touchStart", [a0]);
@@ -213,29 +328,42 @@ try {
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  check("pinch with a resting finger (down second) keeps the viewer open", s.open,
-    s.open ? `scale ${s.scale?.toFixed(3)}` : "the viewer closed");
+  check(
+    "pinch with a resting finger (down second) keeps the viewer open",
+    s.open,
+    s.open ? `scale ${s.scale?.toFixed(3)}` : "the viewer closed",
+  );
 
-  if (!s.open) s = await openImage(page, cdp, "section[data-number='9'] img.panzoom");
+  if (!s.open)
+    s = await openImage(page, cdp, "section[data-number='9'] img.panzoom");
   s = await reset(page);
   const bg = await background(page, s);
   await tap(cdp, bg.x, bg.y);
   await settle(page);
   s = await state(page);
-  check("tap on the background closes", !s.open, s.open ? "still open" : "closed");
+  check(
+    "tap on the background closes",
+    !s.open,
+    s.open ? "still open" : "closed",
+  );
 
   // A gallery (page B, case 4: subfigures): swipe left at the opening size.
   s = await openImage(page, cdp, "section[data-number='4'] img.panzoom");
   const first = s.counter;
   // Clear of the previous and next buttons at the screen's sides.
-  const y = (s.top + s.bottom) / 2, x0 = s.w * 0.75, x1 = s.w * 0.25;
+  const y = (s.top + s.bottom) / 2,
+    x0 = s.w * 0.75,
+    x1 = s.w * 0.25;
   await touch(cdp, "touchStart", [{ id: 1, x: x0, y }]);
   await move(cdp, [{ id: 1, x: x0, y }], [{ id: 1, x: x1, y }], 8);
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  check("swipe shows the next image", s.open && /^1 \//.test(first) && /^2 \//.test(s.counter),
-    `${first} -> ${s.counter}`);
+  check(
+    "swipe shows the next image",
+    s.open && /^1 \//.test(first) && /^2 \//.test(s.counter),
+    `${first} -> ${s.counter}`,
+  );
 
   // Back on the first image, a swipe right stays there, though page B sets
   // `loop` (as lightbox: only the buttons and keys wrap).
@@ -246,29 +374,48 @@ try {
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  check("swipe right on the first image stays there", s.open && s.counter === first,
-    `${first} -> ${s.counter}`);
+  check(
+    "swipe right on the first image stays there",
+    s.open && s.counter === first,
+    `${first} -> ${s.counter}`,
+  );
 
   // A swipe down of more than 30% of the screen height closes the viewer
   // (as lightbox).
   const y1 = y + 0.35 * PHONE.height;
   await touch(cdp, "touchStart", [{ id: 1, x: s.w / 2, y }]);
-  await move(cdp, [{ id: 1, x: s.w / 2, y }], [{ id: 1, x: s.w / 2, y: y1 }], 8);
+  await move(
+    cdp,
+    [{ id: 1, x: s.w / 2, y }],
+    [{ id: 1, x: s.w / 2, y: y1 }],
+    8,
+  );
   await touch(cdp, "touchEnd", []);
   await settle(page);
   s = await state(page);
-  check("swipe down closes the viewer", !s.open, s.open ? "still open" : "closed");
+  check(
+    "swipe down closes the viewer",
+    !s.open,
+    s.open ? "still open" : "closed",
+  );
 
   // The hint line (page F, "Default hint", which has it): not after a tap,
   // but after a mouse click.
-  const hintShown = () => page.evaluate(() => {
-    const h = document.querySelector(".panzoom-overlay.open .panzoom-hint");
-    return !!h && !h.hidden;
+  const hintShown = () =>
+    page.evaluate(() => {
+      const h = document.querySelector(".panzoom-overlay.open .panzoom-hint");
+      return !!h && !h.hidden;
+    });
+  await page.goto(`${base}f-cell-options-r.html`, {
+    waitUntil: "networkidle0",
   });
-  await page.goto(`${base}f-cell-options-r.html`, { waitUntil: "networkidle0" });
   s = await openImage(page, cdp, "section#default-hint img.panzoom");
   const tapped = await hintShown();
-  check("no hint line after a tap", s.open && !tapped, s.open ? (tapped ? "shown" : "hidden") : "viewer not open");
+  check(
+    "no hint line after a tap",
+    s.open && !tapped,
+    s.open ? (tapped ? "shown" : "hidden") : "viewer not open",
+  );
   await page.keyboard.press("Escape");
   await settle(page);
   await page.click("section#default-hint img.panzoom");
@@ -281,14 +428,30 @@ try {
   // A caption set beside the image (page F, "Caption beside the image":
   // `desc-position: right`) shows below it on a phone, as lightbox does on
   // narrow screens.
-  s = await openImage(page, cdp, "section#caption-beside-the-image img.panzoom");
+  s = await openImage(
+    page,
+    cdp,
+    "section#caption-beside-the-image img.panzoom",
+  );
   const side = await page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay.open");
     const f = o?.querySelector(".panzoom-panel").getBoundingClientRect();
-    return o && { bottom: o.classList.contains("panzoom-desc-bottom"), atBottom: Math.abs(f.bottom - o.clientHeight) < 1 };
+    return (
+      o && {
+        bottom: o.classList.contains("panzoom-desc-bottom"),
+        atBottom: Math.abs(f.bottom - o.clientHeight) < 1,
+      }
+    );
   });
-  check("caption below the image on a phone", s.open && side.bottom && side.atBottom,
-    s.open ? (side.bottom && side.atBottom ? "below" : "not below") : "viewer not open");
+  check(
+    "caption below the image on a phone",
+    s.open && side.bottom && side.atBottom,
+    s.open
+      ? side.bottom && side.atBottom
+        ? "below"
+        : "not below"
+      : "viewer not open",
+  );
 
   check("no page errors", errors.length === 0, errors.join("; ") || "none");
 } finally {
@@ -301,5 +464,9 @@ for (const r of results) {
   if (!r.ok) failed++;
   console.log(`${r.ok ? "ok    " : "FAILED"}  ${r.name}: ${r.detail}`);
 }
-console.log(failed ? `${failed} of ${results.length} touch checks FAILED` : `all ${results.length} touch checks ok`);
+console.log(
+  failed
+    ? `${failed} of ${results.length} touch checks FAILED`
+    : `all ${results.length} touch checks ok`,
+);
 process.exit(failed ? 1 : 0);

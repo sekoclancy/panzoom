@@ -29,16 +29,22 @@ import { stripVTControlCharacters } from "node:util";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(HERE, "options");
-const PAGES = fs.readdirSync(DIR).filter((f) => f.endsWith(".qmd")).sort();
+const PAGES = fs
+  .readdirSync(DIR)
+  .filter((f) => f.endsWith(".qmd"))
+  .sort();
 // The Python page uses the repo's venv, as the site does (_environment).
 const PYTHON = path.join(HERE, "..", ".venv", "bin", "python");
-const env = fs.existsSync(PYTHON) ? { ...process.env, QUARTO_PYTHON: PYTHON } : process.env;
+const env = fs.existsSync(PYTHON)
+  ? { ...process.env, QUARTO_PYTHON: PYTHON }
+  : process.env;
 
 // A list in the page's header, such as `expect-errors:`: YAML strings,
 // single-quoted ('' is a quote) or double-quoted (backslash escapes, as in
 // JSON), as panache writes them.
 function expected(page, key = "expect-errors") {
-  const head = fs.readFileSync(path.join(DIR, page), "utf8").split(/^---$/m)[1] || "";
+  const head =
+    fs.readFileSync(path.join(DIR, page), "utf8").split(/^---$/m)[1] || "";
   const m = new RegExp(`^${key}:(.*)$`, "m").exec(head);
   if (!m) return null;
   if (m[1].trim() === "[]") return [];
@@ -56,33 +62,66 @@ function expected(page, key = "expect-errors") {
 
 function render(page) {
   return new Promise((resolve) => {
-    const p = spawn("quarto", ["render", page, "--to", "html"], { cwd: DIR, env });
+    const p = spawn("quarto", ["render", page, "--to", "html"], {
+      cwd: DIR,
+      env,
+    });
     let log = "";
     p.stdout.on("data", (d) => (log += d));
     p.stderr.on("data", (d) => (log += d));
-    p.on("close", (code) => resolve({ page, code, log: stripVTControlCharacters(log) }));
+    p.on("close", (code) =>
+      resolve({ page, code, log: stripVTControlCharacters(log) }),
+    );
   });
 }
 
 let failed = 0;
 for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
   const want = expected(page);
-  if (want === null) { failed++; console.log(`${page}: NO expect-errors LIST`); continue; }
-  const got = log.split("\n").map((l) => l.trim()).filter((l) => /^(property name |Field "|ℹ )/.test(l));
+  if (want === null) {
+    failed++;
+    console.log(`${page}: NO expect-errors LIST`);
+    continue;
+  }
+  const got = log
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => /^(property name |Field "|ℹ )/.test(l));
   const problems = [];
-  if (want.length === 0 && code !== 0) problems.push(`render failed (exit ${code})`);
-  if (want.length > 0 && code === 0) problems.push("rendered, but should have failed");
+  if (want.length === 0 && code !== 0)
+    problems.push(`render failed (exit ${code})`);
+  if (want.length > 0 && code === 0)
+    problems.push("rendered, but should have failed");
   for (let i = 0; i < Math.max(want.length, got.length); i++) {
-    if (want[i] !== got[i]) problems.push(`line ${i + 1}: expected ${want[i] === undefined ? "nothing" : `"${want[i]}"`}, got ${got[i] === undefined ? "nothing" : `"${got[i]}"`}`);
+    if (want[i] !== got[i])
+      problems.push(
+        `line ${i + 1}: expected ${want[i] === undefined ? "nothing" : `"${want[i]}"`}, got ${got[i] === undefined ? "nothing" : `"${got[i]}"`}`,
+      );
   }
   const descs = expected(page, "expect-descriptions");
   if (descs && code === 0) {
-    const html = fs.readFileSync(path.join(DIR, page.replace(/\.qmd$/, ".html")), "utf8");
-    const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-    const shown = [...html.matchAll(/<div[^>]*class="panzoom-desc"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => text(m[1]));
+    const html = fs.readFileSync(
+      path.join(DIR, page.replace(/\.qmd$/, ".html")),
+      "utf8",
+    );
+    const text = (h) =>
+      h
+        .replace(/<[^>]+>/g, "")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&")
+        .replace(/\s+/g, " ")
+        .trim();
+    const shown = [
+      ...html.matchAll(/<div[^>]*class="panzoom-desc"[^>]*>([\s\S]*?)<\/div>/g),
+    ].map((m) => text(m[1]));
     for (let i = 0; i < Math.max(descs.length, shown.length); i++) {
-      if (descs[i] !== shown[i]) problems.push(`description ${i + 1}: expected ${descs[i] === undefined ? "nothing" : `"${descs[i]}"`}, got ${shown[i] === undefined ? "nothing" : `"${shown[i]}"`}`);
+      if (descs[i] !== shown[i])
+        problems.push(
+          `description ${i + 1}: expected ${descs[i] === undefined ? "nothing" : `"${descs[i]}"`}, got ${shown[i] === undefined ? "nothing" : `"${shown[i]}"`}`,
+        );
     }
   }
   if (problems.length) {
@@ -90,7 +129,9 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
     console.log(`${page}: FAILED\n  ${problems.join("\n  ")}`);
     if (want.length === 0 && code !== 0) console.log(log);
   } else {
-    console.log(`${page}: ${want.length ? `${((n) => `${n} error${n === 1 ? "" : "s"}`)(got.filter((l) => !l.startsWith("ℹ")).length)} reported, as expected; render stopped` : "rendered, no errors"}`);
+    console.log(
+      `${page}: ${want.length ? `${((n) => `${n} error${n === 1 ? "" : "s"}`)(got.filter((l) => !l.startsWith("ℹ")).length)} reported, as expected; render stopped` : "rendered, no errors"}`,
+    );
   }
 }
 if (failed) process.exit(1);

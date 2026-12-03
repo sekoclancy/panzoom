@@ -49,53 +49,91 @@ import puppeteer from "puppeteer-core";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const CHROME = process.env.CHROME || path.join(os.homedir(),
-  ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell");
+const CHROME =
+  process.env.CHROME ||
+  path.join(
+    os.homedir(),
+    ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
+  );
 const OFFLINE = process.argv.includes("--offline");
 const ARGS = process.argv.slice(2).filter((a) => a !== "--offline");
 const PAGES = ARGS.length
   ? ARGS.map((p) => path.resolve(p))
-  : [path.join(ROOT, "docs", "index.html"),
-    ...fs.readdirSync(path.join(ROOT, "docs", "examples")).filter((f) => f.endsWith(".html")).sort()
-      .map((p) => path.join(ROOT, "docs", "examples", p))];
+  : [
+      path.join(ROOT, "docs", "index.html"),
+      ...fs
+        .readdirSync(path.join(ROOT, "docs", "examples"))
+        .filter((f) => f.endsWith(".html"))
+        .sort()
+        .map((p) => path.join(ROOT, "docs", "examples", p)),
+    ];
 const VIEWPORT = { width: 1280, height: 900 };
 
 // Errors expected on some pages, from Quarto or a math library rather than
 // the viewer: reported with their reason, not failed. `page` matches the
 // page's name; `offline` limits one to --offline runs.
 const KNOWN_ERRORS = [
-  { text: /katex is not defined/, offline: true,
-    why: "Quarto's KaTeX setup, with KaTeX's CDN blocked" },
-  { text: /sre\/speech-worker\.js/, page: /^self-contained-math$/,
-    why: "MathJax 4's speech worker, which self-contained-math (Quarto 1.10) doesn't embed" },
+  {
+    text: /katex is not defined/,
+    offline: true,
+    why: "Quarto's KaTeX setup, with KaTeX's CDN blocked",
+  },
+  {
+    text: /sre\/speech-worker\.js/,
+    page: /^self-contained-math$/,
+    why: "MathJax 4's speech worker, which self-contained-math (Quarto 1.10) doesn't embed",
+  },
 ];
 const KNOWN_FAILED_REQUESTS = [
-  { url: /\/images\/demo(-dark)?\.mp4 \(net::ERR_ABORTED\)$/, page: /^index$/,
-    why: "the demo video plays only while on screen, so Chrome cancels its download when the page closes" },
-  { url: /^file:\/\/\/output\/chtml\/fonts\/woff-v2\//, page: /^self-contained-math$/,
-    why: "MathJax's web fonts, which self-contained-math doesn't embed" },
-  { url: /^file:\/\/\/sre\/speech-worker\.js/, page: /^self-contained-math$/,
-    why: "MathJax 4's speech worker, which self-contained-math (Quarto 1.10) doesn't embed" },
+  {
+    url: /\/images\/demo(-dark)?\.mp4 \(net::ERR_ABORTED\)$/,
+    page: /^index$/,
+    why: "the demo video plays only while on screen, so Chrome cancels its download when the page closes",
+  },
+  {
+    url: /^file:\/\/\/output\/chtml\/fonts\/woff-v2\//,
+    page: /^self-contained-math$/,
+    why: "MathJax's web fonts, which self-contained-math doesn't embed",
+  },
+  {
+    url: /^file:\/\/\/sre\/speech-worker\.js/,
+    page: /^self-contained-math$/,
+    why: "MathJax 4's speech worker, which self-contained-math (Quarto 1.10) doesn't embed",
+  },
 ];
 
 // Splits a page's errors or failed requests into the expected ones (with
 // their reason) and the rest.
 function sortOut(list, known, field, name) {
-  const expected = [], unexpected = [];
+  const expected = [],
+    unexpected = [];
   for (const item of list) {
-    const k = known.find((k) => k[field].test(item) && (!k.page || k.page.test(name)) && (!k.offline || OFFLINE));
-    if (k) expected.push({ item, why: k.why }); else unexpected.push(item);
+    const k = known.find(
+      (k) =>
+        k[field].test(item) &&
+        (!k.page || k.page.test(name)) &&
+        (!k.offline || OFFLINE),
+    );
+    if (k) expected.push({ item, why: k.why });
+    else unexpected.push(item);
   }
   return { expected, unexpected };
 }
 // Windows the opening view (`expect-fit`) is also checked in.
-const FIT_SIZES = [[1440, 780], [1920, 950], [1920, 1080], [2560, 1300]];
+const FIT_SIZES = [
+  [1440, 780],
+  [1920, 950],
+  [1920, 1080],
+  [2560, 1300],
+];
 const RESULTS = path.join(HERE, "results", ...(OFFLINE ? ["offline"] : []));
 
 // A self-contained page has no script or stylesheet files of its own
 // (embed-resources: true), so it works from a file:// address.
 function selfContained(file) {
-  return !/<(script|link)\b[^>]*\s(src|href)="(?!data:|https?:|\/\/|#)/i.test(fs.readFileSync(file, "utf8"));
+  return !/<(script|link)\b[^>]*\s(src|href)="(?!data:|https?:|\/\/|#)/i.test(
+    fs.readFileSync(file, "utf8"),
+  );
 }
 
 // How math shows in an element, defined in each page: "delimited" (TeX
@@ -109,11 +147,27 @@ function defineTexClass() {
   // beside the image; { x, y } is where the space starts in the overlay.
   window.__area = (o) => {
     const f = o.querySelector(".panzoom-panel");
-    const side = (/\bpanzoom-desc-(top|bottom|left|right)\b/.exec(o.className) || [])[1] || "bottom";
-    const w = o.clientWidth, h = o.clientHeight;
-    const a = side === "left" || side === "right"
-      ? { x: side === "left" ? f.offsetWidth : 0, y: 0, w: w - f.offsetWidth, h, side }
-      : { x: 0, y: side === "top" ? f.offsetHeight : 0, w, h: h - f.offsetHeight, side };
+    const side =
+      (/\bpanzoom-desc-(top|bottom|left|right)\b/.exec(o.className) || [])[1] ||
+      "bottom";
+    const w = o.clientWidth,
+      h = o.clientHeight;
+    const a =
+      side === "left" || side === "right"
+        ? {
+            x: side === "left" ? f.offsetWidth : 0,
+            y: 0,
+            w: w - f.offsetWidth,
+            h,
+            side,
+          }
+        : {
+            x: 0,
+            y: side === "top" ? f.offsetHeight : 0,
+            w,
+            h: h - f.offsetHeight,
+            side,
+          };
     // The margins (as fit() sets them): in a gallery, the sides leave room
     // for the previous and next buttons.
     const prev = o.querySelector(".panzoom-prev");
@@ -124,28 +178,56 @@ function defineTexClass() {
   window.__texClass = (el) => {
     if (!el) return "clean";
     const c = el.cloneNode(true);
-    c.querySelectorAll("annotation, mjx-assistive-mml, script, style").forEach((n) => { n.remove(); });
+    c.querySelectorAll("annotation, mjx-assistive-mml, script, style").forEach(
+      (n) => {
+        n.remove();
+      },
+    );
     const t = c.textContent;
-    return /\\[([]/.test(t) ? "delimited" : /\\[a-zA-Z]/.test(t) ? "raw" : "clean";
+    return /\\[([]/.test(t)
+      ? "delimited"
+      : /\\[a-zA-Z]/.test(t)
+        ? "raw"
+        : "clean";
   };
 }
 
 // Minimal static file server for docs/.
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
-  ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-  ".svg": "image/svg+xml", ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf" };
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+};
 function serve(root) {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
     if (p.endsWith("/")) p += "index.html";
     const f = path.join(root, p);
-    if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) {
-      res.writeHead(404); return res.end();
+    if (
+      !f.startsWith(root + path.sep) ||
+      !fs.existsSync(f) ||
+      !fs.statSync(f).isFile()
+    ) {
+      res.writeHead(404);
+      return res.end();
     }
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(f)] || "application/octet-stream",
+    });
     fs.createReadStream(f).pipe(res);
   });
-  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+  return new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve(server)),
+  );
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -164,43 +246,65 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // change from `before`, then settle. If it never changes (the wheel was
 // meant to do nothing), this costs `wait` ms.
 async function afterWheel(page, before, wait = 400) {
-  await page.waitForFunction((before) => {
-    const img = document.querySelector(".panzoom-overlay img");
-    return !!img && img.style.transform !== before;
-  }, { polling: 16, timeout: wait }, before).catch(() => {});
+  await page
+    .waitForFunction(
+      (before) => {
+        const img = document.querySelector(".panzoom-overlay img");
+        return !!img && img.style.transform !== before;
+      },
+      { polling: 16, timeout: wait },
+      before,
+    )
+    .catch(() => {});
   await settle(page);
 }
 
 const transformOf = (page) =>
-  page.evaluate(() => document.querySelector(".panzoom-overlay img")?.style.transform ?? "");
+  page.evaluate(
+    () => document.querySelector(".panzoom-overlay img")?.style.transform ?? "",
+  );
 
 async function settle(page, quiet = 60, timeout = 5000) {
-  await page.evaluate(() => { window.__settle = null; });
-  await page.waitForFunction((quiet) => {
-    const o = document.querySelector(".panzoom-overlay");
-    const open = !!o?.classList.contains("open");
-    const img = o?.querySelector("img");
-    if (open && img && !img.complete) return false;           // still loading
-    if (open && img?.naturalWidth && !img.style.transform) return false;  // Panzoom not started
-    if (o?.classList.contains("panzoom-moving")) return false;   // bounce running
-    const g = document.querySelector(".glightbox-container");
-    const slide = g?.querySelector(".gslide.current");
-    if (g && slide && !slide.classList.contains("loaded")) return false;
-    const box = (el) => {
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return [r.x, r.y, r.width, r.height].map((v) => Math.round(v));
-    };
-    const snap = JSON.stringify([
-      open, box(open && img), img?.style.transform,
-      o?.querySelector(".panzoom-counter")?.textContent,
-      !!g, g?.className, box(slide), slide && getComputedStyle(slide).opacity,
-      document.activeElement?.className,
-    ]);
-    const now = performance.now();
-    if (!window.__settle || window.__settle.snap !== snap) window.__settle = { snap, since: now };
-    return now - window.__settle.since >= quiet;
-  }, { polling: 16, timeout }, quiet).catch(() => {});
+  await page.evaluate(() => {
+    window.__settle = null;
+  });
+  await page
+    .waitForFunction(
+      (quiet) => {
+        const o = document.querySelector(".panzoom-overlay");
+        const open = !!o?.classList.contains("open");
+        const img = o?.querySelector("img");
+        if (open && img && !img.complete) return false; // still loading
+        if (open && img?.naturalWidth && !img.style.transform) return false; // Panzoom not started
+        if (o?.classList.contains("panzoom-moving")) return false; // bounce running
+        const g = document.querySelector(".glightbox-container");
+        const slide = g?.querySelector(".gslide.current");
+        if (g && slide && !slide.classList.contains("loaded")) return false;
+        const box = (el) => {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return [r.x, r.y, r.width, r.height].map((v) => Math.round(v));
+        };
+        const snap = JSON.stringify([
+          open,
+          box(open && img),
+          img?.style.transform,
+          o?.querySelector(".panzoom-counter")?.textContent,
+          !!g,
+          g?.className,
+          box(slide),
+          slide && getComputedStyle(slide).opacity,
+          document.activeElement?.className,
+        ]);
+        const now = performance.now();
+        if (!window.__settle || window.__settle.snap !== snap)
+          window.__settle = { snap, since: now };
+        return now - window.__settle.since >= quiet;
+      },
+      { polling: 16, timeout },
+      quiet,
+    )
+    .catch(() => {});
 }
 
 // Parse Panzoom's `scale(s) translate(x px, y px)` on the viewer image. The
@@ -209,7 +313,11 @@ async function settle(page, quiet = 60, timeout = 5000) {
 async function viewerTransform(page) {
   return page.evaluate(() => {
     const img = document.querySelector(".panzoom-overlay img");
-    const m = img && /scale\(([-\d.e]+)\)\s*translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)/.exec(img.style.transform);
+    const m =
+      img &&
+      /scale\(([-\d.e]+)\)\s*translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)/.exec(
+        img.style.transform,
+      );
     return m ? { x: +m[1] * +m[2], y: +m[1] * +m[3], s: +m[1] } : null;
   });
 }
@@ -222,10 +330,23 @@ async function viewerTransform(page) {
 async function pinchInOut(page) {
   const pinch = async (dy, n) => {
     for (let i = 0; i < n; i++) {
-      await page.evaluate((x, y, d) => {
-        document.querySelector(".panzoom-overlay").dispatchEvent(new WheelEvent("wheel",
-          { deltaY: d, ctrlKey: true, clientX: x, clientY: y, bubbles: true, cancelable: true }));
-      }, VIEWPORT.width * 0.9, VIEWPORT.height * 0.375, dy);
+      await page.evaluate(
+        (x, y, d) => {
+          document.querySelector(".panzoom-overlay").dispatchEvent(
+            new WheelEvent("wheel", {
+              deltaY: d,
+              ctrlKey: true,
+              clientX: x,
+              clientY: y,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        },
+        VIEWPORT.width * 0.9,
+        VIEWPORT.height * 0.375,
+        dy,
+      );
       await sleep(16);
     }
   };
@@ -244,11 +365,26 @@ async function pinchInOut(page) {
   });
   await pinch(6, 60);
   await sleep(300);
-  const pinched = await page.evaluate(() => { window.__recording = false; return window.__frames; });
-  const steps = (k) => pinched.slice(1).map((p, i) => p[k] - pinched[i][k]).filter((d) => Math.abs(d) >= 0.5);
-  const turns = (d) => d.slice(1).filter((v, i) => Math.sign(v) !== Math.sign(d[i])).length;
-  const leaps = (d) => d.slice(1).filter((v, i) => Math.abs(v) > 10 && Math.abs(v) > 3 * Math.abs(d[i])).length;
-  const r = { pinchReversals: turns(steps("x")) + turns(steps("y")), pinchLeaps: leaps(steps("x")) + leaps(steps("y")) };
+  const pinched = await page.evaluate(() => {
+    window.__recording = false;
+    return window.__frames;
+  });
+  const steps = (k) =>
+    pinched
+      .slice(1)
+      .map((p, i) => p[k] - pinched[i][k])
+      .filter((d) => Math.abs(d) >= 0.5);
+  const turns = (d) =>
+    d.slice(1).filter((v, i) => Math.sign(v) !== Math.sign(d[i])).length;
+  const leaps = (d) =>
+    d
+      .slice(1)
+      .filter((v, i) => Math.abs(v) > 10 && Math.abs(v) > 3 * Math.abs(d[i]))
+      .length;
+  const r = {
+    pinchReversals: turns(steps("x")) + turns(steps("y")),
+    pinchLeaps: leaps(steps("x")) + leaps(steps("y")),
+  };
   r.pinchSteady = r.pinchReversals === 0;
   r.pinchSmooth = r.pinchLeaps === 0;
   return r;
@@ -260,11 +396,13 @@ async function pinchInOut(page) {
 // Jupyter plots at half the pixels), which would otherwise still fit, so
 // the arrows would switch images instead of panning.
 async function zoomPastScreen(page, wide = false) {
-  const overflow = () => page.evaluate(() => {
-    const o = document.querySelector(".panzoom-overlay");
-    const r = o.querySelector("img").getBoundingClientRect(), a = window.__area(o);
-    return { x: r.width > a.w + 1, y: r.height > a.h + 1 };
-  });
+  const overflow = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay");
+      const r = o.querySelector("img").getBoundingClientRect(),
+        a = window.__area(o);
+      return { x: r.width > a.w + 1, y: r.height > a.h + 1 };
+    });
   await page.keyboard.press("+");
   await page.keyboard.press("+");
   await settle(page);
@@ -285,24 +423,35 @@ async function state(page) {
       const counter = pz.querySelector(".panzoom-counter");
       const caption = pz.querySelector(".panzoom-caption");
       const img = pz.querySelector("img");
-      const r = img.getBoundingClientRect(), a = window.__area(pz);
+      const r = img.getBoundingClientRect(),
+        a = window.__area(pz);
       return {
-        size: `${img.naturalWidth}×${img.naturalHeight} px, shown ${Math.round(r.width)}×${Math.round(r.height)}` +
-          (img.classList.contains("panzoom-vector") ? `, vector (will-change: ${getComputedStyle(img).willChange})` : "") +
+        size:
+          `${img.naturalWidth}×${img.naturalHeight} px, shown ${Math.round(r.width)}×${Math.round(r.height)}` +
+          (img.classList.contains("panzoom-vector")
+            ? `, vector (will-change: ${getComputedStyle(img).willChange})`
+            : "") +
           `, on ${getComputedStyle(img).backgroundColor}`,
         opened: "panzoom",
-        caption: caption.hidden ? "" : caption.textContent.trim().replace(/\s+/g, " "),
+        caption: caption.hidden
+          ? ""
+          : caption.textContent.trim().replace(/\s+/g, " "),
         fit: img.dataset.fit || "",
         format: img.classList.contains("panzoom-vector") ? "svg" : "bitmap",
         hintShown: !pz.querySelector(".panzoom-hint").hidden,
         // The hint names the caption key only when there is a caption or
         // description to hide or show (and a key bound to it).
-        hintCaptionOk: /to (hide|show) captions/.test(pz.querySelector(".panzoom-hint-keys").textContent) ===
+        hintCaptionOk:
+          /to (hide|show) captions/.test(
+            pz.querySelector(".panzoom-hint-keys").textContent,
+          ) ===
           (window.PANZOOM_OPTIONS?.keys?.caption !== false &&
-            (!!caption.innerHTML || !!pz.querySelector(".panzoom-description").innerHTML.trim())),
+            (!!caption.innerHTML ||
+              !!pz.querySelector(".panzoom-description").innerHTML.trim())),
         overlayClass: pz.className,
         overlayBg: getComputedStyle(pz).backgroundColor,
-        bandBg: getComputedStyle(pz.querySelector(".panzoom-panel")).backgroundColor,
+        bandBg: getComputedStyle(pz.querySelector(".panzoom-panel"))
+          .backgroundColor,
         // Where the caption band is: below, above, or beside the image.
         descPosition: a.side,
         // Whether the image opened larger than the screen, sideways (overX)
@@ -311,12 +460,17 @@ async function state(page) {
         overY: r.height > a.h + 1,
         // An image that fits the space stays clear of the caption band, on
         // whichever side it is (its size follows its text).
-        captionClear: (r.height > a.h + 1 || (r.top >= a.y - 1 && r.bottom <= a.y + a.h + 1)) &&
-          (r.width > a.w + 1 || (r.left >= a.x - 1 && r.right <= a.x + a.w + 1)),
+        captionClear:
+          (r.height > a.h + 1 ||
+            (r.top >= a.y - 1 && r.bottom <= a.y + a.h + 1)) &&
+          (r.width > a.w + 1 ||
+            (r.left >= a.x - 1 && r.right <= a.x + a.w + 1)),
         backdrop: getComputedStyle(img).backgroundColor,
         description: (() => {
           const d = pz.querySelector(".panzoom-description");
-          return !d || d.hidden ? "" : d.textContent.trim().replace(/\s+/g, " ");
+          return !d || d.hidden
+            ? ""
+            : d.textContent.trim().replace(/\s+/g, " ");
         })(),
         // Shown at all: a description of only webtex math has no text.
         descriptionShown: (() => {
@@ -324,23 +478,50 @@ async function state(page) {
           return !!d && !d.hidden && !!d.innerHTML.trim();
         })(),
         // The panels whose text is longer than they are (they scroll).
-        overflowing: [".panzoom-caption", ".panzoom-description"].filter((s) => {
-          const p = pz.querySelector(s);
-          return !p.hidden && p.scrollHeight > p.clientHeight + 1;
-        }).map((s) => s.slice(9)),
-        captionHasMath: !caption.hidden && !!caption.querySelector(".math, math"),
+        overflowing: [".panzoom-caption", ".panzoom-description"]
+          .filter((s) => {
+            const p = pz.querySelector(s);
+            return !p.hidden && p.scrollHeight > p.clientHeight + 1;
+          })
+          .map((s) => s.slice(9)),
+        captionHasMath:
+          !caption.hidden && !!caption.querySelector(".math, math"),
         // Citations and cross-references left unresolved: Quarto shows an
         // unknown one as `?@key`, an unprocessed one stays `[@key]` or
         // `@key` (not an email address).
-        unresolved: (pz.querySelector(".panzoom-caption:not([hidden])")?.textContent || "").concat(" ",
-          pz.querySelector(".panzoom-description:not([hidden])")?.textContent || "").match(/(?<![\w.])[[?]?@[A-Za-z][\w:-]*/g) || [],
+        unresolved:
+          (
+            pz.querySelector(".panzoom-caption:not([hidden])")?.textContent ||
+            ""
+          )
+            .concat(
+              " ",
+              pz.querySelector(".panzoom-description:not([hidden])")
+                ?.textContent || "",
+            )
+            .match(/(?<![\w.])[[?]?@[A-Za-z][\w:-]*/g) || [],
         // In-page links (citations, cross-references) whose target is missing.
-        brokenLinks: [...pz.querySelectorAll(".panzoom-caption a[href^='#'], .panzoom-description a[href^='#']")]
-          .map((a) => a.getAttribute("href")).filter((h) => h.length > 1 && !document.getElementById(decodeURIComponent(h.slice(1)))),
-        citations: pz.querySelectorAll(".panzoom-caption .citation, .panzoom-description .citation").length,
-        crossrefs: pz.querySelectorAll(".panzoom-caption a.quarto-xref, .panzoom-description a.quarto-xref").length,
+        brokenLinks: [
+          ...pz.querySelectorAll(
+            ".panzoom-caption a[href^='#'], .panzoom-description a[href^='#']",
+          ),
+        ]
+          .map((a) => a.getAttribute("href"))
+          .filter(
+            (h) =>
+              h.length > 1 &&
+              !document.getElementById(decodeURIComponent(h.slice(1))),
+          ),
+        citations: pz.querySelectorAll(
+          ".panzoom-caption .citation, .panzoom-description .citation",
+        ).length,
+        crossrefs: pz.querySelectorAll(
+          ".panzoom-caption a.quarto-xref, .panzoom-description a.quarto-xref",
+        ).length,
         captionTeX: caption.hidden ? "clean" : window.__texClass(caption),
-        descriptionTeX: window.__texClass(pz.querySelector(".panzoom-description:not([hidden])")),
+        descriptionTeX: window.__texClass(
+          pz.querySelector(".panzoom-description:not([hidden])"),
+        ),
         counter: counter.hidden ? "" : counter.textContent,
       };
     }
@@ -352,8 +533,13 @@ async function state(page) {
         title: text(".gslide-title"),
         description: text(".gslide-desc"),
         slides: glb.querySelectorAll(".gslide").length,
-        skin: [...glb.classList].filter((c) => c !== "glightbox-container").join(" "),
-        descPosition: (/\bdesc-(top|bottom|left|right)\b/.exec(slide?.querySelector(".ginner-container")?.className || "") || [])[1] || "",
+        skin: [...glb.classList]
+          .filter((c) => c !== "glightbox-container")
+          .join(" "),
+        descPosition:
+          (/\bdesc-(top|bottom|left|right)\b/.exec(
+            slide?.querySelector(".ginner-container")?.className || "",
+          ) || [])[1] || "",
       };
     }
     return { opened: "nothing" };
@@ -363,9 +549,14 @@ async function state(page) {
 // Close whatever is open and wait for it to go away.
 async function closeAll(page) {
   await page.keyboard.press("Escape");
-  await page.waitForFunction(
-    () => !document.querySelector(".panzoom-overlay.open") && !document.querySelector(".glightbox-container"),
-    { timeout: 3000 }).catch(() => {});
+  await page
+    .waitForFunction(
+      () =>
+        !document.querySelector(".panzoom-overlay.open") &&
+        !document.querySelector(".glightbox-container"),
+      { timeout: 3000 },
+    )
+    .catch(() => {});
   await settle(page);
 }
 
@@ -379,12 +570,20 @@ async function reveal(page, handle) {
     const pane = el.closest(".tab-pane");
     if (pane && !pane.classList.contains("active")) {
       const tab = document.querySelector(`[data-bs-target="#${pane.id}"]`);
-      if (tab) { tab.click(); n++; }
+      if (tab) {
+        tab.click();
+        n++;
+      }
     }
     const body = el.closest(".callout-collapse");
     if (body && !body.classList.contains("show")) {
-      const header = body.closest(".callout")?.querySelector('[data-bs-toggle="collapse"]');
-      if (header) { header.click(); n++; }
+      const header = body
+        .closest(".callout")
+        ?.querySelector('[data-bs-toggle="collapse"]');
+      if (header) {
+        header.click();
+        n++;
+      }
     }
     return n > 0;
   });
@@ -404,17 +603,21 @@ async function openImage(page, r) {
 
 async function exercisePanzoom(page) {
   const out = {};
-  const cx = VIEWPORT.width / 2, cy = VIEWPORT.height / 2;
+  const cx = VIEWPORT.width / 2,
+    cy = VIEWPORT.height / 2;
   const fit = await viewerTransform(page);
   out.fitScale = fit?.s ?? null;
 
   // Wheel-zoom at an off-center point of the image (30% across, 60% down,
   // kept on screen). Zooming toward the cursor means that image point stays
   // under the cursor; Anchor px is how far it drifted.
-  const imageRect = () => page.evaluate(() => {
-    const r = document.querySelector(".panzoom-overlay img").getBoundingClientRect();
-    return { left: r.left, top: r.top, width: r.width, height: r.height };
-  });
+  const imageRect = () =>
+    page.evaluate(() => {
+      const r = document
+        .querySelector(".panzoom-overlay img")
+        .getBoundingClientRect();
+      return { left: r.left, top: r.top, width: r.width, height: r.height };
+    });
   const r0 = await imageRect();
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const px = clamp(r0.left + 0.3 * r0.width, 20, VIEWPORT.width - 20);
@@ -428,13 +631,19 @@ async function exercisePanzoom(page) {
   // with the screen margin: containment may move it there (an image larger
   // than the screen covers it edge to edge; a smaller one stays wholly on
   // screen). Anchor px is how far the point drifted over all five steps.
-  const flush = () => page.evaluate(() => {
-    const o = document.querySelector(".panzoom-overlay");
-    const a = window.__area(o);
-    const ob = o.getBoundingClientRect(), r = o.querySelector("img").getBoundingClientRect();
-    const at = (lo, size, avail, m) => Math.abs(lo - m) <= 2 || Math.abs(avail - lo - size - m) <= 2;
-    return [at(r.left - ob.left - a.x, r.width, a.w, a.mx), at(r.top - ob.top - a.y, r.height, a.h, a.m)];
-  });
+  const flush = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay");
+      const a = window.__area(o);
+      const ob = o.getBoundingClientRect(),
+        r = o.querySelector("img").getBoundingClientRect();
+      const at = (lo, size, avail, m) =>
+        Math.abs(lo - m) <= 2 || Math.abs(avail - lo - size - m) <= 2;
+      return [
+        at(r.left - ob.left - a.x, r.width, a.w, a.mx),
+        at(r.top - ob.top - a.y, r.height, a.h, a.m),
+      ];
+    });
   out.anchorOk = true;
   let prev = r0;
   for (let i = 0; i < 5; i++) {
@@ -443,19 +652,34 @@ async function exercisePanzoom(page) {
     await page.mouse.wheel({ deltaY: -200 });
     await afterWheel(page, before);
     const next = await imageRect();
-    const d = [fp[0] * next.width + next.left - px, fp[1] * next.height + next.top - py];
+    const d = [
+      fp[0] * next.width + next.left - px,
+      fp[1] * next.height + next.top - py,
+    ];
     const fl = await flush();
     out.anchorSteps ??= [];
-    out.anchorSteps.push({ d: d.map(Math.round), flush: fl, w: Math.round(next.width), h: Math.round(next.height), left: Math.round(next.left), top: Math.round(next.top) });
-    if ((Math.abs(d[0]) > 3 && !fl[0]) || (Math.abs(d[1]) > 3 && !fl[1])) out.anchorOk = false;
+    out.anchorSteps.push({
+      d: d.map(Math.round),
+      flush: fl,
+      w: Math.round(next.width),
+      h: Math.round(next.height),
+      left: Math.round(next.left),
+      top: Math.round(next.top),
+    });
+    if ((Math.abs(d[0]) > 3 && !fl[0]) || (Math.abs(d[1]) > 3 && !fl[1]))
+      out.anchorOk = false;
     prev = next;
   }
   const zoomed = await viewerTransform(page);
   out.wheelZoom = fit && zoomed ? +(zoomed.s / fit.s).toFixed(2) : null;
   const r1 = await imageRect();
   const f1 = frac(r1);
-  out.anchorDrift = r0.width > 0
-    ? Math.round(Math.hypot((f1[0] - f0[0]) * r1.width, (f1[1] - f0[1]) * r1.height)) : null;
+  out.anchorDrift =
+    r0.width > 0
+      ? Math.round(
+          Math.hypot((f1[0] - f0[0]) * r1.width, (f1[1] - f0[1]) * r1.height),
+        )
+      : null;
 
   await page.mouse.move(cx, cy);
 
@@ -464,8 +688,10 @@ async function exercisePanzoom(page) {
   await page.mouse.up();
   await settle(page);
   const dragged = await viewerTransform(page);
-  out.dragMoved = zoomed && dragged
-    ? Math.round(Math.hypot(dragged.x - zoomed.x, dragged.y - zoomed.y)) : null;
+  out.dragMoved =
+    zoomed && dragged
+      ? Math.round(Math.hypot(dragged.x - zoomed.x, dragged.y - zoomed.y))
+      : null;
   out.closedByDrag = (await state(page)).opened !== "panzoom";
 
   if (!out.closedByDrag) {
@@ -474,10 +700,21 @@ async function exercisePanzoom(page) {
     await page.keyboard.press("0");
     // Two animation frames: Panzoom draws on the next one. A fixed 20 ms
     // could miss it when the machine is busy.
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await page.evaluate(
+      () =>
+        new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r)),
+        ),
+    );
     const back = await viewerTransform(page);
-    out.resetOk = fit ? !!(back && back.s === fit.s &&
-      Math.abs(back.x - fit.x) < 1 && Math.abs(back.y - fit.y) < 1) : null;  // null: no image loaded
+    out.resetOk = fit
+      ? !!(
+          back &&
+          back.s === fit.s &&
+          Math.abs(back.x - fit.x) < 1 &&
+          Math.abs(back.y - fit.y) < 1
+        )
+      : null; // null: no image loaded
 
     // Fast zoom stays on the cursor: zoom in with + until the image is larger
     // than the screen both ways (so containment can't move it), then a burst
@@ -488,38 +725,67 @@ async function exercisePanzoom(page) {
       return window.__area(document.querySelector(".panzoom-overlay"));
     });
     let big = await imageRect();
-    for (let i = 0; i < 12 && !(big.width > area.w && big.height > area.h); i++) {
+    for (
+      let i = 0;
+      i < 12 && !(big.width > area.w && big.height > area.h);
+      i++
+    ) {
       await page.keyboard.press("+");
       await settle(page);
       big = await imageRect();
     }
     out.anchorChecked = big.width > area.w && big.height > area.h;
     if (out.anchorChecked) {
-      const qx = Math.round(area.w * 0.35), qy = Math.round(area.h * 0.6);
+      const qx = Math.round(area.w * 0.35),
+        qy = Math.round(area.h * 0.6);
       const fq = (r) => [(qx - r.left) / r.width, (qy - r.top) / r.height];
       const g0 = fq(big);
       const beforeBurst = await transformOf(page);
       const s0 = (await viewerTransform(page)).s;
       // Dispatched from inside the page, so all four land in one frame
       // (from Puppeteer, each wheel step is a separate round trip).
-      const burstTarget = await page.evaluate((qx, qy) => {
-        const target = document.elementFromPoint(qx, qy);
-        for (let i = 0; i < 4; i++) {
-          target.dispatchEvent(new WheelEvent("wheel", {
-            deltaY: -100, clientX: qx, clientY: qy, bubbles: true, cancelable: true }));
-        }
-        return `${target.tagName}.${target.className}`;
-      }, qx, qy);
+      const burstTarget = await page.evaluate(
+        (qx, qy) => {
+          const target = document.elementFromPoint(qx, qy);
+          for (let i = 0; i < 4; i++) {
+            target.dispatchEvent(
+              new WheelEvent("wheel", {
+                deltaY: -100,
+                clientX: qx,
+                clientY: qy,
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
+          }
+          return `${target.tagName}.${target.className}`;
+        },
+        qx,
+        qy,
+      );
       await afterWheel(page, beforeBurst);
       const after = await imageRect();
       const g1 = fq(after);
-      out.anchorFastDrift = Math.round(Math.hypot((g1[0] - g0[0]) * after.width, (g1[1] - g0[1]) * after.height));
+      out.anchorFastDrift = Math.round(
+        Math.hypot(
+          (g1[0] - g0[0]) * after.width,
+          (g1[1] - g0[1]) * after.height,
+        ),
+      );
       // For diagnosing a failure: where the burst went and what changed.
-      out.anchorFastDetail = { burstTarget, point: [qx, qy], s0, s1: (await viewerTransform(page)).s,
+      out.anchorFastDetail = {
+        burstTarget,
+        point: [qx, qy],
+        s0,
+        s1: (await viewerTransform(page)).s,
         before: [big.left, big.top, big.width, big.height].map(Math.round),
-        after: [after.left, after.top, after.width, after.height].map(Math.round) };
+        after: [after.left, after.top, after.width, after.height].map(
+          Math.round,
+        ),
+      };
       // At max-zoom the burst can't zoom; "no drift" would mean nothing.
-      if ((await viewerTransform(page)).s <= s0 * 1.01) out.anchorChecked = false;
+      if ((await viewerTransform(page)).s <= s0 * 1.01)
+        out.anchorChecked = false;
     }
     await page.keyboard.press("Escape");
     await settle(page);
@@ -533,19 +799,35 @@ async function exercisePanzoom(page) {
 // f/t/p/d/l, PageUp/PageDown; z-index 10000) and Quarto search (f, s, / on
 // keyup) with listeners registered after panzoom's, as a late-loading
 // extension would.
-const ISOLATION_KEYS = ["ArrowRight", "ArrowLeft", "PageDown", "PageUp", "f", "t", "p", "d", "l", "s", "/", "Enter", " "];
+const ISOLATION_KEYS = [
+  "ArrowRight",
+  "ArrowLeft",
+  "PageDown",
+  "PageUp",
+  "f",
+  "t",
+  "p",
+  "d",
+  "l",
+  "s",
+  "/",
+  "Enter",
+  " ",
+];
 
 async function checkIsolation(page, box) {
   await page.evaluate(() => {
     window.__leaked = [];
-    const spy = (where) => (e) => window.__leaked.push(`${e.type} ${JSON.stringify(e.key)} (${where})`);
+    const spy = (where) => (e) =>
+      window.__leaked.push(`${e.type} ${JSON.stringify(e.key)} (${where})`);
     for (const type of ["keydown", "keyup"]) {
       window.addEventListener(type, spy("window capture"), true);
       document.addEventListener(type, spy("document"));
     }
     const w = document.createElement("div");
     w.id = "test-fixed-widget";
-    w.style.cssText = "position:fixed;left:16px;bottom:16px;width:44px;height:44px;z-index:10000;background:red";
+    w.style.cssText =
+      "position:fixed;left:16px;bottom:16px;width:44px;height:44px;z-index:10000;background:red";
     document.body.appendChild(w);
   });
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -561,34 +843,51 @@ async function checkIsolation(page, box) {
   await page.keyboard.down("Control");
   await page.keyboard.press("k");
   await page.keyboard.up("Control");
-  out.modifierPasses = (await page.evaluate(() => window.__leaked.splice(0))).length > 0;
+  out.modifierPasses =
+    (await page.evaluate(() => window.__leaked.splice(0))).length > 0;
 
   // Function keys are browser features and pass through (not F5: it would
   // reload the page).
   await page.keyboard.press("F3");
   await page.keyboard.press("F9");
   const fkeys = await page.evaluate(() => window.__leaked.splice(0));
-  out.functionKeysPass = ["F3", "F9"].every((k) => fkeys.some((l) => l.startsWith(`keydown "${k}"`)));
+  out.functionKeysPass = ["F3", "F9"].every((k) =>
+    fkeys.some((l) => l.startsWith(`keydown "${k}"`)),
+  );
   out.stillOpenAfterFKeys = (await state(page)).opened === "panzoom";
 
   out.widgetBelow = await page.evaluate(() => {
-    const r = document.getElementById("test-fixed-widget").getBoundingClientRect();
-    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    const r = document
+      .getElementById("test-fixed-widget")
+      .getBoundingClientRect();
+    const top = document.elementFromPoint(
+      r.left + r.width / 2,
+      r.top + r.height / 2,
+    );
     return !!top?.closest(".panzoom-overlay");
   });
 
   // The page behind is inert while the viewer is open, and not after.
-  out.pageInert = await page.evaluate(() => [...document.body.children]
-    .filter((el) => !el.classList.contains("panzoom-overlay")).every((el) => el.inert));
+  out.pageInert = await page.evaluate(() =>
+    [...document.body.children]
+      .filter((el) => !el.classList.contains("panzoom-overlay"))
+      .every((el) => el.inert),
+  );
 
   await page.keyboard.press("Escape");
   await settle(page);
   out.escCloses = (await state(page)).opened !== "panzoom";
-  out.inertRestored = await page.evaluate(() => [...document.body.children].every((el) => !el.inert));
-  await page.evaluate(() => document.getElementById("test-fixed-widget").remove());
+  out.inertRestored = await page.evaluate(() =>
+    [...document.body.children].every((el) => !el.inert),
+  );
+  await page.evaluate(() =>
+    document.getElementById("test-fixed-widget").remove(),
+  );
 
-  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-  const overlayHas = (c) => page.evaluate((c) => !!document.querySelector(`.panzoom-overlay.${c}`), c);
+  const cx = box.x + box.width / 2,
+    cy = box.y + box.height / 2;
+  const overlayHas = (c) =>
+    page.evaluate((c) => !!document.querySelector(`.panzoom-overlay.${c}`), c);
 
   // Closed with Esc during a drag: no grabbing cursor left for the next open.
   await page.mouse.click(cx, cy);
@@ -597,7 +896,8 @@ async function checkIsolation(page, box) {
   await page.mouse.down();
   await page.mouse.move(cx + 20, cy, { steps: 2 });
   await page.keyboard.press("Escape");
-  out.dragCleared = (await state(page)).opened !== "panzoom" && !(await overlayHas("dragging"));
+  out.dragCleared =
+    (await state(page)).opened !== "panzoom" && !(await overlayHas("dragging"));
   await page.mouse.up();
   await settle(page);
 
@@ -617,23 +917,38 @@ async function checkIsolation(page, box) {
     return moving;
   };
   out.bouncesByDefault = await bounces();
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ]);
   out.reducedMotionStill = !(await bounces());
   await page.emulateMediaFeatures([]);
 
   // Ctrl+click on the fallback link (null: no link here) is left to the
   // browser, and doesn't open the viewer. The link navigation listener in
   // checkPage() records where it would go.
-  out.modifiedClick = await page.evaluate((x, y) => {
-    const el = document.elementFromPoint(x, y);
-    const link = el?.closest("a.panzoom-link[href]");
-    if (!link) return null;
-    window.__navigatedTo = null;
-    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true, detail: 1, clientX: x, clientY: y }));
-    const followed = window.__navigatedTo === link.href;
-    window.__navigatedTo = null;
-    return followed && !document.querySelector(".panzoom-overlay.open");
-  }, cx, cy);
+  out.modifiedClick = await page.evaluate(
+    (x, y) => {
+      const el = document.elementFromPoint(x, y);
+      const link = el?.closest("a.panzoom-link[href]");
+      if (!link) return null;
+      window.__navigatedTo = null;
+      el.dispatchEvent(
+        new MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          ctrlKey: true,
+          detail: 1,
+          clientX: x,
+          clientY: y,
+        }),
+      );
+      const followed = window.__navigatedTo === link.href;
+      window.__navigatedTo = null;
+      return followed && !document.querySelector(".panzoom-overlay.open");
+    },
+    cx,
+    cy,
+  );
   return out;
 }
 
@@ -643,18 +958,28 @@ async function checkIsolation(page, box) {
 // image when it closes.
 async function checkKeyboard(page, handle) {
   const out = {};
-  const focusState = () => page.evaluate(() => {
-    const a = document.activeElement;
-    return {
-      inViewer: !!a?.closest(".panzoom-overlay"),
-      onClose: !!a?.classList.contains("panzoom-close"),
-      onImage: !!(a && (a.dataset.testIdx !== undefined ||
-        (a.matches("a.panzoom-link") && a.querySelector("[data-test-idx]")))),
-    };
-  });
-  const control = await handle.evaluateHandle((el) => el.closest("a.panzoom-link") || el);
-  out.focusable = await control.evaluate((el) => el.tabIndex === 0 && el.getAttribute("role") === "button");
-  out.oneTabStop = await handle.evaluate((el) => !el.closest("a.panzoom-link") || el.tabIndex < 0);
+  const focusState = () =>
+    page.evaluate(() => {
+      const a = document.activeElement;
+      return {
+        inViewer: !!a?.closest(".panzoom-overlay"),
+        onClose: !!a?.classList.contains("panzoom-close"),
+        onImage: !!(
+          a &&
+          (a.dataset.testIdx !== undefined ||
+            (a.matches("a.panzoom-link") && a.querySelector("[data-test-idx]")))
+        ),
+      };
+    });
+  const control = await handle.evaluateHandle(
+    (el) => el.closest("a.panzoom-link") || el,
+  );
+  out.focusable = await control.evaluate(
+    (el) => el.tabIndex === 0 && el.getAttribute("role") === "button",
+  );
+  out.oneTabStop = await handle.evaluate(
+    (el) => !el.closest("a.panzoom-link") || el.tabIndex < 0,
+  );
   await control.focus();
   await page.keyboard.press("Enter");
   await settle(page);
@@ -666,7 +991,10 @@ async function checkKeyboard(page, handle) {
   out.hintNamesPanKeys = await page.evaluate(() => {
     const h = document.querySelector(".panzoom-hint");
     const t = h.querySelector(".panzoom-hint-keys").textContent;
-    return h.hidden || (/(Ctrl|Cmd)\+arrows to pan/.test(t) && !/scroll to zoom/.test(t));
+    return (
+      h.hidden ||
+      (/(Ctrl|Cmd)\+arrows to pan/.test(t) && !/scroll to zoom/.test(t))
+    );
   });
 
   // Ctrl/Cmd+arrow pans in each direction the image is larger than the
@@ -680,16 +1008,21 @@ async function checkKeyboard(page, handle) {
   await page.keyboard.press("ArrowDown");
   await settle(page);
   const bare = await viewerTransform(page);
-  out.bareDownDoesNothing = opening && bare && Math.abs(bare.x - opening.x) < 1 && Math.abs(bare.y - opening.y) < 1;
+  out.bareDownDoesNothing =
+    opening &&
+    bare &&
+    Math.abs(bare.x - opening.x) < 1 &&
+    Math.abs(bare.y - opening.y) < 1;
   await page.keyboard.down("Control");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.up("Control");
-  await settle(page);  // past an end, a pan bounces and settles
+  await settle(page); // past an end, a pan bounces and settles
   const after = await viewerTransform(page);
   const movedX = bare && after && after.x < bare.x - 1;
   const movedY = bare && after && after.y < bare.y - 1;
-  out.arrowsPan = (over.x || over.y) && (!over.x || !!movedX) && (!over.y || !!movedY);
+  out.arrowsPan =
+    (over.x || over.y) && (!over.x || !!movedX) && (!over.y || !!movedY);
   // Ctrl+Left and Ctrl+Up pan back the other way.
   await page.keyboard.down("Control");
   await page.keyboard.press("ArrowLeft");
@@ -699,7 +1032,8 @@ async function checkKeyboard(page, handle) {
   const back = await viewerTransform(page);
   const backX = after && back && back.x > after.x + 1;
   const backY = after && back && back.y > after.y + 1;
-  out.arrowsPanBack = (over.x || over.y) && (!over.x || !!backX) && (!over.y || !!backY);
+  out.arrowsPanBack =
+    (over.x || over.y) && (!over.x || !!backX) && (!over.y || !!backY);
 
   for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
   await page.keyboard.down("Shift");
@@ -723,31 +1057,53 @@ async function checkKeyboard(page, handle) {
   // room it leaves. A key set to false does nothing, and c and h then
   // stand in for it, doing nothing either.
   const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys || {});
-  const first = (a, dflt) => (bound[a] === false ? null : (bound[a] || [dflt])[0]);
-  const capKey = first("caption", "c"), hintKey = first("hint", "h");
-  const named = (a, dflt) => (bound[a] === false ? [] : bound[a] || dflt).map((k) => (k === "Escape" ? "Esc" : k)).join(" or ");
+  const first = (a, dflt) =>
+    bound[a] === false ? null : (bound[a] || [dflt])[0];
+  const capKey = first("caption", "c"),
+    hintKey = first("hint", "h");
+  const named = (a, dflt) =>
+    (bound[a] === false ? [] : bound[a] || dflt)
+      .map((k) => (k === "Escape" ? "Esc" : k))
+      .join(" or ");
   const { hintText, captioned } = await page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay");
-    return { hintText: o.querySelector(".panzoom-hint-keys").textContent,
-      captioned: !!o.querySelector(".panzoom-caption").innerHTML || !!o.querySelector(".panzoom-description").innerHTML.trim() };
-  });
-  // The caption key is named only when there is a caption or description.
-  const cap = captioned ? named("caption", ["c"]) : "", hin = named("hint", ["h"]), shut = named("close", ["Escape"]);
-  // Each bound key is its own item on the hint line.
-  const items = hintText.split(/\s\u00b7\s/);
-  out.hintNamesKeys = (cap ? items.includes(`${cap} to hide captions`) : !hintText.includes("caption")) &&
-    (hin ? items.includes(`${hin} to hide hints`) : !hintText.includes("hints")) &&
-    (shut ? items.includes(`${shut} to close`) : !hintText.includes("close"));
-  const band = () => page.evaluate(() => {
-    const o = document.querySelector(".panzoom-overlay"), f = o.querySelector(".panzoom-panel");
-    const shown = (sel) => o.querySelector(sel).offsetParent !== null;
     return {
-      caption: shown(".panzoom-caption"), desc: shown(".panzoom-description"), hint: shown(".panzoom-hint"),
-      band: f.offsetParent !== null && f.offsetHeight > 0,
-      hintKeys: o.querySelector(".panzoom-hint-keys").textContent.split(/\s\u00b7\s/),
-      imgH: o.querySelector("img").getBoundingClientRect().height,
+      hintText: o.querySelector(".panzoom-hint-keys").textContent,
+      captioned:
+        !!o.querySelector(".panzoom-caption").innerHTML ||
+        !!o.querySelector(".panzoom-description").innerHTML.trim(),
     };
   });
+  // The caption key is named only when there is a caption or description.
+  const cap = captioned ? named("caption", ["c"]) : "",
+    hin = named("hint", ["h"]),
+    shut = named("close", ["Escape"]);
+  // Each bound key is its own item on the hint line.
+  const items = hintText.split(/\s\u00b7\s/);
+  out.hintNamesKeys =
+    (cap
+      ? items.includes(`${cap} to hide captions`)
+      : !hintText.includes("caption")) &&
+    (hin
+      ? items.includes(`${hin} to hide hints`)
+      : !hintText.includes("hints")) &&
+    (shut ? items.includes(`${shut} to close`) : !hintText.includes("close"));
+  const band = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay"),
+        f = o.querySelector(".panzoom-panel");
+      const shown = (sel) => o.querySelector(sel).offsetParent !== null;
+      return {
+        caption: shown(".panzoom-caption"),
+        desc: shown(".panzoom-description"),
+        hint: shown(".panzoom-hint"),
+        band: f.offsetParent !== null && f.offsetHeight > 0,
+        hintKeys: o
+          .querySelector(".panzoom-hint-keys")
+          .textContent.split(/\s\u00b7\s/),
+        imgH: o.querySelector("img").getBoundingClientRect().height,
+      };
+    });
   const b0 = await band();
   await page.keyboard.press(capKey || "c");
   await settle(page);
@@ -761,23 +1117,34 @@ async function checkKeyboard(page, handle) {
   const b3 = await band();
   // With the caption hidden, the hint says its key shows it again.
   out.captionToggles = capKey
-    ? !b1.caption && !b1.desc && b3.caption === b0.caption && b3.desc === b0.desc &&
-      (!cap || (b1.hintKeys.includes(`${cap} to show captions`) && b3.hintKeys.includes(`${cap} to hide captions`)))
+    ? !b1.caption &&
+      !b1.desc &&
+      b3.caption === b0.caption &&
+      b3.desc === b0.desc &&
+      (!cap ||
+        (b1.hintKeys.includes(`${cap} to show captions`) &&
+          b3.hintKeys.includes(`${cap} to hide captions`)))
     : b1.caption === b0.caption && b1.desc === b0.desc;
   // A hint shown at first goes; one that starts hidden (`hint: hide`, shown
   // by the key; see expect-hint-key) or is off may show or stay hidden.
-  out.hintToggles = hintKey ? (!b0.hint || !b2.hint) && b3.hint === b0.hint : b2.hint === b0.hint;
-  out.bandGoes = capKey && hintKey && !b2.hint ? !b2.band && b2.imgH >= b0.imgH - 1 : true;
+  out.hintToggles = hintKey
+    ? (!b0.hint || !b2.hint) && b3.hint === b0.hint
+    : b2.hint === b0.hint;
+  out.bandGoes =
+    capKey && hintKey && !b2.hint ? !b2.band && b2.imgH >= b0.imgH - 1 : true;
   await page.keyboard.press("Escape");
   await settle(page);
-  out.escReturnsFocus = (await state(page)).opened !== "panzoom" && (await focusState()).onImage;
+  out.escReturnsFocus =
+    (await state(page)).opened !== "panzoom" && (await focusState()).onImage;
   // The image's focus ring: shown after a viewer opened from the keyboard;
   // hidden after one opened with the mouse, though Esc closed it, until the
   // next key press.
-  const ring = () => page.evaluate(() => {
-    const a = document.activeElement, img = a && (a.matches("img") ? a : a.querySelector("img"));
-    return !!img && getComputedStyle(img).outlineStyle !== "none";
-  });
+  const ring = () =>
+    page.evaluate(() => {
+      const a = document.activeElement,
+        img = a && (a.matches("img") ? a : a.querySelector("img"));
+      return !!img && getComputedStyle(img).outlineStyle !== "none";
+    });
   out.ringAfterKeyboard = await ring();
   await handle.click();
   await settle(page);
@@ -824,8 +1191,11 @@ async function checkGallery(page, handle) {
     await settle(page);
     out.leftAtStartStill = out.leftAtStartWraps && (await counter()) === first;
   } else {
-    out.leftAtStartStill = (await counter()) === first && !!(t0 && tl) &&
-      Math.abs(tl.x - t0.x) < 0.5 && Math.abs(tl.y - t0.y) < 0.5;
+    out.leftAtStartStill =
+      (await counter()) === first &&
+      !!(t0 && tl) &&
+      Math.abs(tl.x - t0.x) < 0.5 &&
+      Math.abs(tl.y - t0.y) < 0.5;
   }
   // PageUp/PageDown don't change image (they are swallowed, as all keys).
   await page.keyboard.press("PageDown");
@@ -846,10 +1216,18 @@ async function checkGallery(page, handle) {
   await settle(page);
   // Mouse swipes, as lightbox has them: from the image, sideways, 40 px or
   // more switch images. (dx, dy) from the image center.
-  const box = () => page.evaluate(() => {
-    const r = document.querySelector(".panzoom-overlay img").getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2, left: r.left, top: r.top };
-  });
+  const box = () =>
+    page.evaluate(() => {
+      const r = document
+        .querySelector(".panzoom-overlay img")
+        .getBoundingClientRect();
+      return {
+        x: r.left + r.width / 2,
+        y: r.top + r.height / 2,
+        left: r.left,
+        top: r.top,
+      };
+    });
   const drag = async (from, dx, dy) => {
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
@@ -870,13 +1248,21 @@ async function checkGallery(page, handle) {
   // A drag on the background, beside or above the image, leaves it as it
   // is.
   const b = await box();
-  const bg = b.left > 120 ? { x: b.left / 2, y: b.top + 20 } : b.top > 60 ? { x: b.x, y: b.top / 2 } : null;
+  const bg =
+    b.left > 120
+      ? { x: b.left / 2, y: b.top + 20 }
+      : b.top > 60
+        ? { x: b.x, y: b.top / 2 }
+        : null;
   if (bg) {
     const t0 = await viewerTransform(page);
     await drag(bg, -240, 0);
     const t1 = await viewerTransform(page);
-    out.backgroundDragStays = (await counter()) === first && !!(t0 && t1) &&
-      Math.abs(t1.x - t0.x) < 0.5 && Math.abs(t1.y - t0.y) < 0.5;
+    out.backgroundDragStays =
+      (await counter()) === first &&
+      !!(t0 && t1) &&
+      Math.abs(t1.x - t0.x) < 0.5 &&
+      Math.abs(t1.y - t0.y) < 0.5;
   }
   // Swipe right on the first image: stays there, even with `loop` (as
   // lightbox: only the buttons and keys wrap).
@@ -887,12 +1273,17 @@ async function checkGallery(page, handle) {
   // Zoomed in to between the screen width less the margins and the screen
   // width: the image can pan there, so a sideways drag pans it, keeping
   // the same image, instead of swiping to the next one.
-  const gap = () => page.evaluate(() => {
-    const o = document.querySelector(".panzoom-overlay"), a = window.__area(o);
-    const w = o.querySelector("img").getBoundingClientRect().width;
-    const mx = Math.max(0.025 * Math.min(a.w, a.h), o.querySelector(".panzoom-prev").offsetWidth + 16);
-    return { w, lo: a.w - 2 * mx + 1, hi: a.w };
-  });
+  const gap = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay"),
+        a = window.__area(o);
+      const w = o.querySelector("img").getBoundingClientRect().width;
+      const mx = Math.max(
+        0.025 * Math.min(a.w, a.h),
+        o.querySelector(".panzoom-prev").offsetWidth + 16,
+      );
+      return { w, lo: a.w - 2 * mx + 1, hi: a.w };
+    });
   let g = await gap();
   const c = await box();
   for (let i = 0; i < 40 && g.w <= g.lo + 2; i++) {
@@ -905,7 +1296,8 @@ async function checkGallery(page, handle) {
     const p0 = await viewerTransform(page);
     await drag(await box(), -45, 0);
     const p1 = await viewerTransform(page);
-    out.gapDragPans = (await counter()) === first && !!(p0 && p1) && p1.x < p0.x - 1;
+    out.gapDragPans =
+      (await counter()) === first && !!(p0 && p1) && p1.x < p0.x - 1;
   }
   await page.keyboard.press("0");
   await settle(page);
@@ -920,23 +1312,29 @@ async function checkGallery(page, handle) {
   await settle(page);
   const z1 = await viewerTransform(page);
   // Same image, and moved left if it is wider than the screen.
-  out.zoomedCtrlArrowPans = (await counter()) === first &&
-    (!wider || !!(z0 && z1 && z1.x < z0.x - 1));
+  out.zoomedCtrlArrowPans =
+    (await counter()) === first && (!wider || !!(z0 && z1 && z1.x < z0.x - 1));
   await page.keyboard.press("ArrowRight");
   await settle(page);
   out.zoomedBareArrowSwitches = (await counter()) === next;
   await page.keyboard.press("ArrowLeft");
   await settle(page);
   // Without loop, the first image has no previous one; with loop it does.
-  out.prevDisabledAtStart = m[1] === "1"
-    ? await page.$eval(".panzoom-prev", (b) => b.disabled) : null;
-  if (out.loop && out.prevDisabledAtStart !== null) out.prevDisabledAtStart = !out.prevDisabledAtStart;
+  out.prevDisabledAtStart =
+    m[1] === "1" ? await page.$eval(".panzoom-prev", (b) => b.disabled) : null;
+  if (out.loop && out.prevDisabledAtStart !== null)
+    out.prevDisabledAtStart = !out.prevDisabledAtStart;
   // Next to the last image: focus stays in the viewer, even when the
   // focused next button becomes disabled there.
-  for (let i = +m[1]; i < n; i++) { await page.click(".panzoom-next"); await settle(page); }
+  for (let i = +m[1]; i < n; i++) {
+    await page.click(".panzoom-next");
+    await settle(page);
+  }
   out.focusAtEnd = await page.evaluate(() => {
     const a = document.activeElement;
-    return a.closest(".panzoom-overlay") ? (a.className.split(" ")[0] || a.tagName) : a.tagName;
+    return a.closest(".panzoom-overlay")
+      ? a.className.split(" ")[0] || a.tagName
+      : a.tagName;
   });
   // On the last image, the mirror of the first: without `loop`, "next" is
   // disabled and Right does nothing; with `loop`, Right goes to the first
@@ -953,14 +1351,25 @@ async function checkGallery(page, handle) {
   await drag(await box(), 0, 80);
   out.swipeDownCloses = !(await page.$(".panzoom-overlay.open"));
   await closeAll(page);
-  out.ok = out.pageKeysStill &&
-    out.arrowNext === next && out.arrowBack && out.buttonNext === next &&
-    out.swipeNext === next && out.shortDragStays && out.shortSwipeNext &&
-    out.backgroundDragStays !== false && out.swipeStopsAtStart !== false &&
-    out.gapDragPans !== false && out.swipeDownCloses && out.zoomedCtrlArrowPans && out.zoomedBareArrowSwitches &&
+  out.ok =
+    out.pageKeysStill &&
+    out.arrowNext === next &&
+    out.arrowBack &&
+    out.buttonNext === next &&
+    out.swipeNext === next &&
+    out.shortDragStays &&
+    out.shortSwipeNext &&
+    out.backgroundDragStays !== false &&
+    out.swipeStopsAtStart !== false &&
+    out.gapDragPans !== false &&
+    out.swipeDownCloses &&
+    out.zoomedCtrlArrowPans &&
+    out.zoomedBareArrowSwitches &&
     out.prevDisabledAtStart !== false &&
-    out.leftAtStartStill && out.focusAtEnd.startsWith("panzoom-") &&
-    out.nextDisabledAtEnd && out.rightAtEndOk;
+    out.leftAtStartStill &&
+    out.focusAtEnd.startsWith("panzoom-") &&
+    out.nextDisabledAtEnd &&
+    out.rightAtEndOk;
   return out;
 }
 
@@ -969,7 +1378,10 @@ const KEYBOARD_CHECKS = [
   ["oneTabStop", "One Tab stop per image"],
   ["enterOpens", "Enter on the image opens the viewer"],
   ["focusMovesIn", "Focus moves into the viewer"],
-  ["hintNamesPanKeys", "Opened from the keyboard, the hint names the zoom and pan keys"],
+  [
+    "hintNamesPanKeys",
+    "Opened from the keyboard, the hint names the zoom and pan keys",
+  ],
   ["bareDownDoesNothing", "Bare ArrowDown does nothing"],
   ["arrowsPan", "Ctrl/Cmd+arrow pans (Right, Down)"],
   ["arrowsPanBack", "Ctrl/Cmd+arrow pans back (Left, Up)"],
@@ -978,13 +1390,25 @@ const KEYBOARD_CHECKS = [
   ["focusReturns", "Focus returns to the image"],
   ["spaceOpens", "Space on the image opens the viewer"],
   ["escReturnsFocus", "Esc closes and returns focus"],
-  ["ringAfterKeyboard", "Opened from the keyboard, the image shows its focus ring after Esc"],
-  ["noRingAfterMouse", "Opened with the mouse, no focus ring after Esc until the next key press"],
+  [
+    "ringAfterKeyboard",
+    "Opened from the keyboard, the image shows its focus ring after Esc",
+  ],
+  [
+    "noRingAfterMouse",
+    "Opened with the mouse, no focus ring after Esc until the next key press",
+  ],
   ["otherKeysClose", "Close keys other than Esc (from keys:) close"],
   ["hintNamesKeys", "The hint line names the caption, hint, and close keys"],
-  ["captionToggles", "c (or its keys: key) hides the caption and description, and shows them again; the hint says which"],
+  [
+    "captionToggles",
+    "c (or its keys: key) hides the caption and description, and shows them again; the hint says which",
+  ],
   ["hintToggles", "h (or its keys: key) hides the hint, and shows it again"],
-  ["bandGoes", "With both hidden, the caption band goes and the image keeps or gains room"],
+  [
+    "bandGoes",
+    "With both hidden, the caption band goes and the image keeps or gains room",
+  ],
 ];
 
 // Back closes the viewer and stays on the page, scrolled where it was;
@@ -994,12 +1418,23 @@ const KEYBOARD_CHECKS = [
 // closes, and Back from it returns to the page.
 async function checkBack(page, handle, galleryHandle, linkHandle) {
   const r = {};
-  const where = () => page.evaluate(() => ({
-    open: !!document.querySelector(".panzoom-overlay.open"), href: location.href, y: Math.round(scrollY),
-    ours: !!history.state?.panzoom,
-  }));
-  const back = async () => { await page.evaluate(() => history.back()); await new Promise((f) => setTimeout(f, 300)); await settle(page); };
-  const forward = async () => { await page.evaluate(() => history.forward()); await new Promise((f) => setTimeout(f, 300)); await settle(page); };
+  const where = () =>
+    page.evaluate(() => ({
+      open: !!document.querySelector(".panzoom-overlay.open"),
+      href: location.href,
+      y: Math.round(scrollY),
+      ours: !!history.state?.panzoom,
+    }));
+  const back = async () => {
+    await page.evaluate(() => history.back());
+    await new Promise((f) => setTimeout(f, 300));
+    await settle(page);
+  };
+  const forward = async () => {
+    await page.evaluate(() => history.forward());
+    await new Promise((f) => setTimeout(f, 300));
+    await settle(page);
+  };
   const openOn = async (h) => {
     await reveal(page, h);
     await h.evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -1054,8 +1489,16 @@ async function checkBack(page, handle, galleryHandle, linkHandle) {
 
   if (linkHandle) {
     const start = await openOn(linkHandle);
-        const link = await page.evaluateHandle(() => [...document.querySelectorAll(".panzoom-overlay.open .panzoom-panel a[href]")]
-      .find((a) => a.hash && a.href.split("#")[0] === location.href.split("#")[0]) || null);
+    const link = await page.evaluateHandle(
+      () =>
+        [
+          ...document.querySelectorAll(
+            ".panzoom-overlay.open .panzoom-panel a[href]",
+          ),
+        ].find(
+          (a) => a.hash && a.href.split("#")[0] === location.href.split("#")[0],
+        ) || null,
+    );
     if (await link.evaluate((a) => !!a)) {
       const hash = await link.evaluate((a) => a.hash);
       await link.click();
@@ -1064,10 +1507,14 @@ async function checkBack(page, handle, galleryHandle, linkHandle) {
       const followed = await page.evaluate((hash) => {
         const t = document.getElementById(decodeURIComponent(hash.slice(1)));
         const box = t?.getBoundingClientRect();
-        return { open: !!document.querySelector(".panzoom-overlay.open"), hash: location.hash,
-          inView: !!box && box.bottom > 0 && box.top < innerHeight };
+        return {
+          open: !!document.querySelector(".panzoom-overlay.open"),
+          hash: location.hash,
+          inView: !!box && box.bottom > 0 && box.top < innerHeight,
+        };
       }, hash);
-      r.linkFollowed = !followed.open && followed.hash === hash && followed.inView;
+      r.linkFollowed =
+        !followed.open && followed.hash === hash && followed.inView;
       await back();
       const returned = await where();
       r.linkBackReturns = !returned.open && returned.href === start.href;
@@ -1083,7 +1530,10 @@ const BACK_CHECKS = [
   ["backStays", "Back stays on the page, scrolled where it was"],
   ["escLeavesNoEntry", "Esc leaves no history entry for the viewer"],
   ["forwardStaysClosed", "Forward after closing doesn't reopen the viewer"],
-  ["quickReopenStays", "Closed and opened again at once, the viewer stays open"],
+  [
+    "quickReopenStays",
+    "Closed and opened again at once, the viewer stays open",
+  ],
   ["quickReopenBackCloses", "Back closes the viewer opened again at once"],
   ["galleryBackCloses", "In a gallery, Back closes from the second image"],
   ["linkFollowed", "A link in the caption closes the viewer and is followed"],
@@ -1102,26 +1552,31 @@ async function checkPage(browser, base, file) {
   page.on("console", (m) => {
     // A failed request logs an error without its address; it is listed
     // under failed requests instead (and offline, blocked ones aren't).
-    if (m.type() === "error" && !/^Failed to load resource/.test(m.text())) errors.push(m.text());
+    if (m.type() === "error" && !/^Failed to load resource/.test(m.text()))
+      errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.evaluateOnNewDocument(defineTexClass);
 
   // Requests that leave this machine; offline, they fail as with no network.
   const external = new Set();
-  const isLocal = (u) => /^(data|blob|about|file):/.test(u) || new URL(u).hostname === "127.0.0.1";
+  const isLocal = (u) =>
+    /^(data|blob|about|file):/.test(u) || new URL(u).hostname === "127.0.0.1";
   const failed = new Set();
   const short = (u) => (u.length > 120 ? `${u.slice(0, 120)}...` : u);
   page.on("requestfailed", (req) => {
     if (OFFLINE && !isLocal(req.url())) return;
-    failed.add(`${isLocal(req.url()) ? "" : "external: "}${short(req.url())} (${req.failure()?.errorText})`);
+    failed.add(
+      `${isLocal(req.url()) ? "" : "external: "}${short(req.url())} (${req.failure()?.errorText})`,
+    );
   });
   if (OFFLINE) await page.setRequestInterception(true);
   page.on("request", (req) => {
     const local = isLocal(req.url());
     if (!local) external.add(short(req.url()));
     if (!OFFLINE || req.isInterceptResolutionHandled()) return;
-    if (local) req.continue(); else req.abort("internetdisconnected");
+    if (local) req.continue();
+    else req.abort("internetdisconnected");
   });
 
   const url = selfContained(file)
@@ -1131,9 +1586,12 @@ async function checkPage(browser, base, file) {
   // MathJax 4 in a self-contained page (Quarto 1.10) never finishes
   // starting: its speech worker can't load (file:///sre/speech-worker.js).
   // Wait at most 10 s, and report it.
-  const mathjaxStalled = await page.evaluate(() => Promise.race([
-    Promise.resolve(window.MathJax?.startup?.promise).then(() => false),
-    new Promise((r) => setTimeout(() => r(true), 10000))]));
+  const mathjaxStalled = await page.evaluate(() =>
+    Promise.race([
+      Promise.resolve(window.MathJax?.startup?.promise).then(() => false),
+      new Promise((r) => setTimeout(() => r(true), 10000)),
+    ]),
+  );
   await settle(page);
 
   // How the page shows its own math, to compare the viewer's with: not the
@@ -1141,12 +1599,19 @@ async function checkPage(browser, base, file) {
   // page has no other (then that shows whether its math library loaded).
   // null: no math at all.
   const pageTeX = await page.evaluate(() => {
-    const all = [...document.querySelectorAll(".math, math")].filter((e) =>
-      !e.closest(".panzoom-overlay, pre, code") && !e.parentElement.closest(".math"));
+    const all = [...document.querySelectorAll(".math, math")].filter(
+      (e) =>
+        !e.closest(".panzoom-overlay, pre, code") &&
+        !e.parentElement.closest(".math"),
+    );
     const own = all.filter((e) => !e.closest(".panzoom-math"));
     const els = own.length ? own : all;
     const order = ["clean", "raw", "delimited"];
-    return els.length ? els.map(window.__texClass).reduce((a, b) => (order.indexOf(b) > order.indexOf(a) ? b : a)) : null;
+    return els.length
+      ? els
+          .map(window.__texClass)
+          .reduce((a, b) => (order.indexOf(b) > order.indexOf(a) ? b : a))
+      : null;
   });
 
   // Record link navigations instead of following them. This listener runs in
@@ -1181,76 +1646,116 @@ async function checkPage(browser, base, file) {
       // Numbered by Quarto (`number-sections`, the example pages), or by hand
       // ("## 1. Title", the standalone pages).
       const num = h?.querySelector(".header-section-number");
-      let m = num ? [null, num.textContent.trim(), h.textContent.trim().slice(num.textContent.trim().length).trim()]
+      let m = num
+        ? [
+            null,
+            num.textContent.trim(),
+            h.textContent.trim().slice(num.textContent.trim().length).trim(),
+          ]
         : h && /^(\d+)\.\s*(.*)$/.exec(h.textContent.trim());
-      if (!m && h && Object.keys(sec.dataset).some((d) => d.startsWith("expect"))) m = [null, String(k + 1), h.textContent.trim()];
+      if (
+        !m &&
+        h &&
+        Object.keys(sec.dataset).some((d) => d.startsWith("expect"))
+      )
+        m = [null, String(k + 1), h.textContent.trim()];
       if (!m) return;
       // Not webtex's math images, nor the rendering Quarto hides in this
       // color mode (`renderings: [light, dark]`), which the viewer skips.
-      const hidden = document.body.classList.contains("quarto-dark") ? ".light-content" : ".dark-content";
-      [...sec.querySelectorAll("img")].filter((img) => !img.closest(".math") && !img.closest(hidden)).forEach((img, i) => {
-        const idx = out.length;
-        img.dataset.testIdx = idx;
-        const link = img.closest("a");
-        out.push({
-          idx, case: +m[1], caseTitle: m[2], n: i + 1,
-          expectFit: sec.dataset.expectFit || null,
-          shiftScroll: sec.dataset.shiftScroll || null,
-          altScroll: sec.dataset.altScroll || null,
-          expectScale: sec.dataset.expectScale ? +sec.dataset.expectScale : null,
-          expectZoomOut: sec.dataset.expectZoomOut || null,
-          // `expect-scroll="description"` (or "caption"): that panel is too long
-          // to fit and must be reachable with Tab and scrolled by keys.
-          expectScroll: sec.dataset.expectScroll || null,
-          // Option checks (pages A-D, F, G, css-class): on the image itself, or on
-          // its case; a case's `expect-open` can list one value per image, in order.
-          expectOpen: img.dataset.expectOpen || (() => {
-            const list = (sec.dataset.expectOpen || "").split(/\s+/).filter(Boolean);
-            return list.length > 1 ? list[i] || null : list[0] || null;
-          })(),
-          expectCaption: sec.dataset.expectCaption || null,
-          expectHint: sec.dataset.expectHint || null,
-          // What the hint key does on the image (page F): "shows" the hint
-          // (`hint: hide`) or "nothing" (`hint: false`).
-          expectHintKey: sec.dataset.expectHintKey || null,
-          expectMaxZoom: sec.dataset.expectMaxZoom ? +sec.dataset.expectMaxZoom : null,
-          expectFormat: sec.dataset.expectFormat || null,
-          // Styling checks: on the image itself, or on its case, where a list
-          // separated by ";" gives one value per image, in order (an empty
-          // item: none for that image), so the shown source stays clean.
-          expectClass: each(img, sec, i, "expectClass"),
-          // A class the viewer must not have, e.g. one the image before set.
-          expectNoClass: each(img, sec, i, "expectNoClass"),
-          expectOverlay: each(img, sec, i, "expectOverlay"),
-          expectBand: each(img, sec, i, "expectBand"),
-          // `expect-desc-position`: where the caption and description show
-          // (top, bottom, left or right), in panzoom or lightbox.
-          expectDescPosition: each(img, sec, i, "expectDescPosition"),
-          // `expect-steps="true"`: a gallery stepped through (see checkPage).
-          expectSteps: !!sec.dataset.expectSteps,
-          expectReferences: "expectReferences" in sec.dataset,
-          // `expect-anchors="fig-a fig-b"`: labeled figures that must keep their
-          // id, their number and a working cross-reference, with panzoom on.
-          anchors: (sec.dataset.expectAnchors || "").split(/\s+/).filter(Boolean).map((id) => {
-            const fig = document.getElementById(id);
-            const cap = fig?.querySelector("figcaption");
-            return {
-              id,
-              exists: !!fig,
-              numbered: !!cap && /^Figure\s+\d+/.test(cap.textContent.trim()),
-              marked: !!fig && !!fig.querySelector("img.panzoom:not(.nopanzoom)"),
-              // Quarto's script turns cross-reference links into full URLs.
-              linked: [...document.querySelectorAll("a[href]")].some((a) => a.hash === `#${id}` &&
-                a.pathname === location.pathname && !fig?.contains(a)),
-            };
-          }),
-          hasDescription: !!img.dataset.panzoomDesc,
-          descriptionHasMath: !!document.getElementById(img.dataset.panzoomDesc || "-")?.querySelector(".math, math"),
-          classes: img.className,
-          wrapper: link ? (link.classList.contains("lightbox") ? "a.lightbox" : "a[href]") : "none",
-          gallery: link?.dataset.gallery || null,
+      const hidden = document.body.classList.contains("quarto-dark")
+        ? ".light-content"
+        : ".dark-content";
+      [...sec.querySelectorAll("img")]
+        .filter((img) => !img.closest(".math") && !img.closest(hidden))
+        .forEach((img, i) => {
+          const idx = out.length;
+          img.dataset.testIdx = idx;
+          const link = img.closest("a");
+          out.push({
+            idx,
+            case: +m[1],
+            caseTitle: m[2],
+            n: i + 1,
+            expectFit: sec.dataset.expectFit || null,
+            shiftScroll: sec.dataset.shiftScroll || null,
+            altScroll: sec.dataset.altScroll || null,
+            expectScale: sec.dataset.expectScale
+              ? +sec.dataset.expectScale
+              : null,
+            expectZoomOut: sec.dataset.expectZoomOut || null,
+            // `expect-scroll="description"` (or "caption"): that panel is too long
+            // to fit and must be reachable with Tab and scrolled by keys.
+            expectScroll: sec.dataset.expectScroll || null,
+            // Option checks (pages A-D, F, G, css-class): on the image itself, or on
+            // its case; a case's `expect-open` can list one value per image, in order.
+            expectOpen:
+              img.dataset.expectOpen ||
+              (() => {
+                const list = (sec.dataset.expectOpen || "")
+                  .split(/\s+/)
+                  .filter(Boolean);
+                return list.length > 1 ? list[i] || null : list[0] || null;
+              })(),
+            expectCaption: sec.dataset.expectCaption || null,
+            expectHint: sec.dataset.expectHint || null,
+            // What the hint key does on the image (page F): "shows" the hint
+            // (`hint: hide`) or "nothing" (`hint: false`).
+            expectHintKey: sec.dataset.expectHintKey || null,
+            expectMaxZoom: sec.dataset.expectMaxZoom
+              ? +sec.dataset.expectMaxZoom
+              : null,
+            expectFormat: sec.dataset.expectFormat || null,
+            // Styling checks: on the image itself, or on its case, where a list
+            // separated by ";" gives one value per image, in order (an empty
+            // item: none for that image), so the shown source stays clean.
+            expectClass: each(img, sec, i, "expectClass"),
+            // A class the viewer must not have, e.g. one the image before set.
+            expectNoClass: each(img, sec, i, "expectNoClass"),
+            expectOverlay: each(img, sec, i, "expectOverlay"),
+            expectBand: each(img, sec, i, "expectBand"),
+            // `expect-desc-position`: where the caption and description show
+            // (top, bottom, left or right), in panzoom or lightbox.
+            expectDescPosition: each(img, sec, i, "expectDescPosition"),
+            // `expect-steps="true"`: a gallery stepped through (see checkPage).
+            expectSteps: !!sec.dataset.expectSteps,
+            expectReferences: "expectReferences" in sec.dataset,
+            // `expect-anchors="fig-a fig-b"`: labeled figures that must keep their
+            // id, their number and a working cross-reference, with panzoom on.
+            anchors: (sec.dataset.expectAnchors || "")
+              .split(/\s+/)
+              .filter(Boolean)
+              .map((id) => {
+                const fig = document.getElementById(id);
+                const cap = fig?.querySelector("figcaption");
+                return {
+                  id,
+                  exists: !!fig,
+                  numbered:
+                    !!cap && /^Figure\s+\d+/.test(cap.textContent.trim()),
+                  marked:
+                    !!fig && !!fig.querySelector("img.panzoom:not(.nopanzoom)"),
+                  // Quarto's script turns cross-reference links into full URLs.
+                  linked: [...document.querySelectorAll("a[href]")].some(
+                    (a) =>
+                      a.hash === `#${id}` &&
+                      a.pathname === location.pathname &&
+                      !fig?.contains(a),
+                  ),
+                };
+              }),
+            hasDescription: !!img.dataset.panzoomDesc,
+            descriptionHasMath: !!document
+              .getElementById(img.dataset.panzoomDesc || "-")
+              ?.querySelector(".math, math"),
+            classes: img.className,
+            wrapper: link
+              ? link.classList.contains("lightbox")
+                ? "a.lightbox"
+                : "a[href]"
+              : "none",
+            gallery: link?.dataset.gallery || null,
+          });
         });
-      });
     });
     return out;
   });
@@ -1259,16 +1764,26 @@ async function checkPage(browser, base, file) {
   for (const img of images) {
     const r = { ...img };
     const handle = await page.$(`img[data-test-idx="${img.idx}"]`);
-    if (!handle) { r.opened = "missing from DOM"; results.push(r); continue; }
+    if (!handle) {
+      r.opened = "missing from DOM";
+      results.push(r);
+      continue;
+    }
     r.revealed = await reveal(page, handle);
     await handle.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await settle(page);
     const box = await handle.boundingBox();
-    if (!box || box.width < 2) { r.opened = "not visible"; results.push(r); continue; }
+    if (!box || box.width < 2) {
+      r.opened = "not visible";
+      results.push(r);
+      continue;
+    }
 
-    await page.evaluate(() => { window.__navigatedTo = null; });
+    await page.evaluate(() => {
+      window.__navigatedTo = null;
+    });
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await settle(page, 200);  // long enough to be sure whether anything opens
+    await settle(page, 200); // long enough to be sure whether anything opens
     Object.assign(r, await state(page));
     const navigatedTo = await page.evaluate(() => window.__navigatedTo);
     if (navigatedTo && r.opened === "nothing") {
@@ -1289,7 +1804,9 @@ async function checkPage(browser, base, file) {
       await settle(page, 200);
       if ((await state(page)).opened === "panzoom") {
         const corner = await page.evaluate(() => {
-          const o = document.querySelector(".panzoom-overlay"), a = window.__area(o), r = o.getBoundingClientRect();
+          const o = document.querySelector(".panzoom-overlay"),
+            a = window.__area(o),
+            r = o.getBoundingClientRect();
           return { x: r.left + a.x + 5, y: r.top + a.y + 5 };
         });
         await page.mouse.click(corner.x, corner.y);
@@ -1316,7 +1833,12 @@ async function checkPage(browser, base, file) {
 
   // Gallery navigation, on the first image that opened with a counter.
   let gallery = null;
-  const firstInGallery = results.find((r) => r.opened === "panzoom" && /^1 \//.test(r.counter || "") && r.fit === "contain");
+  const firstInGallery = results.find(
+    (r) =>
+      r.opened === "panzoom" &&
+      /^1 \//.test(r.counter || "") &&
+      r.fit === "contain",
+  );
   if (firstInGallery) {
     const handle = await page.$(`img[data-test-idx="${firstInGallery.idx}"]`);
     await reveal(page, handle);
@@ -1331,17 +1853,38 @@ async function checkPage(browser, base, file) {
   let back = null;
   if (first) {
     const idx = (r) => r && page.$(`img[data-test-idx="${r.idx}"]`);
-    const linked = await page.evaluate((ids) => ids.find((i) => {
-      // The caption of a subfigure group is on an outer figure. Quarto
-      // writes cross-reference links out in full.
-      const here = location.href.split("#")[0];
-      for (let f = document.querySelector(`img[data-test-idx="${i}"]`)?.closest("figure"); f; f = f.parentElement.closest("figure")) {
-        if ([...f.querySelectorAll(":scope > figcaption a[href]")].some((a) => a.hash && a.href.split("#")[0] === here)) return true;
-      }
-      return false;
-    }), results.filter((r) => r.opened === "panzoom").map((r) => r.idx));
-    back = await checkBack(page, await idx(first), await idx(firstInGallery),
-      linked === undefined ? null : await page.$(`img[data-test-idx="${linked}"]`));
+    const linked = await page.evaluate(
+      (ids) =>
+        ids.find((i) => {
+          // The caption of a subfigure group is on an outer figure. Quarto
+          // writes cross-reference links out in full.
+          const here = location.href.split("#")[0];
+          for (
+            let f = document
+              .querySelector(`img[data-test-idx="${i}"]`)
+              ?.closest("figure");
+            f;
+            f = f.parentElement.closest("figure")
+          ) {
+            if (
+              [...f.querySelectorAll(":scope > figcaption a[href]")].some(
+                (a) => a.hash && a.href.split("#")[0] === here,
+              )
+            )
+              return true;
+          }
+          return false;
+        }),
+      results.filter((r) => r.opened === "panzoom").map((r) => r.idx),
+    );
+    back = await checkBack(
+      page,
+      await idx(first),
+      await idx(firstInGallery),
+      linked === undefined
+        ? null
+        : await page.$(`img[data-test-idx="${linked}"]`),
+    );
     back.image = `${first.case}. ${first.caseTitle} (img ${first.n})`;
   }
 
@@ -1352,8 +1895,13 @@ async function checkPage(browser, base, file) {
   // or position.
   const overflowGalleries = [];
   for (const fit of ["height", "width"]) {
-    const first = results.find((r) => r.opened === "panzoom" && /^1 \//.test(r.counter || "") && r.fit === fit &&
-      (fit === "height" ? r.overX : r.overY));
+    const first = results.find(
+      (r) =>
+        r.opened === "panzoom" &&
+        /^1 \//.test(r.counter || "") &&
+        r.fit === fit &&
+        (fit === "height" ? r.overX : r.overY),
+    );
     if (!first) continue;
     await openImage(page, first);
     const t0 = await viewerTransform(page);
@@ -1368,7 +1916,8 @@ async function checkPage(browser, base, file) {
     const s2 = await state(page);
     const moved = t0 && t1 ? t0.x - t1.x : null;
     const g = {
-      fit, image: `${first.case}. ${first.caseTitle} (img ${first.n})`,
+      fit,
+      image: `${first.case}. ${first.caseTitle} (img ${first.n})`,
       ctrlArrowKeepsImage: s1.counter === first.counter,
       ctrlArrowMoves: fit === "height" ? moved > 1 : Math.abs(moved) < 0.5,
       bareArrowSwitches: s2.counter === first.counter.replace(/^1 /, "2 "),
@@ -1382,14 +1931,22 @@ async function checkPage(browser, base, file) {
       // as anywhere else, switches at once.
       await page.click(".panzoom-prev");
       await settle(page);
-      const clear = () => page.evaluate(() => {
-        const o = document.querySelector(".panzoom-overlay"), r = o.querySelector("img").getBoundingClientRect();
-        const p = o.querySelector(".panzoom-prev").getBoundingClientRect(), n = o.querySelector(".panzoom-next").getBoundingClientRect();
-        return { left: r.left >= p.right, right: r.right <= n.left, rightEdge: r.right };
-      });
+      const clear = () =>
+        page.evaluate(() => {
+          const o = document.querySelector(".panzoom-overlay"),
+            r = o.querySelector("img").getBoundingClientRect();
+          const p = o.querySelector(".panzoom-prev").getBoundingClientRect(),
+            n = o.querySelector(".panzoom-next").getBoundingClientRect();
+          return {
+            left: r.left >= p.right,
+            right: r.right <= n.left,
+            rightEdge: r.right,
+          };
+        });
       // Stepping back to the clicked image drops its remembered click spot,
       // so it fits afresh from its left end too.
-      g.backClear = (await clear()).left && (await state(page)).counter === first.counter;
+      g.backClear =
+        (await clear()).left && (await state(page)).counter === first.counter;
       await page.keyboard.down("Control");
       await page.keyboard.down("ArrowRight");
       for (let i = 0; i < 120; i++) await page.keyboard.down("ArrowRight");
@@ -1401,10 +1958,15 @@ async function checkPage(browser, base, file) {
       g.endClear = held.right;
       await page.keyboard.press("ArrowRight");
       await settle(page);
-      g.endArrowSwitches = (await state(page)).counter === first.counter.replace(/^1 /, "2 ");
+      g.endArrowSwitches =
+        (await state(page)).counter === first.counter.replace(/^1 /, "2 ");
     }
-    g.ok = g.ctrlArrowKeepsImage && g.ctrlArrowMoves && g.bareArrowSwitches &&
-      (fit !== "height" || (g.backClear && g.heldStays && g.endClear && g.endArrowSwitches));
+    g.ok =
+      g.ctrlArrowKeepsImage &&
+      g.ctrlArrowMoves &&
+      g.bareArrowSwitches &&
+      (fit !== "height" ||
+        (g.backClear && g.heldStays && g.endClear && g.endArrowSwitches));
     overflowGalleries.push(g);
     await closeAll(page);
   }
@@ -1412,23 +1974,48 @@ async function checkPage(browser, base, file) {
   // Containment: a collage stops at both ends and can't move up or down; an
   // image shown whole can't be moved at all.
   let containment = null;
-  const collage = results.find((r) => r.opened === "panzoom" && r.fit === "height" && r.overX && (r.counter || "1 / 1") === "1 / 1");
-  const whole = results.find((r) => r.opened === "panzoom" && r.fit === "contain" && (r.counter || "1 / 1") === "1 / 1");
+  const collage = results.find(
+    (r) =>
+      r.opened === "panzoom" &&
+      r.fit === "height" &&
+      r.overX &&
+      (r.counter || "1 / 1") === "1 / 1",
+  );
+  const whole = results.find(
+    (r) =>
+      r.opened === "panzoom" &&
+      r.fit === "contain" &&
+      (r.counter || "1 / 1") === "1 / 1",
+  );
   // A collage in a gallery: wider side margins (room for the buttons).
-  const galleryCollage = results.find((r) => r.opened === "panzoom" && r.fit === "height" && r.overX && r.counter && r.counter !== "1 / 1");
+  const galleryCollage = results.find(
+    (r) =>
+      r.opened === "panzoom" &&
+      r.fit === "height" &&
+      r.overX &&
+      r.counter &&
+      r.counter !== "1 / 1",
+  );
   if (collage || whole || galleryCollage) containment = {};
   if (collage) {
     const c = { image: `${collage.case}. ${collage.caseTitle}` };
     containment.collage = c;
     await openImage(page, collage);
-    const edges = () => page.evaluate(() => {
-      const o = document.querySelector(".panzoom-overlay");
-      const a = window.__area(o);
-      const r = o.querySelector("img").getBoundingClientRect();
-      const m = 0.025 * Math.min(a.w, a.h);
-      // in the image space (see __area)
-      return { left: r.left - a.x, right: r.right - a.x, top: r.top - a.y, w: a.w, m };
-    });
+    const edges = () =>
+      page.evaluate(() => {
+        const o = document.querySelector(".panzoom-overlay");
+        const a = window.__area(o);
+        const r = o.querySelector("img").getBoundingClientRect();
+        const m = 0.025 * Math.min(a.w, a.h);
+        // in the image space (see __area)
+        return {
+          left: r.left - a.x,
+          right: r.right - a.x,
+          top: r.top - a.y,
+          w: a.w,
+          m,
+        };
+      });
     // (Waits of 600 ms let an end-of-image bounce finish: 120 + 200 ms.)
     // Ctrl/Cmd+arrow pans (a bare arrow would switch, or do nothing: this
     // image isn't in a gallery).
@@ -1439,7 +2026,9 @@ async function checkPage(browser, base, file) {
     for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowRight");
     await settle(page);
     const past = await edges();
-    c.stopsAtRightEnd = Math.abs(end.right - (end.w - end.m)) < 2 && Math.abs(past.right - end.right) < 0.5;
+    c.stopsAtRightEnd =
+      Math.abs(end.right - (end.w - end.m)) < 2 &&
+      Math.abs(past.right - end.right) < 0.5;
     // At the end, a key press goes a little past it (up to 40 px) and back.
     await page.keyboard.press("ArrowRight");
     await sleep(90);
@@ -1447,7 +2036,10 @@ async function checkPage(browser, base, file) {
     await settle(page);
     const back = await edges();
     c.bounceOut = Math.round(end.right - out.right);
-    c.bounces = c.bounceOut > 5 && c.bounceOut <= 41 && Math.abs(back.right - end.right) < 0.5;
+    c.bounces =
+      c.bounceOut > 5 &&
+      c.bounceOut <= 41 &&
+      Math.abs(back.right - end.right) < 0.5;
     // A held sideways trackpad scroll into the end (one wheel event a
     // frame, about a second), each frame recorded: it bounces once, then
     // holds at the end while the events keep coming, instead of each event
@@ -1458,24 +2050,45 @@ async function checkPage(browser, base, file) {
       window.__frames = [];
       window.__recording = true;
       const tick = () => {
-        window.__frames.push({ t: performance.now(), right: im.getBoundingClientRect().right - window.__area(o).x });
+        window.__frames.push({
+          t: performance.now(),
+          right: im.getBoundingClientRect().right - window.__area(o).x,
+        });
         if (window.__recording) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     });
     const scrollStart = await page.evaluate(() => performance.now());
     for (let i = 0; i < 60; i++) {
-      await page.evaluate((x, y) => {
-        document.querySelector(".panzoom-overlay").dispatchEvent(new WheelEvent("wheel",
-          { deltaX: 40, clientX: x, clientY: y, bubbles: true, cancelable: true }));
-      }, VIEWPORT.width / 2, VIEWPORT.height / 2);
+      await page.evaluate(
+        (x, y) => {
+          document.querySelector(".panzoom-overlay").dispatchEvent(
+            new WheelEvent("wheel", {
+              deltaX: 40,
+              clientX: x,
+              clientY: y,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        },
+        VIEWPORT.width / 2,
+        VIEWPORT.height / 2,
+      );
       await sleep(16);
     }
     const scrollEnd = await page.evaluate(() => performance.now());
-    const scrolled = await page.evaluate(() => { window.__recording = false; return window.__frames; });
+    const scrolled = await page.evaluate(() => {
+      window.__recording = false;
+      return window.__frames;
+    });
     await settle(page);
-    const holding = scrolled.filter((f) => f.t > scrollStart + 500 && f.t < scrollEnd);
-    c.scrollPast = holding.length ? Math.max(...holding.map((f) => Math.abs(end.right - f.right))) : null;
+    const holding = scrolled.filter(
+      (f) => f.t > scrollStart + 500 && f.t < scrollEnd,
+    );
+    c.scrollPast = holding.length
+      ? Math.max(...holding.map((f) => Math.abs(end.right - f.right)))
+      : null;
     c.scrollHolds = holding.length > 10 && c.scrollPast < 0.5;
     for (let i = 0; i < 250; i++) await page.keyboard.press("ArrowLeft");
     await settle(page);
@@ -1483,7 +2096,8 @@ async function checkPage(browser, base, file) {
     c.stopsAtLeftEnd = Math.abs(start.left - start.m) < 2;
     // Dragging past the left end: follows with resistance (at most 80 px),
     // springs back on release.
-    const cx = VIEWPORT.width / 2, cy = VIEWPORT.height / 2;
+    const cx = VIEWPORT.width / 2,
+      cy = VIEWPORT.height / 2;
     await page.mouse.move(cx, cy);
     await page.mouse.down();
     await page.mouse.move(cx + 300, cy, { steps: 10 });
@@ -1493,7 +2107,10 @@ async function checkPage(browser, base, file) {
     await settle(page);
     const released = await edges();
     c.stretch = Math.round(pulled.left - start.left);
-    c.stretches = c.stretch > 5 && c.stretch <= 81 && Math.abs(released.left - start.left) < 0.5;
+    c.stretches =
+      c.stretch > 5 &&
+      c.stretch <= 81 &&
+      Math.abs(released.left - start.left) < 0.5;
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.up("Control");
@@ -1522,7 +2139,8 @@ async function checkPage(browser, base, file) {
     // Past the end, the image follows with resistance, one way only; it is
     // never drawn where the drag alone would put it and pulled back a frame
     // later (that flicker reads as shaking).
-    const cx = VIEWPORT.width / 2, cy = VIEWPORT.height / 2;
+    const cx = VIEWPORT.width / 2,
+      cy = VIEWPORT.height / 2;
     await page.mouse.move(cx, cy);
     await page.evaluate(() => {
       const im = document.querySelector(".panzoom-overlay img");
@@ -1539,28 +2157,51 @@ async function checkPage(browser, base, file) {
       await page.mouse.move(cx + i * 8, cy + i * 4);
       await sleep(16);
     }
-    const frames = await page.evaluate(() => { window.__recording = false; return window.__frames; });
+    const frames = await page.evaluate(() => {
+      window.__recording = false;
+      return window.__frames;
+    });
     await page.mouse.up();
-    await settle(page);  // a drag stretches it, then it springs back
+    await settle(page); // a drag stretches it, then it springs back
     const t1 = await viewerTransform(page);
-    w.stays = !!(t0 && t1) && Math.abs(t1.x - t0.x) < 0.5 && Math.abs(t1.y - t0.y) < 0.5;
-    const moves = frames.slice(1).map((x, i) => x - frames[i]).filter((d) => Math.abs(d) >= 0.5);
-    w.reversals = moves.slice(1).filter((d, i) => Math.sign(d) !== Math.sign(moves[i])).length;
+    w.stays =
+      !!(t0 && t1) &&
+      Math.abs(t1.x - t0.x) < 0.5 &&
+      Math.abs(t1.y - t0.y) < 0.5;
+    const moves = frames
+      .slice(1)
+      .map((x, i) => x - frames[i])
+      .filter((d) => Math.abs(d) >= 0.5);
+    w.reversals = moves
+      .slice(1)
+      .filter((d, i) => Math.sign(d) !== Math.sign(moves[i])).length;
     w.steady = moves.length > 0 && w.reversals === 0;
     await closeAll(page);
   }
   if (containment) {
-    containment.ok = (!containment.collage || (containment.collage.stopsAtRightEnd &&
-      containment.collage.stopsAtLeftEnd && containment.collage.heldVertically &&
-      containment.collage.bounces && containment.collage.scrollHolds && containment.collage.stretches &&
-      containment.collage.pinchSteady && containment.collage.pinchSmooth)) &&
-      (!containment.whole || (containment.whole.stays && containment.whole.steady)) &&
-      (!containment.galleryCollage || (containment.galleryCollage.pinchSteady && containment.galleryCollage.pinchSmooth));
+    containment.ok =
+      (!containment.collage ||
+        (containment.collage.stopsAtRightEnd &&
+          containment.collage.stopsAtLeftEnd &&
+          containment.collage.heldVertically &&
+          containment.collage.bounces &&
+          containment.collage.scrollHolds &&
+          containment.collage.stretches &&
+          containment.collage.pinchSteady &&
+          containment.collage.pinchSmooth)) &&
+      (!containment.whole ||
+        (containment.whole.stays && containment.whole.steady)) &&
+      (!containment.galleryCollage ||
+        (containment.galleryCollage.pinchSteady &&
+          containment.galleryCollage.pinchSmooth));
   }
 
   // Shift+scroll and Alt+scroll: which way each moves the image, for cases
   // that say.
-  for (const [key, mod] of [["shiftScroll", "Shift"], ["altScroll", "Alt"]]) {
+  for (const [key, mod] of [
+    ["shiftScroll", "Shift"],
+    ["altScroll", "Alt"],
+  ]) {
     for (const r of results.filter((r) => r.opened === "panzoom" && r[key])) {
       await openImage(page, r);
       if (r[key].startsWith("zoomed-")) {
@@ -1575,9 +2216,18 @@ async function checkPage(browser, base, file) {
       await afterWheel(page, beforeWheel);
       await page.keyboard.up(mod);
       const t1 = await viewerTransform(page);
-      const dx = Math.abs(t1.x - t0.x), dy = Math.abs(t1.y - t0.y);
-      r[`${key}ed`] = t1.s !== t0.s ? "zoomed" : dx > 1 && dy < 0.5 ? "x" : dy > 1 && dx < 0.5 ? "y" :
-        dx < 0.5 && dy < 0.5 ? "none" : "both";
+      const dx = Math.abs(t1.x - t0.x),
+        dy = Math.abs(t1.y - t0.y);
+      r[`${key}ed`] =
+        t1.s !== t0.s
+          ? "zoomed"
+          : dx > 1 && dy < 0.5
+            ? "x"
+            : dy > 1 && dx < 0.5
+              ? "y"
+              : dx < 0.5 && dy < 0.5
+                ? "none"
+                : "both";
       r[`${key}Ok`] = r[`${key}ed`] === r[key].replace(/^zoomed-/, "");
       await closeAll(page);
     }
@@ -1586,16 +2236,26 @@ async function checkPage(browser, base, file) {
   // Clicking a strip on the page opens it at the clicked spot; `0` returns
   // there; opening from the keyboard starts at the left end (or top).
   let clickOpen = null;
-  const viewAt = () => page.evaluate(() => {
-    const o = document.querySelector(".panzoom-overlay");
-    const a = window.__area(o);
-    const r = o.querySelector("img").getBoundingClientRect();
-    const w = a.w, h = a.h, m = 0.025 * Math.min(w, h);
-    // the image fractions at the middle of the image space, and the edges
-    // in it (see __area)
-    return { fx: (a.x + w / 2 - r.left) / r.width, fy: (a.y + h / 2 - r.top) / r.height,
-      left: r.left - a.x, right: r.right - a.x, top: r.top - a.y, w, m };
-  });
+  const viewAt = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay");
+      const a = window.__area(o);
+      const r = o.querySelector("img").getBoundingClientRect();
+      const w = a.w,
+        h = a.h,
+        m = 0.025 * Math.min(w, h);
+      // the image fractions at the middle of the image space, and the edges
+      // in it (see __area)
+      return {
+        fx: (a.x + w / 2 - r.left) / r.width,
+        fy: (a.y + h / 2 - r.top) / r.height,
+        left: r.left - a.x,
+        right: r.right - a.x,
+        top: r.top - a.y,
+        w,
+        m,
+      };
+    });
   const clickAt = async (r, fx, fy) => {
     const handle = await page.$(`img[data-test-idx="${r.idx}"]`);
     await reveal(page, handle);
@@ -1605,8 +2265,20 @@ async function checkPage(browser, base, file) {
     await page.mouse.click(b.x + fx * b.width, b.y + fy * b.height);
     await settle(page);
   };
-  const strip = results.find((r) => r.opened === "panzoom" && r.fit === "height" && r.overX && (r.counter || "1 / 1") === "1 / 1");
-  const tall = results.find((r) => r.opened === "panzoom" && r.fit === "width" && r.overY && (r.counter || "1 / 1") === "1 / 1");
+  const strip = results.find(
+    (r) =>
+      r.opened === "panzoom" &&
+      r.fit === "height" &&
+      r.overX &&
+      (r.counter || "1 / 1") === "1 / 1",
+  );
+  const tall = results.find(
+    (r) =>
+      r.opened === "panzoom" &&
+      r.fit === "width" &&
+      r.overY &&
+      (r.counter || "1 / 1") === "1 / 1",
+  );
   if (strip || tall) clickOpen = {};
   if (strip) {
     const c = { image: `${strip.case}. ${strip.caseTitle}` };
@@ -1632,7 +2304,11 @@ async function checkPage(browser, base, file) {
     await settle(page);
     c.keyboardLeft = Math.abs((await viewAt()).left - end.m) < 2;
     await closeAll(page);
-    c.ok = Math.abs(c.middle - 0.5) < 0.01 && c.resetBack && c.rightFlush && c.keyboardLeft;
+    c.ok =
+      Math.abs(c.middle - 0.5) < 0.01 &&
+      c.resetBack &&
+      c.rightFlush &&
+      c.keyboardLeft;
   }
   if (tall) {
     const c = { image: `${tall.case}. ${tall.caseTitle}` };
@@ -1642,14 +2318,22 @@ async function checkPage(browser, base, file) {
     await closeAll(page);
     c.ok = Math.abs(c.middle - 0.5) < 0.01;
   }
-  if (clickOpen) clickOpen.ok = (!clickOpen.collage || clickOpen.collage.ok) && (!clickOpen.tall || clickOpen.tall.ok);
+  if (clickOpen)
+    clickOpen.ok =
+      (!clickOpen.collage || clickOpen.collage.ok) &&
+      (!clickOpen.tall || clickOpen.tall.ok);
 
   // max-zoom: zooming in as far as possible stops at the cell's limit.
-  for (const r of results.filter((r) => r.opened === "panzoom" && r.expectMaxZoom)) {
+  for (const r of results.filter(
+    (r) => r.opened === "panzoom" && r.expectMaxZoom,
+  )) {
     await openImage(page, r);
     await page.mouse.move(VIEWPORT.width / 2, VIEWPORT.height / 2);
     const beforeWheel = await transformOf(page);
-    for (let i = 0; i < 30; i++) { await page.mouse.wheel({ deltaY: -200 }); await sleep(20); }
+    for (let i = 0; i < 30; i++) {
+      await page.mouse.wheel({ deltaY: -200 });
+      await sleep(20);
+    }
     await afterWheel(page, beforeWheel);
     r.maxScaleReached = (await viewerTransform(page))?.s ?? null;
     await closeAll(page);
@@ -1659,12 +2343,17 @@ async function checkPage(browser, base, file) {
   // goes below the opening scale only if that view is closer than the
   // whole image (`expect-zoom-out`, page H: a `fit` override that does
   // nothing visible would pass the `expect-fit` check alone).
-  for (const r of results.filter((r) => r.opened === "panzoom" && r.expectZoomOut)) {
+  for (const r of results.filter(
+    (r) => r.opened === "panzoom" && r.expectZoomOut,
+  )) {
     await openImage(page, r);
     await page.mouse.move(VIEWPORT.width / 2, VIEWPORT.height / 2);
     const open = (await viewerTransform(page))?.s ?? null;
     const beforeWheel = await transformOf(page);
-    for (let i = 0; i < 30; i++) { await page.mouse.wheel({ deltaY: 200 }); await sleep(20); }
+    for (let i = 0; i < 30; i++) {
+      await page.mouse.wheel({ deltaY: 200 });
+      await sleep(20);
+    }
     await afterWheel(page, beforeWheel);
     const min = (await viewerTransform(page))?.s ?? null;
     r.zoomOut = open && min ? { open, min, room: min < open * 0.99 } : null;
@@ -1674,14 +2363,21 @@ async function checkPage(browser, base, file) {
   // Long caption or description panels (`expect-scroll`, page G): Tab
   // reaches the panel, and while it has focus the scrolling keys scroll it,
   // not the image or the page.
-  for (const r of results.filter((r) => r.opened === "panzoom" && r.expectScroll)) {
+  for (const r of results.filter(
+    (r) => r.opened === "panzoom" && r.expectScroll,
+  )) {
     await openImage(page, r);
     const sel = `.panzoom-${r.expectScroll}`;
-    const panel = () => page.evaluate((sel) => {
-      const p = document.querySelector(`.panzoom-overlay ${sel}`);
-      return { focused: document.activeElement === p, top: p.scrollTop,
-        max: p.scrollHeight - p.clientHeight, role: p.getAttribute("role") };
-    }, sel);
+    const panel = () =>
+      page.evaluate((sel) => {
+        const p = document.querySelector(`.panzoom-overlay ${sel}`);
+        return {
+          focused: document.activeElement === p,
+          top: p.scrollTop,
+          max: p.scrollHeight - p.clientHeight,
+          role: p.getAttribute("role"),
+        };
+      }, sel);
     const view = await viewerTransform(page);
     const pageY = await page.evaluate(() => scrollY);
     const s = { overflows: (await panel()).max > 1 };
@@ -1690,12 +2386,23 @@ async function checkPage(browser, base, file) {
     s.hintClear = await page.evaluate((sel) => {
       const h = document.querySelector(".panzoom-overlay .panzoom-hint");
       if (h.hidden) return true;
-      const b = h.getBoundingClientRect(), p = document.querySelector(`.panzoom-overlay ${sel}`).getBoundingClientRect();
-      return b.top >= 0 && b.bottom <= innerHeight + 0.5 && b.left >= 0 && b.right <= innerWidth + 0.5 &&
-        (b.top >= p.bottom - 0.5 || b.bottom <= p.top + 0.5);
+      const b = h.getBoundingClientRect(),
+        p = document
+          .querySelector(`.panzoom-overlay ${sel}`)
+          .getBoundingClientRect();
+      return (
+        b.top >= 0 &&
+        b.bottom <= innerHeight + 0.5 &&
+        b.left >= 0 &&
+        b.right <= innerWidth + 0.5 &&
+        (b.top >= p.bottom - 0.5 || b.bottom <= p.top + 0.5)
+      );
     }, sel);
     let tabs = 0;
-    while (!(await panel()).focused && tabs < 10) { await page.keyboard.press("Tab"); tabs++; }
+    while (!(await panel()).focused && tabs < 10) {
+      await page.keyboard.press("Tab");
+      tabs++;
+    }
     s.reached = (await panel()).focused;
     s.region = (await panel()).role === "region";
     await page.keyboard.press("ArrowDown");
@@ -1705,8 +2412,10 @@ async function checkPage(browser, base, file) {
     // left.
     await page.keyboard.press("PageDown");
     const afterPage = await panel();
-    s.pageScrolls = afterPage.top > afterArrow.top + 40 ||
-      (afterPage.top > afterArrow.top && Math.abs(afterPage.top - afterPage.max) <= 1);
+    s.pageScrolls =
+      afterPage.top > afterArrow.top + 40 ||
+      (afterPage.top > afterArrow.top &&
+        Math.abs(afterPage.top - afterPage.max) <= 1);
     await page.keyboard.press("End");
     const end = await panel();
     s.endReaches = Math.abs(end.top - end.max) <= 1;
@@ -1715,7 +2424,12 @@ async function checkPage(browser, base, file) {
     await page.keyboard.press(" ");
     s.spaceScrolls = (await panel()).top > 0;
     const after = await viewerTransform(page);
-    s.imageStill = !!view && !!after && Math.abs(after.x - view.x) < 0.5 && Math.abs(after.y - view.y) < 0.5 && after.s === view.s;
+    s.imageStill =
+      !!view &&
+      !!after &&
+      Math.abs(after.x - view.x) < 0.5 &&
+      Math.abs(after.y - view.y) < 0.5 &&
+      after.s === view.s;
     s.pageStill = (await page.evaluate(() => scrollY)) === pageY;
     s.stillOpen = (await state(page)).opened === "panzoom";
     r.panelScroll = s;
@@ -1726,19 +2440,34 @@ async function checkPage(browser, base, file) {
   // stepped to the last and back with the buttons, each image must show its
   // own styling (its `expect-*`) and caption (as when opened on its own),
   // none kept from the image before it.
-  for (const r of results.filter((x) => x.n === 1 && x.expectSteps && x.opened === "panzoom")) {
+  for (const r of results.filter(
+    (x) => x.n === 1 && x.expectSteps && x.opened === "panzoom",
+  )) {
     const imgs = results.filter((x) => x.case === r.case);
     const order = [...imgs.keys(), ...[...imgs.keys()].reverse().slice(1)];
     r.styleSteps = [];
     await openImage(page, r);
     for (let k = 0; k < order.length; k++) {
       if (k) {
-        await page.click(order[k] > order[k - 1] ? ".panzoom-next" : ".panzoom-prev");
+        await page.click(
+          order[k] > order[k - 1] ? ".panzoom-next" : ".panzoom-prev",
+        );
         await settle(page);
       }
-      const x = imgs[order[k]], s = await state(page);
-      r.styleSteps.push({ n: x.n, counter: s.counter, overlayBg: s.overlayBg, bandBg: s.bandBg, overlayClass: s.overlayClass, caption: s.caption,
-        ok: s.counter === `${order[k] + 1} / ${imgs.length}` && s.caption === x.caption && optionsOk({ ...x, ...s, opened: "panzoom" }) });
+      const x = imgs[order[k]],
+        s = await state(page);
+      r.styleSteps.push({
+        n: x.n,
+        counter: s.counter,
+        overlayBg: s.overlayBg,
+        bandBg: s.bandBg,
+        overlayClass: s.overlayClass,
+        caption: s.caption,
+        ok:
+          s.counter === `${order[k] + 1} / ${imgs.length}` &&
+          s.caption === x.caption &&
+          optionsOk({ ...x, ...s, opened: "panzoom" }),
+      });
     }
     await closeAll(page);
   }
@@ -1765,13 +2494,23 @@ async function checkPage(browser, base, file) {
   // The hint key (`expect-hint-key`), checked last: what it does lasts for
   // the page. On an image with no hint it does nothing, and an image with
   // the hint on still shows it after; on one that starts hidden it shows it.
-  const keyCases = results.filter((r) => r.opened === "panzoom" && r.expectHintKey)
-    .sort((a, b) => (a.expectHintKey === "nothing" ? 0 : 1) - (b.expectHintKey === "nothing" ? 0 : 1));
+  const keyCases = results
+    .filter((r) => r.opened === "panzoom" && r.expectHintKey)
+    .sort(
+      (a, b) =>
+        (a.expectHintKey === "nothing" ? 0 : 1) -
+        (b.expectHintKey === "nothing" ? 0 : 1),
+    );
   if (keyCases.length) {
     const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys?.hint);
     const key = bound === false ? null : (bound || ["h"])[0];
-    const hintShown = () => page.evaluate(() => !document.querySelector(".panzoom-overlay .panzoom-hint").hidden);
-    const withHint = results.find((r) => r.opened === "panzoom" && r.expectHint === "shown");
+    const hintShown = () =>
+      page.evaluate(
+        () => !document.querySelector(".panzoom-overlay .panzoom-hint").hidden,
+      );
+    const withHint = results.find(
+      (r) => r.opened === "panzoom" && r.expectHint === "shown",
+    );
     for (const r of keyCases) {
       await openImage(page, r);
       if (key) await page.keyboard.press(key);
@@ -1788,17 +2527,80 @@ async function checkPage(browser, base, file) {
   }
 
   await page.close();
-  const network = { url: url.startsWith("file:") ? "file://" : "http", external: [...external], failed: [...failed], offline: OFFLINE, pageTeX, mathjaxStalled };
-  fs.writeFileSync(path.join(outDir, "results.json"), JSON.stringify({ file, errors, network, results, isolation, gallery, overflowGalleries, containment, clickOpen, back }, null, 2));
-  fs.writeFileSync(path.join(outDir, "report.md"), report(file, errors, network, results, isolation, gallery, overflowGalleries, containment, clickOpen, back));
-  return { name, outDir, errors, network, results, isolation, gallery, overflowGalleries, containment, clickOpen, back };
+  const network = {
+    url: url.startsWith("file:") ? "file://" : "http",
+    external: [...external],
+    failed: [...failed],
+    offline: OFFLINE,
+    pageTeX,
+    mathjaxStalled,
+  };
+  fs.writeFileSync(
+    path.join(outDir, "results.json"),
+    JSON.stringify(
+      {
+        file,
+        errors,
+        network,
+        results,
+        isolation,
+        gallery,
+        overflowGalleries,
+        containment,
+        clickOpen,
+        back,
+      },
+      null,
+      2,
+    ),
+  );
+  fs.writeFileSync(
+    path.join(outDir, "report.md"),
+    report(
+      file,
+      errors,
+      network,
+      results,
+      isolation,
+      gallery,
+      overflowGalleries,
+      containment,
+      clickOpen,
+      back,
+    ),
+  );
+  return {
+    name,
+    outDir,
+    errors,
+    network,
+    results,
+    isolation,
+    gallery,
+    overflowGalleries,
+    containment,
+    clickOpen,
+    back,
+  };
 }
 
 function isolationOk(iso) {
-  return iso.opened && iso.leaked.length === 0 && iso.stillOpen && iso.modifierPasses &&
-    iso.functionKeysPass && iso.stillOpenAfterFKeys && iso.widgetBelow && iso.escCloses &&
-    iso.pageInert && iso.inertRestored && iso.dragCleared && iso.bouncesByDefault &&
-    iso.reducedMotionStill && iso.modifiedClick !== false;
+  return (
+    iso.opened &&
+    iso.leaked.length === 0 &&
+    iso.stillOpen &&
+    iso.modifierPasses &&
+    iso.functionKeysPass &&
+    iso.stillOpenAfterFKeys &&
+    iso.widgetBelow &&
+    iso.escCloses &&
+    iso.pageInert &&
+    iso.inertRestored &&
+    iso.dragCleared &&
+    iso.bouncesByDefault &&
+    iso.reducedMotionStill &&
+    iso.modifiedClick !== false
+  );
 }
 
 function keyboardOk(iso) {
@@ -1808,18 +2610,29 @@ function keyboardOk(iso) {
 // An image expected to open at a given scale (1 = real size) does, and
 // still zooms in from there.
 function scaleOk(r) {
-  return r.expectScale === null || r.expectScale === undefined ||
-    (r.fitScale !== null && Math.abs(r.fitScale - r.expectScale) < 0.001 && r.wheelZoom > 1);
+  return (
+    r.expectScale === null ||
+    r.expectScale === undefined ||
+    (r.fitScale !== null &&
+      Math.abs(r.fitScale - r.expectScale) < 0.001 &&
+      r.wheelZoom > 1)
+  );
 }
 
 function fitOk(r) {
-  return (!r.expectFit || (r.fit === r.expectFit && Object.values(r.fitBySize || {}).every((f) => f === r.expectFit))) &&
-    zoomOutOk(r);
+  return (
+    (!r.expectFit ||
+      (r.fit === r.expectFit &&
+        Object.values(r.fitBySize || {}).every((f) => f === r.expectFit))) &&
+    zoomOutOk(r)
+  );
 }
 
 // The windows where the opening view differs from what's expected.
 function fitMisses(r) {
-  return Object.entries(r.fitBySize || {}).filter(([, f]) => f !== r.expectFit).map(([size, f]) => `${f} at ${size}`);
+  return Object.entries(r.fitBySize || {})
+    .filter(([, f]) => f !== r.expectFit)
+    .map(([size, f]) => `${f} at ${size}`);
 }
 
 function panelScrollOk(r) {
@@ -1828,7 +2641,10 @@ function panelScrollOk(r) {
 }
 
 function zoomOutOk(r) {
-  return !r.expectZoomOut || (!!r.zoomOut && r.zoomOut.room === (r.expectZoomOut === "yes"));
+  return (
+    !r.expectZoomOut ||
+    (!!r.zoomOut && r.zoomOut.room === (r.expectZoomOut === "yes"))
+  );
 }
 
 // Option expectations (pages F and G, css-class): what opened, whether the caption and hint
@@ -1838,18 +2654,42 @@ function optionsOk(r) {
   if (r.expectCaption === "none" && r.caption) return false;
   if (r.expectHint && r.hintShown !== (r.expectHint === "shown")) return false;
   if (r.expectHintKey && r.hintKeyOk !== true) return false;
-  if (r.expectMaxZoom && !(Math.abs((r.maxScaleReached ?? 0) - r.expectMaxZoom) < 0.01)) return false;
+  if (
+    r.expectMaxZoom &&
+    !(Math.abs((r.maxScaleReached ?? 0) - r.expectMaxZoom) < 0.01)
+  )
+    return false;
   if (r.expectFormat && r.format !== r.expectFormat) return false;
-  if (r.expectClass && !(r.overlayClass || "").split(/\s+/).includes(r.expectClass)) return false;
-  if (r.expectNoClass && (r.overlayClass || "").split(/\s+/).includes(r.expectNoClass)) return false;
+  if (
+    r.expectClass &&
+    !(r.overlayClass || "").split(/\s+/).includes(r.expectClass)
+  )
+    return false;
+  if (
+    r.expectNoClass &&
+    (r.overlayClass || "").split(/\s+/).includes(r.expectNoClass)
+  )
+    return false;
   if (r.expectOverlay && r.overlayBg !== r.expectOverlay) return false;
   if (r.expectBand && r.bandBg !== r.expectBand) return false;
-  if (r.expectDescPosition && r.descPosition !== r.expectDescPosition) return false;
+  if (r.expectDescPosition && r.descPosition !== r.expectDescPosition)
+    return false;
   return true;
 }
 function hasOptionChecks(r) {
-  return !!(r.expectOpen || r.expectCaption || r.expectHint || r.expectHintKey || r.expectMaxZoom || r.expectFormat ||
-    r.expectClass || r.expectNoClass || r.expectOverlay || r.expectBand || r.expectDescPosition);
+  return !!(
+    r.expectOpen ||
+    r.expectCaption ||
+    r.expectHint ||
+    r.expectHintKey ||
+    r.expectMaxZoom ||
+    r.expectFormat ||
+    r.expectClass ||
+    r.expectNoClass ||
+    r.expectOverlay ||
+    r.expectBand ||
+    r.expectDescPosition
+  );
 }
 
 // An image with a description shows it in the viewer.
@@ -1865,7 +2705,11 @@ function anchorOk(a) {
 }
 
 function referencesOk(r) {
-  return !r.unresolved?.length && !r.brokenLinks?.length && (!r.expectReferences || r.citations + r.crossrefs > 0);
+  return (
+    !r.unresolved?.length &&
+    !r.brokenLinks?.length &&
+    (!r.expectReferences || r.citations + r.crossrefs > 0)
+  );
 }
 
 // Math in the viewer's caption and description shows no worse than the
@@ -1878,62 +2722,154 @@ function mathOk(r, pageTeX) {
 function hasMath(r) {
   return r.opened === "panzoom" && (r.captionHasMath || r.descriptionHasMath);
 }
-const TEX_LABEL = { clean: "typeset", raw: "raw TeX", delimited: "not typeset" };
+const TEX_LABEL = {
+  clean: "typeset",
+  raw: "raw TeX",
+  delimited: "not typeset",
+};
 
-function report(file, errors, network, results, isolation, gallery, overflowGalleries, containment, clickOpen, back) {
-  const yn = (v) => (v === undefined || v === null ? "" : v === true ? "yes" : v === false ? "NO" : String(v));
+function report(
+  file,
+  errors,
+  network,
+  results,
+  isolation,
+  gallery,
+  overflowGalleries,
+  containment,
+  clickOpen,
+  back,
+) {
+  const yn = (v) =>
+    v === undefined || v === null
+      ? ""
+      : v === true
+        ? "yes"
+        : v === false
+          ? "NO"
+          : String(v);
   const lines = [
-    `# ${path.basename(file)}`, "",
+    `# ${path.basename(file)}`,
+    "",
     `Opened from ${network.url === "file://" ? "its file:// address (self-contained)" : "the local web server"}` +
-      `${network.offline ? ", offline (external requests blocked)" : ""}.`, "",
+      `${network.offline ? ", offline (external requests blocked)" : ""}.`,
+    "",
     `External requests${network.offline ? " (blocked)" : ""}: ${network.external.length ? "" : "none"}`,
-    ...network.external.map((u) => `- \`${u}\``), "",
+    ...network.external.map((u) => `- \`${u}\``),
+    "",
     `Failed requests${network.offline ? " (besides the blocked ones)" : ""}: ${network.failed.length ? "" : "none"}`,
     ...network.failed.map((u) => {
-      const k = KNOWN_FAILED_REQUESTS.find((k) => k.url.test(u) && (!k.page || k.page.test(path.basename(file, ".html"))));
+      const k = KNOWN_FAILED_REQUESTS.find(
+        (k) =>
+          k.url.test(u) &&
+          (!k.page || k.page.test(path.basename(file, ".html"))),
+      );
       return `- \`${u}\`${k ? ` (expected: ${k.why})` : u.startsWith("external: ") ? " (another site: not counted)" : " **(unexpected)**"}`;
-    }), "",
+    }),
+    "",
     `Math on the page: ${network.pageTeX ? TEX_LABEL[network.pageTeX] : "none"}`,
-    ...(network.mathjaxStalled ? ["MathJax's startup never finished (its speech worker failed to load); waited 10 s."] : []), "",
+    ...(network.mathjaxStalled
+      ? [
+          "MathJax's startup never finished (its speech worker failed to load); waited 10 s.",
+        ]
+      : []),
+    "",
     `Console and page errors: ${errors.length ? "" : "none"}`,
     ...errors.map((e) => {
-      const k = KNOWN_ERRORS.find((k) => k.text.test(e) && (!k.page || k.page.test(path.basename(file, ".html"))) && (!k.offline || OFFLINE));
+      const k = KNOWN_ERRORS.find(
+        (k) =>
+          k.text.test(e) &&
+          (!k.page || k.page.test(path.basename(file, ".html"))) &&
+          (!k.offline || OFFLINE),
+      );
       return `- \`${e}\`${k ? ` (expected: ${k.why})` : " **(unexpected)**"}`;
-    }), "",
+    }),
+    "",
     "| Case | Img | Classes | Wrapper | Opened | Details | Zoom× | Anchor px | Drag px | Reset | Esc | Bg click |",
     "|---|---|---|---|---|---|---|---|---|---|---|---|",
   ];
   for (const r of results) {
-    const details = r.opened === "glightbox"
-      ? `title: ${r.title || "—"}; desc: ${r.description || "—"}; slides: ${r.slides}`
-      : r.opened === "panzoom" ? (r.revealed ? "tab or callout opened first; " : "") + `caption: ${r.caption || "—"}; ${r.counter || "1 / 1"}; ${r.size}; ` +
-        `opens: ${r.fit || "—"}` + (r.fitBySize ? (fitMisses(r).length ? `, but ${fitMisses(r).join(", ")}` : `, the same in ${Object.keys(r.fitBySize).length} other windows`) : "") + (r.expectFit ? (fitOk(r) ? " (as expected)" : ` (**expected ${r.expectFit}${r.expectZoomOut ? `, zoom-out ${r.expectZoomOut}` : ""}**)`) : "") +
-        (r.zoomOut ? `; zooms out from ${+r.zoomOut.open.toFixed(3)} to ${+r.zoomOut.min.toFixed(3)}` : "") +
-        (r.expectScale ? `; opening scale ${+r.fitScale.toFixed(3)}${scaleOk(r) ? " (as expected)" : ` (**expected ${r.expectScale}**)`}` : "") +
-        (r.panelScroll ? `; long ${r.expectScroll} scrolls by keyboard: ${panelScrollOk(r) ? "yes" : `**NO** (${Object.entries(r.panelScroll).filter(([, v]) => !v).map(([k]) => k).join(", ")})`}` : "") +
-        (r.shiftScroll ? `; Shift+scroll: ${r.shiftScrolled}${r.shiftScrollOk ? " (as expected)" : ` (**expected ${r.shiftScroll}**)`}` : "") +
-        (r.altScroll ? `; Alt+scroll: ${r.altScrolled}${r.altScrollOk ? " (as expected)" : ` (**expected ${r.altScroll}**)`}` : "") +
-        (r.captionHasMath ? ` (caption math ${TEX_LABEL[r.captionTeX]})` : "") +
-        (r.citations ? `; ${r.citations} citations` : "") + (r.crossrefs ? `; ${r.crossrefs} cross-references` : "") +
-        (r.unresolved?.length ? `; **unresolved: ${r.unresolved.join(", ")}**` : "") +
-        (r.brokenLinks?.length ? `; **broken links: ${r.brokenLinks.join(", ")}**` : "") +
-        (r.description ? `; description: ${r.description}${r.descriptionHasMath ? ` (math ${TEX_LABEL[r.descriptionTeX]})` : ""}` : "") +
-        (r.opened === "panzoom" ? `; hint ${r.hintShown ? "shown" : "hidden"}` : "") +
-        (r.maxScaleReached ? `; zoom stops at ${+r.maxScaleReached.toFixed(3)}` : "")
-      : r.opened === "navigation" ? r.navigatedTo : "";
-    lines.push(`| ${r.case}. ${r.caseTitle} | ${r.n} | \`${r.classes}\` | ${r.wrapper} | **${r.opened}** | ` +
-      `${details.replace(/\|/g, "\\|")} | ${yn(r.wheelZoom)} | ${yn(r.anchorDrift)}${r.anchorOk === false ? " **NO**" : ""} | ${yn(r.dragMoved)} | ${yn(r.resetOk)} | ` +
-      `${yn(r.escCloses)} | ${yn(r.backgroundCloses)} |`);
+    const details =
+      r.opened === "glightbox"
+        ? `title: ${r.title || "—"}; desc: ${r.description || "—"}; slides: ${r.slides}`
+        : r.opened === "panzoom"
+          ? (r.revealed ? "tab or callout opened first; " : "") +
+            `caption: ${r.caption || "—"}; ${r.counter || "1 / 1"}; ${r.size}; ` +
+            `opens: ${r.fit || "—"}` +
+            (r.fitBySize
+              ? fitMisses(r).length
+                ? `, but ${fitMisses(r).join(", ")}`
+                : `, the same in ${Object.keys(r.fitBySize).length} other windows`
+              : "") +
+            (r.expectFit
+              ? fitOk(r)
+                ? " (as expected)"
+                : ` (**expected ${r.expectFit}${r.expectZoomOut ? `, zoom-out ${r.expectZoomOut}` : ""}**)`
+              : "") +
+            (r.zoomOut
+              ? `; zooms out from ${+r.zoomOut.open.toFixed(3)} to ${+r.zoomOut.min.toFixed(3)}`
+              : "") +
+            (r.expectScale
+              ? `; opening scale ${+r.fitScale.toFixed(3)}${scaleOk(r) ? " (as expected)" : ` (**expected ${r.expectScale}**)`}`
+              : "") +
+            (r.panelScroll
+              ? `; long ${r.expectScroll} scrolls by keyboard: ${
+                  panelScrollOk(r)
+                    ? "yes"
+                    : `**NO** (${Object.entries(r.panelScroll)
+                        .filter(([, v]) => !v)
+                        .map(([k]) => k)
+                        .join(", ")})`
+                }`
+              : "") +
+            (r.shiftScroll
+              ? `; Shift+scroll: ${r.shiftScrolled}${r.shiftScrollOk ? " (as expected)" : ` (**expected ${r.shiftScroll}**)`}`
+              : "") +
+            (r.altScroll
+              ? `; Alt+scroll: ${r.altScrolled}${r.altScrollOk ? " (as expected)" : ` (**expected ${r.altScroll}**)`}`
+              : "") +
+            (r.captionHasMath
+              ? ` (caption math ${TEX_LABEL[r.captionTeX]})`
+              : "") +
+            (r.citations ? `; ${r.citations} citations` : "") +
+            (r.crossrefs ? `; ${r.crossrefs} cross-references` : "") +
+            (r.unresolved?.length
+              ? `; **unresolved: ${r.unresolved.join(", ")}**`
+              : "") +
+            (r.brokenLinks?.length
+              ? `; **broken links: ${r.brokenLinks.join(", ")}**`
+              : "") +
+            (r.description
+              ? `; description: ${r.description}${r.descriptionHasMath ? ` (math ${TEX_LABEL[r.descriptionTeX]})` : ""}`
+              : "") +
+            (r.opened === "panzoom"
+              ? `; hint ${r.hintShown ? "shown" : "hidden"}`
+              : "") +
+            (r.maxScaleReached
+              ? `; zoom stops at ${+r.maxScaleReached.toFixed(3)}`
+              : "")
+          : r.opened === "navigation"
+            ? r.navigatedTo
+            : "";
+    lines.push(
+      `| ${r.case}. ${r.caseTitle} | ${r.n} | \`${r.classes}\` | ${r.wrapper} | **${r.opened}** | ` +
+        `${details.replace(/\|/g, "\\|")} | ${yn(r.wheelZoom)} | ${yn(r.anchorDrift)}${r.anchorOk === false ? " **NO**" : ""} | ${yn(r.dragMoved)} | ${yn(r.resetOk)} | ` +
+        `${yn(r.escCloses)} | ${yn(r.backgroundCloses)} |`,
+    );
   }
   lines.push("", "## Viewer isolation", "");
-  if (!isolation) lines.push("No image opens the viewer on this page; skipped.");
+  if (!isolation)
+    lines.push("No image opens the viewer on this page; skipped.");
   else {
     const yes = (v) => (v ? "yes" : "**NO**");
     lines.push(
-      `Opened on case ${isolation.image}.`, "",
+      `Opened on case ${isolation.image}.`,
+      "",
       `- Keys pressed: ${ISOLATION_KEYS.map((k) => `\`${k === " " ? "Space" : k}\``).join(", ")}`,
       `- Keys kept from the page: ${yes(isolation.leaked?.length === 0)}` +
-        (isolation.leaked?.length ? ` (leaked: ${isolation.leaked.map((l) => `\`${l}\``).join(", ")})` : ""),
+        (isolation.leaked?.length
+          ? ` (leaked: ${isolation.leaked.map((l) => `\`${l}\``).join(", ")})`
+          : ""),
       `- Viewer still open after them: ${yes(isolation.stillOpen)}`,
       `- Ctrl+key still reaches the page: ${yes(isolation.modifierPasses)}`,
       `- F3 and F9 reach the page, viewer stays open: ${yes(isolation.functionKeysPass && isolation.stillOpenAfterFKeys)}`,
@@ -1943,55 +2879,83 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
       `- Esc during a drag leaves no grabbing cursor: ${yes(isolation.dragCleared)}`,
       `- A drag springs back, but not with reduced motion: ${yes(isolation.bouncesByDefault && isolation.reducedMotionStill)}`,
       `- Ctrl+click on the fallback link left to the browser: ${isolation.modifiedClick === null ? "n/a (no link)" : yes(isolation.modifiedClick)}`,
-      "", "## Keyboard access", "",
-      `On the same image.`, "",
-      ...KEYBOARD_CHECKS.map(([k, label]) => `- ${label}: ${yes(isolation.keyboard?.[k])}`));
+      "",
+      "## Keyboard access",
+      "",
+      `On the same image.`,
+      "",
+      ...KEYBOARD_CHECKS.map(
+        ([k, label]) => `- ${label}: ${yes(isolation.keyboard?.[k])}`,
+      ),
+    );
   }
   lines.push("", "## Back", "");
   if (!back) lines.push("No image opens the viewer on this page; skipped.");
   else {
     const yes = (v) => (v ? "yes" : "**NO**");
-    lines.push(`Opened on case ${back.image}${back.link ? `; the caption link is \`${back.link}\`` : ""}.`, "",
-      ...BACK_CHECKS.filter(([k]) => k in back).map(([k, label]) => `- ${label}: ${yes(back[k])}`));
+    lines.push(
+      `Opened on case ${back.image}${back.link ? `; the caption link is \`${back.link}\`` : ""}.`,
+      "",
+      ...BACK_CHECKS.filter(([k]) => k in back).map(
+        ([k, label]) => `- ${label}: ${yes(back[k])}`,
+      ),
+    );
   }
   lines.push("", "## Gallery navigation", "");
   if (!gallery) lines.push("No panzoom gallery on this page; skipped.");
   else {
     const yes = (v) => (v ? "yes" : "**NO**");
     lines.push(
-      `Opened on case ${gallery.image}: ${gallery.start}.`, "",
+      `Opened on case ${gallery.image}: ${gallery.start}.`,
+      "",
       `- PageDown/PageUp leave the image as it is: ${yes(gallery.pageKeysStill)}`,
       `- Right arrow (not zoomed): ${gallery.arrowNext}; Left goes back: ${yes(gallery.arrowBack)}`,
       `- Next button: ${gallery.buttonNext}`,
       `- Focus after the next button reaches the last image: ${gallery.focusAtEnd}`,
       `- Swipe left: ${gallery.swipeNext}`,
       `- A 35 px drag keeps the image, a 45 px swipe switches: ${yes(gallery.shortDragStays && gallery.shortSwipeNext)}`,
-      ...(gallery.backgroundDragStays === undefined ? [] : [
-        `- A drag on the background leaves the image as it is: ${yes(gallery.backgroundDragStays)}`]),
+      ...(gallery.backgroundDragStays === undefined
+        ? []
+        : [
+            `- A drag on the background leaves the image as it is: ${yes(gallery.backgroundDragStays)}`,
+          ]),
       `- A swipe down closes the viewer: ${yes(gallery.swipeDownCloses)}`,
-      ...(gallery.gapDragPans === undefined ? [] : [
-        `- Zoomed to just under the screen width, a drag pans: ${yes(gallery.gapDragPans)}`]),
-      ...(gallery.swipeStopsAtStart === undefined ? [] : [
-        `- Swipe right on the first image stays there${gallery.loop ? ", with loop" : ""}: ${yes(gallery.swipeStopsAtStart)}`]),
+      ...(gallery.gapDragPans === undefined
+        ? []
+        : [
+            `- Zoomed to just under the screen width, a drag pans: ${yes(gallery.gapDragPans)}`,
+          ]),
+      ...(gallery.swipeStopsAtStart === undefined
+        ? []
+        : [
+            `- Swipe right on the first image stays there${gallery.loop ? ", with loop" : ""}: ${yes(gallery.swipeStopsAtStart)}`,
+          ]),
       `- Zoomed in, Ctrl+Right pans: ${yes(gallery.zoomedCtrlArrowPans)}; bare Right still switches: ${yes(gallery.zoomedBareArrowSwitches)}`,
       `- On the first image, "previous" is ${gallery.loop ? "enabled (loop) and Left wraps to the last" : "disabled (no loop)"}: ${yes(gallery.prevDisabledAtStart && gallery.leftAtStartStill)}`,
       `- On the last image, "next" is ${gallery.loop ? "enabled (loop) and Right wraps to the first" : "disabled (no loop) and Right stays"}: ${yes(gallery.nextDisabledAtEnd && gallery.rightAtEndOk)} (${gallery.rightAtEnd})`,
-      `- All as expected: ${yes(gallery.ok)}`);
+      `- All as expected: ${yes(gallery.ok)}`,
+    );
   }
   lines.push("", "## Galleries of images larger than the screen", "");
   if (!overflowGalleries.length) lines.push("None on this page; skipped.");
   for (const g of overflowGalleries) {
     const yes = (v) => (v ? "yes" : "**NO**");
     lines.push(
-      `Opened on case ${g.image} (opens at screen ${g.fit}).`, "",
+      `Opened on case ${g.image} (opens at screen ${g.fit}).`,
+      "",
       `- Ctrl+Right keeps the same image: ${yes(g.ctrlArrowKeepsImage)}`,
       `- ...and ${g.fit === "height" ? "pans along it" : "doesn't move it (nowhere to go sideways)"}: ${yes(g.ctrlArrowMoves)}`,
       `- A bare Right switches to the next image regardless: ${yes(g.bareArrowSwitches)} (opens: ${g.switchFit})`,
-      ...(g.fit === "height" ? [
-        `- The previous button, stepped back to, opens clear with no panning: ${yes(g.backClear)}`,
-        `- A held Ctrl+Right pans to the end and stays on the image: ${yes(g.heldStays)}`,
-        `- Its right end stops clear of the next button: ${yes(g.endClear)}`,
-        `- A bare Right at the end switches to the next image: ${yes(g.endArrowSwitches)}`] : []), "");
+      ...(g.fit === "height"
+        ? [
+            `- The previous button, stepped back to, opens clear with no panning: ${yes(g.backClear)}`,
+            `- A held Ctrl+Right pans to the end and stays on the image: ${yes(g.heldStays)}`,
+            `- Its right end stops clear of the next button: ${yes(g.endClear)}`,
+            `- A bare Right at the end switches to the next image: ${yes(g.endArrowSwitches)}`,
+          ]
+        : []),
+      "",
+    );
   }
   const optioned = results.filter(hasOptionChecks);
   if (optioned.length) {
@@ -2002,7 +2966,8 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
         r.expectOpen && `opens ${r.expectOpen}`,
         r.expectCaption && `caption ${r.expectCaption}`,
         r.expectHint && `hint ${r.expectHint}`,
-        r.expectHintKey && `hint key ${r.expectHintKey === "shows" ? "shows it" : "does nothing"}`,
+        r.expectHintKey &&
+          `hint key ${r.expectHintKey === "shows" ? "shows it" : "does nothing"}`,
         r.expectMaxZoom && `zoom stops at ${r.expectMaxZoom}`,
         r.expectFormat && `as ${r.expectFormat}`,
         r.expectClass && `viewer class ${r.expectClass}`,
@@ -2010,67 +2975,100 @@ function report(file, errors, network, results, isolation, gallery, overflowGall
         r.expectOverlay && `backdrop ${r.expectOverlay}`,
         r.expectBand && `caption band ${r.expectBand}`,
         r.expectDescPosition && `caption ${r.expectDescPosition}`,
-      ].filter(Boolean).join(", ");
+      ]
+        .filter(Boolean)
+        .join(", ");
       const got = [
         `opened ${r.opened}`,
         r.expectCaption && `caption ${r.caption ? `"${r.caption}"` : "none"}`,
         r.expectHint && `hint ${r.hintShown ? "shown" : "hidden"}`,
-        r.expectHintKey && `hint key ${r.hintKeyOk ? "as expected" : "**NOT** as expected"}`,
-        r.expectMaxZoom && `zoom stopped at ${r.maxScaleReached === null || r.maxScaleReached === undefined ? "?" : +r.maxScaleReached.toFixed(3)}`,
+        r.expectHintKey &&
+          `hint key ${r.hintKeyOk ? "as expected" : "**NOT** as expected"}`,
+        r.expectMaxZoom &&
+          `zoom stopped at ${r.maxScaleReached === null || r.maxScaleReached === undefined ? "?" : +r.maxScaleReached.toFixed(3)}`,
         r.expectFormat && `as ${r.format}`,
         (r.expectClass || r.expectNoClass) && `classes "${r.overlayClass}"`,
         r.expectOverlay && `backdrop ${r.overlayBg}`,
         r.expectBand && `caption band ${r.bandBg}`,
         r.expectDescPosition && `caption ${r.descPosition || "?"}`,
-      ].filter(Boolean).join(", ");
-      lines.push(`- ${r.case}. ${r.caseTitle} (img ${r.n}): expected ${want}; ${got}: ${yes(optionsOk(r))}`);
+      ]
+        .filter(Boolean)
+        .join(", ");
+      lines.push(
+        `- ${r.case}. ${r.caseTitle} (img ${r.n}): expected ${want}; ${got}: ${yes(optionsOk(r))}`,
+      );
     }
   }
-  const anchors = [...new Map(results.flatMap((r) => r.anchors || []).map((a) => [a.id, a])).values()];
+  const anchors = [
+    ...new Map(
+      results.flatMap((r) => r.anchors || []).map((a) => [a.id, a]),
+    ).values(),
+  ];
   if (anchors.length) {
     const yes = (v) => (v ? "yes" : "**NO**");
     lines.push("", "## Labeled figures", "");
     for (const a of anchors) {
-      lines.push(`- #${a.id}: on the page ${yes(a.exists)}, numbered ${yes(a.numbered)}, marked for panzoom ${yes(a.marked)}, ` +
-        `cross-referenced ${yes(a.linked)}: ${yes(anchorOk(a))}`);
+      lines.push(
+        `- #${a.id}: on the page ${yes(a.exists)}, numbered ${yes(a.numbered)}, marked for panzoom ${yes(a.marked)}, ` +
+          `cross-referenced ${yes(a.linked)}: ${yes(anchorOk(a))}`,
+      );
     }
   }
   lines.push("", "## Focal point (opens where clicked)", "");
   if (!clickOpen) lines.push("No single strip on this page; skipped.");
   else {
     const yes = (v) => (v ? "yes" : "**NO**");
-    if (clickOpen.collage) lines.push(
-      `Collage, case ${clickOpen.collage.image}:`, "",
-      `- Clicked at 50% across, opens with ${(clickOpen.collage.middle * 100).toFixed(1)}% across in the middle: ${yes(Math.abs(clickOpen.collage.middle - 0.5) < 0.01)}`,
-      `- After panning, \`0\` returns to the clicked view: ${yes(clickOpen.collage.resetBack)}`,
-      `- Clicked at 97% across, opens flush with the right end: ${yes(clickOpen.collage.rightFlush)}`,
-      `- Opened with Enter, starts at the left end: ${yes(clickOpen.collage.keyboardLeft)}`, "");
-    if (clickOpen.tall) lines.push(
-      `Tall strip, case ${clickOpen.tall.image}:`, "",
-      `- Clicked at 50% down, opens with ${(clickOpen.tall.middle * 100).toFixed(1)}% down in the middle: ${yes(clickOpen.tall.ok)}`, "");
+    if (clickOpen.collage)
+      lines.push(
+        `Collage, case ${clickOpen.collage.image}:`,
+        "",
+        `- Clicked at 50% across, opens with ${(clickOpen.collage.middle * 100).toFixed(1)}% across in the middle: ${yes(Math.abs(clickOpen.collage.middle - 0.5) < 0.01)}`,
+        `- After panning, \`0\` returns to the clicked view: ${yes(clickOpen.collage.resetBack)}`,
+        `- Clicked at 97% across, opens flush with the right end: ${yes(clickOpen.collage.rightFlush)}`,
+        `- Opened with Enter, starts at the left end: ${yes(clickOpen.collage.keyboardLeft)}`,
+        "",
+      );
+    if (clickOpen.tall)
+      lines.push(
+        `Tall strip, case ${clickOpen.tall.image}:`,
+        "",
+        `- Clicked at 50% down, opens with ${(clickOpen.tall.middle * 100).toFixed(1)}% down in the middle: ${yes(clickOpen.tall.ok)}`,
+        "",
+      );
   }
   lines.push("", "## Containment", "");
   if (!containment) lines.push("No suitable image on this page; skipped.");
   else {
     const yes = (v) => (v ? "yes" : "**NO**");
-    if (containment.collage) lines.push(
-      `Collage, case ${containment.collage.image}:`, "",
-      `- Right arrow stops at the right end: ${yes(containment.collage.stopsAtRightEnd)}`,
-      `- Left arrow stops at the left end: ${yes(containment.collage.stopsAtLeftEnd)}`,
-      `- Up/Down don't move it (it fits vertically): ${yes(containment.collage.heldVertically)}`,
-      `- A key press at the end bounces ${containment.collage.bounceOut} px past it and back: ${yes(containment.collage.bounces)}`,
-      `- A held scroll into the end bounces once, then holds at the end: ${yes(containment.collage.scrollHolds)} (${containment.collage.scrollPast === null ? "no frames" : `${containment.collage.scrollPast.toFixed(1)} px past it`})`,
-      `- A drag past the end stretches ${containment.collage.stretch} px and springs back: ${yes(containment.collage.stretches)}`,
-      `- A pinch in and out moves it one way along each axis: ${yes(containment.collage.pinchSteady)} (${containment.collage.pinchReversals} reversals)`,
-      `- The pinch out eases into the whole image, without a jump: ${yes(containment.collage.pinchSmooth)} (${containment.collage.pinchLeaps} jumps)`, "");
-    if (containment.galleryCollage) lines.push(
-      `Collage in a gallery, case ${containment.galleryCollage.image}:`, "",
-      `- A pinch in and out moves it one way along each axis: ${yes(containment.galleryCollage.pinchSteady)} (${containment.galleryCollage.pinchReversals} reversals)`,
-      `- The pinch out eases into the whole image, without a jump: ${yes(containment.galleryCollage.pinchSmooth)} (${containment.galleryCollage.pinchLeaps} jumps)`, "");
-    if (containment.whole) lines.push(
-      `Image shown whole, case ${containment.whole.image}:`, "",
-      `- Arrow keys don't move it, and after a drag it springs back: ${yes(containment.whole.stays)}`,
-      `- A drag past the end moves it one way, without shaking: ${yes(containment.whole.steady)} (${containment.whole.reversals} reversals)`);
+    if (containment.collage)
+      lines.push(
+        `Collage, case ${containment.collage.image}:`,
+        "",
+        `- Right arrow stops at the right end: ${yes(containment.collage.stopsAtRightEnd)}`,
+        `- Left arrow stops at the left end: ${yes(containment.collage.stopsAtLeftEnd)}`,
+        `- Up/Down don't move it (it fits vertically): ${yes(containment.collage.heldVertically)}`,
+        `- A key press at the end bounces ${containment.collage.bounceOut} px past it and back: ${yes(containment.collage.bounces)}`,
+        `- A held scroll into the end bounces once, then holds at the end: ${yes(containment.collage.scrollHolds)} (${containment.collage.scrollPast === null ? "no frames" : `${containment.collage.scrollPast.toFixed(1)} px past it`})`,
+        `- A drag past the end stretches ${containment.collage.stretch} px and springs back: ${yes(containment.collage.stretches)}`,
+        `- A pinch in and out moves it one way along each axis: ${yes(containment.collage.pinchSteady)} (${containment.collage.pinchReversals} reversals)`,
+        `- The pinch out eases into the whole image, without a jump: ${yes(containment.collage.pinchSmooth)} (${containment.collage.pinchLeaps} jumps)`,
+        "",
+      );
+    if (containment.galleryCollage)
+      lines.push(
+        `Collage in a gallery, case ${containment.galleryCollage.image}:`,
+        "",
+        `- A pinch in and out moves it one way along each axis: ${yes(containment.galleryCollage.pinchSteady)} (${containment.galleryCollage.pinchReversals} reversals)`,
+        `- The pinch out eases into the whole image, without a jump: ${yes(containment.galleryCollage.pinchSmooth)} (${containment.galleryCollage.pinchLeaps} jumps)`,
+        "",
+      );
+    if (containment.whole)
+      lines.push(
+        `Image shown whole, case ${containment.whole.image}:`,
+        "",
+        `- Arrow keys don't move it, and after a drag it springs back: ${yes(containment.whole.stays)}`,
+        `- A drag past the end moves it one way, without shaking: ${yes(containment.whole.steady)} (${containment.whole.reversals} reversals)`,
+      );
   }
   return `${lines.join("\n")}\n`;
 }
@@ -2088,25 +3086,32 @@ async function checkStill(base, file) {
     await page.setViewport(VIEWPORT);
     if (OFFLINE) {
       await page.setRequestInterception(true);
-      page.on("request", (req) => (/^(data|blob|about|file):/.test(req.url()) || new URL(req.url()).hostname === "127.0.0.1"
-        ? req.continue() : req.abort("internetdisconnected")));
+      page.on("request", (req) =>
+        /^(data|blob|about|file):/.test(req.url()) ||
+        new URL(req.url()).hostname === "127.0.0.1"
+          ? req.continue()
+          : req.abort("internetdisconnected"),
+      );
     }
     const url = selfContained(file)
       ? `file://${file}`
       : base + path.relative(ROOT, file).split(path.sep).join("/");
     await page.goto(url, { waitUntil: "load" });
     await settle(page);
-    const measure = () => page.evaluate(() => {
-      const box = (el) => el && (({ left, width }) => ({ left, width }))(el.getBoundingClientRect());
-      const overlay = document.querySelector(".panzoom-overlay.open");
-      return {
-        bar: window.innerWidth - document.documentElement.clientWidth,
-        main: box(document.querySelector("main")),
-        header: box(document.querySelector("#quarto-header")),
-        overlay: overlay && box(overlay),
-        window: window.innerWidth,
-      };
-    });
+    const measure = () =>
+      page.evaluate(() => {
+        const box = (el) =>
+          el &&
+          (({ left, width }) => ({ left, width }))(el.getBoundingClientRect());
+        const overlay = document.querySelector(".panzoom-overlay.open");
+        return {
+          bar: window.innerWidth - document.documentElement.clientWidth,
+          main: box(document.querySelector("main")),
+          header: box(document.querySelector("#quarto-header")),
+          overlay: overlay && box(overlay),
+          window: window.innerWidth,
+        };
+      });
     const before = await measure();
     if (!before.bar) return null;
     const opened = await page.evaluate(() => {
@@ -2121,13 +3126,22 @@ async function checkStill(base, file) {
     await page.keyboard.press("Escape");
     await settle(page);
     const closed = await measure();
-    const same = (a, b) => (!a && !b) || (a && b && Math.abs(a.left - b.left) < 0.5 && Math.abs(a.width - b.width) < 0.5);
+    const same = (a, b) =>
+      (!a && !b) ||
+      (a &&
+        b &&
+        Math.abs(a.left - b.left) < 0.5 &&
+        Math.abs(a.width - b.width) < 0.5);
     const r = {
       bar: before.bar,
       still: same(before.main, open.main) && same(before.header, open.header),
-      covers: !!open.overlay && open.overlay.left <= 0 && open.overlay.left + open.overlay.width >= open.window,
+      covers:
+        !!open.overlay &&
+        open.overlay.left <= 0 &&
+        open.overlay.left + open.overlay.width >= open.window,
       restored: closed.bar === before.bar && same(before.main, closed.main),
-      before, open,
+      before,
+      open,
     };
     r.ok = r.still && r.covers && r.restored;
     return r;
@@ -2143,11 +3157,21 @@ async function checkStill(base, file) {
 function brokenSiteLinks(file) {
   const ids = new Map();
   const idsOf = (f) => {
-    if (!ids.has(f)) ids.set(f, new Set([...fs.readFileSync(f, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+    if (!ids.has(f))
+      ids.set(
+        f,
+        new Set(
+          [...fs.readFileSync(f, "utf8").matchAll(/\sid="([^"]+)"/g)].map(
+            (m) => m[1],
+          ),
+        ),
+      );
     return ids.get(f);
   };
   const broken = [];
-  for (const [, href] of fs.readFileSync(file, "utf8").matchAll(/\shref="([^"]*#[^"]+)"/g)) {
+  for (const [, href] of fs
+    .readFileSync(file, "utf8")
+    .matchAll(/\shref="([^"]*#[^"]+)"/g)) {
     if (/^[a-z]+:/i.test(href)) continue;
     const [where, hash] = href.split("#");
     const target = where ? path.resolve(path.dirname(file), where) : file;
@@ -2160,7 +3184,9 @@ function brokenSiteLinks(file) {
 let failedPages = 0;
 for (const file of PAGES) {
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) {
-    console.error(`${file} is not a file inside ${ROOT}; render first (quarto render, node standalone.mjs).`);
+    console.error(
+      `${file} is not a file inside ${ROOT}; render first (quarto render, node standalone.mjs).`,
+    );
     process.exit(1);
   }
 }
@@ -2171,14 +3197,20 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 // slowest page's 73 s). Chrome normally slows timers in background tabs,
 // which would distort the viewer's timed animations (the bounce) that the
 // checks measure; turn that off.
-const launch = (hideScrollbars = true) => puppeteer.launch({
-  executablePath: CHROME,
-  headless: true,
-  ignoreDefaultArgs: ["--hide-scrollbars"],
-  args: ["--no-sandbox", "--disable-gpu", ...(hideScrollbars ? ["--hide-scrollbars"] : []),
-    "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
-    "--disable-backgrounding-occluded-windows"],
-});
+const launch = (hideScrollbars = true) =>
+  puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    ignoreDefaultArgs: ["--hide-scrollbars"],
+    args: [
+      "--no-sandbox",
+      "--disable-gpu",
+      ...(hideScrollbars ? ["--hide-scrollbars"] : []),
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+      "--disable-backgrounding-occluded-windows",
+    ],
+  });
 const browsers = [];
 try {
   // Start every page at once; report them in order as they finish.
@@ -2190,90 +3222,226 @@ try {
     return checked;
   });
   for (const run of runs) {
-    const { name, outDir, errors, network, results, isolation, gallery, overflowGalleries, containment, clickOpen, back, still } = await run;
+    const {
+      name,
+      outDir,
+      errors,
+      network,
+      results,
+      isolation,
+      gallery,
+      overflowGalleries,
+      containment,
+      clickOpen,
+      back,
+      still,
+    } = await run;
     const counts = {};
     for (const r of results) counts[r.opened] = (counts[r.opened] || 0) + 1;
     const iso = isolation
       ? `${isolationOk(isolation) ? "isolation ok" : "ISOLATION FAILED"}, ${keyboardOk(isolation) ? "keyboard ok" : "KEYBOARD FAILED"}`
       : "isolation n/a, keyboard n/a";
-    const gal = gallery ? (gallery.ok ? "gallery ok" : "GALLERY FAILED") : "gallery n/a";
+    const gal = gallery
+      ? gallery.ok
+        ? "gallery ok"
+        : "GALLERY FAILED"
+      : "gallery n/a";
     const backs = back ? BACK_CHECKS.filter(([k]) => k in back) : [];
-    const bk = back ? (backs.every(([k]) => back[k]) ? "back ok" : "BACK FAILED") : "back n/a";
+    const bk = back
+      ? backs.every(([k]) => back[k])
+        ? "back ok"
+        : "BACK FAILED"
+      : "back n/a";
     const fits = results.filter((r) => r.expectFit && r.opened === "panzoom");
-    const fit = fits.length ? (fits.every(fitOk) ? "fit ok" : "FIT FAILED") : "fit n/a";
+    const fit = fits.length
+      ? fits.every(fitOk)
+        ? "fit ok"
+        : "FIT FAILED"
+      : "fit n/a";
     const extra = [];
     const broken = brokenSiteLinks(PAGES[runs.indexOf(run)]);
-    extra.push(broken.length ? `BROKEN LINKS (${broken.join(", ")})` : "links ok");
+    extra.push(
+      broken.length ? `BROKEN LINKS (${broken.join(", ")})` : "links ok",
+    );
     // Every image is shown on an opaque backdrop (transparent plots stay readable).
     const opened = results.filter((r) => r.opened === "panzoom");
-    if (opened.length) extra.push(opened.every((r) => /^rgb\(/.test(r.backdrop || "")) ? "backdrop ok" : "BACKDROP FAILED");
+    if (opened.length)
+      extra.push(
+        opened.every((r) => /^rgb\(/.test(r.backdrop || ""))
+          ? "backdrop ok"
+          : "BACKDROP FAILED",
+      );
     const overlaps = opened.filter((r) => r.captionClear === false);
-    if (opened.length) extra.push(overlaps.length ? `CAPTION OVERLAP (${overlaps.map((r) => `case ${r.case} img ${r.n}`).join(", ")})` : "caption clear ok");
+    if (opened.length)
+      extra.push(
+        overlaps.length
+          ? `CAPTION OVERLAP (${overlaps.map((r) => `case ${r.case} img ${r.n}`).join(", ")})`
+          : "caption clear ok",
+      );
     const hintWrong = opened.filter((r) => r.hintCaptionOk === false);
-    if (opened.length) extra.push(hintWrong.length ? `HINT CAPTION KEY WRONG (${hintWrong.map((r) => `case ${r.case} img ${r.n}`).join(", ")})` : "hint keys ok");
+    if (opened.length)
+      extra.push(
+        hintWrong.length
+          ? `HINT CAPTION KEY WRONG (${hintWrong.map((r) => `case ${r.case} img ${r.n}`).join(", ")})`
+          : "hint keys ok",
+      );
     const anchored = opened.filter((r) => r.anchorChecked);
-    if (anchored.length) extra.push(anchored.every((r) => r.anchorFastDrift <= 5) ? "fast zoom ok" : "FAST ZOOM FAILED");
-    if (opened.length) extra.push(opened.every((r) => r.anchorOk) ? "zoom anchor ok" : "ZOOM ANCHOR FAILED");
+    if (anchored.length)
+      extra.push(
+        anchored.every((r) => r.anchorFastDrift <= 5)
+          ? "fast zoom ok"
+          : "FAST ZOOM FAILED",
+      );
+    if (opened.length)
+      extra.push(
+        opened.every((r) => r.anchorOk)
+          ? "zoom anchor ok"
+          : "ZOOM ANCHOR FAILED",
+      );
     const scaled = opened.filter((r) => r.expectScale);
-    if (scaled.length) extra.push(scaled.every(scaleOk) ? "real size ok" : "REAL SIZE FAILED");
+    if (scaled.length)
+      extra.push(scaled.every(scaleOk) ? "real size ok" : "REAL SIZE FAILED");
     const optioned = results.filter(hasOptionChecks);
-    if (optioned.length) extra.push(optioned.every(optionsOk) ? "options ok" : "OPTIONS FAILED");
+    if (optioned.length)
+      extra.push(optioned.every(optionsOk) ? "options ok" : "OPTIONS FAILED");
     const described = opened.filter((r) => r.hasDescription);
-    if (described.length) extra.push(described.every(descriptionOk) ? "descriptions ok" : "DESCRIPTIONS FAILED");
-    if (opened.length) extra.push(opened.every(referencesOk) ? "references ok" : "REFERENCES FAILED");
+    if (described.length)
+      extra.push(
+        described.every(descriptionOk)
+          ? "descriptions ok"
+          : "DESCRIPTIONS FAILED",
+      );
+    if (opened.length)
+      extra.push(
+        opened.every(referencesOk) ? "references ok" : "REFERENCES FAILED",
+      );
     const labeled = results.flatMap((r) => r.anchors || []);
-    if (labeled.length) extra.push(labeled.every(anchorOk) ? "anchors ok" : "ANCHORS FAILED");
+    if (labeled.length)
+      extra.push(labeled.every(anchorOk) ? "anchors ok" : "ANCHORS FAILED");
     const withMath = results.filter(hasMath);
-    if (withMath.length) extra.push((withMath.every((r) => mathOk(r, network.pageTeX)) ? "math ok" : "MATH FAILED") +
-      ` (page: ${network.pageTeX ? TEX_LABEL[network.pageTeX] : "none"})`);
+    if (withMath.length)
+      extra.push(
+        (withMath.every((r) => mathOk(r, network.pageTeX))
+          ? "math ok"
+          : "MATH FAILED") +
+          ` (page: ${network.pageTeX ? TEX_LABEL[network.pageTeX] : "none"})`,
+      );
     if (network.mathjaxStalled) extra.push("MathJax startup stalled");
-    const reqs = sortOut(network.failed.filter((u) => !u.startsWith("external: ")), KNOWN_FAILED_REQUESTS, "url", name);
-    const externalFailed = network.failed.length - reqs.expected.length - reqs.unexpected.length;
-    if (reqs.unexpected.length) extra.push(`${reqs.unexpected.length} FAILED REQUESTS`);
-    if (reqs.expected.length) extra.push(`${reqs.expected.length} expected failed requests`);
-    if (externalFailed) extra.push(`${externalFailed} failed requests to other sites`);
-    if (network.external.length) extra.push(`${network.external.length} external requests${OFFLINE ? " blocked" : ""}`);
-    if (overflowGalleries.length) extra.push(overflowGalleries.every((g) => g.ok) ? "large galleries ok" : "LARGE GALLERIES FAILED");
-    if (containment) extra.push(containment.ok ? "containment ok" : "CONTAINMENT FAILED");
-    if (clickOpen) extra.push(clickOpen.ok ? "focal point ok" : "FOCAL POINT FAILED");
+    const reqs = sortOut(
+      network.failed.filter((u) => !u.startsWith("external: ")),
+      KNOWN_FAILED_REQUESTS,
+      "url",
+      name,
+    );
+    const externalFailed =
+      network.failed.length - reqs.expected.length - reqs.unexpected.length;
+    if (reqs.unexpected.length)
+      extra.push(`${reqs.unexpected.length} FAILED REQUESTS`);
+    if (reqs.expected.length)
+      extra.push(`${reqs.expected.length} expected failed requests`);
+    if (externalFailed)
+      extra.push(`${externalFailed} failed requests to other sites`);
+    if (network.external.length)
+      extra.push(
+        `${network.external.length} external requests${OFFLINE ? " blocked" : ""}`,
+      );
+    if (overflowGalleries.length)
+      extra.push(
+        overflowGalleries.every((g) => g.ok)
+          ? "large galleries ok"
+          : "LARGE GALLERIES FAILED",
+      );
+    if (containment)
+      extra.push(containment.ok ? "containment ok" : "CONTAINMENT FAILED");
+    if (clickOpen)
+      extra.push(clickOpen.ok ? "focal point ok" : "FOCAL POINT FAILED");
     const scrolled = opened.filter((r) => r.expectScroll);
-    if (scrolled.length) extra.push(scrolled.every(panelScrollOk) ? "panel scroll ok" : "PANEL SCROLL FAILED");
+    if (scrolled.length)
+      extra.push(
+        scrolled.every(panelScrollOk)
+          ? "panel scroll ok"
+          : "PANEL SCROLL FAILED",
+      );
     // Only the panels meant to be long scroll (math once made short ones).
-    const overScrolled = opened.filter((r) => r.overflowing?.some((p) => p !== r.expectScroll));
-    if (opened.length) extra.push(overScrolled.length
-      ? `SHORT PANELS SCROLL (cases ${overScrolled.map((r) => `${r.case}: ${r.overflowing.join(", ")}`).join("; ")})`
-      : "short panels ok");
+    const overScrolled = opened.filter((r) =>
+      r.overflowing?.some((p) => p !== r.expectScroll),
+    );
+    if (opened.length)
+      extra.push(
+        overScrolled.length
+          ? `SHORT PANELS SCROLL (cases ${overScrolled.map((r) => `${r.case}: ${r.overflowing.join(", ")}`).join("; ")})`
+          : "short panels ok",
+      );
     const stepped = results.filter((r) => r.styleSteps);
     if (stepped.length) {
       const ok = stepped.every((r) => r.styleSteps.every((s) => s.ok));
       extra.push(ok ? "style steps ok" : "STYLE STEPS FAILED");
-      fs.appendFileSync(path.join(outDir, "report.md"), ["", "## Styles while stepping through a gallery", "",
-        ...stepped.flatMap((r) => [`Case ${r.case}, first image to last and back:`, "",
-          ...r.styleSteps.map((s) => `- image ${s.n} (${s.counter}): caption "${s.caption}", backdrop ${s.overlayBg}, band ${s.bandBg}, classes "${s.overlayClass}": ${s.ok ? "yes" : "**NO**"}`), ""])].join("\n"));
+      fs.appendFileSync(
+        path.join(outDir, "report.md"),
+        [
+          "",
+          "## Styles while stepping through a gallery",
+          "",
+          ...stepped.flatMap((r) => [
+            `Case ${r.case}, first image to last and back:`,
+            "",
+            ...r.styleSteps.map(
+              (s) =>
+                `- image ${s.n} (${s.counter}): caption "${s.caption}", backdrop ${s.overlayBg}, band ${s.bandBg}, classes "${s.overlayClass}": ${s.ok ? "yes" : "**NO**"}`,
+            ),
+            "",
+          ]),
+        ].join("\n"),
+      );
     }
-    const shift = results.filter((r) => r.shiftScroll && r.opened === "panzoom");
-    if (shift.length) extra.push(shift.every((r) => r.shiftScrollOk) ? "shift-scroll ok" : "SHIFT-SCROLL FAILED");
+    const shift = results.filter(
+      (r) => r.shiftScroll && r.opened === "panzoom",
+    );
+    if (shift.length)
+      extra.push(
+        shift.every((r) => r.shiftScrollOk)
+          ? "shift-scroll ok"
+          : "SHIFT-SCROLL FAILED",
+      );
     const alt = results.filter((r) => r.altScroll && r.opened === "panzoom");
-    if (alt.length) extra.push(alt.every((r) => r.altScrollOk) ? "alt-scroll ok" : "ALT-SCROLL FAILED");
+    if (alt.length)
+      extra.push(
+        alt.every((r) => r.altScrollOk) ? "alt-scroll ok" : "ALT-SCROLL FAILED",
+      );
     if (still) {
       extra.push(still.ok ? "page still ok" : "PAGE STILL FAILED");
       const yes = (v) => (v ? "yes" : "**NO**");
-      fs.appendFileSync(path.join(outDir, "report.md"), [
-        "", "## Page behind the viewer", "",
-        `With a ${still.bar} px scrollbar, on the first marked image.`, "",
-        `- Content and header keep their place and width: ${yes(still.still)}` +
-          (still.still ? "" : ` (content left ${still.before.main?.left} -> ${still.open.main?.left}, header width ${still.before.header?.width} -> ${still.open.header?.width})`),
-        `- The viewer covers the whole window: ${yes(still.covers)}`,
-        `- Closing brings the scrollbar back: ${yes(still.restored)}`, ""].join("\n"));
+      fs.appendFileSync(
+        path.join(outDir, "report.md"),
+        [
+          "",
+          "## Page behind the viewer",
+          "",
+          `With a ${still.bar} px scrollbar, on the first marked image.`,
+          "",
+          `- Content and header keep their place and width: ${yes(still.still)}` +
+            (still.still
+              ? ""
+              : ` (content left ${still.before.main?.left} -> ${still.open.main?.left}, header width ${still.before.header?.width} -> ${still.open.header?.width})`),
+          `- The viewer covers the whole window: ${yes(still.covers)}`,
+          `- Closing brings the scrollbar back: ${yes(still.restored)}`,
+          "",
+        ].join("\n"),
+      );
     }
     const wide = extra.join(", ");
     const errs = sortOut(errors, KNOWN_ERRORS, "text", name);
-    const errText = errs.unexpected.length ? `${errs.unexpected.length} CONSOLE ERRORS` : `0 console errors` +
-      (errs.expected.length ? ` (${errs.expected.length} expected)` : "");
+    const errText = errs.unexpected.length
+      ? `${errs.unexpected.length} CONSOLE ERRORS`
+      : `0 console errors` +
+        (errs.expected.length ? ` (${errs.expected.length} expected)` : "");
     // A check that failed is in capitals (FIT FAILED, CAPTION OVERLAP, ...).
-    if ([errText, iso, gal, bk, fit, ...extra].some((t) => /[A-Z]{3,}/.test(t))) failedPages++;
-    console.log(`${name}: ${results.length} images, ${JSON.stringify(counts)}, ` +
-      `${errText}, ${iso}, ${gal}, ${bk}, ${fit}${wide ? `, ${wide}` : ""} -> ${path.relative(process.cwd(), outDir)}/report.md`);
+    if ([errText, iso, gal, bk, fit, ...extra].some((t) => /[A-Z]{3,}/.test(t)))
+      failedPages++;
+    console.log(
+      `${name}: ${results.length} images, ${JSON.stringify(counts)}, ` +
+        `${errText}, ${iso}, ${gal}, ${bk}, ${fit}${wide ? `, ${wide}` : ""} -> ${path.relative(process.cwd(), outDir)}/report.md`,
+    );
   }
 } finally {
   await Promise.all(browsers.map((b) => b.close()));

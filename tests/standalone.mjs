@@ -37,19 +37,29 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 
-const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "standalone");
+const DIR = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "standalone",
+);
 const OFFLINE = process.argv.includes("--offline");
-const PAGES = fs.readdirSync(DIR).filter((f) => f.endsWith(".qmd") && !f.startsWith("_")).sort();
+const PAGES = fs
+  .readdirSync(DIR)
+  .filter((f) => f.endsWith(".qmd") && !f.startsWith("_"))
+  .sort();
 
 if (OFFLINE && spawnSync("unshare", ["-rn", "true"]).status !== 0) {
-  console.error("--offline needs `unshare -rn` (Linux, with unprivileged user namespaces).");
+  console.error(
+    "--offline needs `unshare -rn` (Linux, with unprivileged user namespaces).",
+  );
   process.exit(1);
 }
 
 // Each page has its own output and _files folder, so they render in parallel.
 function render(page) {
   const args = ["render", page, "--to", "html"];
-  const [cmd, argv] = OFFLINE ? ["unshare", ["-rn", "quarto", ...args]] : ["quarto", args];
+  const [cmd, argv] = OFFLINE
+    ? ["unshare", ["-rn", "quarto", ...args]]
+    : ["quarto", args];
   return new Promise((resolve) => {
     const p = spawn(cmd, argv, { cwd: DIR });
     let log = "";
@@ -66,15 +76,23 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
     console.log(`${page}: RENDER FAILED (exit ${code})\n${log}`);
     continue;
   }
-  const warnings = log.split("\n").filter((l) => /WARN/.test(l)).map((l) => stripVTControlCharacters(l).trim());
-  console.log(`${page}: rendered${OFFLINE ? " offline" : ""}, ${warnings.length} warnings` +
-    warnings.map((w) => `\n  ${w}`).join(""));
+  const warnings = log
+    .split("\n")
+    .filter((l) => /WARN/.test(l))
+    .map((l) => stripVTControlCharacters(l).trim());
+  console.log(
+    `${page}: rendered${OFFLINE ? " offline" : ""}, ${warnings.length} warnings` +
+      warnings.map((w) => `\n  ${w}`).join(""),
+  );
 }
 // Formats without JavaScript leave the images alone. One at a time: they
 // share the page and its _files folder.
 const OTHER = "other-formats.qmd";
 for (const to of ["docx", "epub", "gfm"]) {
-  const r = spawnSync("quarto", ["render", OTHER, "--to", to], { cwd: DIR, encoding: "utf8" });
+  const r = spawnSync("quarto", ["render", OTHER, "--to", to], {
+    cwd: DIR,
+    encoding: "utf8",
+  });
   const log = (r.stdout || "") + (r.stderr || "");
   const warnings = log.split("\n").filter((l) => /WARN|ERROR/.test(l));
   if (r.status !== 0 || warnings.length) {
@@ -85,9 +103,12 @@ for (const to of ["docx", "epub", "gfm"]) {
   if (to === "gfm") {
     const md = fs.readFileSync(path.join(DIR, "other-formats.md"), "utf8");
     const imgs = (md.match(/<img /g) || []).length;
-    const ok = imgs === 3 && !/panzoom-link|panzoom\.js|PANZOOM_OPTIONS/.test(md);
+    const ok =
+      imgs === 3 && !/panzoom-link|panzoom\.js|PANZOOM_OPTIONS/.test(md);
     if (!ok) failed = true;
-    console.log(`${OTHER} to ${to}: rendered, ${imgs} plain images${ok ? "" : ", FAILED"}`);
+    console.log(
+      `${OTHER} to ${to}: rendered, ${imgs} plain images${ok ? "" : ", FAILED"}`,
+    );
   } else {
     console.log(`${OTHER} to ${to}: rendered, 0 warnings`);
   }

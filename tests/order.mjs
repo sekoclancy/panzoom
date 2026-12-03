@@ -25,8 +25,12 @@ const RANK = new Map(ORDER.map((k, i) => [k, i]));
 const KEY = /^#\|\s?([A-Za-z][\w.-]*):/;
 const FENCE = /^```+\{\{?(r|python)/;
 
-const files = execFileSync("git", ["ls-files", "*.qmd"], { cwd: ROOT, encoding: "utf8" })
-  .split("\n").filter(Boolean);
+const files = execFileSync("git", ["ls-files", "*.qmd"], {
+  cwd: ROOT,
+  encoding: "utf8",
+})
+  .split("\n")
+  .filter(Boolean);
 let failed = 0;
 for (const file of files) {
   const lines = fs.readFileSync(path.join(ROOT, file), "utf8").split("\n");
@@ -41,14 +45,22 @@ for (const file of files) {
     const unknown = keys.filter((k) => !RANK.has(k));
     const ranks = keys.map((k) => RANK.get(k));
     if (unknown.length) {
-      console.log(`${file}:${start}: not in the order list: ${unknown.join(", ")}`);
+      console.log(
+        `${file}:${start}: not in the order list: ${unknown.join(", ")}`,
+      );
       failed++;
     } else if (ranks.some((r, j) => j && r < ranks[j - 1])) {
       const want = [...keys].sort((a, b) => RANK.get(a) - RANK.get(b));
-      console.log(`${file}:${start}: ${keys.join(", ")}\n  expected ${want.join(", ")}`);
+      console.log(
+        `${file}:${start}: ${keys.join(", ")}\n  expected ${want.join(", ")}`,
+      );
       failed++;
     }
   }
 }
-console.log(failed ? `${failed} cells out of order` : `option order ok (${files.length} files)`);
+console.log(
+  failed
+    ? `${failed} cells out of order`
+    : `option order ok (${files.length} files)`,
+);
 if (failed) process.exitCode = 1;
