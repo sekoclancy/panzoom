@@ -172,7 +172,8 @@ try {
     const { name, off, lightbox, lightboxDead, results } = await run;
     const bad = results.filter((r) => r.problems.length);
     failed += bad.length;
-    const counts = results.reduce((a, r) => ((a[r.wrapper] = (a[r.wrapper] || 0) + 1), a), {});
+    const counts = {};
+    for (const r of results) counts[r.wrapper] = (counts[r.wrapper] || 0) + 1;
     const deadNote = results.some((r) => r.dead) || lightboxDead
       ? `, dead links (self-contained, as Quarto's lightbox): ${results.filter((r) => r.dead).length} panzoom, ${lightboxDead} lightbox`
       : "";

@@ -379,12 +379,12 @@ async function reveal(page, handle) {
     const pane = el.closest(".tab-pane");
     if (pane && !pane.classList.contains("active")) {
       const tab = document.querySelector(`[data-bs-target="#${pane.id}"]`);
-      if (tab) tab.click(), n++;
+      if (tab) { tab.click(); n++; }
     }
     const body = el.closest(".callout-collapse");
     if (body && !body.classList.contains("show")) {
       const header = body.closest(".callout")?.querySelector('[data-bs-toggle="collapse"]');
-      if (header) header.click(), n++;
+      if (header) { header.click(); n++; }
     }
     return n > 0;
   });
@@ -1270,7 +1270,10 @@ async function checkPage(browser, base, file) {
     await settle(page, 200);  // long enough to be sure whether anything opens
     Object.assign(r, await state(page));
     const navigatedTo = await page.evaluate(() => window.__navigatedTo);
-    if (navigatedTo && r.opened === "nothing") r.opened = "navigation", r.navigatedTo = navigatedTo;
+    if (navigatedTo && r.opened === "nothing") {
+      r.opened = "navigation";
+      r.navigatedTo = navigatedTo;
+    }
 
     const shot = `c${String(img.case).padStart(2, "0")}-${img.n}.png`;
     await page.screenshot({ path: path.join(outDir, shot) });
@@ -2182,7 +2185,8 @@ try {
   });
   for (const run of runs) {
     const { name, outDir, errors, network, results, isolation, gallery, overflowGalleries, containment, clickOpen, back, still } = await run;
-    const counts = results.reduce((a, r) => ((a[r.opened] = (a[r.opened] || 0) + 1), a), {});
+    const counts = {};
+    for (const r of results) counts[r.opened] = (counts[r.opened] || 0) + 1;
     const iso = isolation
       ? `${isolationOk(isolation) ? "isolation ok" : "ISOLATION FAILED"}, ${keyboardOk(isolation) ? "keyboard ok" : "KEYBOARD FAILED"}`
       : "isolation n/a, keyboard n/a";
