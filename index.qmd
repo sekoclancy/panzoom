@@ -14,6 +14,8 @@ panzoom:
 resources:
   - images/demo.mp4
   - images/demo-poster.png
+  - images/demo-dark.mp4
+  - images/demo-dark-poster.png
 ---
 
 ::: {.callout-warning}
@@ -45,29 +47,45 @@ installed version of panzoom.
 
 ## Demo
 
+::: {.light-content}
 ```{=html}
-<video id="demo-video" src="images/demo.mp4" poster="images/demo-poster.png"
+<video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.png"
   muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"
   aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
 </video>
+```
+:::
+
+::: {.dark-content}
+```{=html}
+<video class="demo-video" src="images/demo-dark.mp4" poster="images/demo-dark-poster.png"
+  muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"
+  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
+</video>
+```
+:::
+
+```{=html}
 <script>
-  // Plays while at least half of it is on screen, unless the reader paused
-  // it or asks for reduced motion.
+  // Each video plays while at least half of it is on screen, unless the
+  // reader paused it or asks for reduced motion. The one for the other
+  // color mode is hidden, so it never counts as on screen.
   (function () {
-    var video = document.getElementById("demo-video");
     if (!("IntersectionObserver" in window)) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var paused = false, ours = false;
-    video.addEventListener("pause", function () { if (!ours) paused = true; ours = false; });
-    video.addEventListener("play", function () { paused = false; });
-    new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        if (!paused) video.play().catch(function () {});
-      } else if (!video.paused) {
-        ours = true;
-        video.pause();
-      }
-    }, { threshold: 0.5 }).observe(video);
+    document.querySelectorAll(".demo-video").forEach(function (video) {
+      var paused = false, ours = false;
+      video.addEventListener("pause", function () { if (!ours) paused = true; ours = false; });
+      video.addEventListener("play", function () { paused = false; });
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          if (!paused) video.play().catch(function () {});
+        } else if (!video.paused) {
+          ours = true;
+          video.pause();
+        }
+      }, { threshold: 0.5 }).observe(video);
+    });
   })();
 </script>
 ```

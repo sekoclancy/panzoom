@@ -1,6 +1,8 @@
 /*
-  Records the demo from the rendered demo page: a GIF for the README, and
-  an MP4 with a poster image for the demo page.
+  Records the demo from the rendered demo page, once in light mode and once
+  in dark: an MP4 with a poster image of each for the demo page, which shows
+  the one for the reader's color mode, and a GIF of the light one for the
+  README.
 
   Opens docs/index.html in headless Chrome, plays a short scripted session
   (from the gallery: open its first image, wheel-zoom, drag,
@@ -12,18 +14,19 @@
   so the GIF plays at the session's real speed.
 
   Usage: render first (`quarto render` from the repo root), then from tests/:
-    npm run demo                 # writes ../images/demo.gif, demo.mp4, demo-poster.png
+    npm run demo                 # writes ../images/demo.gif, demo.mp4, demo-dark.mp4, and posters
 
   Nothing re-records it on its own: run it again after changing the demo
-  page (index.qmd) or how the viewer looks or behaves, and commit the three
+  page (index.qmd) or how the viewer looks or behaves, and commit the five
   files.
 
   ffmpeg: from `imageio-ffmpeg` in the repo's .venv (`uv sync --group
   demo`, from the `demo` group in pyproject.toml), or set
   FFMPEG=/path/to/ffmpeg.
 
-  Output: ../images/demo.gif, demo.mp4, and demo-poster.png (the first
-  frame); frames in results/demo/.
+  Output: ../images/demo.gif, demo.mp4, demo-poster.png (the first frame),
+  demo-dark.mp4, and demo-dark-poster.png; frames in results/demo/light/
+  and results/demo/dark/.
 
   Chrome: as for browser.mjs.
 */
@@ -42,8 +45,11 @@ const CHROME = process.env.CHROME || path.join(os.homedir(),
   ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell");
 const FRAMES = path.join(HERE, "results", "demo");
 const OUT = path.join(ROOT, "images", "demo.gif");
-const MP4 = path.join(ROOT, "images", "demo.mp4");
-const POSTER = path.join(ROOT, "images", "demo-poster.png");
+// The video and its poster in each color mode.
+const MODES = {
+  light: { mp4: path.join(ROOT, "images", "demo.mp4"), poster: path.join(ROOT, "images", "demo-poster.png") },
+  dark: { mp4: path.join(ROOT, "images", "demo-dark.mp4"), poster: path.join(ROOT, "images", "demo-dark-poster.png") },
+};
 const VIEWPORT = { width: 960, height: 600 };
 const GIF_WIDTH = 800;
 const FPS = 10;
@@ -227,16 +233,19 @@ async function session(page) {
   await wait(200);
 }
 
-fs.rmSync(FRAMES, { recursive: true, force: true });
-fs.mkdirSync(FRAMES, { recursive: true });
-const server = await serve(SITE);
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
-  args: ["--no-sandbox", "--disable-gpu", "--hide-scrollbars"] });
-try {
+// Records the session in one color mode (Quarto's toggle, set through its
+// localStorage key before the page loads) into frames, then encodes them.
+async function record(browser, base, mode) {
+  const dir = path.join(FRAMES, mode);
+  fs.mkdirSync(dir, { recursive: true });
+  mouse = { ...START };
   const page = await browser.newPage();
   await page.setViewport(VIEWPORT);
-  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
-  await page.goto(`http://127.0.0.1:${server.address().port}/index.html`, { waitUntil: "networkidle0" });
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: mode }]);
+  await page.evaluateOnNewDocument((dark) => {
+    try { localStorage.setItem("quarto-color-scheme", dark ? "alternate" : "default"); } catch (e) {}
+  }, mode === "dark");
+  await page.goto(`${base}index.html`, { waitUntil: "networkidle0" });
   await page.evaluate(addPointer);
   await page.mouse.move(mouse.x, mouse.y);
   // Start at the gallery, where the session also ends, reached by scrolling
@@ -259,6 +268,7 @@ try {
   await session(page);
   const end = Date.now() / 1000;
   await cdp.send("Page.stopScreencast");
+  await page.close();
 
   // Concat list: each frame shows until the next one arrived.
   const t0 = frames[0].t;
@@ -266,33 +276,44 @@ try {
   let list = "";
   frames.forEach((f, i) => {
     const name = `f${String(i).padStart(4, "0")}.png`;
-    fs.writeFileSync(path.join(FRAMES, name), Buffer.from(f.data, "base64"));
+    fs.writeFileSync(path.join(dir, name), Buffer.from(f.data, "base64"));
     const next = i + 1 < frames.length ? frames[i + 1].t : t1;
     list += `file '${name}'\nduration ${(next - f.t).toFixed(4)}\n`;
   });
   list += `file 'f${String(frames.length - 1).padStart(4, "0")}.png'\n`;
-  fs.writeFileSync(path.join(FRAMES, "frames.txt"), list);
-  console.log(`${frames.length} frames, ${(t1 - t0).toFixed(1)} s`);
+  const frameList = path.join(dir, "frames.txt");
+  fs.writeFileSync(frameList, list);
+  console.log(`${mode}: ${frames.length} frames, ${(t1 - t0).toFixed(1)} s`);
 
-  execFileSync(ffmpeg(), ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-    "-i", path.join(FRAMES, "frames.txt"),
-    "-vf", `fps=${FPS},scale=${GIF_WIDTH}:-1:flags=lanczos,split[a][b];` +
-      "[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
-    "-loop", "0", OUT], { stdio: "inherit" });
-  console.log(`${path.relative(process.cwd(), OUT)}: ${(fs.statSync(OUT).size / 1e6).toFixed(2)} MB`);
+  if (mode === "light") {
+    execFileSync(ffmpeg(), ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", frameList,
+      "-vf", `fps=${FPS},scale=${GIF_WIDTH}:-1:flags=lanczos,split[a][b];` +
+        "[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
+      "-loop", "0", OUT], { stdio: "inherit" });
+    console.log(`${path.relative(process.cwd(), OUT)}: ${(fs.statSync(OUT).size / 1e6).toFixed(2)} MB`);
+  }
 
   // The demo page plays an MP4: smaller than the GIF at the full window
   // width, and a video can be paused. Tagged as sRGB, as the frames are,
   // or browsers on a Mac play it washed out.
-  execFileSync(ffmpeg(), ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-    "-i", path.join(FRAMES, "frames.txt"),
+  const { mp4, poster } = MODES[mode];
+  execFileSync(ffmpeg(), ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", frameList,
     "-vf", `fps=30,scale=${VIEWPORT.width}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
     "-c:v", "libx264", "-preset", "slow", "-crf", "20",
     "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-colorspace", "bt709", "-color_range", "tv",
-    "-movflags", "+faststart", "-an", MP4], { stdio: "inherit" });
-  execFileSync(ffmpeg(), ["-y", "-loglevel", "error", "-i", path.join(FRAMES, "f0000.png"),
-    "-vf", `scale=${VIEWPORT.width}:-2`, POSTER], { stdio: "inherit" });
-  console.log(`${path.relative(process.cwd(), MP4)}: ${(fs.statSync(MP4).size / 1e6).toFixed(2)} MB`);
+    "-movflags", "+faststart", "-an", mp4], { stdio: "inherit" });
+  execFileSync(ffmpeg(), ["-y", "-loglevel", "error", "-i", path.join(dir, "f0000.png"),
+    "-vf", `scale=${VIEWPORT.width}:-2`, poster], { stdio: "inherit" });
+  console.log(`${path.relative(process.cwd(), mp4)}: ${(fs.statSync(mp4).size / 1e6).toFixed(2)} MB`);
+}
+
+fs.rmSync(FRAMES, { recursive: true, force: true });
+const server = await serve(SITE);
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
+  args: ["--no-sandbox", "--disable-gpu", "--hide-scrollbars"] });
+try {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  for (const mode of Object.keys(MODES)) await record(browser, base, mode);
 } finally {
   await browser.close();
   server.close();
