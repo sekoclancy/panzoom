@@ -2,49 +2,49 @@
   {
     "objectID": "formats/revealjs-slides.html#setup",
     "href": "formats/revealjs-slides.html#setup",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Setup",
-    "text": "Setup\npanzoom works in revealjs slides as on any HTML page. The YAML header turns it on for every image:\n---\nformat: revealjs\nfilters:\n  - panzoom\npanzoom: true\n---\nWhile the viewer is open, the slide keys go to the viewer. Escape closes the viewer, not the slide overview.\nBack to the example page"
+    "text": "Setup\npanzoom works in revealjs slides as well. The following YAML header turns it on for all images in the slides:\n---\nformat: revealjs\nfilters:\n  - panzoom\npanzoom: true\n---\nWhile the viewer is open, the slide keys go to the viewer. Escape closes the viewer, not the slide overview.\nBack to the example page"
   },
   {
     "objectID": "formats/revealjs-slides.html#single-image",
     "href": "formats/revealjs-slides.html#single-image",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Single image",
     "text": "Single image\n\n\n\nSunset at Chilmark Beach, Martha’s Vineyard."
   },
   {
     "objectID": "formats/revealjs-slides.html#gallery",
     "href": "formats/revealjs-slides.html#gallery",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Gallery",
     "text": "Gallery\n\n\n\n\n\n\nAquinnah\n\n\n\n\n\n\n\nEdgartown Lighthouse\n\n\n\n\n\n\n\nA gingerbread cottage in Oak Bluffs"
   },
   {
     "objectID": "formats/revealjs-slides.html#plot",
     "href": "formats/revealjs-slides.html#plot",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Plot",
     "text": "Plot\n\n\n\n\n\nHeights of Maunga Whau (Mount Eden)."
   },
   {
     "objectID": "formats/revealjs-slides.html#wide-figure",
     "href": "formats/revealjs-slides.html#wide-figure",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Wide figure",
-    "text": "Wide figure\nWith fit: height, it opens at the screen height, at the clicked spot.\n\n\n\n\n\nA 24 × 2 inch strip of 12 random walks."
+    "text": "Wide figure\nWith fit: height, it opens at the screen height, up to its real size, at the clicked spot. Click the highlighted panel, and the viewer opens right on it.\n\n\n\n\n\nEight simulated random walks of 200 steps each, with the sixth highlighted."
   },
   {
     "objectID": "formats/revealjs-slides.html#fragment",
     "href": "formats/revealjs-slides.html#fragment",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Fragment",
-    "text": "Fragment\nThe image shows on the next key press, and opens once it shows.\n\n\n\n\nA sailboat off Edgartown"
+    "text": "Fragment\nThe image appears on the next key press, and only then opens on a click.\n\n\n\n\nA sailboat off Edgartown"
   },
   {
     "objectID": "formats/revealjs-slides.html#credits",
     "href": "formats/revealjs-slides.html#credits",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "Credits",
     "text": "Credits\nThe photos are from Unsplash, under the Unsplash license:\n\nChilmark Beach\nAquinnah\nGingerbread House\nEdgartown Light\nEdgartown Sailboat"
   },
@@ -1477,6 +1477,48 @@
     ]
   },
   {
+    "objectID": "reference.html",
+    "href": "reference.html",
+    "title": "Reference",
+    "section": "",
+    "text": "Enable the extension by adding panzoom to the filters: list in the YAML header, or in _quarto.yml for a whole project. Set options under panzoom: in the document header, under #| panzoom: in a code cell, or as attributes on a selected markdown image. Cell and image options override document options.\npanzoom works in HTML output, revealjs slides and dashboards included. Formats without JavaScript, such as PDF, Word, epub, and Markdown, render as usual, with plain images and the panzoom options ignored.\nSee controls for the mouse, trackpad, touch screen, and keyboard controls of the viewer."
+  },
+  {
+    "objectID": "reference.html#defaults",
+    "href": "reference.html#defaults",
+    "title": "Reference",
+    "section": "Defaults",
+    "text": "Defaults\nEvery document option, at its default. Options in comments have no default value to write, so each comment shows an example value and the default.\n---\nfilters:\n  - panzoom\npanzoom:\n  # match: auto              # default: selected images only\n  max-zoom: 4\n  hint: true\n  caption: true\n  loop: false\n  fit: auto\n  # desc-position: bottom    # default: fig-cap-location of the figure\n  # css-class: my-viewer     # default: none\n  backdrop: rgba(0, 0, 0, 0.7)\n  # panel-background: white  # default: page background\n  # panel-color: black       # default: page text color\n  # link-color: blue         # default: page link color\n  keys:\n    caption: c\n    hint: h\n    close: Escape\n    reset: \"0\"\n    zoom-in: [\"+\", \"=\"]\n    zoom-out: \"-\"\n---\nThe sections below explain each option. A map under panzoom: selects only the images marked for panzoom. Add match: auto to the map, or write panzoom: true with no options, to select every figure."
+  },
+  {
+    "objectID": "reference.html#selecting-images",
+    "href": "reference.html#selecting-images",
+    "title": "Reference",
+    "section": "Selecting images",
+    "text": "Selecting images\n\n\n\n\n\n\n\nSetting\nApplies to\n\n\n\n\npanzoom: true or panzoom: auto\nEvery figure and every image alone in its paragraph.\n\n\npanzoom: false\nNo images in the document, including explicitly selected images.\n\n\npanzoom: with an option map\nSelected images only, unless the map includes match: auto.\n\n\n#| panzoom: true\nAll plots from that code cell. A cell option map also selects its plots.\n\n\n.panzoom on an image or div\nThat image, or every image inside the div.\n\n\n.nopanzoom on an image, or #| panzoom: false on a cell\nExcludes the image or cell’s plots.\n\n\n\nSee selecting images and divs for examples."
+  },
+  {
+    "objectID": "reference.html#viewer-options",
+    "href": "reference.html#viewer-options",
+    "title": "Reference",
+    "section": "Viewer options",
+    "text": "Viewer options\n“Document” means the document’s panzoom: map; “cell/image” means a cell’s #| panzoom: map or an attribute on a markdown image.\n\n\n\nOption\nDefault\nScope\nDescription\n\n\n\n\nmatch\nSelected images\nDocument\nSet to auto to select every figure and standalone image.\n\n\nmax-zoom\n4\nDocument, cell/image\nMaximum screen pixels per image pixel.\n\n\nhint\ntrue\nDocument, cell/image\ntrue or show shows the controls hint; hide starts hidden but allows toggling; false removes it. Opening by touch hides the hint initially.\n\n\ncaption\ntrue\nDocument, cell/image\nShow the figure caption in the viewer.\n\n\nloop\nfalse\nDocument\nWrap from the last gallery image to the first, and back, with the buttons and arrow keys.\n\n\nfit\nauto\nDocument, cell/image\nauto, contain, height, or width; see below.\n\n\ndesc-position\nFigure caption position\nDocument, cell/image\nPlace the caption and description at bottom, top, left, or right. Side panels move below the image on screens narrower than 769 px.\n\n\ncss-class\nNone\nDocument, cell/image\nAdd a class to the viewer for custom CSS.\n\n\nkeys\nSee Keyboard options\nDocument\nChange keys for viewer actions.\n\n\ngroup\nAutomatic for subfigures\nCell/image\nGive images the same group name to form a gallery. Also supported on .panzoom divs.\n\n\ndescription\nNone\nCell/image\nMarkdown text below the caption. A cell can use a list with one description per plot, in order.\n\n\n\nWith fit: auto, most images open whole. Very wide images open at screen height, and very tall images at screen width, each at the clicked spot (from the keyboard, at the left end or top). No image opens larger than its real size. Choose contain to always open the whole image, or height or width to force the corresponding fit. Reset (0 or double-click) returns to this opening view, and zooming out always reaches the whole image.\nSee cell options, captions and descriptions, and wide and tall figures.\n\nDocument example\n---\nfilters:\n  - panzoom\npanzoom:\n  match: auto\n  max-zoom: 6\n  loop: true\n  desc-position: bottom\n---\n\n\nCell and image examples\n```{r}\n#| panzoom:\n#|   max-zoom: 8\n#|   hint: false\n#|   group: pressure\n#|   description:\n#|     - \"Pressure against temperature.\"\n#|     - \"The same, on a log scale.\"\n\nplot(pressure)\nplot(pressure, log = \"y\")\n```\n\n![A beach.](beach.jpg){.panzoom fit=\"contain\" desc-position=\"left\" description=\"An afternoon by the sea.\"}\nUnknown options and invalid values stop the render with a validation error."
+  },
+  {
+    "objectID": "reference.html#keyboard-options",
+    "href": "reference.html#keyboard-options",
+    "title": "Reference",
+    "section": "Keyboard options",
+    "text": "Keyboard options\nSet keys in the document’s panzoom: map. Each action accepts one key, a list of keys, or false to disable its binding. Omitted actions keep their defaults.\n\n\n\nAction\nDefault\nBehavior\n\n\n\n\ncaption\nc\nHide or show the caption and description.\n\n\nhint\nh\nHide or show the hint.\n\n\nclose\nEscape\nClose the viewer.\n\n\nreset\n\"0\"\nReturn to the opening view.\n\n\nzoom-in\n[\"+\", \"=\"]\nZoom in.\n\n\nzoom-out\n\"-\"\nZoom out.\n\n\n\npanzoom:\n  keys:\n    caption: k\n    hint: false\n    close: [Escape, q]\nA key is one character, or Escape, Backspace, Delete, or Insert. Each key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen."
+  },
+  {
+    "objectID": "reference.html#color-options",
+    "href": "reference.html#color-options",
+    "title": "Reference",
+    "section": "Color options",
+    "text": "Color options\nThese options work at document, cell, and image scope. Colors accept CSS values, a _brand.yml palette name, or a brand role such as primary. Quote hex colors in YAML. panel-colour and link-colour are aliases.\n\n\n\n\n\n\n\n\n\nOption\nDefault\nCSS variable\nApplies to\n\n\n\n\nbackdrop\nrgba(0, 0, 0, 0.7)\n--panzoom-backdrop\nLayer over the page.\n\n\npanel-background\nPage background\n--panzoom-panel-bg\nCaption band or side panel.\n\n\npanel-color\nPage text color\n--panzoom-panel-fg\nCaption, description, and hint.\n\n\nlink-color\nPage link color\n--panzoom-link\nLinks in captions and descriptions.\n\n\n\npanzoom:\n  backdrop: rgba(0, 0, 0, 0.9)\n  panel-background: \"#222\"\n  panel-color: white\n  link-color: lightblue\nSee color options for examples and styling with CSS for additional CSS variables and the viewer’s classes."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "panzoom",
@@ -1488,7 +1530,7 @@
     "href": "index.html#installation",
     "title": "panzoom",
     "section": "Installation",
-    "text": "Installation\nYou can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):\nquarto add sekoclancy/panzoom\nThis will install the extension under the _extensions subdirectory. If you’re using version control, you will want to check in this directory.\nThis page was rendered with Quarto 1.11.9 and panzoom 0.3.0. Write {{&lt; panzoom-version &gt;}} in your own documents to show the installed version."
+    "text": "Installation\nYou can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):\nquarto add sekoclancy/panzoom\nThis will install the extension under the _extensions subdirectory. If you’re using version control, you will want to check in this directory.\nThis page was rendered with Quarto 1.11.9 and panzoom 0.3.1. The {{&lt; panzoom-version &gt;}} shortcode prints the installed version of panzoom."
   },
   {
     "objectID": "index.html#demo",
@@ -1502,7 +1544,7 @@
     "href": "index.html#controls",
     "title": "panzoom",
     "section": "Controls",
-    "text": "Controls\nClick a figure to open it, or reach it with Tab and press Enter.\n\n\n\n\n\n\n\n\nAction\nMouse or touch\nKeyboard\n\n\n\n\nZoom\nscroll or pinch, toward the cursor\n+ or =, and -\n\n\nPan\ndrag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)\nCtrl-arrowCtrl-arrow\n\n\nGo back to the opening view\ndouble-click or double-tap\n0\n\n\nChange image in a gallery\nthe previous and next buttons, or swipe\nleft and right arrow\n\n\nHide or show captions and descriptions\n\nc\n\n\nHide or show hints\n\nh\n\n\nClose\nthe × button, a click on the background, a swipe up or down, or the browser Back button\nEsc"
+    "text": "Controls\nClick a figure to open it, or reach it with Tab and press Enter.\n\n\n\n\n\n\n\n\n\nAction\nMouse or trackpad\nTouch screen\nKeyboard\n\n\n\n\nZoom\nscroll or pinch, toward the pointer\npinch\n+ or =, and -\n\n\nPan\ndrag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)\ndrag\nCtrl+arrow keys (Cmd on a Mac)\n\n\nGo back to the opening view\ndouble-click\ndouble-tap\n0\n\n\nChange image in a gallery\nthe previous and next buttons, or a drag sideways on the image\nthe previous and next buttons, or a swipe sideways\nleft and right arrow\n\n\nHide or show captions and descriptions\n\n\nc\n\n\nHide or show hints\n\n\nh\n\n\nClose\nthe × button, a click on the background, a drag up or down on the image, or the browser Back button\nthe × button, a tap on the background, a swipe up or down, or the browser Back button\nEsc\n\n\n\nOn a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never changes the image or closes the viewer. A two-finger double tap (smart zoom on a Mac) is not a double-click and leaves the view as it is."
   },
   {
     "objectID": "index.html#code-cell",
@@ -1558,7 +1600,7 @@
     "href": "index.html#wide-figure",
     "title": "panzoom",
     "section": "Wide figure",
-    "text": "Wide figure\nA figure many times wider than tall would be too thin to read if it opened whole, so it opens at screen height, at the spot you clicked. panzoom does this on its own for very wide figures; here, fit: height is set so this figure always opens that way, whatever the window’s shape. Click the highlighted panel, and the viewer opens right on it.\n\n```{r}\n#| panzoom:\n#|   fit: height\n#| fig-width: 16\n#| fig-height: 2\n#| fig-alt: &gt;-\n#|   Eight line plots of random walks side by side; the sixth, titled Click\n#|   here, is highlighted in yellow and pink\n#| fig-cap: &gt;-\n#|   Eight simulated random walks of 200 steps each, with the sixth highlighted.\n\nset.seed(1)\npar(mfrow = c(1, 8), mar = c(3, 3, 2, 1), cex.main = 1.3)\nfor (i in 1:8) {\n  y &lt;- cumsum(rnorm(200))\n  if (i == 6) {\n    plot(y, type = \"n\", main = \"Click here\", col.main = \"#c2185b\")\n    usr &lt;- par(\"usr\")\n    rect(usr[1], usr[3], usr[2], usr[4], col = \"#fff3b0\", border = NA)\n    lines(y, col = \"#c2185b\", lwd = 3)\n  } else {\n    plot(y, type = \"l\", main = paste(\"Panel\", i))\n  }\n}\n```\n\n\n\n\nEight simulated random walks of 200 steps each, with the sixth highlighted."
+    "text": "Wide figure\nA figure many times wider than tall would be too thin to read if it opened whole, so it opens at screen height, up to its real size, at the spot you clicked. panzoom does this on its own for very wide figures; here, fit: height is set so this figure always opens that way, whatever the window’s shape. Click the highlighted panel, and the viewer opens right on it.\n\n```{r}\n#| panzoom:\n#|   fit: height\n#| fig-width: 16\n#| fig-height: 2\n#| fig-alt: &gt;-\n#|   Eight line plots of random walks side by side; the sixth, titled Click\n#|   here, is highlighted in yellow and pink\n#| fig-cap: &gt;-\n#|   Eight simulated random walks of 200 steps each, with the sixth highlighted.\n\nset.seed(1)\npar(mfrow = c(1, 8), mar = c(3, 3, 2, 1), cex.main = 1.3)\nfor (i in 1:8) {\n  y &lt;- cumsum(rnorm(200))\n  if (i == 6) {\n    plot(y, type = \"n\", main = \"Click here\", col.main = \"#c2185b\")\n    usr &lt;- par(\"usr\")\n    rect(usr[1], usr[3], usr[2], usr[4], col = \"#fff3b0\", border = NA)\n    lines(y, col = \"#c2185b\", lwd = 3)\n  } else {\n    plot(y, type = \"l\", main = paste(\"Panel\", i))\n  }\n}\n```\n\n\n\n\nEight simulated random walks of 200 steps each, with the sixth highlighted."
   },
   {
     "objectID": "index.html#math-and-code-in-captions",
@@ -1582,39 +1624,39 @@
     "text": "Opting out\nInside a .panzoom div, every image gets the viewer except one with the .nopanzoom class, so clicking the image below does nothing.\n\n::: {.panzoom}\n![Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.](images/volcano.png){.nopanzoom width=40% fig-alt=\"Perspective plot of Maunga Whau's heights, shaded green\"}\n:::\n\n\n\n\n\nMaunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.\n\n\n\nFor a whole code cell, use #| panzoom: false. Clicking the plot below does nothing either:\n\n::: {.panzoom}\n```{r}\n#| panzoom: false\n#| fig-alt: \"Contour lines of Maunga Whau's heights\"\n\ncontour(volcano)\n```\n:::"
   },
   {
-    "objectID": "reference.html",
-    "href": "reference.html",
-    "title": "Reference",
+    "objectID": "changelog.html",
+    "href": "changelog.html",
+    "title": "Changelog",
     "section": "",
-    "text": "Enable the extension with filters: [panzoom]. Set options under panzoom: in the document header, under #| panzoom: in a code cell, or as attributes on a selected markdown image. Cell and image options override document options."
+    "text": "Opened from the keyboard, the hint line names the keys for zooming, panning, and resetting (“+ and - to zoom”, “Ctrl+arrows to pan”, “0 to reset”) in place of the mouse actions.\nmatch, loop, or keys in a cell stops the render with a note to set it in the YAML header, not a guess at another option.\nThe bundled panzoom license file has been renamed to LICENSE.\n\n\n\n\n\nThe hint line in the viewer meets 7:1 contrast on a white page (80% of the text color, was 70%).\nIn a frame put in full screen by the page around it, such as slides with a Full screen button, leaving full screen closes the viewer too, and the viewer adds no history entry.\nBack or Forward in full screen closes the viewer. It used to stay open while the page under it moved, such as to another revealjs slide."
   },
   {
-    "objectID": "reference.html#selecting-images",
-    "href": "reference.html#selecting-images",
-    "title": "Reference",
-    "section": "Selecting images",
-    "text": "Selecting images\n\n\n\n\n\n\n\nSetting\nApplies to\n\n\n\n\npanzoom: true or panzoom: auto\nEvery figure and every image alone in its paragraph.\n\n\npanzoom: false\nNo images in the document, including explicitly selected images.\n\n\npanzoom: with an option map\nSelected images only, unless the map includes match: auto.\n\n\n#| panzoom: true\nAll plots from that code cell. A cell option map also selects its plots.\n\n\n.panzoom on an image or div\nThat image, or every image inside the div.\n\n\n.nopanzoom on an image, or #| panzoom: false on a cell\nExcludes the image or cell’s plots.\n\n\n\nSee selecting images and divs for examples."
+    "objectID": "changelog.html#unreleased",
+    "href": "changelog.html#unreleased",
+    "title": "Changelog",
+    "section": "",
+    "text": "Opened from the keyboard, the hint line names the keys for zooming, panning, and resetting (“+ and - to zoom”, “Ctrl+arrows to pan”, “0 to reset”) in place of the mouse actions.\nmatch, loop, or keys in a cell stops the render with a note to set it in the YAML header, not a guess at another option.\n\n\n\n\n\nThe hint line in the viewer meets 7:1 contrast on a white page (80% of the text color, was 70%).\nIn a frame put in full screen by the page around it, such as slides with a Full screen button, leaving full screen closes the viewer too, and the viewer adds no history entry."
   },
   {
-    "objectID": "reference.html#viewer-options",
-    "href": "reference.html#viewer-options",
-    "title": "Reference",
-    "section": "Viewer options",
-    "text": "Viewer options\n“Document” means the document’s panzoom: map; “cell/image” means a cell’s #| panzoom: map or an attribute on a markdown image.\n\n\n\nOption\nDefault\nScope\nDescription\n\n\n\n\nmatch\nSelected images\nDocument\nSet to auto to select every figure and standalone image.\n\n\nmax-zoom\n4\nDocument, cell/image\nMaximum screen pixels per image pixel.\n\n\nhint\ntrue\nDocument, cell/image\ntrue or show shows the controls hint; hide starts hidden but allows toggling; false removes it. Opening by touch hides the hint initially.\n\n\ncaption\ntrue\nDocument, cell/image\nShow the figure caption in the viewer.\n\n\nloop\nfalse\nDocument\nWrap from the last gallery image to the first, and back, with the buttons and arrow keys.\n\n\nfit\nauto\nDocument, cell/image\nauto, contain, height, or width; see below.\n\n\ndesc-position\nFigure caption position\nDocument, cell/image\nPlace the caption and description at bottom, top, left, or right. Side panels move below the image on screens narrower than 769 px.\n\n\ncss-class\nNone\nDocument, cell/image\nAdd a class to the viewer for custom CSS.\n\n\nkeys\nSee Keyboard options\nDocument\nChange keys for viewer actions.\n\n\ngroup\nAutomatic for subfigures\nCell/image\nGive images the same group name to form a gallery. Also supported on .panzoom divs.\n\n\ndescription\nNone\nCell/image\nMarkdown text below the caption. A cell can use a list with one description per plot, in order.\n\n\n\nWith fit: auto, most images open whole, never larger than their real size. Very wide images open at screen height, near the clicked spot; very tall images open at screen width, from the top. Choose contain to always open the whole image, or height or width to force the corresponding fit.\nSee cell options, captions and descriptions, and wide and tall figures.\n\nDocument example\n---\nfilters:\n  - panzoom\npanzoom:\n  match: auto\n  max-zoom: 6\n  loop: true\n  desc-position: bottom\n---\n\n\nCell and image examples\n```{r}\n#| panzoom:\n#|   max-zoom: 8\n#|   hint: false\n#|   group: pressure\n#|   description:\n#|     - \"Pressure against temperature.\"\n#|     - \"The same, on a log scale.\"\n\nplot(pressure)\nplot(pressure, log = \"y\")\n```\n\n![A beach.](beach.jpg){.panzoom fit=\"contain\" desc-position=\"left\" description=\"An afternoon by the sea.\"}\nUnknown options and invalid values stop the render with a validation error."
+    "objectID": "changelog.html#v0-3-0",
+    "href": "changelog.html#v0-3-0",
+    "title": "Changelog",
+    "section": "0.3.0",
+    "text": "0.3.0\n\nAdded\n\nA {{&lt; panzoom-version &gt;}} shortcode, which prints the installed version.\nA swipe up or down closes the viewer: 65 px with a mouse, 30% of the screen height with a finger, to match the behavior of lightbox.\n\n\n\nChanged\n\nSwipes on an image that fits the screen work like in lightbox. The image follows the swipe, and a swipe switches images from 40 px with a mouse (more than 30 px with a finger), not 50 px. A mouse swipes from the image only, so a drag on the background no longer switches images. A swipe stops at the first and last image even with loop, and only the buttons and arrow keys wrap.\n\n\n\nFixed\n\nCaptions in the viewer use the slide font in revealjs, and a sans-serif font on pages without a theme, not the browser default serif.\nIn full screen (revealjs f), Escape closes the viewer along with full screen, and opening the viewer no longer leaves full screen in Firefox.\nAn image zoomed to just under the screen size pans when dragged, not swipes to the next image.\nDragging an image past its end no longer shakes it.\nZooming out to the whole image no longer snaps on the last step, and the image stays inside the margins on the way.\nA held scroll or arrow key into the end of an image bounces once, then holds the image at the end. Before, the image hung past the end until the scroll stopped."
   },
   {
-    "objectID": "reference.html#keyboard-options",
-    "href": "reference.html#keyboard-options",
-    "title": "Reference",
-    "section": "Keyboard options",
-    "text": "Keyboard options\nSet keys in the document’s panzoom: map. Each action accepts one key, a list of keys, or false to disable its binding. Omitted actions keep their defaults.\n\n\n\nAction\nDefault\nBehavior\n\n\n\n\ncaption\nc\nHide or show the caption and description.\n\n\nhint\nh\nHide or show the hint.\n\n\nclose\nEscape\nClose the viewer.\n\n\nreset\n\"0\"\nReturn to the opening view.\n\n\nzoom-in\n[\"+\", \"=\"]\nZoom in.\n\n\nzoom-out\n\"-\"\nZoom out.\n\n\n\npanzoom:\n  keys:\n    caption: k\n    hint: false\n    close: [Escape, q]\nA key is one character, or Escape, Backspace, Delete, or Insert. Each key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen."
+    "objectID": "changelog.html#v0-2-1",
+    "href": "changelog.html#v0-2-1",
+    "title": "Changelog",
+    "section": "0.2.1",
+    "text": "0.2.1\n\nFixed\n\nThe viewer files go to panzoom-&lt;version&gt;/ under site_libs/, so browsers load the new files after an upgrade. 0.2.0 still used panzoom-0.1.0/."
   },
   {
-    "objectID": "reference.html#color-options",
-    "href": "reference.html#color-options",
-    "title": "Reference",
-    "section": "Color options",
-    "text": "Color options\nThese options work at document, cell, and image scope. Colors accept CSS values, a _brand.yml palette name, or a brand role such as primary. Quote hex colors in YAML. panel-colour and link-colour are aliases.\n\n\n\n\n\n\n\n\n\nOption\nDefault\nCSS variable\nApplies to\n\n\n\n\nbackdrop\nrgba(0, 0, 0, 0.7)\n--panzoom-backdrop\nLayer over the page.\n\n\npanel-background\nPage background\n--panzoom-panel-bg\nCaption band or side panel.\n\n\npanel-color\nPage text color\n--panzoom-panel-fg\nCaption, description, and hint.\n\n\nlink-color\nPage link color\n--panzoom-link\nLinks in captions and descriptions.\n\n\n\npanzoom:\n  backdrop: rgba(0, 0, 0, 0.9)\n  panel-background: \"#222\"\n  panel-color: white\n  link-color: lightblue\nSee color options for examples and styling with CSS for additional CSS variables and the viewer’s classes."
+    "objectID": "changelog.html#v0-2-0",
+    "href": "changelog.html#v0-2-0",
+    "title": "Changelog",
+    "section": "0.2.0",
+    "text": "0.2.0\n\nChanged\n\nLeft and Right always change the gallery image. Ctrl/Cmd+arrow pans, in any direction, while the image is larger than the screen. In 0.1.0 the bare arrow keys panned an image larger than the screen.\n\n\n\nAdded\n\nwindow.QuartoPanzoom, a JavaScript API: open() and close() for the viewer, and observe() for images added after the page loads.\ndescription under #| panzoom: takes a list, one description per plot of the cell.\nCSS variables for each control: --panzoom-close-*, --panzoom-nav-*, --panzoom-counter-*, --panzoom-status-*, and --panzoom-hint-fg. --panzoom-button-bg and --panzoom-button-fg stay as the shared default.\nSystem colors (Canvas, CanvasText, LinkText, Highlight) as the last fallback, for pages without the Quarto or Bootstrap variables and for forced colors.\n\n\n\nFixed\n\nA double-tap on a touch screen goes back to the opening view.\nOn touch screens, a tap near the top-right corner of a labeled figure opens the image, not the figure anchor link.\nClosing the viewer on a page reached through a #anchor link keeps the scroll position.\nStepping to another gallery image no longer keeps the clicked spot of the first one.\nPrinting with the viewer open prints the page.\nHint text can be selected and copied."
   },
   {
     "objectID": "examples/b-mixed-r.html",
@@ -3059,13 +3101,20 @@
   {
     "objectID": "formats/u-revealjs-r.html",
     "href": "formats/u-revealjs-r.html",
-    "title": "Slides (revealjs)",
+    "title": "Revealjs Slides",
     "section": "",
-    "text": "A revealjs presentation with panzoom on every image, shown in a frame. Click the slides, then move between them with the arrow keys. In the frame, the viewer covers the slides only; in full screen, or with the slides on their own, it covers the whole screen.\n\n\n  \n    Full screen\n  \n\nThe slides are a page of their own, with the resources embedded, so the frame loads one file. The YAML header:\n---\nformat:\n  revealjs:\n    embed-resources: true\nfilters:\n  - panzoom\npanzoom: true\n---",
+    "text": "A revealjs presentation with panzoom on every image, shown in a frame. Click the slides, then move between them with the arrow keys. In the frame, the viewer covers the slides only; in full screen, or with the slides on their own, it covers the whole screen.\nThe following YAML header turns panzoom on for all images in the slides. With embed-resources: true, the slides are one file for the frame to load.\n---\nformat:\n  revealjs:\n    embed-resources: true\nfilters:\n  - panzoom\npanzoom: true\n---\n\n\n  \n    Full screen",
     "crumbs": [
       "Reference",
       "Formats",
-      "U. Slides (revealjs)"
+      "U. Revealjs Slides"
     ]
+  },
+  {
+    "objectID": "changelog.html#v0-3-1",
+    "href": "changelog.html#v0-3-1",
+    "title": "Changelog",
+    "section": "",
+    "text": "Opened from the keyboard, the hint line names the keys for zooming, panning, and resetting (“+ and - to zoom”, “Ctrl+arrows to pan”, “0 to reset”) in place of the mouse actions.\nmatch, loop, or keys in a cell stops the render with a note to set it in the YAML header, not a guess at another option.\nThe bundled panzoom license file has been renamed to LICENSE.\n\n\n\n\n\nThe hint line in the viewer meets 7:1 contrast on a white page (80% of the text color, was 70%).\nIn a frame put in full screen by the page around it, such as slides with a Full screen button, leaving full screen closes the viewer too, and the viewer adds no history entry.\nBack or Forward in full screen closes the viewer. It used to stay open while the page under it moved, such as to another revealjs slide."
   }
 ]

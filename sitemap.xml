@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sekoclancy.github.io/panzoom/formats/v-dashboard-r.html</loc>
-    <lastmod>2026-11-25T22:22:39.588Z</lastmod>
+    <lastmod>2026-12-03T00:36:41.125Z</lastmod>
   </url>
   <url>
     <loc>https://sekoclancy.github.io/panzoom/formats/revealjs-slides.html</loc>
-    <lastmod>2026-11-25T22:22:39.588Z</lastmod>
+    <lastmod>2026-12-03T00:36:41.125Z</lastmod>
   </url>
   <url>
     <loc>https://sekoclancy.github.io/panzoom/examples/s-renderings-r.html</loc>
@@ -49,12 +49,16 @@
     <lastmod>2026-11-24T22:23:37.576Z</lastmod>
   </url>
   <url>
-    <loc>https://sekoclancy.github.io/panzoom/index.html</loc>
-    <lastmod>2026-11-25T00:05:19.333Z</lastmod>
+    <loc>https://sekoclancy.github.io/panzoom/reference.html</loc>
+    <lastmod>2026-12-03T00:36:41.125Z</lastmod>
   </url>
   <url>
-    <loc>https://sekoclancy.github.io/panzoom/reference.html</loc>
-    <lastmod>2026-11-25T00:05:19.333Z</lastmod>
+    <loc>https://sekoclancy.github.io/panzoom/index.html</loc>
+    <lastmod>2026-12-03T00:36:41.125Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sekoclancy.github.io/panzoom/changelog.html</loc>
+    <lastmod>2026-12-01T20:41:18.504Z</lastmod>
   </url>
   <url>
     <loc>https://sekoclancy.github.io/panzoom/examples/b-mixed-r.html</loc>
@@ -70,7 +74,7 @@
   </url>
   <url>
     <loc>https://sekoclancy.github.io/panzoom/examples/h-wide-and-tall-r.html</loc>
-    <lastmod>2026-11-12T19:16:22.662Z</lastmod>
+    <lastmod>2026-12-01T20:41:00.704Z</lastmod>
   </url>
   <url>
     <loc>https://sekoclancy.github.io/panzoom/examples/j-lightbox-python.html</loc>
@@ -98,6 +102,6 @@
   </url>
   <url>
     <loc>https://sekoclancy.github.io/panzoom/formats/u-revealjs-r.html</loc>
-    <lastmod>2026-11-25T22:22:39.588Z</lastmod>
+    <lastmod>2026-12-02T23:35:16.665Z</lastmod>
   </url>
 </urlset>

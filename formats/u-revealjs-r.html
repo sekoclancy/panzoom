@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Slides (revealjs) – panzoom</title>
+<title>Revealjs Slides – panzoom</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-93c5cfd8706ae37010c4f3f71ce0b597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f590bd4fc3bbd6e13650ddcdf3230981.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-93c5cfd8706ae37010c4f3f71ce0b597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,6 +118,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
+<meta property="og:title" content="Revealjs Slides – panzoom">
+<meta property="og:description" content="A full-screen pan and zoom viewer for Quarto figures.">
+<meta property="og:site_name" content="panzoom">
+<meta name="twitter:title" content="Revealjs Slides – panzoom">
+<meta name="twitter:description" content="A full-screen pan and zoom viewer for Quarto figures.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-sidebar docked nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -351,13 +357,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../changelog.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/sekoclancy/panzoom"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
-<span class="menu-text"></span></a>
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/sekoclancy/panzoom">
+ <span class="dropdown-text">Source</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/sekoclancy/panzoom/releases">
+ <span class="dropdown-text">Releases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/sekoclancy/panzoom/issues/new">
+ <span class="dropdown-text">Report an issue</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -372,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Slides (revealjs)</h1>
+          <h1 class="quarto-secondary-nav-title">Revealjs Slides</h1>
         </a>     
     </div>
   </nav>
@@ -552,7 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../formats/u-revealjs-r.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">U. Slides (revealjs)</span></a>
+ <span class="menu-text">U. Revealjs Slides</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -575,7 +601,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Slides (revealjs)</h1>
+<h1 class="title d-none d-lg-block">Revealjs Slides</h1>
 </div>
 
 
@@ -593,13 +619,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>A revealjs presentation with panzoom on every image, shown in a frame. Click the slides, then move between them with the arrow keys. In the frame, the viewer covers the slides only; in full screen, or with the <a href="revealjs-slides.html">slides on their own</a>, it covers the whole screen.</p>
-<iframe id="slides" class="slides-frame" src="revealjs-slides.html" title="panzoom in revealjs slides" allow="fullscreen" allowfullscreen="" width="100%" style="aspect-ratio: 3 / 2; border: 1px solid #ccc;"></iframe>
-<p>
-  <button id="slides-full-screen" type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('slides').requestFullscreen()">
-    Full screen
-  </button>
-</p>
-<p>The slides are a page of their own, with the resources embedded, so the frame loads one file. The YAML header:</p>
+<p>The following YAML header turns panzoom on for all images in the slides. With <code>embed-resources: true</code>, the slides are one file for the frame to load.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">revealjs</span><span class="kw">:</span></span>
@@ -608,6 +628,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> panzoom</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<iframe id="slides" class="slides-frame" src="revealjs-slides.html" title="panzoom in revealjs slides" allow="fullscreen" allowfullscreen="" width="100%" style="aspect-ratio: 3 / 2; border: 1px solid #ccc;"></iframe>
+<p id="slides-full-screen-row" hidden="">
+  <button id="slides-full-screen" type="button" class="btn btn-outline-secondary btn-sm">
+    Full screen
+  </button>
+</p>
+<script>
+  // The button shows only where a page can go full screen (not on an iPhone).
+  (() => {
+    const frame = document.getElementById("slides");
+    if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+    document.getElementById("slides-full-screen-row").hidden = false;
+    document.getElementById("slides-full-screen").onclick = () =>
+      frame.requestFullscreen ? frame.requestFullscreen() : frame.webkitRequestFullscreen();
+  })();
+</script>
 
 
 

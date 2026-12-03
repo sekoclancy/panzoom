@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-93c5cfd8706ae37010c4f3f71ce0b597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f590bd4fc3bbd6e13650ddcdf3230981.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-93c5cfd8706ae37010c4f3f71ce0b597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.min.js"></script>
 <script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.js"></script>
 <link href="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.css" rel="stylesheet">
@@ -154,6 +154,18 @@ window.Quarto = {
 };
 </script>
 
+<meta property="og:title" content="Interaction with lightbox (R) – panzoom">
+<meta property="og:description" content="A full-screen pan and zoom viewer for Quarto figures.">
+<meta property="og:image" content="https://sekoclancy.github.io/panzoom/images/mv-0.jpg">
+<meta property="og:site_name" content="panzoom">
+<meta property="og:image:alt" content="Sunset over a sandy beach, with a tall rock stack against the sun">
+<meta property="og:image:height" content="1364">
+<meta property="og:image:width" content="2400">
+<meta name="twitter:title" content="Interaction with lightbox (R) – panzoom">
+<meta name="twitter:description" content="A full-screen pan and zoom viewer for Quarto figures.">
+<meta name="twitter:image" content="https://sekoclancy.github.io/panzoom/images/mv-0.jpg">
+<meta name="twitter:image:alt" content="Sunset over a sandy beach, with a tall rock stack against the sun">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -387,13 +399,33 @@ window.Quarto = {
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../changelog.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/sekoclancy/panzoom"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
-<span class="menu-text"></span></a>
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/sekoclancy/panzoom">
+ <span class="dropdown-text">Source</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/sekoclancy/panzoom/releases">
+ <span class="dropdown-text">Releases</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/sekoclancy/panzoom/issues/new">
+ <span class="dropdown-text">Report an issue</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -588,7 +620,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../formats/u-revealjs-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">U. Slides (revealjs)</span></a>
+ <span class="menu-text">U. Revealjs Slides</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -696,7 +728,7 @@ window.Quarto = {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-1.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-1;title:Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.;" data-gallery="elsewhere" title="Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard."><img src="../images/mv-1.jpg" class="img-fluid figure-img" alt="Waves breaking below grassy clay cliffs at Aquinnah"></a></p>
+<p><a href="../images/mv-1.jpg" class="lightbox" data-gallery="elsewhere" data-glightbox="description: .lightbox-desc-1;title:Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.;" title="Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard."><img src="../images/mv-1.jpg" class="img-fluid figure-img" alt="Waves breaking below grassy clay cliffs at Aquinnah"></a></p>
 <figcaption>Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
@@ -714,7 +746,7 @@ window.Quarto = {
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-2.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-2;title:Edgartown Lighthouse, Martha’s Vineyard.;" data-gallery="elsewhere" title="Edgartown Lighthouse, Martha’s Vineyard."><img src="../images/mv-2.jpg" class="img-fluid figure-img" alt="A white lighthouse against a blue sky"></a></p>
+<p><a href="../images/mv-2.jpg" class="lightbox" data-gallery="elsewhere" data-glightbox="description: .lightbox-desc-2;title:Edgartown Lighthouse, Martha’s Vineyard.;" title="Edgartown Lighthouse, Martha’s Vineyard."><img src="../images/mv-2.jpg" class="img-fluid figure-img" alt="A white lighthouse against a blue sky"></a></p>
 <figcaption>Edgartown Lighthouse, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
@@ -915,7 +947,7 @@ Figure&nbsp;2: Vapor pressure of mercury, and stopping distances of cars.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;title:Stopping distance against speed for 50 cars.;" data-gallery="r-graph" title="Stopping distance against speed for 50 cars."><img src="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
+<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="r-graph" data-glightbox="description: .lightbox-desc-3;title:Stopping distance against speed for 50 cars.;" title="Stopping distance against speed for 50 cars."><img src="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
 <figcaption>Stopping distance against speed for 50 cars.</figcaption>
 </figure>
 </div>
