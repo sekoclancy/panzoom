@@ -341,6 +341,40 @@ polygon(
 lines(x, dnorm(x), lwd = 2)
 ```
 
+## JavaScript
+
+`window.QuartoPanzoom` opens and closes the viewer from a script. The button
+below opens the [contour map](#fig-volcano) above. Its script sits in a raw HTML
+block, which works on R, Python, and plain markdown pages alike:
+
+````show-source
+<button id="open-volcano" type="button">Open the contour map</button>
+
+```{=html}
+<script>
+  document.getElementById("open-volcano").addEventListener("click", (e) => {
+    QuartoPanzoom.open(document.querySelector("#fig-volcano img"), {
+      opener: e.currentTarget, // focus returns here on close
+      onClose: () => console.log("closed"),
+    });
+  });
+</script>
+```
+````
+
+`QuartoPanzoom.close()` closes the viewer. `open()` takes any `<img>`, marked or
+not. For images a script adds after the page loads, `observe()` makes marked
+ones reachable with Tab and marks the ones `match` selects:
+
+```js
+const watch = QuartoPanzoom.observe(document.querySelector("#results"), {
+  match: "img.plot", // a selector, or a function of the image
+});
+
+watch.scan(); // look again now
+watch.disconnect(); // stop watching
+```
+
 ## Untouched figure
 
 Without the `#| panzoom:` option, a figure is left as it is, and clicking it
