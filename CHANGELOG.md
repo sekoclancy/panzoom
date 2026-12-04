@@ -5,19 +5,19 @@
 ### Changed
 
 - Opened from the keyboard, the hint line names the keys for zooming, panning,
-  and resetting ("+ and - to zoom", "Ctrl+arrows to pan", "0 to reset") in
-  place of the mouse actions.
-- `match`, `loop`, or `keys` in a cell stops the render with a note to set it
-  in the YAML header, not a guess at another option.
+  and resetting ("+ and - to zoom", "Ctrl+arrows to pan", "0 to reset") in place
+  of the mouse actions.
+- `match`, `loop`, or `keys` in a cell stops the render with a note to set it in
+  the YAML header, not a guess at another option.
 - The bundled panzoom license file has been renamed to LICENSE.
 
 ### Fixed
 
-- The hint line in the viewer meets 7:1 contrast on a white page (80% of
-  the text color, was 70%).
+- The hint line in the viewer meets 7:1 contrast on a white page (80% of the
+  text color, was 70%).
 - In a frame put in full screen by the page around it, such as slides with a
-  Full screen button, leaving full screen closes the viewer too, and the
-  viewer adds no history entry.
+  Full screen button, leaving full screen closes the viewer too, and the viewer
+  adds no history entry.
 - Back or Forward in full screen closes the viewer. It used to stay open while
   the page under it moved, such as to another revealjs slide.
 
@@ -43,8 +43,8 @@
   on pages without a theme, not the browser default serif.
 - In full screen (revealjs `f`), Escape closes the viewer along with full
   screen, and opening the viewer no longer leaves full screen in Firefox.
-- An image zoomed to just under the screen size pans when dragged, not
-  swipes to the next image.
+- An image zoomed to just under the screen size pans when dragged, not swipes to
+  the next image.
 - Dragging an image past its end no longer shakes it.
 - Zooming out to the whole image no longer snaps on the last step, and the image
   stays inside the margins on the way.
