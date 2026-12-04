@@ -11,6 +11,16 @@ uv sync          # Python packages, from uv.lock
 rv sync          # R packages, from rv.lock
 ```
 
+## Update packages
+
+```bash
+uv lock --upgrade && uv sync    # Python, then commit uv.lock
+rv upgrade                      # R, then commit rv.lock
+```
+
+R packages come from a dated snapshot, the `p3m.dev/cran/<date>` URL in
+`rproject.toml`. Move its date forward first to get newer versions.
+
 ## Build and preview
 
 ```bash
@@ -85,13 +95,3 @@ the working tree:
 git branch gh-pages $(git commit-tree $(git hash-object -t tree /dev/null) -m "Initializing gh-pages branch")
 git push origin gh-pages
 ```
-
-## Update packages
-
-```bash
-uv lock --upgrade && uv sync    # Python, then commit uv.lock
-rv upgrade                      # R, then commit rv.lock
-```
-
-R packages come from a dated snapshot, the `p3m.dev/cran/<date>` URL in
-`rproject.toml`. Move its date forward first to get newer versions.
