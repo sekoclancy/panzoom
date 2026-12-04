@@ -51,7 +51,7 @@ Biome's version is pinned in `tests/package.json`; its settings are in
 
 2. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
    `version:` in `_extensions/sekoclancy/panzoom/_extension.yml`, and commit as
-   "Bump version to 0.3.1".
+   "Bump version to X.Y.Z".
 
 3. Render the pages that show the version, and check the front page:
 
@@ -64,11 +64,12 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    notes:
 
    ```bash
+   v=X.Y.Z
    git push
-   git tag -a v0.3.1 -m "Release v0.3.1"
-   git push origin v0.3.1
-   awk '/^## /{p = ($2 == "0.3.1")} p' CHANGELOG.md > notes.md
-   gh release create v0.3.1 --title v0.3.1 --notes-file notes.md
+   git tag -a v$v -m "Release v$v"
+   git push origin v$v
+   awk -v v=$v '/^## /{p = ($2 == v)} p' CHANGELOG.md > notes.md
+   gh release create v$v --title v$v --notes-file notes.md
    ```
 
 5. Publish the site as rendered:
