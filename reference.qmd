@@ -184,3 +184,8 @@ panzoom:
 See [color options](examples/n-color-options-r.qmd) for examples and [styling
 with CSS](examples/o-css-r.qmd) for additional CSS variables and the viewer's
 classes.
+
+## Version shortcode
+
+`{{</* panzoom-version */>}}` prints the version of panzoom installed in the
+project: {{< panzoom-version >}} on this site.
