@@ -1,0 +1,42 @@
+# prek.toml
+# https://prek.j178.dev
+#:schema https://www.schemastore.org/prek.json
+#
+# Pre-commit checks. Check only: nothing rewrites staged files. Fix with the
+# formatters (panache format, cd tests && npm run lint:fix) and commit again.
+# Install once with `prek install`; skip once with `git commit --no-verify`.
+
+# vendored or generated files
+exclude = '''(?x)^(
+  rv/
+  | _extensions/sekoclancy/panzoom/panzoom\.min\.js$
+)'''
+
+[[repos]]
+repo = "meta"
+hooks = [
+  { id = "check-useless-excludes" },
+  { id = "check-hooks-apply" },
+]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-yaml" },
+  { id = "check-toml" },
+  { id = "check-json" },
+  { id = "check-merge-conflict" },
+  { id = "detect-private-key" },
+  { id = "check-added-large-files", args = ["--maxkb", "2048"] },
+  { id = "check-shebang-scripts-are-executable" },
+  { id = "trailing-whitespace", args = ["--check", "--markdown-linebreak-ext", "md", "--markdown-linebreak-ext", "qmd"] },
+  { id = "end-of-file-fixer", args = ["--check"] },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "panache-format", name = "panache format", entry = "panache format --check", language = "system", files = '\.q?md$' },
+  { id = "panache-lint", name = "panache lint", entry = "panache lint", language = "system", files = '\.q?md$', exclude = '^tests/options/' }, # wrong options on purpose
+  { id = "biome", name = "biome check", entry = "tests/node_modules/.bin/biome check --no-errors-on-unmatched", language = "system", files = '\.m?js$' },
+]
