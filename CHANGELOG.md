@@ -1,3 +1,17 @@
+## 0.3.2
+
+No changes to viewer behavior.
+
+### Changed
+
+- panzoom.js and the test scripts are linted and formatted with Biome, and prek
+  runs the checks before each commit (see CONTRIBUTING.md).
+
+### Fixed
+
+- `QuartoPanzoom.observe()` ignores options that aren't an object: a string such
+  as `"img"` used to throw.
+
 ## 0.3.1
 
 ### Changed
