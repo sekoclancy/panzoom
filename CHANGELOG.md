@@ -1,5 +1,3 @@
-# Changelog
-
 ## 0.3.1
 
 ### Changed
@@ -25,7 +23,7 @@
 
 ### Added
 
-- A `{{< panzoom-version >}}` shortcode, which prints the installed version.
+- A `panzoom-version` shortcode, which prints the installed version.
 - A swipe up or down closes the viewer: 65 px with a mouse, 30% of the screen
   height with a finger, to match the behavior of lightbox.
 
