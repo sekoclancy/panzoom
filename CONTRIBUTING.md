@@ -22,6 +22,24 @@ caddy run        # serve docs/ on port 4242 (or $CADDYPORT)
 
 See [tests/README.md](tests/README.md) for the suites and their setup.
 
+## Checks
+
+[prek](https://prek.j178.dev) runs the checks in `prek.toml` before each commit:
+[panache](https://panache.bz) formats and lints the Markdown and Quarto pages,
+[Biome](https://biomejs.dev) the JavaScript (`panzoom.js` and the test scripts),
+and a few general checks catch trailing spaces, broken YAML and the like. The
+checks only report; fix with the formatters and commit again.
+
+```bash
+prek install                      # once, after (cd tests && npm install)
+prek run --all-files              # every file: after upgrading panache or Biome
+panache format .                  # fix the Markdown and Quarto formatting
+(cd tests && npm run lint:fix)    # fix the JavaScript
+```
+
+Biome's version is pinned in `tests/package.json`; its settings are in
+`biome.json`.
+
 ## Release
 
 1. Render the whole site and run every suite:
