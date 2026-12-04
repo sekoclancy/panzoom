@@ -9,9 +9,17 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 
-// Machine-dependent (bench), Linux only and slow (offline), not a test, or
-// rewrites files (lint:fix).
-const SKIP = ["all", "lint:fix", "bench", "bench:save", "offline", "demo"];
+// Machine-dependent (bench), Linux only and slow (offline), or not a test
+// (lint runs from prek).
+const SKIP = [
+  "all",
+  "lint",
+  "lint:fix",
+  "bench",
+  "bench:save",
+  "offline",
+  "demo",
+];
 
 const { scripts } = JSON.parse(
   fs.readFileSync(new URL("package.json", import.meta.url)),
