@@ -82,10 +82,11 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    gh release create v$v --title v$v --notes-file notes.md
    ```
 
-5. Publish the site as rendered:
+5. Publish the site as rendered. gh-pages has no prek config, so the variable
+   lets its commit through:
 
    ```bash
-   quarto publish gh-pages --no-render --no-prompt --no-browser
+   PREK_ALLOW_NO_CONFIG=1 quarto publish gh-pages --no-render --no-prompt --no-browser
    ```
 
 The first publish needs a `gh-pages` branch. Create it once, without touching
