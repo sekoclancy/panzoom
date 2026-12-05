@@ -89,9 +89,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -639,28 +639,27 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#panzoom-on-a-cell" id="toc-panzoom-on-a-cell" class="nav-link active" data-scroll-target="#panzoom-on-a-cell"><span class="header-section-number">1</span> panzoom on a cell</a></li>
-  <li><a href="#cell-options" id="toc-cell-options" class="nav-link" data-scroll-target="#cell-options"><span class="header-section-number">2</span> Cell options</a></li>
-  <li><a href="#labeled-figure" id="toc-labeled-figure" class="nav-link" data-scroll-target="#labeled-figure"><span class="header-section-number">3</span> Labeled figure</a></li>
-  <li><a href="#sec-subfigures" id="toc-sec-subfigures" class="nav-link" data-scroll-target="#sec-subfigures"><span class="header-section-number">4</span> Subfigures</a></li>
-  <li><a href="#plots-in-a-group" id="toc-plots-in-a-group" class="nav-link" data-scroll-target="#plots-in-a-group"><span class="header-section-number">5</span> Plots in a group</a></li>
-  <li><a href="#wide-collage" id="toc-wide-collage" class="nav-link" data-scroll-target="#wide-collage"><span class="header-section-number">6</span> Wide collage</a></li>
-  <li><a href="#opt-out-a-cell" id="toc-opt-out-a-cell" class="nav-link" data-scroll-target="#opt-out-a-cell"><span class="header-section-number">7</span> Opt out a cell</a></li>
-  <li><a href="#select-with-a-class" id="toc-select-with-a-class" class="nav-link" data-scroll-target="#select-with-a-class"><span class="header-section-number">8</span> Select with a class</a></li>
-  <li><a href="#sec-lightbox-only" id="toc-sec-lightbox-only" class="nav-link" data-scroll-target="#sec-lightbox-only"><span class="header-section-number">9</span> lightbox only</a></li>
-  <li><a href="#plain-cell" id="toc-plain-cell" class="nav-link" data-scroll-target="#plain-cell"><span class="header-section-number">10</span> Plain cell</a></li>
-  <li><a href="#both-options" id="toc-both-options" class="nav-link" data-scroll-target="#both-options"><span class="header-section-number">11</span> Both options</a></li>
-  <li><a href="#svg" id="toc-svg" class="nav-link" data-scroll-target="#svg"><span class="header-section-number">12</span> svg</a></li>
-  <li><a href="#colors-for-one-cell" id="toc-colors-for-one-cell" class="nav-link" data-scroll-target="#colors-for-one-cell"><span class="header-section-number">13</span> Colors for one cell</a></li>
-  <li><a href="#class-for-one-cell" id="toc-class-for-one-cell" class="nav-link" data-scroll-target="#class-for-one-cell"><span class="header-section-number">14</span> Class for one cell</a></li>
-  <li><a href="#options-on-a-cell-in-a-.panzoom-div" id="toc-options-on-a-cell-in-a-.panzoom-div" class="nav-link" data-scroll-target="#options-on-a-cell-in-a-.panzoom-div"><span class="header-section-number">15</span> Options on a cell in a <code>.panzoom</code> div</a></li>
-  <li><a href="#caption-beside-the-image" id="toc-caption-beside-the-image" class="nav-link" data-scroll-target="#caption-beside-the-image"><span class="header-section-number">16</span> Caption beside the image</a></li>
-  <li><a href="#plot-aligned-right" id="toc-plot-aligned-right" class="nav-link" data-scroll-target="#plot-aligned-right"><span class="header-section-number">17</span> Plot aligned right</a></li>
-  <li><a href="#cell-with-a-link" id="toc-cell-with-a-link" class="nav-link" data-scroll-target="#cell-with-a-link"><span class="header-section-number">18</span> Cell with a link</a></li>
-  <li><a href="#markdown-image-from-code" id="toc-markdown-image-from-code" class="nav-link" data-scroll-target="#markdown-image-from-code"><span class="header-section-number">19</span> Markdown image from code</a></li>
-  </ul>
+    <ul>
+    <li><a href="#panzoom-on-a-cell" id="toc-panzoom-on-a-cell" class="nav-link active" data-scroll-target="#panzoom-on-a-cell"><span class="header-section-number">1</span> panzoom on a cell</a></li>
+    <li><a href="#cell-options" id="toc-cell-options" class="nav-link" data-scroll-target="#cell-options"><span class="header-section-number">2</span> Cell options</a></li>
+    <li><a href="#labeled-figure" id="toc-labeled-figure" class="nav-link" data-scroll-target="#labeled-figure"><span class="header-section-number">3</span> Labeled figure</a></li>
+    <li><a href="#sec-subfigures" id="toc-sec-subfigures" class="nav-link" data-scroll-target="#sec-subfigures"><span class="header-section-number">4</span> Subfigures</a></li>
+    <li><a href="#plots-in-a-group" id="toc-plots-in-a-group" class="nav-link" data-scroll-target="#plots-in-a-group"><span class="header-section-number">5</span> Plots in a group</a></li>
+    <li><a href="#wide-collage" id="toc-wide-collage" class="nav-link" data-scroll-target="#wide-collage"><span class="header-section-number">6</span> Wide collage</a></li>
+    <li><a href="#opt-out-a-cell" id="toc-opt-out-a-cell" class="nav-link" data-scroll-target="#opt-out-a-cell"><span class="header-section-number">7</span> Opt out a cell</a></li>
+    <li><a href="#select-with-a-class" id="toc-select-with-a-class" class="nav-link" data-scroll-target="#select-with-a-class"><span class="header-section-number">8</span> Select with a class</a></li>
+    <li><a href="#sec-lightbox-only" id="toc-sec-lightbox-only" class="nav-link" data-scroll-target="#sec-lightbox-only"><span class="header-section-number">9</span> lightbox only</a></li>
+    <li><a href="#plain-cell" id="toc-plain-cell" class="nav-link" data-scroll-target="#plain-cell"><span class="header-section-number">10</span> Plain cell</a></li>
+    <li><a href="#both-options" id="toc-both-options" class="nav-link" data-scroll-target="#both-options"><span class="header-section-number">11</span> Both options</a></li>
+    <li><a href="#svg" id="toc-svg" class="nav-link" data-scroll-target="#svg"><span class="header-section-number">12</span> svg</a></li>
+    <li><a href="#colors-for-one-cell" id="toc-colors-for-one-cell" class="nav-link" data-scroll-target="#colors-for-one-cell"><span class="header-section-number">13</span> Colors for one cell</a></li>
+    <li><a href="#class-for-one-cell" id="toc-class-for-one-cell" class="nav-link" data-scroll-target="#class-for-one-cell"><span class="header-section-number">14</span> Class for one cell</a></li>
+    <li><a href="#options-on-a-cell-in-a-.panzoom-div" id="toc-options-on-a-cell-in-a-.panzoom-div" class="nav-link" data-scroll-target="#options-on-a-cell-in-a-.panzoom-div"><span class="header-section-number">15</span> Options on a cell in a <code>.panzoom</code> div</a></li>
+    <li><a href="#caption-beside-the-image" id="toc-caption-beside-the-image" class="nav-link" data-scroll-target="#caption-beside-the-image"><span class="header-section-number">16</span> Caption beside the image</a></li>
+    <li><a href="#plot-aligned-right" id="toc-plot-aligned-right" class="nav-link" data-scroll-target="#plot-aligned-right"><span class="header-section-number">17</span> Plot aligned right</a></li>
+    <li><a href="#cell-with-a-link" id="toc-cell-with-a-link" class="nav-link" data-scroll-target="#cell-with-a-link"><span class="header-section-number">18</span> Cell with a link</a></li>
+    <li><a href="#markdown-image-from-code" id="toc-markdown-image-from-code" class="nav-link" data-scroll-target="#markdown-image-from-code"><span class="header-section-number">19</span> Markdown image from code</a></li>
+    </ul>
 </nav>
     </div>
 <!-- main -->
@@ -757,7 +756,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(x).</figcaption>
 </figure>
 </div>
@@ -1061,7 +1060,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-panel-background="#e8f3ea" data-panzoom-backdrop="rgba(20, 60, 40, 0.92)" data-panzoom-panel-color="#173d24" alt="Line plot of a slowly rising sine wave" width="571" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-panel-background="#e8f3ea" data-panzoom-panel-color="#173d24" data-panzoom-backdrop="rgba(20, 60, 40, 0.92)" alt="Line plot of a slowly rising sine wave" width="571" height="411"></a></p>
 <figcaption>A rising sine wave, sin(x) + x/5.</figcaption>
 </figure>
 </div>
@@ -1134,7 +1133,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-2" data-panzoom-desc-position="left" alt="Line plot of a sine wave with a slowly growing amplitude" width="569" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="left" data-panzoom-desc="panzoom-desc-2" alt="Line plot of a sine wave with a slowly growing amplitude" width="569" height="411"></a></p>
 <figcaption>A growing sine wave.</figcaption>
 </figure>
 </div>

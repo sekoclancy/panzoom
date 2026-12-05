@@ -89,9 +89,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -639,23 +639,22 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#single-image" id="toc-single-image" class="nav-link active" data-scroll-target="#single-image"><span class="header-section-number">1</span> Single image</a></li>
-  <li><a href="#gallery-in-a-layout" id="toc-gallery-in-a-layout" class="nav-link" data-scroll-target="#gallery-in-a-layout"><span class="header-section-number">2</span> Gallery in a layout</a></li>
-  <li><a href="#math" id="toc-math" class="nav-link" data-scroll-target="#math"><span class="header-section-number">3</span> Math</a></li>
-  <li><a href="#sec-markdown-subfigures" id="toc-sec-markdown-subfigures" class="nav-link" data-scroll-target="#sec-markdown-subfigures"><span class="header-section-number">4</span> Markdown subfigures</a></li>
-  <li><a href="#image-in-a-link" id="toc-image-in-a-link" class="nav-link" data-scroll-target="#image-in-a-link"><span class="header-section-number">5</span> Image in a link</a></li>
-  <li><a href="#margin-image" id="toc-margin-image" class="nav-link" data-scroll-target="#margin-image"><span class="header-section-number">6</span> Margin image</a></li>
-  <li><a href="#inline-image" id="toc-inline-image" class="nav-link" data-scroll-target="#inline-image"><span class="header-section-number">7</span> Inline image</a></li>
-  <li><a href="#r-subfigures" id="toc-r-subfigures" class="nav-link" data-scroll-target="#r-subfigures"><span class="header-section-number">8</span> R subfigures</a></li>
-  <li><a href="#grouped-cells" id="toc-grouped-cells" class="nav-link" data-scroll-target="#grouped-cells"><span class="header-section-number">9</span> Grouped cells</a></li>
-  <li><a href="#two-plots-in-one-cell" id="toc-two-plots-in-one-cell" class="nav-link" data-scroll-target="#two-plots-in-one-cell"><span class="header-section-number">10</span> Two plots in one cell</a></li>
-  <li><a href="#opt-out-a-cell" id="toc-opt-out-a-cell" class="nav-link" data-scroll-target="#opt-out-a-cell"><span class="header-section-number">11</span> Opt out a cell</a></li>
-  <li><a href="#sec-plain-r-figure" id="toc-sec-plain-r-figure" class="nav-link" data-scroll-target="#sec-plain-r-figure"><span class="header-section-number">12</span> Plain R figure</a></li>
-  <li><a href="#sec-both-options" id="toc-sec-both-options" class="nav-link" data-scroll-target="#sec-both-options"><span class="header-section-number">13</span> Both options</a></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
-  </ul>
+    <ul>
+    <li><a href="#single-image" id="toc-single-image" class="nav-link active" data-scroll-target="#single-image"><span class="header-section-number">1</span> Single image</a></li>
+    <li><a href="#gallery-in-a-layout" id="toc-gallery-in-a-layout" class="nav-link" data-scroll-target="#gallery-in-a-layout"><span class="header-section-number">2</span> Gallery in a layout</a></li>
+    <li><a href="#math" id="toc-math" class="nav-link" data-scroll-target="#math"><span class="header-section-number">3</span> Math</a></li>
+    <li><a href="#sec-markdown-subfigures" id="toc-sec-markdown-subfigures" class="nav-link" data-scroll-target="#sec-markdown-subfigures"><span class="header-section-number">4</span> Markdown subfigures</a></li>
+    <li><a href="#image-in-a-link" id="toc-image-in-a-link" class="nav-link" data-scroll-target="#image-in-a-link"><span class="header-section-number">5</span> Image in a link</a></li>
+    <li><a href="#margin-image" id="toc-margin-image" class="nav-link" data-scroll-target="#margin-image"><span class="header-section-number">6</span> Margin image</a></li>
+    <li><a href="#inline-image" id="toc-inline-image" class="nav-link" data-scroll-target="#inline-image"><span class="header-section-number">7</span> Inline image</a></li>
+    <li><a href="#r-subfigures" id="toc-r-subfigures" class="nav-link" data-scroll-target="#r-subfigures"><span class="header-section-number">8</span> R subfigures</a></li>
+    <li><a href="#grouped-cells" id="toc-grouped-cells" class="nav-link" data-scroll-target="#grouped-cells"><span class="header-section-number">9</span> Grouped cells</a></li>
+    <li><a href="#two-plots-in-one-cell" id="toc-two-plots-in-one-cell" class="nav-link" data-scroll-target="#two-plots-in-one-cell"><span class="header-section-number">10</span> Two plots in one cell</a></li>
+    <li><a href="#opt-out-a-cell" id="toc-opt-out-a-cell" class="nav-link" data-scroll-target="#opt-out-a-cell"><span class="header-section-number">11</span> Opt out a cell</a></li>
+    <li><a href="#sec-plain-r-figure" id="toc-sec-plain-r-figure" class="nav-link" data-scroll-target="#sec-plain-r-figure"><span class="header-section-number">12</span> Plain R figure</a></li>
+    <li><a href="#sec-both-options" id="toc-sec-both-options" class="nav-link" data-scroll-target="#sec-both-options"><span class="header-section-number">13</span> Both options</a></li>
+    <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
+    </ul>
 </nav>
     </div>
 <!-- main -->
@@ -728,7 +727,7 @@ window.Quarto = {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-1.jpg" class="lightbox" data-gallery="elsewhere" data-glightbox="description: .lightbox-desc-1;title:Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.;" title="Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard."><img src="../images/mv-1.jpg" class="img-fluid figure-img" alt="Waves breaking below grassy clay cliffs at Aquinnah"></a></p>
+<p><a href="../images/mv-1.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-1;title:Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.;" data-gallery="elsewhere" title="Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard."><img src="../images/mv-1.jpg" class="img-fluid figure-img" alt="Waves breaking below grassy clay cliffs at Aquinnah"></a></p>
 <figcaption>Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
@@ -746,7 +745,7 @@ window.Quarto = {
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-2.jpg" class="lightbox" data-gallery="elsewhere" data-glightbox="description: .lightbox-desc-2;title:Edgartown Lighthouse, Martha’s Vineyard.;" title="Edgartown Lighthouse, Martha’s Vineyard."><img src="../images/mv-2.jpg" class="img-fluid figure-img" alt="A white lighthouse against a blue sky"></a></p>
+<p><a href="../images/mv-2.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-2;title:Edgartown Lighthouse, Martha’s Vineyard.;" data-gallery="elsewhere" title="Edgartown Lighthouse, Martha’s Vineyard."><img src="../images/mv-2.jpg" class="img-fluid figure-img" alt="A white lighthouse against a blue sky"></a></p>
 <figcaption>Edgartown Lighthouse, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
@@ -925,7 +924,7 @@ Figure&nbsp;2: Vapor pressure of mercury, and stopping distances of cars.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom-link"><img src="b-mixed-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-group="r-graph" data-panzoom-desc="panzoom-desc-4" alt="Scatter plot of ten random points" width="672"></a></p>
+<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom-link"><img src="b-mixed-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-desc="panzoom-desc-4" data-panzoom-group="r-graph" alt="Scatter plot of ten random points" width="672"></a></p>
 <figcaption>Ten random points against their index.</figcaption>
 </figure>
 </div>
@@ -947,7 +946,7 @@ Figure&nbsp;2: Vapor pressure of mercury, and stopping distances of cars.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="r-graph" data-glightbox="description: .lightbox-desc-3;title:Stopping distance against speed for 50 cars.;" title="Stopping distance against speed for 50 cars."><img src="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
+<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;title:Stopping distance against speed for 50 cars.;" data-gallery="r-graph" title="Stopping distance against speed for 50 cars."><img src="b-mixed-r_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
 <figcaption>Stopping distance against speed for 50 cars.</figcaption>
 </figure>
 </div>
@@ -979,7 +978,7 @@ Figure&nbsp;2: Vapor pressure of mercury, and stopping distances of cars.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-3-1.png" class="panzoom-link"><img src="b-mixed-r_files/figure-html/unnamed-chunk-3-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-group="cars" data-panzoom-desc="panzoom-desc-5" alt="Scatterplot matrix of the mtcars data, each variable plotted against every other" width="672"></a></p>
+<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-3-1.png" class="panzoom-link"><img src="b-mixed-r_files/figure-html/unnamed-chunk-3-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-desc="panzoom-desc-5" data-panzoom-group="cars" alt="Scatterplot matrix of the mtcars data, each variable plotted against every other" width="672"></a></p>
 <figcaption>The mtcars data, each variable plotted against every other.</figcaption>
 </figure>
 </div>
@@ -987,7 +986,7 @@ Figure&nbsp;2: Vapor pressure of mercury, and stopping distances of cars.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-3-2.png" class="panzoom-link"><img src="b-mixed-r_files/figure-html/unnamed-chunk-3-2.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-group="cars" data-panzoom-desc="panzoom-desc-6" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
+<p><a href="b-mixed-r_files/figure-html/unnamed-chunk-3-2.png" class="panzoom-link"><img src="b-mixed-r_files/figure-html/unnamed-chunk-3-2.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-desc="panzoom-desc-6" data-panzoom-group="cars" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
 <figcaption>Stopping distance against speed for 50 cars.</figcaption>
 </figure>
 </div>
@@ -1714,9 +1713,9 @@ Figure&nbsp;3: Heights of Maunga Whau (Mount Eden), from pale yellow (low) to da
 <span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>only images marked with the <span class="in">`.panzoom`</span> class or the <span class="in">`#| panzoom: true`</span> cell</span>
 <span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>option open in panzoom instead, and every other image opens in lightbox. A [cell</span>
 <span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>with both options](#sec-both-options) opens in panzoom, without its lightbox</span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>options. The same cases open in lightbox alone on the [<span class="in">`lightbox`</span></span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>reference page](a-lightbox-r.html). The YAML header sets up both with the same</span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>caption position and gallery loop, and turns off the hint line:</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>options. The same cases open in lightbox alone on the [<span class="in">`lightbox`</span> reference</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>page](a-lightbox-r.html). The YAML header sets up both with the same caption</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>position and gallery loop, and turns off the hint line:</span>
 <span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
 <span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>

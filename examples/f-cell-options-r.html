@@ -89,9 +89,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.3.0/panzoom.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -607,25 +607,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#opt-out-an-image" id="toc-opt-out-an-image" class="nav-link active" data-scroll-target="#opt-out-an-image"><span class="header-section-number">1</span> Opt out an image</a></li>
-  <li><a href="#opt-out-a-cell" id="toc-opt-out-a-cell" class="nav-link" data-scroll-target="#opt-out-a-cell"><span class="header-section-number">2</span> Opt out a cell</a></li>
-  <li><a href="#no-hint" id="toc-no-hint" class="nav-link" data-scroll-target="#no-hint"><span class="header-section-number">3</span> No hint</a></li>
-  <li><a href="#default-hint" id="toc-default-hint" class="nav-link" data-scroll-target="#default-hint"><span class="header-section-number">4</span> Default hint</a></li>
-  <li><a href="#hint-starts-hidden" id="toc-hint-starts-hidden" class="nav-link" data-scroll-target="#hint-starts-hidden"><span class="header-section-number">5</span> Hint starts hidden</a></li>
-  <li><a href="#zoom-limit" id="toc-zoom-limit" class="nav-link" data-scroll-target="#zoom-limit"><span class="header-section-number">6</span> Zoom limit</a></li>
-  <li><a href="#options-on-a-cell-in-a-.panzoom-div" id="toc-options-on-a-cell-in-a-.panzoom-div" class="nav-link" data-scroll-target="#options-on-a-cell-in-a-.panzoom-div"><span class="header-section-number">7</span> Options on a cell in a <code>.panzoom</code> div</a></li>
-  <li><a href="#sec-looping-gallery" id="toc-sec-looping-gallery" class="nav-link" data-scroll-target="#sec-looping-gallery"><span class="header-section-number">8</span> Looping gallery</a></li>
-  <li><a href="#no-alt-text" id="toc-no-alt-text" class="nav-link" data-scroll-target="#no-alt-text"><span class="header-section-number">9</span> No alt text</a></li>
-  <li><a href="#caption-beside-the-image" id="toc-caption-beside-the-image" class="nav-link" data-scroll-target="#caption-beside-the-image"><span class="header-section-number">10</span> Caption beside the image</a></li>
-  <li><a href="#caption-above-the-image" id="toc-caption-above-the-image" class="nav-link" data-scroll-target="#caption-above-the-image"><span class="header-section-number">11</span> Caption above the image</a></li>
-  <li><a href="#sec-plots-held-to-the-end-of-a-cell" id="toc-sec-plots-held-to-the-end-of-a-cell" class="nav-link" data-scroll-target="#sec-plots-held-to-the-end-of-a-cell"><span class="header-section-number">12</span> Plots held to the end of a cell</a></li>
-  <li><a href="#gallery-with-the-caption-on-the-right" id="toc-gallery-with-the-caption-on-the-right" class="nav-link" data-scroll-target="#gallery-with-the-caption-on-the-right"><span class="header-section-number">13</span> Gallery with the caption on the right</a></li>
-  <li><a href="#gallery-with-mixed-caption-positions" id="toc-gallery-with-mixed-caption-positions" class="nav-link" data-scroll-target="#gallery-with-mixed-caption-positions"><span class="header-section-number">14</span> Gallery with mixed caption positions</a></li>
-  <li><a href="#markdown-image-from-code" id="toc-markdown-image-from-code" class="nav-link" data-scroll-target="#markdown-image-from-code"><span class="header-section-number">15</span> Markdown image from code</a></li>
-  <li><a href="#cached-cell" id="toc-cached-cell" class="nav-link" data-scroll-target="#cached-cell"><span class="header-section-number">16</span> Cached cell</a></li>
-  </ul>
+    <ul>
+    <li><a href="#opt-out-an-image" id="toc-opt-out-an-image" class="nav-link active" data-scroll-target="#opt-out-an-image"><span class="header-section-number">1</span> Opt out an image</a></li>
+    <li><a href="#opt-out-a-cell" id="toc-opt-out-a-cell" class="nav-link" data-scroll-target="#opt-out-a-cell"><span class="header-section-number">2</span> Opt out a cell</a></li>
+    <li><a href="#no-hint" id="toc-no-hint" class="nav-link" data-scroll-target="#no-hint"><span class="header-section-number">3</span> No hint</a></li>
+    <li><a href="#default-hint" id="toc-default-hint" class="nav-link" data-scroll-target="#default-hint"><span class="header-section-number">4</span> Default hint</a></li>
+    <li><a href="#hint-starts-hidden" id="toc-hint-starts-hidden" class="nav-link" data-scroll-target="#hint-starts-hidden"><span class="header-section-number">5</span> Hint starts hidden</a></li>
+    <li><a href="#zoom-limit" id="toc-zoom-limit" class="nav-link" data-scroll-target="#zoom-limit"><span class="header-section-number">6</span> Zoom limit</a></li>
+    <li><a href="#options-on-a-cell-in-a-.panzoom-div" id="toc-options-on-a-cell-in-a-.panzoom-div" class="nav-link" data-scroll-target="#options-on-a-cell-in-a-.panzoom-div"><span class="header-section-number">7</span> Options on a cell in a <code>.panzoom</code> div</a></li>
+    <li><a href="#sec-looping-gallery" id="toc-sec-looping-gallery" class="nav-link" data-scroll-target="#sec-looping-gallery"><span class="header-section-number">8</span> Looping gallery</a></li>
+    <li><a href="#no-alt-text" id="toc-no-alt-text" class="nav-link" data-scroll-target="#no-alt-text"><span class="header-section-number">9</span> No alt text</a></li>
+    <li><a href="#caption-beside-the-image" id="toc-caption-beside-the-image" class="nav-link" data-scroll-target="#caption-beside-the-image"><span class="header-section-number">10</span> Caption beside the image</a></li>
+    <li><a href="#caption-above-the-image" id="toc-caption-above-the-image" class="nav-link" data-scroll-target="#caption-above-the-image"><span class="header-section-number">11</span> Caption above the image</a></li>
+    <li><a href="#sec-plots-held-to-the-end-of-a-cell" id="toc-sec-plots-held-to-the-end-of-a-cell" class="nav-link" data-scroll-target="#sec-plots-held-to-the-end-of-a-cell"><span class="header-section-number">12</span> Plots held to the end of a cell</a></li>
+    <li><a href="#gallery-with-the-caption-on-the-right" id="toc-gallery-with-the-caption-on-the-right" class="nav-link" data-scroll-target="#gallery-with-the-caption-on-the-right"><span class="header-section-number">13</span> Gallery with the caption on the right</a></li>
+    <li><a href="#gallery-with-mixed-caption-positions" id="toc-gallery-with-mixed-caption-positions" class="nav-link" data-scroll-target="#gallery-with-mixed-caption-positions"><span class="header-section-number">14</span> Gallery with mixed caption positions</a></li>
+    <li><a href="#markdown-image-from-code" id="toc-markdown-image-from-code" class="nav-link" data-scroll-target="#markdown-image-from-code"><span class="header-section-number">15</span> Markdown image from code</a></li>
+    <li><a href="#cached-cell" id="toc-cached-cell" class="nav-link" data-scroll-target="#cached-cell"><span class="header-section-number">16</span> Cached cell</a></li>
+    </ul>
 </nav>
     </div>
 <!-- main -->
@@ -946,7 +945,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-9-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-9-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-desc-position="right" data-panzoom-desc="panzoom-desc-1" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-9-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-9-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-desc="panzoom-desc-1" data-panzoom-desc-position="right" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
