@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "cd .. && biome check",
     "lint:fix": "cd .. && biome check --write",
-    "test":"node browser.mjs",
+    "test": "node browser.mjs",
     "all": "node all.mjs",
     "standalone": "node standalone.mjs && node browser.mjs standalone/*.html",
     "nojs": "node nojs.mjs",

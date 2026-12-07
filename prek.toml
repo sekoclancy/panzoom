@@ -38,5 +38,5 @@ repo = "local"
 hooks = [
   { id = "panache-format", name = "panache format", entry = "panache format --check", language = "system", files = '\.q?md$' },
   { id = "panache-lint", name = "panache lint", entry = "panache lint", language = "system", files = '\.q?md$', exclude = '^tests/options/' }, # wrong options on purpose
-  { id = "biome", name = "biome check", entry = "tests/node_modules/.bin/biome check --no-errors-on-unmatched", language = "system", files = '\.m?js$' },
+  { id = "biome", name = "biome check", entry = "tests/node_modules/.bin/biome check --no-errors-on-unmatched", language = "system", files = '\.(m?js|json)$' },
 ]
