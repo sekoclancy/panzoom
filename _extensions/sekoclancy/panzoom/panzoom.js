@@ -7,10 +7,10 @@
   two-finger pinch zooms. This file adds the viewer around it: click image ->
   overlay, wheel / trackpad pinch zooms toward the cursor, double-click (or a
   double-tap; see release()) or 0 resets to fit, +/- zoom, Esc / x /
-  background click closes,
-  c hides or shows the caption and description, h the hint line. The
-  document's `keys:` option changes these keys (see KEYS). The hint line
-  names mouse and keyboard controls, so a viewer opened by a tap has none.
+  background click closes, c hides or shows the caption and description, h
+  the hint line. The document's `keys:` option changes these keys (see KEYS).
+  The hint line names mouse and keyboard controls, so a viewer opened by a
+  tap has none.
 
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
@@ -40,38 +40,36 @@
 
   Keyboard: marked images are focusable buttons that open on Enter or Space.
   The open viewer takes focus, keeps Tab inside it, and gives focus back to
-  what had it before when it closes. That image shows its focus ring only
-  if the viewer was opened from the keyboard: opened with the mouse or a
-  tap, the ring stays hidden until the next key press, even when Esc
-  closed it. A caption or description too long for
-  its panel is a Tab stop too, and the arrows, Page Up/Down, Home, End and
-  Space scroll it while it has focus.
+  what had it before when it closes. That image shows its focus ring only if
+  the viewer was opened from the keyboard: opened with the mouse or a tap,
+  the ring stays hidden until the next key press, even when Esc closed it. A
+  caption or description too long for its panel is a Tab stop too, and the
+  arrows, Page Up/Down, Home, End and Space scroll it while it has focus.
 
   Fit: by default (`fit: auto`) the viewer opens on the whole image, unless
   it is a strip (at least 3 times wider than tall, or 3 times taller than
   wide) that would show too thin to read (shorter than a quarter of the
-  screen height, or narrower than a quarter of its width): then it fills
-  the screen height from the left end (or the width from the top). The
-  shape condition keeps ordinary portrait photos whole on wide screens.
-  `fit: contain | height | width` forces one of these.
-  Zooming out always goes down to the whole image. A strip clicked on the
-  page opens with the clicked spot (its focal point) in the middle (as far as its ends
-  allow); opened from the keyboard, at its left end (or top). Reset (0,
-  double-click) returns to the opening view.
+  screen height, or narrower than a quarter of its width): then it fills the
+  screen height from the left end (or the width from the top). The shape
+  condition keeps ordinary portrait photos whole on wide screens.
+  `fit: contain | height | width` forces one of these. Zooming out always
+  goes down to the whole image. A strip clicked on the page opens with the
+  clicked spot (its focal point) in the middle (as far as its ends allow);
+  opened from the keyboard, at its left end (or top). Reset (0, double-click)
+  returns to the opening view.
 
-  Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from
-  the document's `panzoom:` metadata): { maxZoom: 4, hint: true,
-  caption: true, loop: false, fit: "auto", descPosition (default: where
-  the page puts the caption, see pagePosition()), cssClass: "", keys: {} };
-  cssClass
-  is added to the viewer's classes, for styling it, and keys rebinds the
-  viewer's keys (see KEYS). A cell's `#| panzoom:` options
-  override maxZoom, hint, caption, fit and descPosition per image, via
-  `data-panzoom-max-zoom`, `data-panzoom-hint`, `data-panzoom-caption`,
-  `data-panzoom-fit` and `data-panzoom-desc-position` on the <img> (the
-  last also from `desc-position="..."` on a markdown image). The styling options of a cell or an
-  image (`data-panzoom-css-class` and the colors, see STYLES) apply while
-  that image is shown, on top of the document's.
+  Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
+  document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
+  loop: false, fit: "auto", descPosition (default: where the page puts the
+  caption, see pagePosition()), cssClass: "", keys: {} }; cssClass is added
+  to the viewer's classes, for styling it, and keys rebinds the viewer's keys
+  (see KEYS). A cell's `#| panzoom:` options override maxZoom, hint, caption,
+  fit and descPosition per image, via `data-panzoom-max-zoom`,
+  `data-panzoom-hint`, `data-panzoom-caption`, `data-panzoom-fit` and
+  `data-panzoom-desc-position` on the <img> (the last also from
+  `desc-position="..."` on a markdown image). The styling options of a cell
+  or an image (`data-panzoom-css-class` and the colors, see STYLES) apply
+  while that image is shown, on top of the document's.
 */
 (() => {
   const SELECTOR = "img.panzoom:not(.nopanzoom)";
@@ -117,6 +115,7 @@
     "zoom-out": ["-"],
   };
 
+  // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
     img,
     closeBtn,
@@ -128,6 +127,8 @@
     caption,
     desc,
     hint;
+  // The number of the latest image load, and the timer that shows
+  // "Loading image" while it takes long (see load()).
   let loadId = 0,
     loadTimer = null;
   let pz = null,
