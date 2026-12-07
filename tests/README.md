@@ -38,7 +38,7 @@ cd tests && npm run all
   | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; printing with the viewer open                                                                                                                     | ~3 s   |
   | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                                             | ~30 s  |
   | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last                                                                                                                                    | ~1 s   |
-  | `npm run all`        | Every suite above, in `package.json` order, except `offline` and `bench`; stops at the first that fails                                                                                                                        | ~7 min |
+  | `npm run all`        | Every suite above, in `package.json` order, except `offline`, `bench`, and `demo`; stops at the first that fails                                                                                                               | ~9 min |
 
 Each prints one line per page and exits with an error if a check fails. The
 tests read `docs/`, so render again after changing the extension or a page. To
@@ -204,7 +204,7 @@ screenshot per click (`cNN-M.png`: image M of case NN), and `results.json`.
 For example, the summary line for page B:
 
 ```
-b-mixed-r: 18 images, {"panzoom":12,"glightbox":4,"navigation":1,"nothing":1}, 0 console errors, isolation ok, keyboard ok, gallery ok, back ok, fit n/a, links ok, backdrop ok, caption clear ok, hint keys ok, fast zoom ok, zoom anchor ok, options ok, descriptions ok, references ok, math ok (page: typeset), 13 external requests, containment ok, short panels ok, page still ok -> results/b-mixed-r/report.md
+b-mixed-r: 19 images, {"panzoom":13,"glightbox":4,"navigation":1,"nothing":1}, 0 console errors, isolation ok, keyboard ok, gallery ok, back ok, fit n/a, links ok, backdrop ok, caption clear ok, hint keys ok, fast zoom ok, zoom anchor ok, options ok, descriptions ok, references ok, math ok (page: typeset), 13 external requests, containment ok, short panels ok, page still ok -> results/b-mixed-r/report.md
 ```
 
 the first row of its `report.md` (the Classes and Wrapper columns left out):
@@ -224,8 +224,8 @@ image on A and C (inline images aren't automatic), and every unmarked image on D
 
 ## Other suites
 
-**Touch.** `npm run touch` ([touch.mjs](touch.mjs)) opens page B on an emulated
-phone (390 × 844) and sends real multi-finger touch events: tap, pinch,
+**Touch.** `npm run touch` ([touch.mjs](touch.mjs)) opens pages B and F on an
+emulated phone (390 × 844) and sends real multi-finger touch events: tap, pinch,
 one-finger pan, double-tap, swipe, tap outside, and a pinch with one finger on
 the background, which must not close the viewer. A caption set beside the image
 must show below it.
@@ -252,7 +252,7 @@ as with Quarto's lightbox; these are reported, not failed. With
 **Text contrast.** `npm run contrast` ([contrast.mjs](contrast.mjs)) measures
 the WCAG contrast of the text on the page and in the viewer, in light and dark
 mode; below 4.5:1 (3:1 for large text) fails. It also checks that the caption
-band takes the page's colors (`theme ok`), except on M and N, which restyle it.
+band takes the page's colors (`theme ok`), except on N and O, which restyle it.
 Text over images, typeset math, and Quarto's navbar and footer aren't measured.
 
 **Lightbox match.** `npm run lightbox`
@@ -301,12 +301,11 @@ Below `quarto-required`, lower it in the copy's
 `_extensions/sekoclancy/panzoom/_extension.yml`. Quarto 1.7 and earlier print
 the refusal but exit 0, so check that `docs/examples/` has pages.
 
-  | Quarto                  | Result (2026-10-20)                                                                                                                                                                                                                                                                                                               |
-  | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | 1.11.9                  | All pass (2026-11-06)                                                                                                                                                                                                                                                                                                             |
-  | 1.8.27, 1.9.38, 1.10.19 | All pass                                                                                                                                                                                                                                                                                                                          |
-  | 1.7.34                  | All pass except `options`: the errors are reported and the render stops, but Quarto exits 0                                                                                                                                                                                                                                       |
-  | 1.4.556 to 1.6.42       | `options` as for 1.7; standalone `switch-*` pages log a `SyntaxError` from Quarto's own `quarto.js`; on 1.4, page G case 10's caption stays short (no `lipsum` shortcode before 1.5), so its panel scroll check fails. Jupyter plots come out at half the pixels (588 × 411), which the keyboard and gallery checks now zoom past |
+  | Quarto                          | Result                                                                                                                                                                                                                                                                                                                            |
+  | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | 1.8.27, 1.9.38, 1.10.19, 1.11.9 | All pass                                                                                                                                                                                                                                                                                                                          |
+  | 1.7.34                          | All pass except `options`: the errors are reported and the render stops, but Quarto exits 0                                                                                                                                                                                                                                       |
+  | 1.4.556 to 1.6.42               | `options` as for 1.7; standalone `switch-*` pages log a `SyntaxError` from Quarto's own `quarto.js`; on 1.4, page G case 10's caption stays short (no `lipsum` shortcode before 1.5), so its panel scroll check fails. Jupyter plots come out at half the pixels (588 × 411), which the keyboard and gallery checks now zoom past |
 
 ## Demo
 
