@@ -7,6 +7,9 @@
 
 ### Fixed
 
+- A `.nopanzoom` div leaves out every image inside it, including images marked
+  `.panzoom` and images in a `.panzoom` div around it. The class used to work
+  only on images.
 - A viewer opened by `QuartoPanzoom.open()` shows the hint line for how it was
   opened: the mouse controls after a click, none after a tap, and the keys after
   Enter or Space. It used to name the keys every time.

@@ -8,8 +8,9 @@
 --   * are block images (figures, or alone in a paragraph) in a document with
 --     `panzoom: true` (or `auto`, or `match: auto` in the options map) -- the
 --     same images Quarto's `lightbox: true` takes.
--- `.nopanzoom` opts a single image out, `#| panzoom: false` a whole cell,
--- and `panzoom: false` the whole document (as `lightbox: false` does).
+-- `.nopanzoom` opts an image or every image in a div out, `#| panzoom:
+-- false` a whole cell, and `panzoom: false` the whole document (as
+-- `lightbox: false` does).
 -- The document setting takes the forms Quarto's `lightbox:` does.
 --
 -- Cell options (`max-zoom`, `hint`, `caption`, `group`, `fit`,
@@ -622,10 +623,10 @@ local function keep_link(link)
   return nil, false
 end
 
--- Gives every image in an opted-out cell or div `.nopanzoom`, so a
--- `match: auto` site default or an ancestor `.panzoom` element can't still
--- mark it: JS only opens `img.panzoom`, never an image merely inside a
--- `.panzoom` container.
+-- Gives every image in an opted-out cell or div (`#| panzoom: false`,
+-- `panzoom=false`, or `.nopanzoom`) `.nopanzoom`, so a `match: auto` site
+-- default or an ancestor `.panzoom` element can't still mark it: JS only
+-- opens `img.panzoom`, never an image merely inside a `.panzoom` container.
 local function opt_out(el)
   local filter = {
     Image = function(img)
@@ -805,7 +806,7 @@ local function mark_all(el, attrs)
     -- or set its own options, which win over the div's.
     Div = function(div)
       local on, own = cell_option(div)
-      if on == false then return opt_out(div), false end
+      if on == false or has(div.classes, "nopanzoom") then return opt_out(div), false end
       if on then
         drop_option(div, "lightbox")
         local merged = {}
@@ -920,7 +921,7 @@ end
 local function container(el)
   if off then return nil end
   local on, attrs = cell_option(el)
-  if on == false then return opt_out(el), false end
+  if on == false or has(el.classes, "nopanzoom") then return opt_out(el), false end
   if on or has(el.classes, "panzoom") then
     drop_option(el, "lightbox")
     -- `group="..."` on a `.panzoom` div: every image in it joins one

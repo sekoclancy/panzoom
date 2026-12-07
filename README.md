@@ -100,8 +100,8 @@ plain images and the panzoom options ignored.
 ### Global Panzoom
 
 Add `panzoom: true` to the same header to open every figure in the viewer, and
-any image alone in its own paragraph, except images given the `.nopanzoom`
-class. These are the same images `lightbox: true` takes.
+any image alone in its own paragraph, except images given the `.nopanzoom` class
+or inside a `.nopanzoom` div. These are the same images `lightbox: true` takes.
 
 ```yaml
 ---
@@ -152,7 +152,8 @@ To select every image in a block, wrap it in a `.panzoom` div:
 ```
 
 To leave out a code cell's plots, use `#| panzoom: false`; to leave out a
-markdown image, give it `.nopanzoom`. An image inside a link keeps its link.
+markdown image, or every image in a div, give it `.nopanzoom`. An image inside a
+link keeps its link.
 
 A selected image or cell opens in panzoom even with lightbox on for the page.
 panzoom drops the `#| lightbox:` options of a selected cell, so set `group` and

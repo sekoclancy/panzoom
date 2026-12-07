@@ -56,14 +56,14 @@ images marked for panzoom. Add `match: auto` to the map, or write
 
 ## Selecting images
 
-  | Setting                                                    | Applies to                                                               |
-  | ---                                                        | ---                                                                      |
-  | `panzoom: true` or `panzoom: auto`                         | Every figure and every image alone in its paragraph.                     |
-  | `panzoom: false`                                           | No images in the document, including explicitly selected images.         |
-  | `panzoom:` with an option map                              | Selected images only, unless the map includes `match: auto`.             |
-  | `#| panzoom: true`                                         | All plots from that code cell. A cell option map also selects its plots. |
-  | `.panzoom` on an image or div                              | That image, or every image inside the div.                               |
-  | `.nopanzoom` on an image, or `#| panzoom: false` on a cell | Excludes the image or cell's plots.                                      |
+  | Setting                                                           | Applies to                                                               |
+  | ---                                                               | ---                                                                      |
+  | `panzoom: true` or `panzoom: auto`                                | Every figure and every image alone in its paragraph.                     |
+  | `panzoom: false`                                                  | No images in the document, including explicitly selected images.         |
+  | `panzoom:` with an option map                                     | Selected images only, unless the map includes `match: auto`.             |
+  | `#| panzoom: true`                                                | All plots from that code cell. A cell option map also selects its plots. |
+  | `.panzoom` on an image or div                                     | That image, or every image inside the div.                               |
+  | `.nopanzoom` on an image or div, or `#| panzoom: false` on a cell | Excludes the image, every image inside the div, or the cell's plots.     |
 
 See [selecting images](examples/d-selecting-r.qmd) and
 [divs](examples/p-divs-r.qmd) for examples.

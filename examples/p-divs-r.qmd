@@ -269,6 +269,19 @@ joins them, so either opens in panzoom in a two-image gallery.
 :::
 ```
 
+## Opted-out div {expect-open="nothing"}
+
+A `.nopanzoom` div inside a `.panzoom` div, around an image marked `.panzoom`.
+The `.nopanzoom` div wins over both, so clicking the image does nothing.
+
+```show-source
+::: {.panzoom}
+::: {.nopanzoom}
+![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){.panzoom fig-alt="A white lighthouse against a blue sky"}
+:::
+:::
+```
+
 ## Credits {.unnumbered}
 
 The photos are from Unsplash, under the [Unsplash
