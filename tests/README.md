@@ -73,94 +73,23 @@ Set `CHROME=/path/to/chrome` to use another Chrome or Chromium.
 ## Example pages
 
 The example pages are in [examples/](../examples/), rendered with the site and
-published at <https://sekoclancy.github.io/panzoom/>. Each starts with a note
-describing the expected result.
+published at <https://sekoclancy.github.io/panzoom/>. Each page starts with a
+note on the expected result.
 
-**R (knitr).** A–D render the same 12 cases four ways (B adds a 13th, a cell
-with both options):
+A–D render the same cases four ways: A with lightbox alone, B with marked images
+and lightbox for the rest, C with panzoom on every figure (`match: auto`), and D
+with marked images and no lightbox. J and K do the same for Jupyter: lightbox
+alone, and `panzoom: true`.
 
-  | Page                                                     | Description                                                               | panzoom | Lightbox      |
-  | -------------------------------------------------------- | ------------------------------------------------------------------------- | ------- | ------------- |
-  | [a-lightbox-r](../examples/a-lightbox-r.qmd)             | **Reference:** Quarto's lightbox on each case                             | off     | `match: auto` |
-  | [b-mixed-r](../examples/b-mixed-r.qmd)                   | **The usual setup:** marked images; the lightbox for the rest             | on      | `true`        |
-  | [c-global-r](../examples/c-global-r.qmd)                 | **Every figure:** A's markup, panzoom with `match: auto`                  | auto    | `match: auto` |
-  | [d-selecting-r](../examples/d-selecting-r.qmd)           | **Marked images only**, no lightbox                                       | on      | none          |
-  | [e-image-formats-r](../examples/e-image-formats-r.qmd)   | webp, svg, png + pdf, and webp past its 16,383 px limit                   | on      | none          |
-  | [f-cell-options-r](../examples/f-cell-options-r.qmd)     | Opting out, the `hint`, `max-zoom`, `loop`, and `desc-position` options   | on      | none          |
-  | [g-captions-r](../examples/g-captions-r.qmd)             | Citations, cross-references, and inline code in captions and descriptions | on      | none          |
-  | [h-wide-and-tall-r](../examples/h-wide-and-tall-r.qmd)   | Wide collages, tall strips, and other shapes, each on its own; `fit`      | on      | none          |
-  | [i-wide-galleries-r](../examples/i-wide-galleries-r.qmd) | The same shapes in galleries and layouts, of different lengths            | on      | none          |
+The site also shows the viewer in two other formats, in [formats/](../formats/):
+revealjs slides in a frame (U) and a dashboard (V).
 
-**Python (Jupyter).** J and K are the Jupyter counterparts of A and C, on eight
-cases. L and M carry the R pages' cell cases:
-
-  | Page                                                           | Description                                                                                                                           | panzoom | Lightbox |
-  | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- |
-  | [j-lightbox-python](../examples/j-lightbox-python.qmd)         | **Reference:** the lightbox alone (it ignores nested `#\| lightbox:` options with Jupyter)                                            | off     | `true`   |
-  | [k-global-python](../examples/k-global-python.qmd)             | **`panzoom: true`:** J's cases; keep the two in step                                                                                  | `true`  | `true`   |
-  | [l-cell-options-python](../examples/l-cell-options-python.qmd) | The R pages' cell options on matplotlib figures, and svg output                                                                       | on      | none     |
-  | [m-figures-python](../examples/m-figures-python.qmd)           | The cell cases from E to I: `loop`, captions, citations, and inline code, png + pdf and jpeg, `fit`, strips and collages in galleries | on      | none     |
-
-**Styling**, checked with `expect-overlay` and `expect-band`:
-
-  | Page                                                   | Description                                                                              |
-  | ------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-  | [n-color-options-r](../examples/n-color-options-r.qmd) | The color options, no CSS                                                                |
-  | [o-css-r](../examples/o-css-r.qmd)                     | `css-class` with CSS rules in a raw HTML block: the CSS variables and the viewer's parts |
-
-**Divs.** Quarto's own divs around figures, with images on tabs and in collapsed
-callouts uncovered first:
-
-  | Page                                           | Description                                                                                                                                                       |
-  | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | [p-divs-r](../examples/p-divs-r.qmd)           | Callouts (collapsed too), tabsets (a gallery across tabs), `column-screen`, `column: page`, `column-margin`, and `content-visible`, alone and in a `.panzoom` div |
-  | [q-divs-python](../examples/q-divs-python.qmd) | The cell cases from P, in Python: callouts, tabsets, `column-screen`, `column: page`, `column-margin`, and a gallery from a div                                   |
-
-**Theme.** Plots in light and dark mode:
-
-  | Page                                                       | Description                                                                                    |
-  | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-  | [r-dark-plots-r](../examples/r-dark-plots-r.qmd)           | Dark and transparent plots on the default backdrop and a light backdrop, and a gallery of both |
-  | [s-renderings-r](../examples/s-renderings-r.qmd)           | `renderings: [light, dark]`: opaque and transparent plots, and a gallery                       |
-  | [t-renderings-python](../examples/t-renderings-python.qmd) | The cases from S, in Python                                                                    |
-
-**Formats** ([formats/](../formats/)), checked by `npm run formats`, and by
-`npm run a11y` and `npm run contrast` (U and V):
-
-  | Page                                              | Description                                                                                                 |
-  | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-  | [u-revealjs-r](../formats/u-revealjs-r.qmd)       | The slides in a frame, with a Full screen button (hidden where a page cannot go full screen)                |
-  | [revealjs-slides](../formats/revealjs-slides.qmd) | The slides U frames: an image, a gallery, a plot, a wide figure (`fit: height`), and an image in a fragment |
-  | [v-dashboard-r](../formats/v-dashboard-r.qmd)     | A dashboard: cards, a gallery and a wide figure on tabs, and an image on a second page                      |
-
-**Outside the site** ([standalone/](standalone/)), rendered by
-`npm run standalone` as plain documents. Each needs a YAML header or an output
-of its own (a single file, another math method, a `panzoom:` form, another
-format), so none of them fits in the site:
-
-  | Page                                                              | Description                                                                                              |
-  | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-  | [self-contained](standalone/self-contained.qmd)                   | A single HTML file (`embed-resources: true`) opened from disk; `self-contained-math` also embeds MathJax |
-  | [self-contained-lightbox](standalone/self-contained-lightbox.qmd) | The same page with Quarto's lightbox (a copy of `_self-contained.qmd`: keep in step)                     |
-  | [math-&lt;method&gt;](standalone/_math.qmd)                       | Math in captions and descriptions with each `html-math-method`                                           |
-  | [switch-&lt;value&gt;](standalone/switch-true.qmd)                | `panzoom: true`, `auto`, and `false`                                                                     |
-  | [css-class](standalone/css-class.qmd)                             | `css-class` and the CSS variables, set by a rule loaded before panzoom's stylesheet                      |
-  | [desc-position](standalone/desc-position.qmd)                     | `desc-position` for the document, and on images in a gallery                                             |
-  | [keys](standalone/keys.qmd)                                       | `keys`: rebound, added, and switched-off keys                                                            |
-  | [other-formats](standalone/other-formats.qmd)                     | Also rendered to docx, epub, and gfm: no warnings, and plain images                                      |
-
-**Options** ([options/](options/)), rendered by `npm run options`. Most pages
-hold mistakes that stop the render, which no site page can do. The rest must
-render:
-
-  | Page                                                                                                 | Description                                                       |
-  | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-  | [document](options/document.qmd), [top-level](options/top-level.qmd)                                 | Mistakes under `panzoom:` in the YAML header                      |
-  | [cells-r](options/cells-r.qmd), [cells-python](options/cells-python.qmd)                             | Mistakes in cell options, div options, and image attributes       |
-  | [keys](options/keys.qmd)                                                                             | Mistakes in `keys:`                                               |
-  | [aliases](options/aliases.qmd)                                                                       | British spellings (`panel-colour`) and brand colors, which render |
-  | [descriptions-r](options/descriptions-r.qmd), [descriptions-python](options/descriptions-python.qmd) | Descriptions that look like options, which render whole           |
-  | [valid](options/valid.qmd)                                                                           | Every option with a valid value, which renders                    |
+Pages that need a YAML header or output of their own can't be part of the site.
+Those in [standalone/](standalone/) render as plain documents
+(`npm run standalone`). Those in [options/](options/) check option errors, and
+most hold mistakes that stop the render (`npm run options`). The comment at the
+top of [standalone.mjs](standalone.mjs) and of [options.mjs](options.mjs) lists
+their pages.
 
 ## Checks
 

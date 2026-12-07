@@ -11,6 +11,9 @@
     top-level.qmd      a panzoom: value that isn't true, false, auto or a map
     cells-r.qmd        mistakes in knitr cells' #| panzoom:, and a div's panzoom=
     cells-python.qmd   the same in Jupyter cells
+    keys.qmd           mistakes in keys:
+    aliases.qmd        British spellings (panel-colour) and brand colors,
+                       which render
     descriptions-r.qmd, descriptions-python.qmd
                        descriptions with quotes, commas, braces, and text
                        like `, "hint":`, which must come through whole
