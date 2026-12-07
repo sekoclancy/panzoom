@@ -1,4 +1,4 @@
-## Unreleased
+## 0.4.0
 
 ### Added
 
@@ -18,14 +18,14 @@
 - A viewer opened by `QuartoPanzoom.open()` shows the hint line for how it was
   opened: the mouse controls after a click, none after a tap, and the keys after
   Enter or Space. It used to name the keys every time.
+- `QuartoPanzoom.open()` opens an unmarked image in a group on its own. It used
+  to open the first marked image of the group in its place, or fail with an
+  error when no marked image shared the group.
 - In revealjs the viewer closes when speaker view changes the slide. This works
   in the main window and in the slide panes of speaker view. The viewer used to
   stay open over the next slide.
 - With one zoom key switched off, the keyboard hint says which way the other
   zooms: "+ to zoom in" or "- to zoom out". It used to say "- to zoom".
-- `QuartoPanzoom.open()` opens an unmarked image in a group on its own. It used
-  to open the first marked image of the group in its place, or fail with an
-  error when no marked image shared the group.
 
 ## 0.3.2
 
