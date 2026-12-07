@@ -57,6 +57,7 @@ website:
   open-graph: true
   twitter-card: true
   repo-url: https://github.com/sekoclancy/panzoom
+  repo-actions: [source]
   # The crater of R's volcano dataset, as on the examples' heatmaps.
   favicon: assets/favicon.png
   navbar:
