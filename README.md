@@ -495,6 +495,11 @@ of the viewer's parts.
 [JavaScript](https://sekoclancy.github.io/panzoom/#javascript) on the live demo
 for a working example, `open()`, `close()`, and `observe()`.
 
+### Version
+
+`{{< panzoom-version >}}` prints the version of panzoom installed in the
+project.
+
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
