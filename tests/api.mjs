@@ -1,7 +1,8 @@
 /*
   JavaScript API checks (`window.QuartoPanzoom`), on the front page (render
   first):
-  - open: an unmarked image a script made opens, anything else doesn't;
+  - open: an unmarked image a script made opens, alone even with a group
+    of marked images, and anything else doesn't;
   - onClose: called once however the viewer closes (close button, Esc,
     Back, close()), and focus returns to `opener`;
   - observe: an image added later is reachable with Tab, `match` marks
@@ -323,6 +324,36 @@ check(
   looseEvents,
 );
 await page.evaluate(() => window.__stopEvents());
+
+// An unmarked image in a group, given to open(): it opens alone, though
+// the marked images of that group form a gallery.
+const unmarked = await page.evaluate(async () => {
+  const g = [...document.querySelectorAll("img.panzoom")].find(
+    (i) => i.dataset.group || i.dataset.refParent || i.dataset.panzoomGroup,
+  );
+  if (!g) return null;
+  const img = Object.assign(document.createElement("img"), { src: g.src });
+  for (const k of ["group", "refParent", "panzoomGroup"])
+    if (g.dataset[k]) img.dataset[k] = g.dataset[k];
+  document.querySelector("main").append(img);
+  const opened = window.QuartoPanzoom.open(img);
+  await new Promise((r) => setTimeout(r, 150));
+  const c = document.querySelector(".panzoom-overlay .panzoom-counter");
+  const out = {
+    opened,
+    shown: document.querySelector(".panzoom-overlay img").src === img.src,
+    alone: !c || c.offsetParent === null,
+  };
+  window.QuartoPanzoom.close();
+  await new Promise((r) => setTimeout(r, 150));
+  img.remove();
+  return out;
+});
+check(
+  "open: an unmarked image in a group opens alone",
+  unmarked?.opened && unmarked.shown && unmarked.alone,
+  unmarked,
+);
 
 // observe()
 const observed = await page.evaluate(async () => {

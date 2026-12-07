@@ -23,6 +23,9 @@
   stay open over the next slide.
 - With one zoom key switched off, the keyboard hint says which way the other
   zooms: "+ to zoom in" or "- to zoom out". It used to say "- to zoom".
+- `QuartoPanzoom.open()` opens an unmarked image in a group on its own. It used
+  to open the first marked image of the group in its place, or fail with an
+  error when no marked image shared the group.
 
 ## 0.3.2
 

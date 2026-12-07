@@ -450,13 +450,16 @@
   }
 
   // The images the viewer can step through from `el`, in page order.
+  // An image outside its own group (one QuartoPanzoom.open was given,
+  // unmarked) opens alone.
   function galleryOf(el) {
     const g = groupOf(el);
     if (!g) return [el];
-    return Array.prototype.filter.call(
+    const all = Array.prototype.filter.call(
       document.querySelectorAll(SELECTOR),
       (x) => groupOf(x) === g && opens(x) && !otherRendering(x),
     );
+    return all.includes(el) ? all : [el];
   }
 
   // Which way to open the image (see the header): "contain", "height" or
