@@ -46,6 +46,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { markerBlocks } from "./show-source.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -3255,6 +3256,45 @@ function brokenSiteLinks(file) {
   return [...new Set(broken)];
 }
 
+// The markdown examples of a site page (```show-source and ```source
+// blocks, _filters/show-source.lua) are shown on it as written: one
+// `pre.markdown-example` per block of its .qmd, in order, with the same
+// text. Read from the rendered file. Returns null for a page with no .qmd
+// or no examples, else the blocks that differ, by their line in the .qmd.
+function showSourceMismatches(file) {
+  const docs = path.join(ROOT, "docs");
+  if (!file.startsWith(docs + path.sep)) return null;
+  const qmd = path.join(
+    ROOT,
+    path.relative(docs, file).replace(/\.html$/, ".qmd"),
+  );
+  if (!fs.existsSync(qmd)) return null;
+  const want = markerBlocks(fs.readFileSync(qmd, "utf8"));
+  if (!want.length) return null;
+  const decode = (h) =>
+    h
+      .replace(/<[^>]*>/g, "")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&");
+  const shown = [
+    ...fs
+      .readFileSync(file, "utf8")
+      .matchAll(
+        /<pre class="[^"]*\bmarkdown-example\b[^"]*"><code[^>]*>([\s\S]*?)<\/code><\/pre>/g,
+      ),
+  ].map((m) => decode(m[1]));
+  const bad = want
+    .filter((b, i) => shown[i] !== b.text)
+    .map((b) => `line ${b.line}`);
+  if (shown.length !== want.length)
+    bad.unshift(`${shown.length} shown for ${want.length}`);
+  return bad;
+}
+
 let failedPages = 0;
 for (const file of PAGES) {
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) {
@@ -3337,6 +3377,13 @@ try {
     extra.push(
       broken.length ? `BROKEN LINKS (${broken.join(", ")})` : "links ok",
     );
+    const sourceBad = showSourceMismatches(PAGES[runs.indexOf(run)]);
+    if (sourceBad)
+      extra.push(
+        sourceBad.length
+          ? `SHOW-SOURCE FAILED (${sourceBad.join(", ")})`
+          : "show-source ok",
+      );
     // Every image is shown on an opaque backdrop (transparent plots stay readable).
     const opened = results.filter((r) => r.opened === "panzoom");
     if (opened.length)
