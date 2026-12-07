@@ -1,5 +1,10 @@
 ## Unreleased
 
+### Added
+
+- `panzoomopen` and `panzoomclose` events, sent when the viewer opens and
+  closes.
+
 ### Changed
 
 - In a gallery, the hint line ends with "← → for other images", in place of

@@ -135,6 +135,7 @@
     opts,
     press = null,
     returnFocus = null,
+    openedFrom = null,
     margin = 0,
     marginX = 0;
   // The last touch tap that could start a double-tap (a single, stationary
@@ -973,6 +974,16 @@
     return true;
   }
 
+  // Tells the page the viewer opened or closed: a `panzoomopen` or
+  // `panzoomclose` event that bubbles up from the image it opened from, or
+  // from the document for an image not on the page. `detail.image` is the
+  // image either way.
+  function announce(type, el) {
+    (el.isConnected ? el : document).dispatchEvent(
+      new CustomEvent(type, { bubbles: true, detail: { image: el } }),
+    );
+  }
+
   function open(el, point, pointer) {
     if (!overlay) build();
     openScroll = { x: window.scrollX, y: window.scrollY };
@@ -1020,6 +1031,12 @@
     }
     show(Math.max(0, gallery.indexOf(el)));
     overlay.focus({ preventScroll: true });
+    // Opened over an open viewer (see QuartoPanzoom.open): that one closed.
+    if (openedFrom !== el) {
+      if (openedFrom) announce("panzoomclose", openedFrom);
+      openedFrom = el;
+      announce("panzoomopen", el);
+    }
   }
 
   // `fromHistory`: Back closed the viewer, so its history entry is gone.
@@ -1075,6 +1092,9 @@
     if (byPointer) document.documentElement.classList.add("panzoom-no-ring");
     if (returnFocus?.focus) returnFocus.focus({ preventScroll: true });
     returnFocus = null;
+    const from = openedFrom;
+    openedFrom = null;
+    if (from) announce("panzoomclose", from);
     closed();
   }
 
@@ -1606,6 +1626,10 @@
   // <img>, marks the images it accepts first (`.nopanzoom` ones excepted).
   // Returns { scan, disconnect }: scan() looks through `root` now,
   // disconnect() stops watching.
+  //
+  // The viewer also sends a `panzoomopen` event when it opens and a
+  // `panzoomclose` event when it closes, from the image it opened from (see
+  // announce()). Stepping through a gallery sends neither.
   window.QuartoPanzoom = {
     open: (el, o) => {
       o = o || {};

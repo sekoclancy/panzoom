@@ -495,6 +495,13 @@ of the viewer's parts.
 [JavaScript](https://sekoclancy.github.io/panzoom/#javascript) on the live demo
 for a working example, `open()`, `close()`, and `observe()`.
 
+The viewer sends a `panzoomopen` event when it opens and a `panzoomclose` event
+when it closes. Both bubble up from the image the viewer opened from, which
+`event.detail.image` also holds. Stepping through a gallery sends neither. A
+script can listen for them on the document with `addEventListener`, or on any
+element around the images, to pause something the viewer covers while it is
+open, or to step out of its way.
+
 ### Version
 
 `{{< panzoom-version >}}` prints the version of panzoom installed in the
