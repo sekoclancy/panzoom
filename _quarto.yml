@@ -1,4 +1,9 @@
 quarto-required: ">=1.8.27"
+# q2 warns that this range admits both quarto and q2 (Q-5-54).
+diagnostics:
+  Q-5-54:
+    level: off
+    reason: "a quarto project, also tried with q2"
 
 project:
   type: website
