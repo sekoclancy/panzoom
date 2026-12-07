@@ -176,28 +176,14 @@ and `--rounds N` changes their number.
 
 ## Other Quarto versions
 
-Every Quarto release since 1.4 is on PyPI as `quarto-cli`. The scripts call
-`quarto` from `PATH`; install it into a copy and render and test there, so
-`docs/` and `_freeze/` keep the usual build:
+Every Quarto release since 1.4 is on PyPI as `quarto-cli`.
+[tools/quarto-version.sh](../tools/quarto-version.sh) renders the site with one
+of them in a copy of the repo, so `docs/` and `_freeze/` keep the usual build,
+and runs `npm test`, `options`, `standalone`, and `nojs` there:
 
 ```bash
-v=1.8.27; w=/tmp/panzoom-$v
-rsync -rlpt --exclude=.git --exclude=/docs --exclude=/_freeze --exclude=/.quarto ./ $w/
-uv venv -q $w/.quarto-cli
-uv pip install -q --python $w/.quarto-cli --no-deps quarto-cli==$v
-mkdir -p $w/.bin && ln -s $w/.quarto-cli/bin/quarto $w/.bin/quarto
-export PATH=$w/.bin:$PATH
-cd $w && quarto render && cd tests
-npm test; npm run options; npm run standalone; npm run nojs
+tools/quarto-version.sh 1.8.27    # from the repo root
 ```
-
-Afterward: `rm -rf $w` and `uv cache clean quarto-cli` (about 1.3 GB per
-version). Not `uvx --from quarto-cli==$v`: its environments stay in uv's cache
-(about 600 MB each), which `uv cache clean quarto-cli` leaves.
-
-Below `quarto-required`, lower it in the copy's
-`_extensions/sekoclancy/panzoom/_extension.yml`. Quarto 1.7 and earlier print
-the refusal but exit 0, so check that `docs/examples/` has pages.
 
   | Quarto                          | Result                                                                                                                                                                                                                                                                                                                            |
   | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
