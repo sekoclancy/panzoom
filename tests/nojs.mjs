@@ -116,7 +116,9 @@ async function checkPage(browser, base, file) {
     : base + path.relative(ROOT, file).split(path.sep).join("/");
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);
-  await page.goto(url, { waitUntil: "load" });
+  const res = await page.goto(url, { waitUntil: "load" });
+  if (!url.startsWith("file:") && !res?.ok())
+    throw new Error(`${file}: HTTP ${res?.status()}`);
 
   // Runs through DevTools, so it works with the page's scripts disabled.
   const images = await page.evaluate(() => {
@@ -230,6 +232,15 @@ async function checkPage(browser, base, file) {
   };
 }
 
+// Every page must exist: a missing one would load the empty 404 page.
+for (const file of PAGES) {
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) {
+    console.error(
+      `${file} is not a file inside ${ROOT}; render first (quarto render, node standalone.mjs).`,
+    );
+    process.exit(1);
+  }
+}
 const server = await serve(ROOT);
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await puppeteer.launch({

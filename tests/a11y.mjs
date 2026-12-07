@@ -203,9 +203,11 @@ async function checkPage(browser, base, file, dark) {
       localStorage.setItem("quarto-color-scheme", d ? "alternate" : "default");
     } catch {}
   }, dark);
-  await page.goto(base + path.relative(SITE, file).split(path.sep).join("/"), {
-    waitUntil: "networkidle0",
-  });
+  const res = await page.goto(
+    base + path.relative(SITE, file).split(path.sep).join("/"),
+    { waitUntil: "networkidle0" },
+  );
+  if (!res?.ok()) throw new Error(`${file}: HTTP ${res?.status()}`);
   await page.addScriptTag({ path: AXE });
   const scheme = await page.evaluate(() =>
     document.body.classList.contains("quarto-dark") ? "dark" : "light",
@@ -266,6 +268,15 @@ async function checkPage(browser, base, file, dark) {
   return out.length;
 }
 
+// Every page must exist: a missing one would load the empty 404 page.
+for (const file of PAGES) {
+  if (!file.startsWith(SITE + path.sep) || !fs.existsSync(file)) {
+    console.error(
+      `${file} is not a file inside ${SITE}; render first (quarto render).`,
+    );
+    process.exit(1);
+  }
+}
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await puppeteer.launch({

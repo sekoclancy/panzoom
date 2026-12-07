@@ -381,9 +381,12 @@ const now = metrics(weights, timing);
 const base = fs.existsSync(BASELINE)
   ? JSON.parse(fs.readFileSync(BASELINE, "utf8"))
   : null;
-const timeouts = CPU.flatMap((r) => timing[`cpu${r}`] || []).filter(
-  (r) => r.open.timeout || r.close.timeout,
-).length;
+// Opens or closes that never settled, the first opens included.
+const timeouts =
+  CPU.flatMap((r) => timing[`cpu${r}`] || []).filter(
+    (r) => r.open.timeout || r.close.timeout,
+  ).length +
+  CPU.flatMap((r) => timing[`first${r}`] || []).filter((r) => r.timeout).length;
 
 const lines = [
   "# Benchmark: panzoom against its baseline",
@@ -426,6 +429,8 @@ if (renderTimes) {
 }
 const fmt = (v, kind) => (kind === "bytes" ? kb(v) : ms(v));
 const regressions = [];
+// Metrics with no value: every run of them timed out or never opened.
+const missing = [];
 lines.push(
   "## Checked",
   "",
@@ -443,8 +448,10 @@ for (const [name, { value, kind }] of Object.entries(now)) {
   const b = base?.metrics?.[name]?.value;
   let change = "",
     verdict = "";
-  if (value === null) verdict = "**no value**";
-  else if (b !== undefined && b !== null) {
+  if (value === null) {
+    verdict = "**no value**";
+    missing.push(name);
+  } else if (b !== undefined && b !== null) {
     const d = value - b,
       lim = LIMITS[kind];
     const sign = d >= 0 ? "+" : "−";
@@ -464,11 +471,15 @@ lines.push(
 );
 if (timeouts)
   lines.push(`- **${timeouts} opens or closes never settled** (10 s).`);
-const failed = regressions.length > 0 || timeouts > 0;
+const failed = regressions.length > 0 || timeouts > 0 || missing.length > 0;
 lines.push(
   "",
   failed
-    ? `**FAILED:** ${[...regressions, ...(timeouts ? ["viewer never settled"] : [])].join("; ")}.`
+    ? `**FAILED:** ${[
+        ...regressions,
+        ...(timeouts ? ["viewer never settled"] : []),
+        ...missing.map((m) => `no value for ${m}`),
+      ].join("; ")}.`
     : base
       ? "No regressions."
       : "Nothing to compare with.",
@@ -495,9 +506,9 @@ fs.writeFileSync(
 console.log(lines.join("\n"));
 console.log(`-> ${path.relative(process.cwd(), path.join(OUT, "report.md"))}`);
 if (SAVE) {
-  if (timeouts) {
+  if (timeouts || missing.length) {
     console.error(
-      "Not saved as the baseline: the viewer never settled in some runs.",
+      "Not saved as the baseline: the viewer never settled in some runs, or a metric has no value.",
     );
     process.exit(1);
   }

@@ -190,9 +190,11 @@ async function checkPage(browser, base, file, dark) {
       localStorage.setItem("quarto-color-scheme", d ? "alternate" : "default");
     } catch {}
   }, dark);
-  await page.goto(base + path.relative(SITE, file).split(path.sep).join("/"), {
-    waitUntil: "networkidle0",
-  });
+  const res = await page.goto(
+    base + path.relative(SITE, file).split(path.sep).join("/"),
+    { waitUntil: "networkidle0" },
+  );
+  if (!res?.ok()) throw new Error(`${file}: HTTP ${res?.status()}`);
   const scheme = await page.evaluate(() =>
     document.body.classList.contains("quarto-dark") ? "dark" : "light",
   );
@@ -200,6 +202,8 @@ async function checkPage(browser, base, file, dark) {
   const found = main.low.map((g) => ({ ...g, where: "page" }));
   const checked = { page: main.checked, viewer: 0 };
   let theme = null;
+  // null: no image to open on this page.
+  let opened = null;
   // The viewer, on the first image that opens it: not the rendering Quarto
   // hides in this color mode (`renderings: [light, dark]`).
   const hidden = scheme === "dark" ? ".light-content" : ".dark-content";
@@ -207,8 +211,10 @@ async function checkPage(browser, base, file, dark) {
   if (img) {
     await img.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await img.click();
-    await new Promise((r) => setTimeout(r, 300));
-    if (await page.$(".panzoom-overlay.open")) {
+    opened = !!(await page
+      .waitForSelector(".panzoom-overlay.open", { timeout: 5000 })
+      .catch(() => null));
+    if (opened) {
       const viewer = await page.evaluate(measure, ".panzoom-overlay.open");
       // The caption band in the page's colors (what the viewer shows over
       // the page, not the band's own declared value).
@@ -246,9 +252,25 @@ async function checkPage(browser, base, file, dark) {
     }
   }
   await page.close();
-  return { name: path.relative(ROOT, file), scheme, checked, found, theme };
+  return {
+    name: path.relative(ROOT, file),
+    scheme,
+    checked,
+    found,
+    theme,
+    opened,
+  };
 }
 
+// Every page must exist: a missing one would load the empty 404 page.
+for (const file of PAGES) {
+  if (!file.startsWith(SITE + path.sep) || !fs.existsSync(file)) {
+    console.error(
+      `${file} is not a file inside ${SITE}; render first (quarto render).`,
+    );
+    process.exit(1);
+  }
+}
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await puppeteer.launch({
@@ -261,8 +283,11 @@ try {
   for (const dark of [false, true]) {
     const runs = PAGES.map((f) => checkPage(browser, base, f, dark));
     for (const run of runs) {
-      const { name, scheme, checked, found, theme } = await run;
-      failed += found.length + (Array.isArray(theme) && theme.length ? 1 : 0);
+      const { name, scheme, checked, found, theme, opened } = await run;
+      failed +=
+        found.length +
+        (Array.isArray(theme) && theme.length ? 1 : 0) +
+        (opened === false ? 1 : 0);
       const themeNote =
         theme === null
           ? ""
@@ -272,7 +297,7 @@ try {
               ? `, THEME FAILED (${theme.join("; ")})`
               : ", theme ok";
       console.log(
-        `${name} (${scheme}): ${checked.page} text runs on the page, ${checked.viewer} in the viewer${themeNote}, ` +
+        `${name} (${scheme}): ${checked.page} text runs on the page, ${opened === false ? "VIEWER DID NOT OPEN" : `${checked.viewer} in the viewer`}${themeNote}, ` +
           (found.length ? `${found.length} LOW CONTRAST` : "ok"),
       );
       for (const g of found.sort((a, b) => a.ratio - b.ratio)) {

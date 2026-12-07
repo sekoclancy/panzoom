@@ -227,9 +227,10 @@ try {
   const sent = release(late);
   await wait(500);
   s = await state(page);
+  // With nothing requested, nothing arrived late to test.
   check(
     "an image arriving after the viewer closed does nothing",
-    !s.open && !s.fit && !s.transform && !s.loading,
+    sent > 0 && !s.open && !s.fit && !s.transform && !s.loading,
     `${sent ? "" : "(nothing was requested) "}open ${s.open}, fit ${s.fit}, transform "${s.transform}"`,
   );
 
@@ -241,17 +242,18 @@ try {
   await wait(100);
   await page.click(".panzoom-prev");
   s = await fitted(page);
-  release(subB);
+  const sentB = release(subB);
   await wait(500);
   s = await state(page);
   check(
     "a gallery image arriving late doesn't replace the one shown",
-    s.open &&
+    sentB > 0 &&
+      s.open &&
       /^1 \//.test(s.counter) &&
       s.src === subA &&
       !!s.fit &&
       !s.loading,
-    `counter ${s.counter}, showing ${path.basename(s.src || "none")}`,
+    `${sentB ? "" : "(nothing was requested) "}counter ${s.counter}, showing ${path.basename(s.src || "none")}`,
   );
   await close(page);
 
