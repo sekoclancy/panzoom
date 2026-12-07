@@ -6,7 +6,11 @@
     the viewer adds no history entry and closes when full screen ends or on
     Back, which keeps full screen, a gallery steps
     within the slide, Back closes the viewer and keeps the slide, an image in
-    a hidden fragment can't be clicked and opens once shown;
+    a hidden fragment can't be clicked and opens once shown, a slide change
+    from speaker view (its `setState` message) closes the viewer, and Back
+    after it returns to the slide with the viewer still closed, and in a
+    speaker view slide pane (`?receiver`, no history) a slide change closes
+    the viewer too;
   - the frame on U: the slides load in it, an image there opens in the
     viewer inside the frame, with the frame in full screen it adds no
     history entry and closes when full screen ends or on Back, and the Full screen
@@ -290,8 +294,56 @@ async function checkDeck(browser, base) {
   check(`${name}: shown fragment opens`, await isOpen(page));
   await close(page);
 
+  // Speaker view moves the main window with a `setState` message, which
+  // keys can't block: the viewer closes with the slide it belongs to.
+  await go("single-image");
+  const before = await slide();
+  await open(page, "#single-image img");
+  await page.evaluate((h) => {
+    window.postMessage(
+      JSON.stringify({ method: "setState", args: [{ indexh: h, indexv: 0 }] }),
+      "*",
+    );
+  }, before + 1);
+  await wait(800);
+  check(
+    `${name}: speaker view slide change closes the viewer`,
+    (await slide()) === before + 1 && !(await isOpen(page)),
+    await slide(),
+  );
+  await page.goBack();
+  await wait(800);
+  check(
+    `${name}: Back after it returns to the slide, viewer closed`,
+    (await slide()) === before && !(await isOpen(page)),
+    await slide(),
+  );
+
   check(`${name}: no page errors`, errors.length === 0, errors);
   await page.close();
+
+  // A speaker view slide pane: the deck with no history, moved by speaker
+  // view. An image opened in it closes when its slide changes.
+  const pane = await browser.newPage();
+  await pane.setViewport({ width: 1280, height: 800 });
+  await pane.goto(
+    `${base}formats/${name}.html?receiver&history=false&postMessageEvents=true#/single-image`,
+    { waitUntil: "load" },
+  );
+  await pane.waitForFunction(() => window.Reveal?.isReady(), {
+    timeout: 10000,
+  });
+  await wait(500);
+  await open(pane, "#single-image img");
+  const opened = await isOpen(pane);
+  await pane.evaluate(() => window.Reveal.next());
+  await wait(500);
+  check(
+    `${name}: slide pane viewer closes on a slide change`,
+    opened && !(await isOpen(pane)),
+    opened,
+  );
+  await pane.close();
   return n;
 }
 

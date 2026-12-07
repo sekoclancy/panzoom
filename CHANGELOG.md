@@ -13,6 +13,9 @@
 - A viewer opened by `QuartoPanzoom.open()` shows the hint line for how it was
   opened: the mouse controls after a click, none after a tap, and the keys after
   Enter or Space. It used to name the keys every time.
+- In revealjs the viewer closes when speaker view changes the slide. This works
+  in the main window and in the slide panes of speaker view. The viewer used to
+  stay open over the next slide.
 
 ## 0.3.2
 

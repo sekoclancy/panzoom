@@ -1429,6 +1429,16 @@
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onKey, true);
 
+  // A revealjs slide change closes the viewer: the image belongs to the
+  // slide left behind. Keys can't change the slide while the viewer is
+  // open, but speaker view can, in the main window and in its own slide
+  // panes, which change no URL. Without a step back: that would undo the
+  // slide change. A history entry left behind is stepped over later (see
+  // the popstate listener).
+  document.addEventListener("slidechanged", () => {
+    if (overlay?.classList.contains("open")) close(true);
+  });
+
   window.addEventListener("popstate", (e) => {
     const ours = e.state?.panzoom;
     // A viewer opened in full screen has no entry (see `inFullscreen`), so
