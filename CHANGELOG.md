@@ -1,3 +1,10 @@
+## Unreleased
+
+### Changed
+
+- In a gallery, the hint line ends with "← → for other images", in place of
+  "previous/next buttons for other images".
+
 ## 0.3.2
 
 No changes to viewer behavior.
