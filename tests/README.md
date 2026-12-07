@@ -153,57 +153,23 @@ image on A and C (inline images aren't automatic), and every unmarked image on D
 
 ## Other suites
 
-**Touch.** `npm run touch` ([touch.mjs](touch.mjs)) opens pages B and F on an
-emulated phone (390 × 844) and sends real multi-finger touch events: tap, pinch,
-one-finger pan, double-tap, swipe, tap outside, and a pinch with one finger on
-the background, which must not close the viewer. A caption set beside the image
-must show below it.
+  | Suite                | Opens                                                                                                     | Fails when                                                                                                                                                                                                                  |
+  | -------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `npm run touch`      | B and F on an emulated phone (390 × 844)                                                                  | Tap, pinch, one-finger pan, double-tap, swipe, or tap outside misbehaves, a pinch with one finger on the background closes the viewer, or a caption set beside the image doesn't show below it                              |
+  | `npm run mobile-nav` | A on two emulated phones (390 × 664 and 375 × 560)                                                        | The sidebar doesn't end at the screen bottom, a swipe doesn't reach its last link or a tap doesn't open it, the page behind scrolls, or an Examples menu item is off screen or doesn't open                                 |
+  | `npm run loading`    | B, served with chosen images held back or refused                                                         | A slow image shows no "Loading image" or doesn't fit, a late one changes the viewer after it closed or moved on, or a failed one shows no error or blocks Esc and focus return                                              |
+  | `npm run nojs`       | Every page, JavaScript off                                                                                | A marked image doesn't link to its own file (or to the link the author gave it), the link fails, or an image is linked with `panzoom: false`. Dead links on self-contained pages are reported, not failed                   |
+  | `npm run contrast`   | Every page, light and dark                                                                                | Text on the page or in the viewer is under 4.5:1 (3:1 for large text), or the caption band doesn't take the page colors (`theme ok`, except on N and O). Text over images, math, the navbar, and the footer aren't measured |
+  | `npm run lightbox`   | Case 3 on A and D, light and dark                                                                         | The backdrop, band colors, or caption and description text (font, size, weight, line height, color) differ from lightbox. Layout isn't compared                                                                             |
+  | `npm run offline`    | The standalone pages rendered with no network, then every page with outside requests blocked (Linux only) | Any `npm test` check fails. Math stays raw TeX                                                                                                                                                                              |
+  | `npm run bench`      | [bench/panzoom.qmd](bench/panzoom.qmd), rendered and measured                                             | A file is over 5% heavier than [bench/baseline.json](bench/baseline.json), or a time is 1.5 times as long and over 10 ms longer (30 ms for page load and a 4× slowed CPU)                                                   |
 
-**Mobile navigation.** `npm run mobile-nav` ([mobile-nav.mjs](mobile-nav.mjs))
-opens page A on two emulated phones (390 × 664 and 375 × 560). The sidebar,
-opened from the title bar, must end at the screen's bottom and scroll with a
-swipe to its last link, which a tap then opens, without the page behind it
-scrolling. Every item of the navbar's Examples menu must be on screen, and the
-last one must open its page.
-
-**Loading.** `npm run loading` ([loading.mjs](loading.mjs)) opens page B with a
-server that holds back or refuses chosen images. A slow image shows "Loading
-image" and then fits; one that arrives after the viewer closed, or after the
-gallery moved on, changes nothing; a failed one shows an error, and Esc still
-closes and gives focus back.
-
-**Without JavaScript.** `npm run nojs` ([nojs.mjs](nojs.mjs)) opens every page
-with JavaScript off. Each marked image must link to its own file (or an author's
-link), and the link must work. On self-contained pages the links lead nowhere,
-as with Quarto's lightbox; these are reported, not failed. With
-`panzoom: false`, no image may be linked.
-
-**Text contrast.** `npm run contrast` ([contrast.mjs](contrast.mjs)) measures
-the WCAG contrast of the text on the page and in the viewer, in light and dark
-mode; below 4.5:1 (3:1 for large text) fails. It also checks that the caption
-band takes the page's colors (`theme ok`), except on N and O, which restyle it.
-Text over images, typeset math, and Quarto's navbar and footer aren't measured.
-
-**Lightbox match.** `npm run lightbox`
-([lightbox-match.mjs](lightbox-match.mjs)) opens case 3 on the lightbox page (A)
-and on page D, in light and dark mode, and compares the backdrop, the band
-colors, and the caption and description text (font, size, weight, line height,
-color). Layout isn't compared: panzoom pins the band to the screen edge on
-purpose.
-
-**Without internet access.** `npm run offline` (Linux only) renders the
-standalone pages with no network, then checks every page with outside requests
-blocked. Math stays raw TeX, as on the page. For a self-contained file rendered
-online:
+To check a self-contained file rendered online:
 `node standalone.mjs && node browser.mjs --offline standalone/self-contained*.html`.
 
-**Benchmark.** `npm run bench` ([bench.mjs](bench.mjs)) compares the viewer's
-weight and speed with a saved baseline,
-[bench/baseline.json](bench/baseline.json). A result over 5% heavier, or 1.5
-times as long and over 10 ms longer (30 ms for page load and a 4× slowed CPU),
-fails the run. After an intended change, or on another machine or Quarto
-version, run `npm run bench:save` and commit the baseline. `--no-render` skips
-the renders; `--rounds N` changes their number.
+After an intended change, or on another machine or Quarto version, run
+`npm run bench:save` and commit the baseline. `--no-render` skips the renders,
+and `--rounds N` changes their number.
 
 ## Other Quarto versions
 
