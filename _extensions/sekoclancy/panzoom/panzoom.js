@@ -1031,9 +1031,9 @@
     }
     show(Math.max(0, gallery.indexOf(el)));
     overlay.focus({ preventScroll: true });
-    // Opened over an open viewer (see QuartoPanzoom.open): that one closed.
+    // QuartoPanzoom.open sends the close of a viewer it replaces. The same
+    // image again sends nothing.
     if (openedFrom !== el) {
-      if (openedFrom) announce("panzoomclose", openedFrom);
       openedFrom = el;
       announce("panzoomopen", el);
     }
@@ -1642,6 +1642,11 @@
       // counts its clicks in `detail`, one from the keyboard none (see the
       // click listener above).
       const ev = window.event;
+      // The viewer it replaces sends its close event, then calls its onClose.
+      if (isOpen() && openedFrom && openedFrom !== el) {
+        announce("panzoomclose", openedFrom);
+        openedFrom = null;
+      }
       closed();
       open(el, null, ev instanceof MouseEvent && ev.detail > 0);
       returnFocus = o.opener || was || returnFocus;
