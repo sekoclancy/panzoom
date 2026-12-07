@@ -4,7 +4,7 @@
   and browser.mjs.
 */
 
-const OPEN = /^(`{3,})(show-source|source)\s*$/;
+const OPEN = /^(`{3,})[ \t]*(show-source|source)\s*$/;
 const FENCE = /^(`{3,})/;
 
 // The marked blocks of `text`, in order: { marker, line, text }, `line`

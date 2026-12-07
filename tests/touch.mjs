@@ -291,7 +291,10 @@ try {
   s = await state(page);
   check(
     "double-tap resets",
-    s.open && Math.abs(s.scale - opening) < 1e-3,
+    s.open &&
+      s.scale != null &&
+      opening != null &&
+      Math.abs(s.scale - opening) < 1e-3,
     `scale ${s.scale?.toFixed(3)}, opening ${opening?.toFixed(3)}`,
   );
 

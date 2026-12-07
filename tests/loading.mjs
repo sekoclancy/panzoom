@@ -99,7 +99,9 @@ async function state(page) {
       imgShown: !!img && getComputedStyle(img).visibility === "visible",
       fit: img?.dataset.fit || null,
       transform: img?.style.transform || "",
-      src: img?.getAttribute("src") ? new URL(img.src).pathname : null,
+      src: img?.getAttribute("src")
+        ? decodeURIComponent(new URL(img.src).pathname)
+        : null,
       counter: o?.querySelector(".panzoom-counter")?.textContent || "",
       focusIn: !!o?.contains(a),
       focusOn: a?.dataset?.testId || null,
@@ -144,7 +146,9 @@ async function close(page) {
 }
 
 const srcOf = (page, selector) =>
-  page.$eval(selector, (el) => new URL(el.currentSrc || el.src).pathname);
+  page.$eval(selector, (el) =>
+    decodeURIComponent(new URL(el.currentSrc || el.src).pathname),
+  );
 
 const results = [];
 const check = (name, ok, detail) => results.push({ name, ok, detail });
@@ -185,7 +189,7 @@ try {
           (link && !link.classList.contains("panzoom-link"))
         )
           continue;
-        const p = new URL(el.currentSrc || el.src).pathname;
+        const p = decodeURIComponent(new URL(el.currentSrc || el.src).pathname);
         if (seen.has(p)) continue;
         seen.add(p);
         el.dataset.testPick = out.length;

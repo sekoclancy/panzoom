@@ -54,12 +54,14 @@ if (OFFLINE && spawnSync("unshare", ["-rn", "true"]).status !== 0) {
   process.exit(1);
 }
 
+// The command for a quarto call, in a namespace with no network with
+// --offline.
+const quarto = (args) =>
+  OFFLINE ? ["unshare", ["-rn", "quarto", ...args]] : ["quarto", args];
+
 // Each page has its own output and _files folder, so they render in parallel.
 function render(page) {
-  const args = ["render", page, "--to", "html"];
-  const [cmd, argv] = OFFLINE
-    ? ["unshare", ["-rn", "quarto", ...args]]
-    : ["quarto", args];
+  const [cmd, argv] = quarto(["render", page, "--to", "html"]);
   return new Promise((resolve) => {
     const p = spawn(cmd, argv, { cwd: DIR });
     let log = "";
@@ -89,7 +91,7 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
 // share the page and its _files folder.
 const OTHER = "other-formats.qmd";
 for (const to of ["docx", "epub", "gfm"]) {
-  const r = spawnSync("quarto", ["render", OTHER, "--to", to], {
+  const r = spawnSync(...quarto(["render", OTHER, "--to", to]), {
     cwd: DIR,
     encoding: "utf8",
   });

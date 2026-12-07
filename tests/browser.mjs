@@ -20,7 +20,7 @@
   then from tests/:
     npm test                                                          # checks the demo and the test pages
     node browser.mjs ../docs/examples/d-selecting-r.html ...   # checks the given pages
-    node browser.mjs standalone/_output/*.html                        # pages from standalone.mjs
+    node browser.mjs standalone/*.html                                # pages from standalone.mjs
     node browser.mjs --offline [pages]                                # with no internet access
 
   Pages are served from the repo by a small built-in web server, as GitHub
@@ -44,7 +44,7 @@ import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 import { markerBlocks } from "./show-source.mjs";
 
@@ -1605,7 +1605,7 @@ async function checkPage(browser, base, file) {
   });
 
   const url = selfContained(file)
-    ? `file://${file}`
+    ? pathToFileURL(file).href
     : base + path.relative(ROOT, file).split(path.sep).join("/");
   await page.goto(url, { waitUntil: "load" });
   // MathJax 4 in a self-contained page (Quarto 1.10) never finishes
@@ -1944,7 +1944,9 @@ async function checkPage(browser, base, file) {
       fit,
       image: `${first.case}. ${first.caseTitle} (img ${first.n})`,
       ctrlArrowKeepsImage: s1.counter === first.counter,
-      ctrlArrowMoves: fit === "height" ? moved > 1 : Math.abs(moved) < 0.5,
+      ctrlArrowMoves:
+        moved !== null &&
+        (fit === "height" ? moved > 1 : Math.abs(moved) < 0.5),
       bareArrowSwitches: s2.counter === first.counter.replace(/^1 /, "2 "),
       switchFit: s2.fit,
     };
@@ -3187,7 +3189,7 @@ async function checkStill(base, file) {
       );
     }
     const url = selfContained(file)
-      ? `file://${file}`
+      ? pathToFileURL(file).href
       : base + path.relative(ROOT, file).split(path.sep).join("/");
     await page.goto(url, { waitUntil: "load" });
     await settle(page);
