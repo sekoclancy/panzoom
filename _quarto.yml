@@ -5,6 +5,7 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - 404.qmd
     - reference.qmd
     - changelog.qmd
     - examples/*.qmd
