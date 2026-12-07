@@ -10,9 +10,10 @@
     the contour map with the mouse hint; with Enter, with the key hint, and
     focus returns to the button;
   - events: `panzoomopen` and `panzoomclose` bubble up from the image the
-    viewer opened from, once each, none while stepping through a gallery,
-    a close and an open when opened over an open viewer, and from the
-    document for an image not on the page;
+    viewer opened from, once each, and none while stepping through a
+    gallery. Opened over an open viewer, the close comes before its
+    onClose. The same image opened again sends none. An image not on the
+    page sends them from the document;
   - print: with the viewer open, the page prints, not the viewer.
 
   Usage, from tests/:
@@ -196,83 +197,132 @@ check(
   over,
 );
 
-// The open and close events: from the image the viewer opened from (an
-// image in a gallery, clicked, then stepped through), and from the
-// document for an image not on the page.
+// The open and close events. Each entry ends with whether `detail.image` is
+// the image.
 await page.evaluate(() => {
   window.__events = [];
   const name = (t) =>
-    t === document ? "document" : t.id || t.getAttribute("src");
-  for (const type of ["panzoomopen", "panzoomclose"])
-    document.addEventListener(type, (e) =>
-      window.__events.push(
-        `${type} ${name(e.target)} ${e.detail?.image === e.target || e.target === document}`,
-      ),
+    t === document ? "document" : t.dataset.apiName || t.getAttribute("src");
+  const log = (e) => {
+    const img = e.target === document ? window.__loose : e.target;
+    window.__events.push(
+      `${e.type} ${name(e.target)} ${e.detail?.image === img}`,
     );
+  };
+  window.__stopEvents = () => {
+    for (const type of ["panzoomopen", "panzoomclose"])
+      document.removeEventListener(type, log);
+  };
+  for (const type of ["panzoomopen", "panzoomclose"])
+    document.addEventListener(type, log);
+  document.getElementById("api-img").dataset.apiName = "api-img";
 });
 const events = () => page.evaluate(() => window.__events.splice(0).join(" | "));
-const galleryImg = await page.evaluate(() => {
-  const g = [...document.querySelectorAll("img.panzoom")].find(
-    (i) => i.dataset.refParent || i.dataset.group || i.dataset.panzoomGroup,
+const shownSrc = () =>
+  page.evaluate(() => document.querySelector(".panzoom-overlay img").src);
+
+// A shown image in a gallery of two or more.
+const found = await page.evaluate(() => {
+  const group = (i) =>
+    i.dataset.panzoomGroup || i.dataset.group || i.dataset.refParent;
+  const opens = [...document.querySelectorAll("img.panzoom")].filter(
+    (i) => group(i) && i.getClientRects().length > 0,
   );
-  g.id ||= "api-gallery-img";
+  const g = opens.find(
+    (i) => opens.filter((j) => group(j) === group(i)).length > 1,
+  );
+  if (!g) return false;
+  g.dataset.apiName = "gallery";
   g.scrollIntoView({ block: "center" });
-  return g.id;
+  return true;
 });
-await page.click(`#${galleryImg}`);
-await wait(200);
-await page.keyboard.press("ArrowRight");
-await wait(200);
-await page.keyboard.press("ArrowLeft");
-await wait(200);
-await page.keyboard.press("Escape");
-await wait(200);
-const clickedEvents = await events();
-check(
-  "events: open and close from the clicked image, none on steps",
-  clickedEvents ===
-    `panzoomopen ${galleryImg} true | panzoomclose ${galleryImg} true`,
-  clickedEvents,
-);
-await page.evaluate((id) => {
-  window.QuartoPanzoom.open(document.getElementById("api-img"));
-  window.QuartoPanzoom.open(document.getElementById(id));
-  window.QuartoPanzoom.close();
-}, galleryImg);
-await wait(200);
-const overEvents = await events();
-check(
-  "events: opened over an open viewer, a close and an open",
-  overEvents ===
-    [
-      "panzoomopen api-img true",
-      "panzoomclose api-img true",
-      `panzoomopen ${galleryImg} true`,
-      `panzoomclose ${galleryImg} true`,
-    ].join(" | "),
-  overEvents,
-);
+check("events: the front page has a gallery to step through", found);
+if (found) {
+  await (await page.$('img[data-api-name="gallery"]')).click();
+  await wait(200);
+  const first = await shownSrc();
+  await page.keyboard.press("ArrowRight");
+  await wait(200);
+  const second = await shownSrc();
+  await page.keyboard.press("ArrowLeft");
+  await wait(200);
+  const back = await shownSrc();
+  await page.keyboard.press("Escape");
+  await wait(200);
+  const clickedEvents = await events();
+  check(
+    "events: open and close from the clicked image, none on steps",
+    second !== first &&
+      back === first &&
+      clickedEvents === "panzoomopen gallery true | panzoomclose gallery true",
+    { first, second, back, clickedEvents },
+  );
+
+  // Opened over an open viewer. That one sends its close event, then calls
+  // its onClose.
+  await page.evaluate(() => {
+    const on = (n) => () => window.__events.push(`onClose ${n}`);
+    window.QuartoPanzoom.open(document.getElementById("api-img"), {
+      onClose: on("api-img"),
+    });
+    window.QuartoPanzoom.open(
+      document.querySelector('img[data-api-name="gallery"]'),
+      { onClose: on("gallery") },
+    );
+    window.QuartoPanzoom.close();
+  });
+  await wait(200);
+  const overEvents = await events();
+  check(
+    "events: opened over an open viewer, in order with onClose",
+    overEvents ===
+      [
+        "panzoomopen api-img true",
+        "panzoomclose api-img true",
+        "onClose api-img",
+        "panzoomopen gallery true",
+        "panzoomclose gallery true",
+        "onClose gallery",
+      ].join(" | "),
+    overEvents,
+  );
+}
+
+// The same image opened again. The viewer stays open and sends no events.
+// The first onClose is still called.
 await page.evaluate(() => {
-  const loose = Object.assign(document.createElement("img"), {
+  const img = document.getElementById("api-img");
+  window.QuartoPanzoom.open(img, {
+    onClose: () => window.__events.push("onClose first"),
+  });
+  window.QuartoPanzoom.open(img);
+  window.QuartoPanzoom.close();
+});
+await wait(200);
+const againEvents = await events();
+check(
+  "events: the same image opened again sends none",
+  againEvents ===
+    "panzoomopen api-img true | onClose first | panzoomclose api-img true",
+  againEvents,
+);
+
+await page.evaluate(() => {
+  window.__loose = Object.assign(document.createElement("img"), {
     src: document.querySelector("img.panzoom").src,
     alt: "Not on the page",
   });
-  window.__loose = loose;
-  window.QuartoPanzoom.open(loose);
+  window.QuartoPanzoom.open(window.__loose);
   window.QuartoPanzoom.close();
 });
 await wait(200);
-const looseEvents = await page.evaluate(() =>
-  window.__events
-    .splice(0)
-    .map((e) => e.replace(/ (true|false)$/, ""))
-    .join(" | "),
-);
+const looseEvents = await events();
 check(
   "events: from the document for an image not on the page",
-  looseEvents === "panzoomopen document | panzoomclose document",
+  looseEvents === "panzoomopen document true | panzoomclose document true",
   looseEvents,
 );
+await page.evaluate(() => window.__stopEvents());
 
 // observe()
 const observed = await page.evaluate(async () => {
