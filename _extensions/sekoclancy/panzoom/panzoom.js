@@ -332,8 +332,10 @@
         navigator.platform || navigator.userAgent,
       );
       parts = [];
-      if (zin || zout)
-        parts.push(`${[zin, zout].filter(Boolean).join(" and ")} to zoom`);
+      // With one zoom key switched off, the other says which way it zooms.
+      if (zin && zout) parts.push(`${zin} and ${zout} to zoom`);
+      else if (zin) parts.push(`${zin} to zoom in`);
+      else if (zout) parts.push(`${zout} to zoom out`);
       parts.push(`${mac ? "Cmd" : "Ctrl"}+arrows to pan`);
       if (reset) parts.push(`${reset} to reset`);
     }

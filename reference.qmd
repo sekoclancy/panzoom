@@ -160,6 +160,9 @@ key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page
 Down, Home, and End have fixed behavior. Left and Right change gallery images;
 Ctrl/Cmd+arrow pans when the image is larger than the screen.
 
+`hint: false` directly under `keys:` switches off the `h` key only, and the hint
+line stays. To hide the line, set `hint: false` directly under `panzoom:`.
+
 ## Color options
 
 These options work at document, cell, and image scope. Colors accept CSS values,

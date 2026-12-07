@@ -16,6 +16,8 @@
 - In revealjs the viewer closes when speaker view changes the slide. This works
   in the main window and in the slide panes of speaker view. The viewer used to
   stay open over the next slide.
+- With one zoom key switched off, the keyboard hint says which way the other
+  zooms: "+ to zoom in" or "- to zoom out". It used to say "- to zoom".
 
 ## 0.3.2
 

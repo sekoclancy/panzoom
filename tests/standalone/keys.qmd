@@ -8,6 +8,7 @@ panzoom:
     caption: [k, x]
     hint: false
     close: [Escape, q]
+    zoom-out: false
 number-sections: true
 ---
 
@@ -15,9 +16,10 @@ number-sections: true
 ## About this page
 
 This page **tests `keys:`**: k or x hides the caption instead of c, the hint key
-is switched off (h does nothing), and q closes the viewer as well as Esc. The
-hint line names "k or x" and "Esc or q", and says nothing about hiding itself.
-It is not part of the website.
+is switched off (h does nothing), q closes the viewer as well as Esc, and - does
+not zoom out. The hint line names "k or x" and "Esc or q", says nothing about
+hiding itself, and opened by keyboard, says "+ to zoom in". It is not part of
+the website.
 :::
 
 ## Marked figure {expect-open="panzoom"}

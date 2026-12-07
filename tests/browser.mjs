@@ -994,13 +994,31 @@ async function checkKeyboard(page, handle) {
   if (!out.enterOpens) return out;
   out.focusMovesIn = (await focusState()).inViewer;
   // Opened from the keyboard, the hint names keys, not the mouse (when the
-  // hint is shown at all).
+  // hint is shown at all). Its zoom part names the first key of each zoom
+  // action, or with one switched off, which way the other zooms.
   out.hintNamesPanKeys = await page.evaluate(() => {
     const h = document.querySelector(".panzoom-hint");
     const t = h.querySelector(".panzoom-hint-keys").textContent;
+    const k = window.PANZOOM_OPTIONS?.keys || {};
+    const first = (a, d) =>
+      k[a] === false ? "" : Array.isArray(k[a]) ? k[a][0] : d;
+    const zin = first("zoom-in", "+"),
+      zout = first("zoom-out", "-");
+    const zoom =
+      zin && zout
+        ? `${zin} and ${zout} to zoom`
+        : zin
+          ? `${zin} to zoom in`
+          : zout
+            ? `${zout} to zoom out`
+            : "";
     return (
       h.hidden ||
-      (/(Ctrl|Cmd)\+arrows to pan/.test(t) && !/scroll to zoom/.test(t))
+      (/(Ctrl|Cmd)\+arrows to pan/.test(t) &&
+        !/scroll to zoom/.test(t) &&
+        (zoom
+          ? h.querySelector(".panzoom-hint-part").textContent === zoom
+          : !/to zoom/.test(t)))
     );
   });
 
