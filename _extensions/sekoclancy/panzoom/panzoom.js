@@ -1580,9 +1580,11 @@
   // For scripts on the page.
   //
   // open(img, { opener, onClose }) opens any <img> in the viewer, marked or
-  // not, as Enter does on a marked one, and returns whether it did. Focus
-  // returns to `opener` (default: the focused element) when the viewer
-  // closes, and `onClose` is then called, however it closed.
+  // not, and returns whether it did. Called from a mouse click or a tap, it
+  // shows the hint line of a clicked image. Called any other way, it shows
+  // the hint line for Enter. Focus returns to `opener` (default: the focused
+  // element) when the viewer closes, and `onClose` is then called, however
+  // it closed.
   //
   // close() closes the viewer, if it is open.
   //
@@ -1600,8 +1602,12 @@
       // Opened over an open viewer: that one is done, and focus still
       // returns to where it was before either opened.
       const was = isOpen() ? returnFocus : null;
+      // The click this call came from, if any: one from the mouse or a tap
+      // counts its clicks in `detail`, one from the keyboard none (see the
+      // click listener above).
+      const ev = window.event;
       closed();
-      open(el);
+      open(el, null, ev instanceof MouseEvent && ev.detail > 0);
       returnFocus = o.opener || was || returnFocus;
       onClose = typeof o.onClose === "function" ? o.onClose : null;
       return true;

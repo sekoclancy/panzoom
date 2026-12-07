@@ -6,6 +6,9 @@
     Back, close()), and focus returns to `opener`;
   - observe: an image added later is reachable with Tab, `match` marks
     images, a second scan changes nothing, disconnect() stops it;
+  - the button in the JavaScript section (#open-volcano): clicked, it opens
+    the contour map with the mouse hint; with Enter, with the key hint, and
+    focus returns to the button;
   - print: with the viewer open, the page prints, not the viewer.
 
   Usage, from tests/:
@@ -282,6 +285,48 @@ check(
   observed.notObject.every((e) => e === null) &&
     !observed.notObjectOther.marked,
   observed,
+);
+
+// The button in the JavaScript section of the front page, clicked and
+// pressed with Enter: open() shows the hint for how it was called.
+const demo = async (how) => {
+  await page.evaluate(() =>
+    document.getElementById("open-volcano").scrollIntoView({ block: "center" }),
+  );
+  if (how === "click") await page.click("#open-volcano");
+  else {
+    await page.focus("#open-volcano");
+    await page.keyboard.press("Enter");
+  }
+  await wait(200);
+  const s = await page.evaluate(() => {
+    const o = document.querySelector(".panzoom-overlay");
+    return {
+      shown:
+        o.classList.contains("open") &&
+        o.querySelector("img").src ===
+          document.querySelector("#fig-volcano img").src,
+      hint: o.querySelector(".panzoom-hint-keys").textContent,
+    };
+  });
+  await page.keyboard.press("Escape");
+  await wait(200);
+  s.focus = await page.evaluate(() => document.activeElement?.id);
+  return s;
+};
+const clicked = await demo("click");
+check(
+  "button clicked: contour map, mouse hint",
+  clicked.shown && clicked.hint.startsWith("scroll to zoom"),
+  clicked,
+);
+const entered = await demo("Enter");
+check(
+  "button and Enter: key hint, focus back on the button",
+  entered.shown &&
+    entered.hint.startsWith("+ and - to zoom") &&
+    entered.focus === "open-volcano",
+  entered,
 );
 
 // Print with the viewer open.

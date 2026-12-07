@@ -5,6 +5,12 @@
 - In a gallery, the hint line ends with "← → for other images", in place of
   "previous/next buttons for other images".
 
+### Fixed
+
+- A viewer opened by `QuartoPanzoom.open()` shows the hint line for how it was
+  opened: the mouse controls after a click, none after a tap, and the keys after
+  Enter or Space. It used to name the keys every time.
+
 ## 0.3.2
 
 No changes to viewer behavior.
