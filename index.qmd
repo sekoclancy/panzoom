@@ -348,7 +348,7 @@ below opens the [contour map](#fig-volcano) above. Its script sits in a raw HTML
 block, which works on R, Python, and plain markdown pages alike:
 
 ````show-source
-<button id="open-volcano" type="button">Open the contour map</button>
+<button id="open-volcano" type="button" class="btn btn-outline-secondary mb-3">Open the contour map</button>
 
 ```{=html}
 <script>
