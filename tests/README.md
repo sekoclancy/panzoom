@@ -37,7 +37,7 @@ cd tests && npm run all
   | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                                        | ~15 s  |
   | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; the hint after the button on the front page; printing with the viewer open                                                                        | ~3 s   |
   | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                                             | ~30 s  |
-  | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last                                                                                                                                    | ~1 s   |
+  | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last; pages with markdown examples list `show-source.lua` first, at `pre-ast`                                                           | ~1 s   |
   | `npm run all`        | Every suite above, in `package.json` order, except `offline`, `bench`, and `demo`; stops at the first that fails                                                                                                               | ~9 min |
 
 Each prints one line per page and exits with an error if a check fails. The
