@@ -68,6 +68,12 @@ const PAGES = ARGS.length
         .map((p) => path.join(ROOT, "docs", "examples", p)),
     ];
 const VIEWPORT = { width: 1280, height: 900 };
+// A phone, for long caption panels; and the widest window where captions
+// set beside the image show below it (NARROW in panzoom.js), for the
+// gallery hint line, which may take up to HINT_LINES lines there.
+const PHONE_VIEWPORT = { width: 390, height: 800 };
+const HINT_VIEWPORT = { width: 768, height: 900 };
+const HINT_LINES = 2;
 
 // Errors expected on some pages, from Quarto or a math library rather than
 // the viewer: reported with their reason, not failed. `page` matches the
@@ -2436,6 +2442,74 @@ async function checkPage(browser, base, file) {
     await closeAll(page);
   }
 
+  // The same long panels at phone width (PHONE_VIEWPORT, opened with the
+  // mouse): the panel still scrolls, stays within its height cap (35vh for a
+  // caption, 25vh for a description) and on the screen, and a hint line
+  // shown with it stays whole and clear of it.
+  const longPanels = results.filter(
+    (r) => r.opened === "panzoom" && r.expectScroll && r.panelScroll,
+  );
+  if (longPanels.length) {
+    await page.setViewport(PHONE_VIEWPORT);
+    await settle(page);
+    for (const r of longPanels) {
+      await openImage(page, r);
+      const n = await page.evaluate((sel) => {
+        const o = document.querySelector(".panzoom-overlay");
+        const p = o.querySelector(sel),
+          b = p.getBoundingClientRect(),
+          cap = getComputedStyle(p).maxHeight,
+          band = o.querySelector(".panzoom-panel").getBoundingClientRect(),
+          h = o.querySelector(".panzoom-hint"),
+          hb = h.getBoundingClientRect();
+        return {
+          narrowScrolls: p.scrollHeight - p.clientHeight > 1,
+          narrowCapped: cap !== "none" && b.height <= parseFloat(cap) + 0.5,
+          narrowOnScreen: band.top >= -0.5 && band.bottom <= innerHeight + 0.5,
+          narrowHintClear:
+            h.hidden ||
+            (hb.top >= 0 &&
+              hb.bottom <= innerHeight + 0.5 &&
+              hb.left >= 0 &&
+              hb.right <= innerWidth + 0.5 &&
+              (hb.top >= b.bottom - 0.5 || hb.bottom <= b.top + 0.5)),
+        };
+      }, `.panzoom-${r.expectScroll}`);
+      Object.assign(r.panelScroll, n);
+      await closeAll(page);
+    }
+    await page.setViewport(VIEWPORT);
+    await settle(page);
+  }
+
+  // The hint line of a gallery (`expect-steps`, first image) in the widest
+  // narrow window (HINT_VIEWPORT, opened with the mouse) takes at most
+  // HINT_LINES lines. Its parts never break (panzoom.css), so the lines are
+  // the parts' distinct tops. Shown for the count even where the image
+  // starts with it hidden.
+  const hinted = results.filter(
+    (x) => x.n === 1 && x.expectSteps && x.opened === "panzoom",
+  );
+  if (hinted.length) {
+    await page.setViewport(HINT_VIEWPORT);
+    await settle(page);
+    for (const r of hinted) {
+      await openImage(page, r);
+      r.galleryHintLines = await page.evaluate(() => {
+        const o = document.querySelector(".panzoom-overlay");
+        o.querySelector(".panzoom-panel").hidden = false;
+        o.querySelector(".panzoom-hint").hidden = false;
+        const tops = [...o.querySelectorAll(".panzoom-hint-part")]
+          .filter((p) => p.getClientRects().length)
+          .map((p) => Math.round(p.getBoundingClientRect().top));
+        return new Set(tops).size;
+      });
+      await closeAll(page);
+    }
+    await page.setViewport(VIEWPORT);
+    await settle(page);
+  }
+
   // A gallery case with `expect-steps`: opened on its first image and
   // stepped to the last and back with the buttons, each image must show its
   // own styling (its `expect-*`) and caption (as when opened on its own),
@@ -2813,7 +2887,7 @@ function report(
               ? `; opening scale ${+r.fitScale.toFixed(3)}${scaleOk(r) ? " (as expected)" : ` (**expected ${r.expectScale}**)`}`
               : "") +
             (r.panelScroll
-              ? `; long ${r.expectScroll} scrolls by keyboard: ${
+              ? `; long ${r.expectScroll} scrolls by keyboard and fits a phone: ${
                   panelScrollOk(r)
                     ? "yes"
                     : `**NO** (${Object.entries(r.panelScroll)
@@ -3361,6 +3435,16 @@ try {
         scrolled.every(panelScrollOk)
           ? "panel scroll ok"
           : "PANEL SCROLL FAILED",
+      );
+    const hintLined = results.filter((r) => r.galleryHintLines != null);
+    if (hintLined.length)
+      extra.push(
+        hintLined.every((r) => r.galleryHintLines <= HINT_LINES)
+          ? "gallery hint ok"
+          : `GALLERY HINT TOO LONG (cases ${hintLined
+              .filter((r) => r.galleryHintLines > HINT_LINES)
+              .map((r) => `${r.case}: ${r.galleryHintLines} lines`)
+              .join("; ")})`,
       );
     // Only the panels meant to be long scroll (math once made short ones).
     const overScrolled = opened.filter((r) =>

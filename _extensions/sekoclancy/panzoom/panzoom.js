@@ -1163,7 +1163,7 @@
       '<div class="panzoom-description"></div>' +
       '<div class="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
-      '<span class="panzoom-hint-part">previous/next buttons for other images</span></span></div>' +
+      '<span class="panzoom-hint-part">&larr; &rarr; for other images</span></span></div>' +
       "</div>";
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
