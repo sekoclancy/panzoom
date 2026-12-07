@@ -44,6 +44,12 @@ $navbar-fg: #ffffff;
   color: var(--bs-body-color);
 }
 
+/* The current page in the breadcrumbs uses the same gray, 2.1:1 on their
+   background. Match the page text. */
+.quarto-dark .quarto-page-breadcrumbs .breadcrumb .breadcrumb-item :is(a, code) {
+  color: var(--bs-body-color);
+}
+
 /* Dark mode: code in figure captions (5.9:1 on its background). */
 .quarto-dark figcaption :is(code, code.sourceCode) { color: #d1d1d1; }
 
