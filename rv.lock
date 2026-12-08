@@ -106,6 +106,13 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "glue"
+version = "1.8.1"
+source = { repository = "https://p3m.dev/cran/2026-10-28" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "highr"
 version = "0.12"
 source = { repository = "https://p3m.dev/cran/2026-10-28" }

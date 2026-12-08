@@ -13,4 +13,5 @@ dependencies = [
   { name = "rmarkdown" },
   { name = "ragg" },
   { name = "gifski" },
+  { name = "glue" },
 ]
