@@ -161,6 +161,66 @@ panzoom on its own.
 :::
 ```
 
+## Tabset from a loop {expect-open="panzoom"}
+
+A cell with `#| panzoom: true` and `output: asis` that writes a tabset, with a
+heading and a plot for each wave. `knitr::knit_child()` draws each plot in a
+cell of its own, so it lands on its tab. Each plot opens in panzoom on its own,
+the second once its tab is selected.
+
+````source
+```{{r}}
+#| panzoom: true
+#| output: asis
+
+alt <- c(
+  "A sine curve with two cycles, shaded between the curve and y = 0",
+  "A sine curve with four cycles, shaded between the curve and y = 0"
+)
+
+cat("::: {.panel-tabset}\n\n")
+for (k in 1:2) {
+  cell <- c(
+    "```{r}",
+    "#| echo: false",
+    paste0('#| fig-alt: "', alt[k], '"'),
+    "wave(k)",
+    "```"
+  )
+  cat("### Wave ", k, "\n\n", sep = "")
+  cat(knitr::knit_child(text = cell, envir = environment(), quiet = TRUE))
+  cat("\n\n")
+}
+cat(":::\n")
+```
+````
+
+````{r}
+#| panzoom: true
+#| echo: false
+#| output: asis
+
+alt <- c(
+  "A sine curve with two cycles, shaded between the curve and y = 0",
+  "A sine curve with four cycles, shaded between the curve and y = 0"
+)
+
+cat("::: {.panel-tabset}\n\n")
+for (k in 1:2) {
+  cell <- c(
+    "```{r}",
+    "#| echo: false",
+    paste0('#| fig-alt: "', alt[k], '"'),
+    "wave(k)",
+    "```"
+  )
+  cat("### Wave ", k, "\n\n", sep = "")
+  cat(knitr::knit_child(text = cell, envir = environment(), quiet = TRUE))
+  cat("\n\n")
+}
+cat(":::\n")
+````
+
 ## Collage across the screen {expect-fit="height"}
 
 A 25 × 2 inch collage in a `.column-screen` div, so it spans the window. It is
