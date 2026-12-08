@@ -7,10 +7,10 @@
   two-finger pinch zooms. This file adds the viewer around it: click image ->
   overlay, wheel / trackpad pinch zooms toward the cursor, double-click (or a
   double-tap; see release()) or 0 resets to fit, +/- zoom, Esc / x /
-  background click closes,
-  c hides or shows the caption and description, h the hint line. The
-  document's `keys:` option changes these keys (see KEYS). The hint line
-  names mouse and keyboard controls, so a viewer opened by a tap has none.
+  background click closes, c hides or shows the caption and description, h
+  the hint line. The document's `keys:` option changes these keys (see KEYS).
+  The hint line names mouse and keyboard controls, so a viewer opened by a
+  tap has none.
 
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
@@ -40,38 +40,36 @@
 
   Keyboard: marked images are focusable buttons that open on Enter or Space.
   The open viewer takes focus, keeps Tab inside it, and gives focus back to
-  what had it before when it closes. That image shows its focus ring only
-  if the viewer was opened from the keyboard: opened with the mouse or a
-  tap, the ring stays hidden until the next key press, even when Esc
-  closed it. A caption or description too long for
-  its panel is a Tab stop too, and the arrows, Page Up/Down, Home, End and
-  Space scroll it while it has focus.
+  what had it before when it closes. That image shows its focus ring only if
+  the viewer was opened from the keyboard: opened with the mouse or a tap,
+  the ring stays hidden until the next key press, even when Esc closed it. A
+  caption or description too long for its panel is a Tab stop too, and the
+  arrows, Page Up/Down, Home, End and Space scroll it while it has focus.
 
   Fit: by default (`fit: auto`) the viewer opens on the whole image, unless
   it is a strip (at least 3 times wider than tall, or 3 times taller than
   wide) that would show too thin to read (shorter than a quarter of the
-  screen height, or narrower than a quarter of its width): then it fills
-  the screen height from the left end (or the width from the top). The
-  shape condition keeps ordinary portrait photos whole on wide screens.
-  `fit: contain | height | width` forces one of these.
-  Zooming out always goes down to the whole image. A strip clicked on the
-  page opens with the clicked spot (its focal point) in the middle (as far as its ends
-  allow); opened from the keyboard, at its left end (or top). Reset (0,
-  double-click) returns to the opening view.
+  screen height, or narrower than a quarter of its width): then it fills the
+  screen height from the left end (or the width from the top). The shape
+  condition keeps ordinary portrait photos whole on wide screens.
+  `fit: contain | height | width` forces one of these. Zooming out always
+  goes down to the whole image. A strip clicked on the page opens with the
+  clicked spot (its focal point) in the middle (as far as its ends allow);
+  opened from the keyboard, at its left end (or top). Reset (0, double-click)
+  returns to the opening view.
 
-  Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from
-  the document's `panzoom:` metadata): { maxZoom: 4, hint: true,
-  caption: true, loop: false, fit: "auto", descPosition (default: where
-  the page puts the caption, see pagePosition()), cssClass: "", keys: {} };
-  cssClass
-  is added to the viewer's classes, for styling it, and keys rebinds the
-  viewer's keys (see KEYS). A cell's `#| panzoom:` options
-  override maxZoom, hint, caption, fit and descPosition per image, via
-  `data-panzoom-max-zoom`, `data-panzoom-hint`, `data-panzoom-caption`,
-  `data-panzoom-fit` and `data-panzoom-desc-position` on the <img> (the
-  last also from `desc-position="..."` on a markdown image). The styling options of a cell or an
-  image (`data-panzoom-css-class` and the colors, see STYLES) apply while
-  that image is shown, on top of the document's.
+  Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
+  document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
+  loop: false, fit: "auto", descPosition (default: where the page puts the
+  caption, see pagePosition()), cssClass: "", keys: {} }; cssClass is added
+  to the viewer's classes, for styling it, and keys rebinds the viewer's keys
+  (see KEYS). A cell's `#| panzoom:` options override maxZoom, hint, caption,
+  fit and descPosition per image, via `data-panzoom-max-zoom`,
+  `data-panzoom-hint`, `data-panzoom-caption`, `data-panzoom-fit` and
+  `data-panzoom-desc-position` on the <img> (the last also from
+  `desc-position="..."` on a markdown image). The styling options of a cell
+  or an image (`data-panzoom-css-class` and the colors, see STYLES) apply
+  while that image is shown, on top of the document's.
 */
 (() => {
   const SELECTOR = "img.panzoom:not(.nopanzoom)";
@@ -117,6 +115,7 @@
     "zoom-out": ["-"],
   };
 
+  // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
     img,
     closeBtn,
@@ -128,12 +127,15 @@
     caption,
     desc,
     hint;
+  // The number of the latest image load, and the timer that shows
+  // "Loading image" while it takes long (see load()).
   let loadId = 0,
     loadTimer = null;
   let pz = null,
     opts,
     press = null,
     returnFocus = null,
+    openedFrom = null,
     margin = 0,
     marginX = 0;
   // The last touch tap that could start a double-tap (a single, stationary
@@ -331,8 +333,10 @@
         navigator.platform || navigator.userAgent,
       );
       parts = [];
-      if (zin || zout)
-        parts.push(`${[zin, zout].filter(Boolean).join(" and ")} to zoom`);
+      // With one zoom key switched off, the other says which way it zooms.
+      if (zin && zout) parts.push(`${zin} and ${zout} to zoom`);
+      else if (zin) parts.push(`${zin} to zoom in`);
+      else if (zout) parts.push(`${zout} to zoom out`);
       parts.push(`${mac ? "Cmd" : "Ctrl"}+arrows to pan`);
       if (reset) parts.push(`${reset} to reset`);
     }
@@ -446,13 +450,16 @@
   }
 
   // The images the viewer can step through from `el`, in page order.
+  // An image outside its own group (one QuartoPanzoom.open was given,
+  // unmarked) opens alone.
   function galleryOf(el) {
     const g = groupOf(el);
     if (!g) return [el];
-    return Array.prototype.filter.call(
+    const all = Array.prototype.filter.call(
       document.querySelectorAll(SELECTOR),
       (x) => groupOf(x) === g && opens(x) && !otherRendering(x),
     );
+    return all.includes(el) ? all : [el];
   }
 
   // Which way to open the image (see the header): "contain", "height" or
@@ -970,6 +977,16 @@
     return true;
   }
 
+  // Tells the page the viewer opened or closed: a `panzoomopen` or
+  // `panzoomclose` event that bubbles up from the image it opened from, or
+  // from the document for an image not on the page. `detail.image` is the
+  // image either way.
+  function announce(type, el) {
+    (el.isConnected ? el : document).dispatchEvent(
+      new CustomEvent(type, { bubbles: true, detail: { image: el } }),
+    );
+  }
+
   function open(el, point, pointer) {
     if (!overlay) build();
     openScroll = { x: window.scrollX, y: window.scrollY };
@@ -1017,6 +1034,12 @@
     }
     show(Math.max(0, gallery.indexOf(el)));
     overlay.focus({ preventScroll: true });
+    // QuartoPanzoom.open sends the close of a viewer it replaces. The same
+    // image again sends nothing.
+    if (openedFrom !== el) {
+      openedFrom = el;
+      announce("panzoomopen", el);
+    }
   }
 
   // `fromHistory`: Back closed the viewer, so its history entry is gone.
@@ -1072,6 +1095,9 @@
     if (byPointer) document.documentElement.classList.add("panzoom-no-ring");
     if (returnFocus?.focus) returnFocus.focus({ preventScroll: true });
     returnFocus = null;
+    const from = openedFrom;
+    openedFrom = null;
+    if (from) announce("panzoomclose", from);
     closed();
   }
 
@@ -1163,7 +1189,7 @@
       '<div class="panzoom-description"></div>' +
       '<div class="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
-      '<span class="panzoom-hint-part">previous/next buttons for other images</span></span></div>' +
+      '<span class="panzoom-hint-part">&larr; &rarr; for other images</span></span></div>' +
       "</div>";
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
@@ -1428,6 +1454,16 @@
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onKey, true);
 
+  // A revealjs slide change closes the viewer: the image belongs to the
+  // slide left behind. Keys can't change the slide while the viewer is
+  // open, but speaker view can, in the main window and in its own slide
+  // panes, which change no URL. Without a step back: that would undo the
+  // slide change. A history entry left behind is stepped over later (see
+  // the popstate listener).
+  document.addEventListener("slidechanged", () => {
+    if (overlay?.classList.contains("open")) close(true);
+  });
+
   window.addEventListener("popstate", (e) => {
     const ours = e.state?.panzoom;
     // A viewer opened in full screen has no entry (see `inFullscreen`), so
@@ -1579,9 +1615,11 @@
   // For scripts on the page.
   //
   // open(img, { opener, onClose }) opens any <img> in the viewer, marked or
-  // not, as Enter does on a marked one, and returns whether it did. Focus
-  // returns to `opener` (default: the focused element) when the viewer
-  // closes, and `onClose` is then called, however it closed.
+  // not, and returns whether it did. Called from a mouse click or a tap, it
+  // shows the hint line of a clicked image. Called any other way, it shows
+  // the hint line for Enter. Focus returns to `opener` (default: the focused
+  // element) when the viewer closes, and `onClose` is then called, however
+  // it closed.
   //
   // close() closes the viewer, if it is open.
   //
@@ -1591,6 +1629,10 @@
   // <img>, marks the images it accepts first (`.nopanzoom` ones excepted).
   // Returns { scan, disconnect }: scan() looks through `root` now,
   // disconnect() stops watching.
+  //
+  // The viewer also sends a `panzoomopen` event when it opens and a
+  // `panzoomclose` event when it closes, from the image it opened from (see
+  // announce()). Stepping through a gallery sends neither.
   window.QuartoPanzoom = {
     open: (el, o) => {
       o = o || {};
@@ -1599,8 +1641,17 @@
       // Opened over an open viewer: that one is done, and focus still
       // returns to where it was before either opened.
       const was = isOpen() ? returnFocus : null;
+      // The click this call came from, if any: one from the mouse or a tap
+      // counts its clicks in `detail`, one from the keyboard none (see the
+      // click listener above).
+      const ev = window.event;
+      // The viewer it replaces sends its close event, then calls its onClose.
+      if (isOpen() && openedFrom && openedFrom !== el) {
+        announce("panzoomclose", openedFrom);
+        openedFrom = null;
+      }
       closed();
-      open(el);
+      open(el, null, ev instanceof MouseEvent && ev.detail > 0);
       returnFocus = o.opener || was || returnFocus;
       onClose = typeof o.onClose === "function" ? o.onClose : null;
       return true;

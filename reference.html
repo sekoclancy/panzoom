@@ -85,7 +85,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-07f5f16b50604ce812eb654449a50945.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -410,7 +410,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <li><a href="#color-options" id="toc-color-options" class="nav-link" data-scroll-target="#color-options">Color options</a></li>
     <li><a href="#version-shortcode" id="toc-version-shortcode" class="nav-link" data-scroll-target="#version-shortcode">Version shortcode</a></li>
     </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/reference.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -502,8 +502,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>That image, or every image inside the div.</td>
 </tr>
 <tr class="even">
-<td><code>.nopanzoom</code> on an image, or <code>#| panzoom: false</code> on a cell</td>
-<td>Excludes the image or cell’s plots.</td>
+<td><code>.nopanzoom</code> on an image or div, or <code>#| panzoom: false</code> on a cell</td>
+<td>Excludes the image, every image inside the div, or the cell’s plots.</td>
 </tr>
 </tbody>
 </table>
@@ -673,6 +673,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">close</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">Escape</span><span class="kw">,</span><span class="at"> q</span><span class="kw">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A key is one character, or <code>Escape</code>, <code>Backspace</code>, <code>Delete</code>, or <code>Insert</code>. Each key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen.</p>
+<p><code>hint: false</code> directly under <code>keys:</code> switches off the <code>h</code> key only, and the hint line stays. To hide the line, set <code>hint: false</code> directly under <code>panzoom:</code>.</p>
 </section>
 <section id="color-options" class="level2">
 <h2 class="anchored" data-anchor-id="color-options">Color options</h2>
@@ -728,7 +729,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="version-shortcode" class="level2">
 <h2 class="anchored" data-anchor-id="version-shortcode">Version shortcode</h2>
-<p><code>{{&lt; panzoom-version &gt;}}</code> prints the version of panzoom installed in the project: 0.3.2 on this site.</p>
+<p><code>{{&lt; panzoom-version &gt;}}</code> prints the version of panzoom installed in the project: 0.4.0 on this site.</p>
 
 
 </section>
@@ -1263,4 +1264,4 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/reference.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>

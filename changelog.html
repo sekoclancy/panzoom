@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-07f5f16b50604ce812eb654449a50945.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -82,10 +82,10 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="Changelog – panzoom">
-<meta property="og:description" content="panzoom 0.3.2">
+<meta property="og:description" content="panzoom 0.4.0">
 <meta property="og:site_name" content="panzoom">
 <meta name="twitter:title" content="Changelog – panzoom">
-<meta name="twitter:description" content="panzoom 0.3.2">
+<meta name="twitter:description" content="panzoom 0.4.0">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -364,34 +364,40 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
     <ul>
-    <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">0.3.2</a>
+    <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">0.4.0</a>
     <ul class="collapse">
+    <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
     <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
     <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
     </ul></li>
-    <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">0.3.1</a>
+    <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">0.3.2</a>
     <ul class="collapse">
     <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
     <li><a href="#fixed-1" id="toc-fixed-1" class="nav-link" data-scroll-target="#fixed-1">Fixed</a></li>
     </ul></li>
-    <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">0.3.0</a>
+    <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">0.3.1</a>
     <ul class="collapse">
-    <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
     <li><a href="#changed-2" id="toc-changed-2" class="nav-link" data-scroll-target="#changed-2">Changed</a></li>
     <li><a href="#fixed-2" id="toc-fixed-2" class="nav-link" data-scroll-target="#fixed-2">Fixed</a></li>
     </ul></li>
-    <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">0.2.1</a>
+    <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">0.3.0</a>
     <ul class="collapse">
+    <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
+    <li><a href="#changed-3" id="toc-changed-3" class="nav-link" data-scroll-target="#changed-3">Changed</a></li>
     <li><a href="#fixed-3" id="toc-fixed-3" class="nav-link" data-scroll-target="#fixed-3">Fixed</a></li>
     </ul></li>
-    <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">0.2.0</a>
+    <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">0.2.1</a>
     <ul class="collapse">
-    <li><a href="#changed-3" id="toc-changed-3" class="nav-link" data-scroll-target="#changed-3">Changed</a></li>
-    <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
     <li><a href="#fixed-4" id="toc-fixed-4" class="nav-link" data-scroll-target="#fixed-4">Fixed</a></li>
     </ul></li>
+    <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">0.2.0</a>
+    <ul class="collapse">
+    <li><a href="#changed-4" id="toc-changed-4" class="nav-link" data-scroll-target="#changed-4">Changed</a></li>
+    <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
+    <li><a href="#fixed-5" id="toc-fixed-5" class="nav-link" data-scroll-target="#fixed-5">Fixed</a></li>
+    </ul></li>
     </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -400,7 +406,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Changelog</h1>
-<p class="subtitle lead">panzoom 0.3.2</p>
+<p class="subtitle lead">panzoom 0.4.0</p>
 </div>
 
 
@@ -418,33 +424,58 @@ ul.task-list li input[type="checkbox"] {
 
 
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">0.3.2</h2>
-<p>No changes to viewer behavior.</p>
+<h2 class="anchored" data-anchor-id="section">0.4.0</h2>
+<section id="added" class="level3">
+<h3 class="anchored" data-anchor-id="added">Added</h3>
+<ul>
+<li><code>panzoomopen</code> and <code>panzoomclose</code> events, sent when the viewer opens and closes.</li>
+</ul>
+</section>
 <section id="changed" class="level3">
 <h3 class="anchored" data-anchor-id="changed">Changed</h3>
 <ul>
-<li>panzoom.js and the test scripts are linted and formatted with Biome, and prek runs the checks before each commit (see CONTRIBUTING.md).</li>
+<li>In a gallery, the hint line ends with “← → for other images”, in place of “previous/next buttons for other images”.</li>
 </ul>
 </section>
 <section id="fixed" class="level3">
 <h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
 <ul>
-<li><code>QuartoPanzoom.observe()</code> ignores options that aren’t an object: a string such as <code>"img"</code> used to throw.</li>
+<li>A <code>.nopanzoom</code> div leaves out every image inside it, including images marked <code>.panzoom</code> and images in a <code>.panzoom</code> div around it. The class used to work only on images.</li>
+<li>A viewer opened by <code>QuartoPanzoom.open()</code> shows the hint line for how it was opened: the mouse controls after a click, none after a tap, and the keys after Enter or Space. It used to name the keys every time.</li>
+<li><code>QuartoPanzoom.open()</code> opens an unmarked image in a group on its own. It used to open the first marked image of the group in its place, or fail with an error when no marked image shared the group.</li>
+<li>In revealjs the viewer closes when speaker view changes the slide. This works in the main window and in the slide panes of speaker view. The viewer used to stay open over the next slide.</li>
+<li>With one zoom key switched off, the keyboard hint says which way the other zooms: “+ to zoom in” or “- to zoom out”. It used to say “- to zoom”.</li>
 </ul>
 </section>
 </section>
 <section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">0.3.1</h2>
+<h2 class="anchored" data-anchor-id="section-1">0.3.2</h2>
+<p>No changes to viewer behavior.</p>
 <section id="changed-1" class="level3">
 <h3 class="anchored" data-anchor-id="changed-1">Changed</h3>
+<ul>
+<li>panzoom.js and the test scripts are linted and formatted with Biome, and prek runs the checks before each commit (see CONTRIBUTING.md).</li>
+</ul>
+</section>
+<section id="fixed-1" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-1">Fixed</h3>
+<ul>
+<li><code>QuartoPanzoom.observe()</code> ignores options that aren’t an object: a string such as <code>"img"</code> used to throw.</li>
+</ul>
+</section>
+</section>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2">0.3.1</h2>
+<section id="changed-2" class="level3">
+<h3 class="anchored" data-anchor-id="changed-2">Changed</h3>
 <ul>
 <li>Opened from the keyboard, the hint line names the keys for zooming, panning, and resetting (“+ and - to zoom”, “Ctrl+arrows to pan”, “0 to reset”) in place of the mouse actions.</li>
 <li><code>match</code>, <code>loop</code>, or <code>keys</code> in a cell stops the render with a note to set it in the YAML header, not a guess at another option.</li>
 <li>The bundled panzoom license file has been renamed to LICENSE.</li>
 </ul>
 </section>
-<section id="fixed-1" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-1">Fixed</h3>
+<section id="fixed-2" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-2">Fixed</h3>
 <ul>
 <li>The hint line in the viewer meets 7:1 contrast on a white page (80% of the text color, was 70%).</li>
 <li>In a frame put in full screen by the page around it, such as slides with a Full screen button, leaving full screen closes the viewer too, and the viewer adds no history entry.</li>
@@ -452,23 +483,23 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">0.3.0</h2>
-<section id="added" class="level3">
-<h3 class="anchored" data-anchor-id="added">Added</h3>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3">0.3.0</h2>
+<section id="added-1" class="level3">
+<h3 class="anchored" data-anchor-id="added-1">Added</h3>
 <ul>
 <li>A <code>panzoom-version</code> shortcode, which prints the installed version.</li>
 <li>A swipe up or down closes the viewer: 65 px with a mouse, 30% of the screen height with a finger, to match the behavior of lightbox.</li>
 </ul>
 </section>
-<section id="changed-2" class="level3">
-<h3 class="anchored" data-anchor-id="changed-2">Changed</h3>
+<section id="changed-3" class="level3">
+<h3 class="anchored" data-anchor-id="changed-3">Changed</h3>
 <ul>
 <li>Swipes on an image that fits the screen work like in lightbox. The image follows the swipe, and a swipe switches images from 40 px with a mouse (more than 30 px with a finger), not 50 px. A mouse swipes from the image only, so a drag on the background no longer switches images. A swipe stops at the first and last image even with <code>loop</code>, and only the buttons and arrow keys wrap.</li>
 </ul>
 </section>
-<section id="fixed-2" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-2">Fixed</h3>
+<section id="fixed-3" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-3">Fixed</h3>
 <ul>
 <li>Captions in the viewer use the slide font in revealjs, and a sans-serif font on pages without a theme, not the browser default serif.</li>
 <li>In full screen (revealjs <code>f</code>), Escape closes the viewer along with full screen, and opening the viewer no longer leaves full screen in Firefox.</li>
@@ -479,25 +510,25 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="section-3" class="level2">
-<h2 class="anchored" data-anchor-id="section-3">0.2.1</h2>
-<section id="fixed-3" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-3">Fixed</h3>
+<section id="section-4" class="level2">
+<h2 class="anchored" data-anchor-id="section-4">0.2.1</h2>
+<section id="fixed-4" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-4">Fixed</h3>
 <ul>
 <li>The viewer files go to <code>panzoom-&lt;version&gt;/</code> under <code>site_libs/</code>, so browsers load the new files after an upgrade. 0.2.0 still used <code>panzoom-0.1.0/</code>.</li>
 </ul>
 </section>
 </section>
-<section id="section-4" class="level2">
-<h2 class="anchored" data-anchor-id="section-4">0.2.0</h2>
-<section id="changed-3" class="level3">
-<h3 class="anchored" data-anchor-id="changed-3">Changed</h3>
+<section id="section-5" class="level2">
+<h2 class="anchored" data-anchor-id="section-5">0.2.0</h2>
+<section id="changed-4" class="level3">
+<h3 class="anchored" data-anchor-id="changed-4">Changed</h3>
 <ul>
 <li>Left and Right always change the gallery image. Ctrl/Cmd+arrow pans, in any direction, while the image is larger than the screen. In 0.1.0 the bare arrow keys panned an image larger than the screen.</li>
 </ul>
 </section>
-<section id="added-1" class="level3">
-<h3 class="anchored" data-anchor-id="added-1">Added</h3>
+<section id="added-2" class="level3">
+<h3 class="anchored" data-anchor-id="added-2">Added</h3>
 <ul>
 <li><code>window.QuartoPanzoom</code>, a JavaScript API: <code>open()</code> and <code>close()</code> for the viewer, and <code>observe()</code> for images added after the page loads.</li>
 <li><code>description</code> under <code>#| panzoom:</code> takes a list, one description per plot of the cell.</li>
@@ -505,8 +536,8 @@ ul.task-list li input[type="checkbox"] {
 <li>System colors (<code>Canvas</code>, <code>CanvasText</code>, <code>LinkText</code>, <code>Highlight</code>) as the last fallback, for pages without the Quarto or Bootstrap variables and for forced colors.</li>
 </ul>
 </section>
-<section id="fixed-4" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-4">Fixed</h3>
+<section id="fixed-5" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-5">Fixed</h3>
 <ul>
 <li>A double-tap on a touch screen goes back to the opening view.</li>
 <li>On touch screens, a tap near the top-right corner of a labeled figure opens the image, not the figure anchor link.</li>
@@ -1050,4 +1081,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>

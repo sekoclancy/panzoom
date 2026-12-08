@@ -85,11 +85,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-07f5f16b50604ce812eb654449a50945.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/panzoom-0.3.2/panzoom.min.js"></script>
-<script src="site_libs/quarto-contrib/panzoom-0.3.2/panzoom.js"></script>
-<link href="site_libs/quarto-contrib/panzoom-0.3.2/panzoom.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/panzoom-0.4.0/panzoom.min.js"></script>
+<script src="site_libs/quarto-contrib/panzoom-0.4.0/panzoom.js"></script>
+<link href="site_libs/quarto-contrib/panzoom-0.4.0/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -434,9 +434,9 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">panzoom</h1>
-        </a>     
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">panzoom</li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
     </div>
   </nav>
 </header>
@@ -651,7 +651,7 @@ window.Quarto = {
     <li><a href="#untouched-figure" id="toc-untouched-figure" class="nav-link" data-scroll-target="#untouched-figure">Untouched figure</a></li>
     <li><a href="#opting-out" id="toc-opting-out" class="nav-link" data-scroll-target="#opting-out">Opting out</a></li>
     </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -659,7 +659,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title d-none d-lg-block">panzoom</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">panzoom</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 <p class="subtitle lead">A full-screen pan/zoom viewer for Quarto figures</p>
 </div>
 
@@ -696,7 +696,7 @@ Warning
 <p>You can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add sekoclancy/panzoom</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This will install the extension under the <code>_extensions</code> subdirectory. If you’re using version control, you will want to check in this directory.</p>
-<p>This page was rendered with Quarto 1.11.9 and panzoom 0.3.2.</p>
+<p>This page was rendered with Quarto 1.11.9 and panzoom 0.4.0.</p>
 </section>
 <section id="demo" class="level2">
 <h2 class="anchored" data-anchor-id="demo">Demo</h2>
@@ -873,7 +873,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-max-zoom="10" data-panzoom-hint="false" alt="Heat map of Maunga Whau's heights in terrain colors, with contour lines" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="10" alt="Heat map of Maunga Whau's heights in terrain colors, with contour lines" width="672"></a></p>
 <figcaption>Maunga Whau’s heights as a heat map, with contour lines.</figcaption>
 </figure>
 </div>
@@ -1123,7 +1123,7 @@ Figure&nbsp;2: Maunga Whau’s heights, drawn two ways.
 <h2 class="anchored" data-anchor-id="javascript">JavaScript</h2>
 <p><code>window.QuartoPanzoom</code> opens and closes the viewer from a script. The button below opens the <a href="#fig-volcano">contour map</a> above. Its script sits in a raw HTML block, which works on R, Python, and plain markdown pages alike:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-overflow-wrap markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> id</span><span class="op">=</span><span class="st">"open-volcano"</span><span class="ot"> type</span><span class="op">=</span><span class="st">"button"</span><span class="dt">&gt;</span>Open the contour map<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-overflow-wrap markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> id</span><span class="op">=</span><span class="st">"open-volcano"</span><span class="ot"> type</span><span class="op">=</span><span class="st">"button"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-outline-secondary mb-3"</span><span class="dt">&gt;</span>Open the contour map<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;script&gt;</span></span>
@@ -1136,7 +1136,7 @@ Figure&nbsp;2: Maunga Whau’s heights, drawn two ways.
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/script&gt;</span></span>
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<button id="open-volcano" type="button">
+<button id="open-volcano" type="button" class="btn btn-outline-secondary mb-3">
 Open the contour map
 </button>
 <script>
@@ -2143,7 +2143,7 @@ Open the contour map
 <span id="cb17-366"><a href="#cb17-366" aria-hidden="true" tabindex="-1"></a>block, which works on R, Python, and plain markdown pages alike:</span>
 <span id="cb17-367"><a href="#cb17-367" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-368"><a href="#cb17-368" aria-hidden="true" tabindex="-1"></a><span class="in">````show-source</span></span>
-<span id="cb17-369"><a href="#cb17-369" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>button <span class="va">id</span><span class="op">=</span><span class="st">"open-volcano"</span> <span class="va">type</span><span class="op">=</span><span class="st">"button"</span><span class="op">&gt;</span>Open <span class="ex">the</span> contour map<span class="op">&lt;</span>/button<span class="op">&gt;</span></span>
+<span id="cb17-369"><a href="#cb17-369" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>button <span class="va">id</span><span class="op">=</span><span class="st">"open-volcano"</span> <span class="va">type</span><span class="op">=</span><span class="st">"button"</span> <span class="va">class</span><span class="op">=</span><span class="st">"btn btn-outline-secondary mb-3"</span><span class="op">&gt;</span>Open <span class="ex">the</span> contour map<span class="op">&lt;</span>/button<span class="op">&gt;</span></span>
 <span id="cb17-370"><a href="#cb17-370" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-371"><a href="#cb17-371" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">{=html}</span></span>
 <span id="cb17-372"><a href="#cb17-372" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>script<span class="op">&gt;</span></span>
@@ -2222,4 +2222,4 @@ Open the contour map
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>

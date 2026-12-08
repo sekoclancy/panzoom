@@ -1495,7 +1495,7 @@
     "href": "reference.html#selecting-images",
     "title": "Reference",
     "section": "Selecting images",
-    "text": "Selecting images\n\n\n\n\n\n\n\nSetting\nApplies to\n\n\n\n\npanzoom: true or panzoom: auto\nEvery figure and every image alone in its paragraph.\n\n\npanzoom: false\nNo images in the document, including explicitly selected images.\n\n\npanzoom: with an option map\nSelected images only, unless the map includes match: auto.\n\n\n#| panzoom: true\nAll plots from that code cell. A cell option map also selects its plots.\n\n\n.panzoom on an image or div\nThat image, or every image inside the div.\n\n\n.nopanzoom on an image, or #| panzoom: false on a cell\nExcludes the image or cell’s plots.\n\n\n\nSee selecting images and divs for examples."
+    "text": "Selecting images\n\n\n\n\n\n\n\nSetting\nApplies to\n\n\n\n\npanzoom: true or panzoom: auto\nEvery figure and every image alone in its paragraph.\n\n\npanzoom: false\nNo images in the document, including explicitly selected images.\n\n\npanzoom: with an option map\nSelected images only, unless the map includes match: auto.\n\n\n#| panzoom: true\nAll plots from that code cell. A cell option map also selects its plots.\n\n\n.panzoom on an image or div\nThat image, or every image inside the div.\n\n\n.nopanzoom on an image or div, or #| panzoom: false on a cell\nExcludes the image, every image inside the div, or the cell’s plots.\n\n\n\nSee selecting images and divs for examples."
   },
   {
     "objectID": "reference.html#viewer-options",
@@ -1509,7 +1509,7 @@
     "href": "reference.html#keyboard-options",
     "title": "Reference",
     "section": "Keyboard options",
-    "text": "Keyboard options\nSet keys in the document’s panzoom: map. Each action accepts one key, a list of keys, or false to disable its binding. Omitted actions keep their defaults.\n\n\n\nAction\nDefault\nBehavior\n\n\n\n\ncaption\nc\nHide or show the caption and description.\n\n\nhint\nh\nHide or show the hint.\n\n\nclose\nEscape\nClose the viewer.\n\n\nreset\n\"0\"\nReturn to the opening view.\n\n\nzoom-in\n[\"+\", \"=\"]\nZoom in.\n\n\nzoom-out\n\"-\"\nZoom out.\n\n\n\npanzoom:\n  keys:\n    caption: k\n    hint: false\n    close: [Escape, q]\nA key is one character, or Escape, Backspace, Delete, or Insert. Each key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen."
+    "text": "Keyboard options\nSet keys in the document’s panzoom: map. Each action accepts one key, a list of keys, or false to disable its binding. Omitted actions keep their defaults.\n\n\n\nAction\nDefault\nBehavior\n\n\n\n\ncaption\nc\nHide or show the caption and description.\n\n\nhint\nh\nHide or show the hint.\n\n\nclose\nEscape\nClose the viewer.\n\n\nreset\n\"0\"\nReturn to the opening view.\n\n\nzoom-in\n[\"+\", \"=\"]\nZoom in.\n\n\nzoom-out\n\"-\"\nZoom out.\n\n\n\npanzoom:\n  keys:\n    caption: k\n    hint: false\n    close: [Escape, q]\nA key is one character, or Escape, Backspace, Delete, or Insert. Each key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen.\nhint: false directly under keys: switches off the h key only, and the hint line stays. To hide the line, set hint: false directly under panzoom:."
   },
   {
     "objectID": "reference.html#color-options",
@@ -1523,7 +1523,7 @@
     "href": "reference.html#version-shortcode",
     "title": "Reference",
     "section": "Version shortcode",
-    "text": "Version shortcode\n{{&lt; panzoom-version &gt;}} prints the version of panzoom installed in the project: 0.3.2 on this site."
+    "text": "Version shortcode\n{{&lt; panzoom-version &gt;}} prints the version of panzoom installed in the project: 0.4.0 on this site."
   },
   {
     "objectID": "index.html",
@@ -1537,7 +1537,7 @@
     "href": "index.html#installation",
     "title": "panzoom",
     "section": "Installation",
-    "text": "Installation\nYou can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):\nquarto add sekoclancy/panzoom\nThis will install the extension under the _extensions subdirectory. If you’re using version control, you will want to check in this directory.\nThis page was rendered with Quarto 1.11.9 and panzoom 0.3.2."
+    "text": "Installation\nYou can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):\nquarto add sekoclancy/panzoom\nThis will install the extension under the _extensions subdirectory. If you’re using version control, you will want to check in this directory.\nThis page was rendered with Quarto 1.11.9 and panzoom 0.4.0."
   },
   {
     "objectID": "index.html#demo",
@@ -1621,7 +1621,7 @@
     "href": "index.html#javascript",
     "title": "panzoom",
     "section": "JavaScript",
-    "text": "JavaScript\nwindow.QuartoPanzoom opens and closes the viewer from a script. The button below opens the contour map above. Its script sits in a raw HTML block, which works on R, Python, and plain markdown pages alike:\n\n&lt;button id=\"open-volcano\" type=\"button\"&gt;Open the contour map&lt;/button&gt;\n\n```{=html}\n&lt;script&gt;\n  document.getElementById(\"open-volcano\").addEventListener(\"click\", (e) =&gt; {\n    QuartoPanzoom.open(document.querySelector(\"#fig-volcano img\"), {\n      opener: e.currentTarget, // focus returns here on close\n      onClose: () =&gt; console.log(\"closed\"),\n    });\n  });\n&lt;/script&gt;\n```\n\n\nOpen the contour map\n\n\nQuartoPanzoom.close() closes the viewer. open() takes any &lt;img&gt;, marked or not. For images a script adds after the page loads, observe() makes marked ones reachable with Tab and marks the ones match selects:\nconst watch = QuartoPanzoom.observe(document.querySelector(\"#results\"), {\n  match: \"img.plot\", // a selector, or a function of the image\n});\n\nwatch.scan(); // look again now\nwatch.disconnect(); // stop watching"
+    "text": "JavaScript\nwindow.QuartoPanzoom opens and closes the viewer from a script. The button below opens the contour map above. Its script sits in a raw HTML block, which works on R, Python, and plain markdown pages alike:\n\n&lt;button id=\"open-volcano\" type=\"button\" class=\"btn btn-outline-secondary mb-3\"&gt;Open the contour map&lt;/button&gt;\n\n```{=html}\n&lt;script&gt;\n  document.getElementById(\"open-volcano\").addEventListener(\"click\", (e) =&gt; {\n    QuartoPanzoom.open(document.querySelector(\"#fig-volcano img\"), {\n      opener: e.currentTarget, // focus returns here on close\n      onClose: () =&gt; console.log(\"closed\"),\n    });\n  });\n&lt;/script&gt;\n```\n\n\nOpen the contour map\n\n\nQuartoPanzoom.close() closes the viewer. open() takes any &lt;img&gt;, marked or not. For images a script adds after the page loads, observe() makes marked ones reachable with Tab and marks the ones match selects:\nconst watch = QuartoPanzoom.observe(document.querySelector(\"#results\"), {\n  match: \"img.plot\", // a selector, or a function of the image\n});\n\nwatch.scan(); // look again now\nwatch.disconnect(); // stop watching"
   },
   {
     "objectID": "index.html#untouched-figure",
@@ -1642,39 +1642,46 @@
     "href": "changelog.html",
     "title": "Changelog",
     "section": "",
-    "text": "No changes to viewer behavior.\n\n\n\npanzoom.js and the test scripts are linted and formatted with Biome, and prek runs the checks before each commit (see CONTRIBUTING.md).\n\n\n\n\n\nQuartoPanzoom.observe() ignores options that aren’t an object: a string such as \"img\" used to throw."
+    "text": "panzoomopen and panzoomclose events, sent when the viewer opens and closes.\n\n\n\n\n\nIn a gallery, the hint line ends with “← → for other images”, in place of “previous/next buttons for other images”.\n\n\n\n\n\nA .nopanzoom div leaves out every image inside it, including images marked .panzoom and images in a .panzoom div around it. The class used to work only on images.\nA viewer opened by QuartoPanzoom.open() shows the hint line for how it was opened: the mouse controls after a click, none after a tap, and the keys after Enter or Space. It used to name the keys every time.\nQuartoPanzoom.open() opens an unmarked image in a group on its own. It used to open the first marked image of the group in its place, or fail with an error when no marked image shared the group.\nIn revealjs the viewer closes when speaker view changes the slide. This works in the main window and in the slide panes of speaker view. The viewer used to stay open over the next slide.\nWith one zoom key switched off, the keyboard hint says which way the other zooms: “+ to zoom in” or “- to zoom out”. It used to say “- to zoom”."
   },
   {
     "objectID": "changelog.html#section",
     "href": "changelog.html#section",
     "title": "Changelog",
     "section": "",
-    "text": "No changes to viewer behavior.\n\n\n\npanzoom.js and the test scripts are linted and formatted with Biome, and prek runs the checks before each commit (see CONTRIBUTING.md).\n\n\n\n\n\nQuartoPanzoom.observe() ignores options that aren’t an object: a string such as \"img\" used to throw."
+    "text": "panzoomopen and panzoomclose events, sent when the viewer opens and closes.\n\n\n\n\n\nIn a gallery, the hint line ends with “← → for other images”, in place of “previous/next buttons for other images”.\n\n\n\n\n\nA .nopanzoom div leaves out every image inside it, including images marked .panzoom and images in a .panzoom div around it. The class used to work only on images.\nA viewer opened by QuartoPanzoom.open() shows the hint line for how it was opened: the mouse controls after a click, none after a tap, and the keys after Enter or Space. It used to name the keys every time.\nQuartoPanzoom.open() opens an unmarked image in a group on its own. It used to open the first marked image of the group in its place, or fail with an error when no marked image shared the group.\nIn revealjs the viewer closes when speaker view changes the slide. This works in the main window and in the slide panes of speaker view. The viewer used to stay open over the next slide.\nWith one zoom key switched off, the keyboard hint says which way the other zooms: “+ to zoom in” or “- to zoom out”. It used to say “- to zoom”."
   },
   {
     "objectID": "changelog.html#section-1",
     "href": "changelog.html#section-1",
     "title": "Changelog",
-    "section": "0.3.1",
-    "text": "0.3.1\n\nChanged\n\nOpened from the keyboard, the hint line names the keys for zooming, panning, and resetting (“+ and - to zoom”, “Ctrl+arrows to pan”, “0 to reset”) in place of the mouse actions.\nmatch, loop, or keys in a cell stops the render with a note to set it in the YAML header, not a guess at another option.\nThe bundled panzoom license file has been renamed to LICENSE.\n\n\n\nFixed\n\nThe hint line in the viewer meets 7:1 contrast on a white page (80% of the text color, was 70%).\nIn a frame put in full screen by the page around it, such as slides with a Full screen button, leaving full screen closes the viewer too, and the viewer adds no history entry.\nBack or Forward in full screen closes the viewer. It used to stay open while the page under it moved, such as to another revealjs slide."
+    "section": "0.3.2",
+    "text": "0.3.2\nNo changes to viewer behavior.\n\nChanged\n\npanzoom.js and the test scripts are linted and formatted with Biome, and prek runs the checks before each commit (see CONTRIBUTING.md).\n\n\n\nFixed\n\nQuartoPanzoom.observe() ignores options that aren’t an object: a string such as \"img\" used to throw."
   },
   {
     "objectID": "changelog.html#section-2",
     "href": "changelog.html#section-2",
     "title": "Changelog",
-    "section": "0.3.0",
-    "text": "0.3.0\n\nAdded\n\nA panzoom-version shortcode, which prints the installed version.\nA swipe up or down closes the viewer: 65 px with a mouse, 30% of the screen height with a finger, to match the behavior of lightbox.\n\n\n\nChanged\n\nSwipes on an image that fits the screen work like in lightbox. The image follows the swipe, and a swipe switches images from 40 px with a mouse (more than 30 px with a finger), not 50 px. A mouse swipes from the image only, so a drag on the background no longer switches images. A swipe stops at the first and last image even with loop, and only the buttons and arrow keys wrap.\n\n\n\nFixed\n\nCaptions in the viewer use the slide font in revealjs, and a sans-serif font on pages without a theme, not the browser default serif.\nIn full screen (revealjs f), Escape closes the viewer along with full screen, and opening the viewer no longer leaves full screen in Firefox.\nAn image zoomed to just under the screen size pans when dragged, not swipes to the next image.\nDragging an image past its end no longer shakes it.\nZooming out to the whole image no longer snaps on the last step, and the image stays inside the margins on the way.\nA held scroll or arrow key into the end of an image bounces once, then holds the image at the end. Before, the image hung past the end until the scroll stopped."
+    "section": "0.3.1",
+    "text": "0.3.1\n\nChanged\n\nOpened from the keyboard, the hint line names the keys for zooming, panning, and resetting (“+ and - to zoom”, “Ctrl+arrows to pan”, “0 to reset”) in place of the mouse actions.\nmatch, loop, or keys in a cell stops the render with a note to set it in the YAML header, not a guess at another option.\nThe bundled panzoom license file has been renamed to LICENSE.\n\n\n\nFixed\n\nThe hint line in the viewer meets 7:1 contrast on a white page (80% of the text color, was 70%).\nIn a frame put in full screen by the page around it, such as slides with a Full screen button, leaving full screen closes the viewer too, and the viewer adds no history entry.\nBack or Forward in full screen closes the viewer. It used to stay open while the page under it moved, such as to another revealjs slide."
   },
   {
     "objectID": "changelog.html#section-3",
     "href": "changelog.html#section-3",
     "title": "Changelog",
-    "section": "0.2.1",
-    "text": "0.2.1\n\nFixed\n\nThe viewer files go to panzoom-&lt;version&gt;/ under site_libs/, so browsers load the new files after an upgrade. 0.2.0 still used panzoom-0.1.0/."
+    "section": "0.3.0",
+    "text": "0.3.0\n\nAdded\n\nA panzoom-version shortcode, which prints the installed version.\nA swipe up or down closes the viewer: 65 px with a mouse, 30% of the screen height with a finger, to match the behavior of lightbox.\n\n\n\nChanged\n\nSwipes on an image that fits the screen work like in lightbox. The image follows the swipe, and a swipe switches images from 40 px with a mouse (more than 30 px with a finger), not 50 px. A mouse swipes from the image only, so a drag on the background no longer switches images. A swipe stops at the first and last image even with loop, and only the buttons and arrow keys wrap.\n\n\n\nFixed\n\nCaptions in the viewer use the slide font in revealjs, and a sans-serif font on pages without a theme, not the browser default serif.\nIn full screen (revealjs f), Escape closes the viewer along with full screen, and opening the viewer no longer leaves full screen in Firefox.\nAn image zoomed to just under the screen size pans when dragged, not swipes to the next image.\nDragging an image past its end no longer shakes it.\nZooming out to the whole image no longer snaps on the last step, and the image stays inside the margins on the way.\nA held scroll or arrow key into the end of an image bounces once, then holds the image at the end. Before, the image hung past the end until the scroll stopped."
   },
   {
     "objectID": "changelog.html#section-4",
     "href": "changelog.html#section-4",
+    "title": "Changelog",
+    "section": "0.2.1",
+    "text": "0.2.1\n\nFixed\n\nThe viewer files go to panzoom-&lt;version&gt;/ under site_libs/, so browsers load the new files after an upgrade. 0.2.0 still used panzoom-0.1.0/."
+  },
+  {
+    "objectID": "changelog.html#section-5",
+    "href": "changelog.html#section-5",
     "title": "Changelog",
     "section": "0.2.0",
     "text": "0.2.0\n\nChanged\n\nLeft and Right always change the gallery image. Ctrl/Cmd+arrow pans, in any direction, while the image is larger than the screen. In 0.1.0 the bare arrow keys panned an image larger than the screen.\n\n\n\nAdded\n\nwindow.QuartoPanzoom, a JavaScript API: open() and close() for the viewer, and observe() for images added after the page loads.\ndescription under #| panzoom: takes a list, one description per plot of the cell.\nCSS variables for each control: --panzoom-close-*, --panzoom-nav-*, --panzoom-counter-*, --panzoom-status-*, and --panzoom-hint-fg. --panzoom-button-bg and --panzoom-button-fg stay as the shared default.\nSystem colors (Canvas, CanvasText, LinkText, Highlight) as the last fallback, for pages without the Quarto or Bootstrap variables and for forced colors.\n\n\n\nFixed\n\nA double-tap on a touch screen goes back to the opening view.\nOn touch screens, a tap near the top-right corner of a labeled figure opens the image, not the figure anchor link.\nClosing the viewer on a page reached through a #anchor link keeps the scroll position.\nStepping to another gallery image no longer keeps the clicked spot of the first one.\nPrinting with the viewer open prints the page.\nHint text can be selected and copied."
@@ -2969,6 +2976,18 @@
     "title": "Divs (R)",
     "section": "11 Gallery from a div",
     "text": "11 Gallery from a div\nTwo images in a .panzoom div with group=\"div-gallery\". The group on the div joins them, so either opens in panzoom in a two-image gallery.\n\n::: {.panzoom group=\"div-gallery\" layout-ncol=\"2\"}\n![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){fig-alt=\"Waves breaking below grassy clay cliffs at Aquinnah\"}\n\n![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){fig-alt=\"A white lighthouse against a blue sky\"}\n:::\n\n\n\n\n\n\n\nWaves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.\n\n\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.",
+    "crumbs": [
+      "Reference",
+      "Divs",
+      "P. Divs (R)"
+    ]
+  },
+  {
+    "objectID": "examples/p-divs-r.html#opted-out-div",
+    "href": "examples/p-divs-r.html#opted-out-div",
+    "title": "Divs (R)",
+    "section": "12 Opted-out div",
+    "text": "12 Opted-out div\nA .nopanzoom div inside a .panzoom div, around an image marked .panzoom. The .nopanzoom div wins over both, so clicking the image does nothing.\n\n::: {.panzoom}\n::: {.nopanzoom}\n![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){.panzoom fig-alt=\"A white lighthouse against a blue sky\"}\n:::\n:::\n\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.",
     "crumbs": [
       "Reference",
       "Divs",

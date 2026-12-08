@@ -87,11 +87,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6e22a224affbea50dc6a34819535a185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dark-07f5f16b50604ce812eb654449a50945.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.3.2/panzoom.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -410,9 +410,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Global <code>panzoom</code> (Python)</h1>
-        </a>     
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../examples/j-lightbox-python.html">Python</a></li><li class="breadcrumb-item"><a href="../examples/k-global-python.html">K. Global <code>panzoom</code></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
     </div>
   </nav>
 </header>
@@ -620,15 +620,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <li><a href="#markdown-image" id="toc-markdown-image" class="nav-link" data-scroll-target="#markdown-image"><span class="header-section-number">7</span> Markdown image</a></li>
     <li><a href="#opt-out-an-image" id="toc-opt-out-an-image" class="nav-link" data-scroll-target="#opt-out-an-image"><span class="header-section-number">8</span> Opt out an image</a></li>
     </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/examples/k-global-python.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../examples/j-lightbox-python.html">Python</a></li><li class="breadcrumb-item"><a href="../examples/k-global-python.html">K. Global <code>panzoom</code></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title d-none d-lg-block">Global <code>panzoom</code> (Python)</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Global <code>panzoom</code> (Python)</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -654,7 +654,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Jupyter leaves the <code>panzoom</code> and <code>lightbox</code> options out of the code shown on the page. The <strong>Code</strong> button at the top shows the full source.</p>
 <p>The plots share this setup:</p>
-<div id="e78fbc17" class="cell" data-execution_count="1">
+<div id="46fcaa37" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -665,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="plot-with-a-caption" class="level2" data-expect-open="panzoom" data-number="1">
 <h2 data-expect-open="panzoom" data-number="1" class="anchored" data-anchor-id="plot-with-a-caption"><span class="header-section-number">1</span> Plot with a caption</h2>
 <p>A plot with a caption. It opens in panzoom.</p>
-<div id="9cfe66ea" class="cell" data-execution_count="2">
+<div id="71c04e6a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave."</span></span>
@@ -686,7 +686,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="plot-without-a-caption" class="level2" data-expect-open="panzoom" data-number="2">
 <h2 data-expect-open="panzoom" data-number="2" class="anchored" data-anchor-id="plot-without-a-caption"><span class="header-section-number">2</span> Plot without a caption</h2>
 <p>A plot without a caption. It opens in panzoom.</p>
-<div id="59f9a433" class="cell" data-execution_count="3">
+<div id="47057d26" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a cosine wave"</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -760,7 +760,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 <section id="sec-lightbox-options" class="level2" data-expect-open="glightbox" data-number="4">
 <h2 data-expect-open="glightbox" data-number="4" class="anchored" data-anchor-id="sec-lightbox-options"><span class="header-section-number">4</span> lightbox options</h2>
 <p>One cell with two plots and <code>lightbox:</code> options for a group and a description. Requesting lightbox prevents panzoom from working, as on <a href="c-global-r.html">Global <code>panzoom</code> (R)</a>. With Jupyter, lightbox ignores these options, so each plot opens in lightbox on its own, without the group or description.</p>
-<div id="7d637717" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;lightbox&quot;,&quot;value&quot;:{&quot;description&quot;:&quot;Ignored by lightbox with Jupyter.&quot;,&quot;group&quot;:&quot;waves&quot;}}" data-execution_count="5">
+<div id="78927735" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;lightbox&quot;,&quot;value&quot;:{&quot;description&quot;:&quot;Ignored by lightbox with Jupyter.&quot;,&quot;group&quot;:&quot;waves&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Line plot of a sine wave</span></span>
@@ -795,7 +795,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 <section id="lightbox-off" class="level2" data-expect-open="nothing" data-number="5">
 <h2 data-expect-open="nothing" data-number="5" class="anchored" data-anchor-id="lightbox-off"><span class="header-section-number">5</span> lightbox off</h2>
 <p>A cell with <code>lightbox: false</code>, which panzoom also respects, so clicking the plot does nothing.</p>
-<div id="fd3f5488" class="cell" data-execution_count="6">
+<div id="2c63ce0c" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave, sin(4x).</span></span>
@@ -816,7 +816,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 <section id="panzoom-on-a-cell" class="level2" data-expect-open="panzoom" data-number="6">
 <h2 data-expect-open="panzoom" data-number="6" class="anchored" data-anchor-id="panzoom-on-a-cell"><span class="header-section-number">6</span> panzoom on a cell</h2>
 <p>A cell with <code>#| panzoom: true</code>. It opens in panzoom, ahead of <code>lightbox: true</code> in the YAML header.</p>
-<div id="d3b669a0" class="cell" data-execution_count="7">
+<div id="93e24b43" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a cosine wave</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A cosine wave, cos(4x).</span></span>
@@ -1610,7 +1610,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/examples/k-global-python.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
