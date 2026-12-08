@@ -381,6 +381,45 @@ cat(
 )
 ```
 
+## Gallery from a loop {expect-open="panzoom" expect-steps="true"}
+
+A cell with `#| panzoom: true` and `output: asis` that loops over a data frame
+of photos and writes a markdown image for each with glue. Joined by
+`group="loop"`, the three images open in panzoom as a gallery. Each image needs
+a blank line before and after it, or Quarto reads the images as one paragraph.
+glue reads `{` as the start of code, so the braces around the attributes are
+doubled.
+
+```{r}
+#| panzoom: true
+#| output: asis
+
+library(glue)
+
+photos <- data.frame(
+  file = c("mv-1.jpg", "mv-2.jpg", "mv-3.jpg"),
+  caption = c(
+    "Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.",
+    "Edgartown Lighthouse, Martha's Vineyard.",
+    "A gingerbread cottage in Oak Bluffs, Martha's Vineyard."
+  ),
+  alt = c(
+    "Waves breaking below grassy clay cliffs at Aquinnah",
+    "A white lighthouse against a blue sky",
+    "A shingled gingerbread cottage with pink and green trim"
+  )
+)
+
+for (i in seq_len(nrow(photos))) {
+  photo <- photos[i, ]
+  image <- glue(
+    "![{photo$caption}](../images/{photo$file})",
+    '{{group="loop" width=50% fig-alt="{photo$alt}"}}'
+  )
+  cat("\n\n", image, "\n\n", sep = "")
+}
+```
+
 ## Cached cell {expect-open="panzoom"}
 
 A cell with `#| panzoom: true` and `cache: true`. After the first render, knitr
