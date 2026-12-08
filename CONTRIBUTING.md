@@ -59,18 +59,25 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    (cd tests && npm run all)
    ```
 
-2. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
+2. If the viewer looks or behaves differently since the demo was last recorded,
+   re-record it and commit the five files in `images/`:
+
+   ```bash
+   (cd tests && npm run demo)
+   ```
+
+3. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
    `version:` in `_extensions/sekoclancy/panzoom/_extension.yml`, and commit as
    "Bump version to X.Y.Z".
 
-3. Render the pages that show the version, and check the front page:
+4. Render the pages that show the version, and check the front page:
 
    ```bash
    quarto render index.qmd
    quarto render changelog.qmd
    ```
 
-4. Push, tag, and release, with the version section of `CHANGELOG.md` as the
+5. Push, tag, and release, with the version section of `CHANGELOG.md` as the
    notes:
 
    ```bash
@@ -82,7 +89,7 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    gh release create v$v --title v$v --notes-file notes.md
    ```
 
-5. Publish the site as rendered. gh-pages has no prek config, so the variable
+6. Publish the site as rendered. gh-pages has no prek config, so the variable
    lets its commit through:
 
    ```bash
