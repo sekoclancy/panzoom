@@ -16,6 +16,8 @@
     - clicking it (pages served over http) goes to that file, or to the
       author's link target.
   Quarto's lightbox images (`a.lightbox`) are counted for comparison.
+  Nothing leaves this machine: a click to another site gets an empty page
+  in its place, and other requests to other sites fail.
 
   Usage: render first, then from tests/:
     npm run nojs                                  # the test pages and standalone pages
@@ -119,6 +121,21 @@ async function checkPage(browser, base, file) {
     : base + path.relative(ROOT, file).split(path.sep).join("/");
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);
+  // A click on an author link to another site lands on an empty page, so
+  // the URL it went to is checked without waiting on that site. Other
+  // requests to other sites fail, as with no internet.
+  await page.setRequestInterception(true);
+  page.on("request", (req) => {
+    const u = req.url();
+    if (
+      /^(data|blob|about|file):/.test(u) ||
+      new URL(u).hostname === "127.0.0.1"
+    )
+      req.continue();
+    else if (req.isNavigationRequest())
+      req.respond({ status: 200, contentType: "text/html", body: "" });
+    else req.abort("internetdisconnected");
+  });
   const res = await page.goto(url, { waitUntil: "load" });
   if (!url.startsWith("file:") && !res?.ok())
     throw new Error(`${file}: HTTP ${res?.status()}`);
