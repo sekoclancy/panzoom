@@ -108,7 +108,6 @@
     next: "M9 4l8 8-8 8",
     "zoom-out": "M5 12h14",
     "zoom-in": "M12 5v14M5 12h14",
-    // Four corners: back to the opening view, which fits the screen.
     // A counterclockwise arrow round a circle (↺).
     reset: "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5",
   };
