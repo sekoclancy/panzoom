@@ -34,6 +34,25 @@ $navbar-fg: #ffffff;
   color: var(--bs-body-color);
 }
 
+/* Dark mode: reactable tables, interactive gt tables among them, keep a
+   white background (glin/reactable#21). Use page color instead. */
+.quarto-dark .Reactable {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+  font-family: $font-family-base !important;
+
+  .rt-search,
+  .rt-filter,
+  .rt-thead,
+  .rt-page-size-select,
+  .rt-page-jump,
+  .rt-page-button {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+  }
+}
+
 /* Dark mode: the "</> Code" button's gray is 3.4:1 on the background. */
 .quarto-dark .code-tools-button {
   color: var(--bs-body-color);
