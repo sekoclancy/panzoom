@@ -1,22 +1,25 @@
-# Quarto
+# quarto
 /.quarto/
 /_freeze/
 /docs/
 /_site-axe/
 *_files/
 *_cache/
+**/*.quarto_ipynb
+
 # Tests
 /tests/node_modules/
 /tests/results/
+/tests/standalone/.quarto/
 /tests/standalone/*.html
 /tests/standalone/other-formats.docx
 /tests/standalone/other-formats.epub
 /tests/standalone/other-formats.md
-/tests/standalone/.quarto/
 /tests/bench/*.html
 /tests/options/*.html
 
-**/*.quarto_ipynb
+# Python
+/.venv/
+
 # Shell history
 .bash_history
-/.venv/
