@@ -77,9 +77,19 @@ a.panzoom-link:focus-visible { outline: none; }
    scale one cached bitmap of an svg, which blurs it when zoomed in. */
 .panzoom-overlay img.panzoom-vector { will-change: auto; }
 
+/* The buttons are sized in em of their font size (with a 16 px root, 44 px
+   square for close, 52 by 60 px for previous and next), so a page that sets
+   a font size on one scales it, icon and all. The icon (an SVG, see ICONS
+   in panzoom.js) sits in the middle. */
+.panzoom-close, .panzoom-prev, .panzoom-next {
+  display: grid; place-items: center; box-sizing: border-box; padding: 0;
+}
+.panzoom-close svg { width: 0.75em; height: 0.75em; }
+.panzoom-prev svg, .panzoom-next svg { width: 0.8em; height: 0.8em; }
 .panzoom-close {
   position: absolute; top: 10px; right: 14px; z-index: 1;
-  border: 0; border-radius: 4px; padding: 0.1em 0.35em;
+  width: 1.375em; height: 1.375em;
+  border: 0; border-radius: 4px;
   background: var(--panzoom-close-bg); color: var(--panzoom-close-fg); font-size: 2rem; line-height: 1;
   cursor: pointer;
 }
@@ -93,7 +103,8 @@ a.panzoom-link:focus-visible { outline: none; }
 
 .panzoom-prev, .panzoom-next {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 1;
-  border: 0; border-radius: 4px; padding: 0.2em 0.45em;
+  width: 1.3em; height: 1.5em;
+  border: 0; border-radius: 4px;
   background: var(--panzoom-nav-bg); color: var(--panzoom-nav-fg);
   font-size: 2.5rem; line-height: 1; cursor: pointer;
 }

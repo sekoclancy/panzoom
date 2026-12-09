@@ -6,6 +6,10 @@
   spot, so a touch screen can zoom without a pinch. Once zoomed or panned, it
   goes back to the opening view, as before. The hint line says "double-click to
   zoom".
+- The close, previous, and next buttons show SVG icons in place of the ×, ‹, and
+  › characters, so they look the same in every font.
+- The close, previous, and next buttons are a few pixels larger at the default
+  font size.
 
 ## 0.4.0
 

@@ -458,8 +458,8 @@ These variables have no option, only CSS:
   | CSS variables                                  | Element                                              | Default                                                |
   | ---------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
   | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the four pairs below              | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
-  | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, text, focus ring            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
-  | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, text, focus ring   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, icon, focus ring            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, icon, focus ring   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                          | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-hint-fg`                            | Hint line text                                       | 80% `--panzoom-panel-fg`                               |

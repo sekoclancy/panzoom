@@ -98,6 +98,18 @@
   // for Up/Down, instead of doing nothing); not user-rebindable (see KEYS).
   const KEYS_PAN = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
   const NARROW = 769; // px: below this width, left and right show below (as lightbox)
+  // Button icons: strokes on a 24 px grid, drawn in the button text color.
+  // An SVG looks the same in every font (slide fonts drew the ×, ‹ and ›
+  // characters thin or off-center) and follows forced colors.
+  const ICONS = {
+    close: "M6 6l12 12M18 6 6 18",
+    prev: "M15 4l-8 8 8 8",
+    next: "M9 4l8 8-8 8",
+  };
+  const icon = (name) =>
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
+    `stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
   // Per-image color options: data attribute (as in `dataset`) -> CSS variable.
   const STYLES = {
     panzoomBackdrop: "--panzoom-backdrop",
@@ -1214,9 +1226,9 @@
       '<img alt="" draggable="false">' +
       '<div class="panzoom-counter panzoom-exclude" aria-live="polite"></div>' +
       '<div class="panzoom-status panzoom-exclude" role="status"></div>' +
-      '<button class="panzoom-close panzoom-exclude" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
-      '<button class="panzoom-prev panzoom-exclude" aria-label="Previous image"><span aria-hidden="true">&lsaquo;</span></button>' +
-      '<button class="panzoom-next panzoom-exclude" aria-label="Next image"><span aria-hidden="true">&rsaquo;</span></button>' +
+      `<button class="panzoom-close panzoom-exclude" aria-label="Close">${icon("close")}</button>` +
+      `<button class="panzoom-prev panzoom-exclude" aria-label="Previous image">${icon("prev")}</button>` +
+      `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
       '<div class="panzoom-description"></div>' +
