@@ -98,18 +98,22 @@ function check(name, ok, detail) {
   );
 }
 
-// Clicks an image and waits for the viewer.
+// Clicks an image and waits for the viewer. Returns whether it opened, for
+// checks that only mean something on an open viewer (that it closes, or has
+// no history entry).
 async function open(page, selector) {
   const img = await page.$(selector);
   await img.evaluate((el) => el.scrollIntoView({ block: "center" }));
   await wait(200);
   await img.click();
-  await page
+  const opened = await page
     .waitForFunction(() => document.querySelector(".panzoom-overlay.open"), {
       timeout: 3000,
     })
-    .catch(() => {});
+    .then(() => true)
+    .catch(() => false);
   await wait(300);
+  return opened;
 }
 
 async function close(page) {
@@ -210,21 +214,23 @@ async function checkDeck(browser, base) {
   await go("single-image");
   await page.keyboard.press("f");
   await wait(500);
-  await open(page, "#single-image img");
+  const fullOpened = await open(page, "#single-image img");
   check(
     `${name}: opens in full screen`,
-    (await isOpen(page)) &&
-      (await page.evaluate(() => !!document.fullscreenElement)),
+    fullOpened && (await page.evaluate(() => !!document.fullscreenElement)),
   );
   // The viewer's own entry, not history.length: the entry an earlier
   // viewer left as a forward entry still counts in the length.
   check(
     `${name}: no history entry in full screen`,
-    !(await page.evaluate(() => history.state?.panzoom)),
+    fullOpened && !(await page.evaluate(() => history.state?.panzoom)),
   );
   await page.evaluate(() => document.exitFullscreen());
   await wait(500);
-  check(`${name}: leaving full screen closes`, !(await isOpen(page)));
+  check(
+    `${name}: leaving full screen closes`,
+    fullOpened && !(await isOpen(page)),
+  );
 
   // Back in full screen: the viewer has no entry there, so Back moves to the
   // slide before (revealjs keeps an entry per slide) and closes the viewer,
@@ -232,10 +238,13 @@ async function checkDeck(browser, base) {
   await go("single-image");
   await page.keyboard.press("f");
   await wait(500);
-  await open(page, "#single-image img");
+  const backOpened = await open(page, "#single-image img");
   await page.evaluate(() => history.back());
   await wait(600);
-  check(`${name}: Back in full screen closes`, !(await isOpen(page)));
+  check(
+    `${name}: Back in full screen closes`,
+    backOpened && !(await isOpen(page)),
+  );
   check(
     `${name}: Back in full screen keeps full screen`,
     await page.evaluate(() => !!document.fullscreenElement),
@@ -298,7 +307,7 @@ async function checkDeck(browser, base) {
   // keys can't block: the viewer closes with the slide it belongs to.
   await go("single-image");
   const before = await slide();
-  await open(page, "#single-image img");
+  const speakerOpened = await open(page, "#single-image img");
   await page.evaluate((h) => {
     window.postMessage(
       JSON.stringify({ method: "setState", args: [{ indexh: h, indexv: 0 }] }),
@@ -308,7 +317,7 @@ async function checkDeck(browser, base) {
   await wait(800);
   check(
     `${name}: speaker view slide change closes the viewer`,
-    (await slide()) === before + 1 && !(await isOpen(page)),
+    speakerOpened && (await slide()) === before + 1 && !(await isOpen(page)),
     await slide(),
   );
   await page.goBack();
