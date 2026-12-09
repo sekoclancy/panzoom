@@ -164,9 +164,14 @@ panzoom on its own.
 ## Tabset from a loop {expect-open="panzoom"}
 
 A cell with `#| panzoom: true` and `output: asis` that writes a tabset, with a
-heading and a plot for each wave. `knitr::knit_child()` draws each plot in a
-cell of its own, so it lands on its tab. Each plot opens in panzoom on its own,
-the second once its tab is selected.
+heading and a plot for each wave. Each plot opens in panzoom on its own, the
+second once its tab is selected.
+
+On a page without `echo: fenced`, a plot call or `print()` in a plain loop puts
+each plot on its tab. This site sets `echo: fenced`. With it, quarto holds the
+plots of a cell until the cell ends, even with `echo: false` or
+`fig-show: asis`, and they land after the tabset. `knitr::knit_child()` draws
+each plot in a cell of its own, which keeps it on its tab with any echo setting.
 
 ````source
 ```{{r}}
