@@ -257,7 +257,7 @@ try {
   s = await state(page);
   check(
     "pinch zooms in",
-    s.open && s.scale > opening * 1.5,
+    s.open && opening != null && s.scale != null && s.scale > opening * 1.5,
     `scale ${opening?.toFixed(3)} -> ${s.scale?.toFixed(3)}`,
   );
   check(
@@ -340,14 +340,20 @@ try {
   if (!s.open)
     s = await openImage(page, cdp, "section[data-number='9'] img.panzoom");
   s = await reset(page);
+  // Open before the tap, or the check below would pass on its own.
+  const tapFromOpen = s.open;
   const bg = await background(page, s);
   await tap(cdp, bg.x, bg.y);
   await settle(page);
   s = await state(page);
   check(
     "tap on the background closes",
-    !s.open,
-    s.open ? "still open" : "closed",
+    tapFromOpen && !s.open,
+    tapFromOpen
+      ? s.open
+        ? "still open"
+        : "closed"
+      : "not open before the tap",
   );
 
   // A gallery (page B, case 4: subfigures): swipe left at the opening size.
@@ -386,6 +392,8 @@ try {
   // A swipe down of more than 30% of the screen height closes the viewer
   // (as lightbox).
   const y1 = y + 0.35 * PHONE.height;
+  // Open before the swipe, or the check below would pass on its own.
+  const swipeFromOpen = s.open;
   await touch(cdp, "touchStart", [{ id: 1, x: s.w / 2, y }]);
   await move(
     cdp,
@@ -398,8 +406,12 @@ try {
   s = await state(page);
   check(
     "swipe down closes the viewer",
-    !s.open,
-    s.open ? "still open" : "closed",
+    swipeFromOpen && !s.open,
+    swipeFromOpen
+      ? s.open
+        ? "still open"
+        : "closed"
+      : "not open before the swipe",
   );
 
   // The hint line (page F, "Default hint", which has it): not after a tap,
