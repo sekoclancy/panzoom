@@ -266,6 +266,7 @@ pages B, G, and I:
   | Tap                                                                              | any marked image                    | the viewer opens                                            |
   | Pinch and drag                                                                   | page B, Grouped cells               | zooms toward the fingers, pans, stays on screen             |
   | Pinch with a finger on the background                                            | page B, Grouped cells               | the viewer stays open                                       |
+  | Double-tap                                                                       | an image at its opening view        | zooms in 2 times at the spot                                |
   | Double-tap                                                                       | a zoomed image                      | back to the opening view                                    |
   | Swipe                                                                            | page B, Markdown subfigures         | the next image                                              |
   | Scroll a long description                                                        | page G, Long description            | it scrolls; the image and page don't move                   |

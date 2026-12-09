@@ -91,8 +91,8 @@ With `fit: auto`, most images open whole. Very wide images open at screen
 height, and very tall images at screen width, each at the clicked spot (from the
 keyboard, at the left end or top). No image opens larger than its real size.
 Choose `contain` to always open the whole image, or `height` or `width` to force
-the corresponding fit. Reset (0 or double-click) returns to this opening view,
-and zooming out always reaches the whole image.
+the corresponding fit. Reset (0, or a double-click once zoomed or panned)
+returns to this opening view, and zooming out always reaches the whole image.
 
 See [cell options](examples/f-cell-options-r.qmd), [captions and
 descriptions](examples/g-captions-r.qmd), and [wide and tall

@@ -6,7 +6,8 @@
   Panzoom does the panning and zooming: drag (or one-finger drag) pans,
   two-finger pinch zooms. This file adds the viewer around it: click image ->
   overlay, wheel / trackpad pinch zooms toward the cursor, double-click (or a
-  double-tap; see release()) or 0 resets to fit, +/- zoom, Esc / x /
+  double-tap; see doubleZoom()) zooms in at the opening view and resets
+  elsewhere, 0 resets to fit, +/- zoom, Esc / x /
   background click closes, c hides or shows the caption and description, h
   the hint line. The document's `keys:` option changes these keys (see KEYS).
   The hint line names mouse and keyboard controls, so a viewer opened by a
@@ -55,8 +56,8 @@
   `fit: contain | height | width` forces one of these. Zooming out always
   goes down to the whole image. A strip clicked on the page opens with the
   clicked spot (its focal point) in the middle (as far as its ends allow);
-  opened from the keyboard, at its left end (or top). Reset (0, double-click)
-  returns to the opening view.
+  opened from the keyboard, at its left end (or top). Reset (0, or a
+  double-click once zoomed or panned) returns to the opening view.
 
   Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
   document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
@@ -83,6 +84,7 @@
     SWIPE_CLOSE_TOUCH = 0.3;
   const DOUBLETAP_MS = 350; // max gap between two taps counted as a double-tap
   const DOUBLETAP_PX = 60; // max distance between them, a finger being imprecise
+  const DOUBLE_ZOOM = 2; // zoom of a double-click or double-tap (doubleZoom())
   const THIN = 0.25; // fit: auto fills the screen below this fraction of it
   const STRIP = 3; // ...but only for images at least this many times wider than tall (or vice versa)
   const BOUNCE = 40; // px a key or scroll pan overshoots an image's end
@@ -324,7 +326,7 @@
     const cap = captioned ? named("caption") : "",
       hin = named("hint"),
       shut = named("close");
-    let parts = ["scroll to zoom", "drag to pan", "double-click to reset"];
+    let parts = ["scroll to zoom", "drag to pan", "double-click to zoom"];
     if (!byPointer) {
       const zin = keys()["zoom-in"][0],
         zout = keys()["zoom-out"][0],
@@ -534,7 +536,7 @@
       cursor: "grab",
       setTransform: paint,
       startScale: s,
-      // The opening view is also where reset (0, double-click) returns.
+      // The opening view is also where reset (0, see doubleZoom()) returns.
       startX: containAxis((cx - w / 2) / s, s, w, vw, null, a.x, marginX),
       startY: containAxis((cy - h / 2) / s, s, h, vh, null, a.y, margin),
       minScale: Math.min(whole, s),
@@ -850,6 +852,15 @@
     stopBounce();
     held = { x: null, y: null };
     if (pz) pz.reset({ animate: false });
+  }
+
+  // A double-click or double-tap at (px, py): at the opening view, zooms in
+  // DOUBLE_ZOOM times there (up to max-zoom), as photo viewers do on a
+  // phone. Once zoomed or panned, back to the opening view. A touch screen
+  // can then zoom without a pinch (WCAG 2.5.1).
+  function doubleZoom(px, py) {
+    if (atOpening()) zoomAt(DOUBLE_ZOOM, px, py);
+    else resetView();
   }
 
   // Pan the view by (dx, dy) screen px: the image moves the other way.
@@ -1378,11 +1389,12 @@
         press.axis === "y" &&
         Math.abs(dy) >=
           (press.touch ? SWIPE_CLOSE_TOUCH * window.innerHeight : SWIPE_CLOSE);
-      // A second same-spot tap within DOUBLETAP_MS resets the view, as
-      // "dblclick" below does for a mouse. WebKit never synthesizes a
-      // "dblclick" from two taps once Panzoom's own pointerdown handler has
-      // called preventDefault() on them (needed for its drag/pinch
-      // gesture), so touch needs its own detection instead of that event.
+      // A second same-spot tap within DOUBLETAP_MS zooms in or resets (see
+      // doubleZoom()), as "dblclick" below does for a mouse. WebKit never
+      // synthesizes a "dblclick" from two taps once Panzoom's own
+      // pointerdown handler has called preventDefault() on them (needed for
+      // its drag/pinch gesture), so touch needs its own detection instead of
+      // that event.
       const tap = single && !moved && e.pointerType === "touch";
       const doubleTap =
         tap &&
@@ -1396,7 +1408,7 @@
           : null;
       press = null;
       overlay.classList.remove("dragging");
-      if (doubleTap) resetView();
+      if (doubleTap) doubleZoom(e.clientX, e.clientY);
       else if (clickedBackground || swipeClose) close();
       else if (!(swipe && step(dx < 0 ? 1 : -1, true))) settle();
     }
@@ -1404,8 +1416,12 @@
     document.addEventListener("pointercancel", release);
 
     // Desktop double-click; see release() above for a double-tap's own path.
+    // Some browsers also send "dblclick" after a double-tap: release() has
+    // handled it already, and a second doubleZoom() would undo the first.
     overlay.addEventListener("dblclick", (e) => {
-      if (!e.target.closest(".panzoom-exclude")) resetView();
+      if (lastPointer === "touch") return;
+      if (!e.target.closest(".panzoom-exclude"))
+        doubleZoom(e.clientX, e.clientY);
     });
     // Resize events can fire many times a frame; lay out once per frame.
     let resizeFrame = 0;

@@ -1,3 +1,12 @@
+## Unreleased
+
+### Changed
+
+- A double-click or double-tap at the opening view zooms in 2 times at that
+  spot, so a touch screen can zoom without a pinch. Once zoomed or panned, it
+  goes back to the opening view, as before. The hint line says "double-click to
+  zoom".
+
 ## 0.4.0
 
 ### Added

@@ -723,6 +723,43 @@ async function exercisePanzoom(page) {
         )
       : null; // null: no image loaded
 
+    // A double-click at the opening view zooms in, at most 2 times (less
+    // where max-zoom stops it), and a second one goes back to the opening
+    // view. Clicked in the middle of the part of the image on screen.
+    if (fit) {
+      const frames = () =>
+        page.evaluate(
+          () =>
+            new Promise((r) =>
+              requestAnimationFrame(() => requestAnimationFrame(r)),
+            ),
+        );
+      const ri = await imageRect();
+      const x =
+          (Math.max(ri.left, 0) +
+            Math.min(ri.left + ri.width, VIEWPORT.width)) /
+          2,
+        y =
+          (Math.max(ri.top, 0) +
+            Math.min(ri.top + ri.height, VIEWPORT.height)) /
+          2;
+      await page.mouse.click(x, y, { count: 2 });
+      await frames();
+      const zoomedIn = await viewerTransform(page);
+      await page.mouse.click(x, y, { count: 2 });
+      await frames();
+      const backAgain = await viewerTransform(page);
+      out.doubleClick = {
+        zoom: zoomedIn ? +(zoomedIn.s / fit.s).toFixed(3) : null,
+        back: !!(
+          backAgain &&
+          backAgain.s === fit.s &&
+          Math.abs(backAgain.x - fit.x) < 1 &&
+          Math.abs(backAgain.y - fit.y) < 1
+        ),
+      };
+    }
+
     // Fast zoom stays on the cursor: zoom in with + until the image is larger
     // than the screen both ways (so containment can't move it), then a burst
     // of wheel steps back to back, like a fast wheel or a trackpad pinch,
@@ -3411,6 +3448,24 @@ try {
         opened.every((r) => /^rgb\(/.test(r.backdrop || ""))
           ? "backdrop ok"
           : "BACKDROP FAILED",
+      );
+    // A double-click zooms in (unless the image can't zoom at all) and a
+    // second one goes back (see exercisePanzoom()).
+    const doubleBad = opened.filter(
+      (r) =>
+        r.doubleClick &&
+        !(
+          r.doubleClick.back &&
+          (r.doubleClick.zoom > 1.001
+            ? r.doubleClick.zoom <= 2.001
+            : r.doubleClick.zoom === 1 && !(r.wheelZoom > 1))
+        ),
+    );
+    if (opened.some((r) => r.doubleClick))
+      extra.push(
+        doubleBad.length
+          ? `DOUBLE-CLICK FAILED (${doubleBad.map((r) => `case ${r.case} img ${r.n}: zoom ${r.doubleClick.zoom}, back ${r.doubleClick.back}`).join(", ")})`
+          : "double-click ok",
       );
     const overlaps = opened.filter((r) => r.captionClear === false);
     if (opened.length)

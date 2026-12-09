@@ -29,9 +29,9 @@ opens at its own size, and scrolling still zooms it in, up to `max-zoom`.
 
 Where you click a strip on the page is its focal point: the viewer opens with
 that spot in the middle of the screen. Near either end of the strip, that end
-lines up with the edge of the screen instead. The 0 key and double-click return
-to it. Opened from the keyboard, a strip starts at its left end or top. Zooming
-out still shows the whole figure.
+lines up with the edge of the screen instead. The 0 key, and a double-click once
+zoomed or panned, return to it. Opened from the keyboard, a strip starts at its
+left end or top. Zooming out still shows the whole figure.
 
 Shift+scroll, or a sideways trackpad swipe, pans sideways, and Alt+scroll pans
 up and down.

@@ -14,7 +14,8 @@
   - swipe: a sideways swipe on a gallery image at its opening size shows
     the next image; a swipe right on the first image stays there, even
     with `loop`; a swipe down closes the viewer;
-  - double-tap: returns a zoomed image to its opening view;
+  - double-tap: zooms in 2 times at the opening view, at the spot tapped,
+    and returns a zoomed image to its opening view;
   - tap the background: closes the viewer;
   - hint: a viewer opened by a tap has no hint line (it names mouse and
     keyboard controls); one opened with the mouse still has it.
@@ -237,6 +238,37 @@ try {
   const opening = s.scale;
   const cx = s.w / 2,
     cy = (s.top + s.bottom) / 2;
+
+  // At the opening view, a double-tap zooms in 2 times, and the image point
+  // under the finger stays there. Wait past the double-tap time first, so
+  // the tap that opened the viewer doesn't count.
+  {
+    const tx = cx + 30,
+      ty = cy + 10;
+    const fx = (tx - s.left) / (s.right - s.left),
+      fy = (ty - s.top) / (s.bottom - s.top);
+    await wait(400);
+    await tap(cdp, tx, ty);
+    await wait(120);
+    await tap(cdp, tx, ty);
+    await settle(page);
+    const z = await state(page);
+    const drift = Math.hypot(
+      z.left + fx * (z.right - z.left) - tx,
+      z.top + fy * (z.bottom - z.top) - ty,
+    );
+    check(
+      "double-tap zooms in at the opening view",
+      z.open &&
+        opening != null &&
+        z.scale != null &&
+        Math.abs(z.scale - 2 * opening) < 1e-3 &&
+        drift < 3,
+      `scale ${opening?.toFixed(3)} -> ${z.scale?.toFixed(3)}, point moved ${drift.toFixed(1)} px`,
+    );
+    await wait(400);
+    await reset(page);
+  }
   await touch(cdp, "touchStart", [
     { id: 1, x: cx - 30, y: cy },
     { id: 2, x: cx + 30, y: cy },
