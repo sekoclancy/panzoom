@@ -62,13 +62,14 @@
   Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
   document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
   loop: false, fit: "auto", descPosition (default: where the page puts the
-  caption, see pagePosition()), cssClass: "", keys: {} }; cssClass is added
-  to the viewer's classes, for styling it, and keys rebinds the viewer's keys
-  (see KEYS). A cell's `#| panzoom:` options override maxZoom, hint, caption,
-  fit and descPosition per image, via `data-panzoom-max-zoom`,
-  `data-panzoom-hint`, `data-panzoom-caption`, `data-panzoom-fit` and
-  `data-panzoom-desc-position` on the <img> (the last also from
-  `desc-position="..."` on a markdown image). The styling options of a cell
+  caption, see pagePosition()), toolbar: "bottom", cssClass: "", keys: {} };
+  cssClass is added to the viewer's classes, for styling it, and keys
+  rebinds the viewer's keys (see KEYS). A cell's `#| panzoom:` options
+  override maxZoom, hint, caption, fit, descPosition and toolbar per image,
+  via `data-panzoom-max-zoom`, `data-panzoom-hint`, `data-panzoom-caption`,
+  `data-panzoom-fit`, `data-panzoom-desc-position` and
+  `data-panzoom-toolbar` on the <img> (the last two also from
+  `desc-position="..."` and `toolbar="..."` on a markdown image). The styling options of a cell
   or an image (`data-panzoom-css-class` and the colors, see STYLES) apply
   while that image is shown, on top of the document's.
 */
@@ -105,7 +106,17 @@
     close: "M6 6l12 12M18 6 6 18",
     prev: "M15 4l-8 8 8 8",
     next: "M9 4l8 8-8 8",
+    "zoom-out": "M5 12h14",
+    "zoom-in": "M12 5v14M5 12h14",
+    // Four corners: back to the opening view, which fits the screen.
+    // A counterclockwise arrow round a circle (↺).
+    reset: "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5",
   };
+  // Where the toolbar (zoom out, zoom in, reset) goes: below the image (the
+  // default), above it, or nowhere.
+  const TOOLBARS = ["bottom", "top", "none"];
+  // The space between the toolbar and the edge of the image area, px.
+  const TOOLBAR_GAP = 10;
   const icon = (name) =>
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
     'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
@@ -135,6 +146,10 @@
     closeBtn,
     prevBtn,
     nextBtn,
+    toolbar,
+    zoomOutBtn,
+    resetBtn,
+    zoomInBtn,
     counter,
     status,
     footer,
@@ -271,6 +286,7 @@
     const maxZoom =
       d.panzoomMaxZoom !== undefined ? Number(d.panzoomMaxZoom) : o.maxZoom;
     const fit = d.panzoomFit !== undefined ? d.panzoomFit : o.fit;
+    const bar = d.panzoomToolbar !== undefined ? d.panzoomToolbar : o.toolbar;
     const pos =
       d.panzoomDescPosition !== undefined
         ? d.panzoomDescPosition
@@ -280,6 +296,7 @@
     return {
       fit: FITS.indexOf(fit) >= 0 ? fit : "auto",
       descPosition: POSITIONS.indexOf(pos) >= 0 ? pos : "bottom",
+      toolbar: TOOLBARS.indexOf(bar) >= 0 ? bar : "bottom",
       maxZoom: typeof maxZoom === "number" && maxZoom > 0 ? maxZoom : 4,
       hint: hintMode(d.panzoomHint !== undefined ? d.panzoomHint : o.hint),
       caption: flag(d.panzoomCaption, flag(o.caption, true)),
@@ -518,7 +535,9 @@
       (0.95 * vh) / h,
       1,
     );
-    const mode = fitMode(w, h, vw, vh, whole);
+    // A strip is too thin to read by the screen height without the
+    // toolbar, so the toolbar doesn't change which way an image opens.
+    const mode = fitMode(w, h, vw, vh + toolbarStrip(), whole);
     let s = whole,
       cx = a.x + vw / 2,
       cy = a.y + vh / 2;
@@ -560,6 +579,7 @@
     pz.pan((cx - w / 2) / s, (cy - h / 2) / s, { animate: false, force: true });
     const p = pz.getPan();
     opening = { s: pz.getScale(), x: p.x, y: p.y };
+    updateToolbar();
   }
 
   // Whether the view is still the opening one: not zoomed or panned. The
@@ -629,6 +649,8 @@
     overlay.classList.remove(`panzoom-desc-${side}`);
     side = p;
     overlay.classList.add(`panzoom-desc-${side}`);
+    toolbar.hidden = opts.toolbar === "none";
+    overlay.classList.toggle("panzoom-toolbar-top", opts.toolbar === "top");
   }
 
   // c and h ("caption" and "hint"): hide or show the caption or the hint.
@@ -645,17 +667,48 @@
     else contain();
   }
 
-  // The space the image is shown in: the overlay less the caption band,
-  // starting at (x, y) in the overlay.
+  // The space the image is shown in: the overlay less the caption band and
+  // the toolbar strip, starting at (x, y) in the overlay. The opening view
+  // fits in it, so the toolbar never covers an image that isn't zoomed.
   function area() {
     const w = overlay.clientWidth,
       h = overlay.clientHeight;
+    let a;
     if (side === "left" || side === "right") {
       const bw = footer.offsetWidth;
-      return { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
+      a = { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
+    } else {
+      const bh = footer.offsetHeight;
+      a = { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
     }
-    const bh = footer.offsetHeight;
-    return { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
+    const strip = toolbarStrip();
+    if (opts.toolbar === "top") a.y += strip;
+    a.h -= strip;
+    return a;
+  }
+
+  // The height the toolbar takes from the image space: the toolbar and its
+  // gap, or 0 with no toolbar.
+  function toolbarStrip() {
+    return toolbar && !toolbar.hidden ? toolbar.offsetHeight + TOOLBAR_GAP : 0;
+  }
+
+  // Greys out the toolbar buttons that would do nothing: zoom out at the
+  // whole image, zoom in at max-zoom, reset at the opening view. A focused
+  // button that greys out hands focus to one that still works, so focus
+  // stays in the viewer.
+  function updateToolbar() {
+    if (!pz || !toolbar || toolbar.hidden) return;
+    const o = pz.getOptions(),
+      s = pz.getScale();
+    zoomOutBtn.disabled = s <= o.minScale + 1e-9;
+    zoomInBtn.disabled = s >= o.maxScale - 1e-9;
+    resetBtn.disabled = atOpening();
+    const focused = document.activeElement;
+    if (focused?.disabled && toolbar.contains(focused)) {
+      const other = [zoomInBtn, resetBtn, zoomOutBtn].find((b) => !b.disabled);
+      (other || overlay).focus();
+    }
   }
 
   // Which ways the image is larger than that space less its margins (zoomed
@@ -738,6 +791,7 @@
   function paint(el, v) {
     const p = shown(v.x, v.y, v.scale);
     el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
+    updateToolbar();
   }
 
   // Runs after every Panzoom change and moves Panzoom's own pan inside too,
@@ -1229,6 +1283,13 @@
       `<button class="panzoom-close panzoom-exclude" aria-label="Close">${icon("close")}</button>` +
       `<button class="panzoom-prev panzoom-exclude" aria-label="Previous image">${icon("prev")}</button>` +
       `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
+      // After previous and next, so Tab reaches the controls top to bottom.
+      '<div class="panzoom-toolbar panzoom-exclude" role="group" aria-label="Zoom">' +
+      `<button class="panzoom-zoom-out" aria-label="Zoom out">${icon("zoom-out")}</button>` +
+      `<button class="panzoom-zoom-in" aria-label="Zoom in">${icon("zoom-in")}</button>` +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
+      `<button class="panzoom-reset" aria-label="Reset zoom">${icon("reset")}</button>` +
+      "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
       '<div class="panzoom-description"></div>' +
@@ -1241,6 +1302,10 @@
     closeBtn = overlay.querySelector(".panzoom-close");
     prevBtn = overlay.querySelector(".panzoom-prev");
     nextBtn = overlay.querySelector(".panzoom-next");
+    toolbar = overlay.querySelector(".panzoom-toolbar");
+    zoomOutBtn = overlay.querySelector(".panzoom-zoom-out");
+    resetBtn = overlay.querySelector(".panzoom-reset");
+    zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
     footer = overlay.querySelector(".panzoom-panel");
@@ -1257,6 +1322,16 @@
     nextBtn.addEventListener("click", () => {
       step(1);
     });
+    // The toolbar zooms around the middle of the image area, by the steps
+    // of the + and - keys.
+    const zoomMiddle = (factor) => {
+      const a = area(),
+        box = overlay.getBoundingClientRect();
+      zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2);
+    };
+    zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
+    zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
+    resetBtn.addEventListener("click", resetView);
     // A link in the caption or description (e.g. a cross-reference) leaves
     // the viewer. A plain click follows it once the viewer's history entry
     // is gone, so Back from there returns to the page, not the viewer.

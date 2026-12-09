@@ -435,3 +435,18 @@ panzoom.
 
 wave(k = 2)
 ```
+
+## No toolbar {expect-open="panzoom" expect-toolbar="none"}
+
+An R cell with `toolbar: none` under the `panzoom` cell option. It opens in
+panzoom without the zoom out, zoom in, and reset buttons.
+
+```{r}
+#| panzoom:
+#|   toolbar: none
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.
+
+wave(k = 5)
+```

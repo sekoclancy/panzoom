@@ -125,7 +125,8 @@ async function move(cdp, from, to, steps = 10) {
 }
 
 // The viewer's state: open, gallery counter, scale, the image's box and
-// the space it is shown in (the screen above the caption band).
+// the space it is shown in (the screen above the caption band, less the
+// toolbar and its 10 px gap, as panzoom.js's area()).
 async function state(page) {
   return page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay.open");
@@ -134,7 +135,11 @@ async function state(page) {
       r = img.getBoundingClientRect();
     const m = /scale\(([-\d.e]+)\)/.exec(img.style.transform);
     const c = o.querySelector(".panzoom-counter");
-    const h = o.clientHeight - o.querySelector(".panzoom-panel").offsetHeight;
+    const bar = o.querySelector(".panzoom-toolbar");
+    const h =
+      o.clientHeight -
+      o.querySelector(".panzoom-panel").offsetHeight -
+      (bar && !bar.hidden ? bar.offsetHeight + 10 : 0);
     return {
       open: true,
       counter: c.hidden ? "" : c.textContent,
@@ -268,6 +273,31 @@ try {
     );
     await wait(400);
     await reset(page);
+  }
+
+  // The toolbar: a tap on + zooms in 1.25 times, a tap on reset goes back.
+  {
+    const middle = (sel) =>
+      page.$eval(sel, (e) => {
+        const r = e.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+    const zin = await middle(".panzoom-zoom-in");
+    await tap(cdp, zin.x, zin.y);
+    await settle(page);
+    const z = await state(page);
+    const rb = await middle(".panzoom-reset");
+    await tap(cdp, rb.x, rb.y);
+    await settle(page);
+    const back = await state(page);
+    check(
+      "toolbar zooms in and resets",
+      z.open &&
+        opening != null &&
+        Math.abs(z.scale - 1.25 * opening) < 1e-3 &&
+        Math.abs(back.scale - opening) < 1e-3,
+      `scale ${opening?.toFixed(3)} -> ${z.scale?.toFixed(3)} -> ${back.scale?.toFixed(3)}`,
+    );
   }
   await touch(cdp, "touchStart", [
     { id: 1, x: cx - 30, y: cy },

@@ -151,7 +151,9 @@ const TEX_RANK = { clean: 0, raw: 1, delimited: 2 };
 function defineTexClass() {
   // The viewer's image space, as panzoom.js's area(): the overlay less the
   // caption band, which desc-position puts below (default), above, or
-  // beside the image; { x, y } is where the space starts in the overlay.
+  // beside the image, and less the toolbar strip (the toolbar and its
+  // 10 px gap, TOOLBAR_GAP), below or above; { x, y } is where the space
+  // starts in the overlay.
   window.__area = (o) => {
     const f = o.querySelector(".panzoom-panel");
     const side =
@@ -175,6 +177,12 @@ function defineTexClass() {
             h: h - f.offsetHeight,
             side,
           };
+    const bar = o.querySelector(".panzoom-toolbar");
+    if (bar && !bar.hidden) {
+      const strip = bar.offsetHeight + 10;
+      if (o.classList.contains("panzoom-toolbar-top")) a.y += strip;
+      a.h -= strip;
+    }
     // The margins (as fit() sets them): in a gallery, the sides leave room
     // for the previous and next buttons.
     const prev = o.querySelector(".panzoom-prev");
@@ -383,11 +391,16 @@ async function pinchInOut(page) {
       .filter((d) => Math.abs(d) >= 0.5);
   const turns = (d) =>
     d.slice(1).filter((v, i) => Math.sign(v) !== Math.sign(d[i])).length;
+  // A jump: a step over 10 px and over 3 times the larger of the two steps
+  // before it (one small step between two large ones is not a jump).
   const leaps = (d) =>
     d
       .slice(1)
-      .filter((v, i) => Math.abs(v) > 10 && Math.abs(v) > 3 * Math.abs(d[i]))
-      .length;
+      .filter(
+        (v, i) =>
+          Math.abs(v) > 10 &&
+          Math.abs(v) > 3 * Math.max(Math.abs(d[i]), Math.abs(d[i - 1] || 0)),
+      ).length;
   const r = {
     pinchReversals: turns(steps("x")) + turns(steps("y")),
     pinchLeaps: leaps(steps("x")) + leaps(steps("y")),
@@ -461,6 +474,12 @@ async function state(page) {
           .backgroundColor,
         // Where the caption band is: below, above, or beside the image.
         descPosition: a.side,
+        // Where the toolbar is: bottom, top, or none.
+        toolbarAt: pz.querySelector(".panzoom-toolbar").hidden
+          ? "none"
+          : pz.classList.contains("panzoom-toolbar-top")
+            ? "top"
+            : "bottom",
         // Whether the image opened larger than the screen, sideways (overX)
         // or up and down (overY): a strip to scroll along.
         overX: r.width > a.w + 1,
@@ -758,6 +777,52 @@ async function exercisePanzoom(page) {
           Math.abs(backAgain.y - fit.y) < 1
         ),
       };
+
+      // The toolbar: the opening view leaves it clear, reset is greyed out
+      // there, + zooms in 1.25 times (less where max-zoom stops it, greyed
+      // out where the image can't zoom in), and reset goes back.
+      const bar = await page.evaluate(() => {
+        const o = document.querySelector(".panzoom-overlay");
+        const t = o.querySelector(".panzoom-toolbar");
+        if (!t || t.hidden) return null;
+        const r = t.getBoundingClientRect(),
+          i = o.querySelector("img").getBoundingClientRect();
+        const tol = 0.5;
+        return {
+          // An image opened taller than the space (at screen width) scrolls
+          // under the toolbar.
+          clear:
+            i.height > window.__area(o).h + 1 ||
+            i.right <= r.left + tol ||
+            i.left >= r.right - tol ||
+            i.bottom <= r.top + tol ||
+            i.top >= r.bottom - tol,
+          resetOff: o.querySelector(".panzoom-reset").disabled,
+          inOff: o.querySelector(".panzoom-zoom-in").disabled,
+        };
+      });
+      if (bar) {
+        if (!bar.inOff) {
+          await page.click(".panzoom-zoom-in");
+          await frames();
+        }
+        const z = await viewerTransform(page);
+        const resetOn = await page.$eval(".panzoom-reset", (b) => !b.disabled);
+        await page.click(".panzoom-reset");
+        await frames();
+        const b = await viewerTransform(page);
+        out.toolbar = {
+          ...bar,
+          zoom: z ? +(z.s / fit.s).toFixed(3) : null,
+          resetOn,
+          back: !!(
+            b &&
+            b.s === fit.s &&
+            Math.abs(b.x - fit.x) < 1 &&
+            Math.abs(b.y - fit.y) < 1
+          ),
+        };
+      }
     }
 
     // Fast zoom stays on the cursor: zoom in with + until the image is larger
@@ -1778,6 +1843,8 @@ async function checkPage(browser, base, file) {
             // `expect-desc-position`: where the caption and description show
             // (top, bottom, left or right), in panzoom or lightbox.
             expectDescPosition: each(img, sec, i, "expectDescPosition"),
+            // `expect-toolbar`: where the toolbar shows (bottom, top, or none).
+            expectToolbar: each(img, sec, i, "expectToolbar"),
             // `expect-steps="true"`: a gallery stepped through (see checkPage).
             expectSteps: !!sec.dataset.expectSteps,
             expectReferences: "expectReferences" in sec.dataset,
@@ -2203,8 +2270,12 @@ async function checkPage(browser, base, file) {
     // Past the end, the image follows with resistance, one way only; it is
     // never drawn where the drag alone would put it and pulled back a frame
     // later (that flicker reads as shaking).
-    const cx = VIEWPORT.width / 2,
-      cy = VIEWPORT.height / 2;
+    // The drag starts on the image: a thin strip shown whole can miss the
+    // middle of the screen.
+    const { cx, cy } = await page.$eval(".panzoom-overlay img", (im) => {
+      const r = im.getBoundingClientRect();
+      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    });
     await page.mouse.move(cx, cy);
     await page.evaluate(() => {
       const im = document.querySelector(".panzoom-overlay img");
@@ -2806,6 +2877,7 @@ function optionsOk(r) {
   if (r.expectBand && r.bandBg !== r.expectBand) return false;
   if (r.expectDescPosition && r.descPosition !== r.expectDescPosition)
     return false;
+  if (r.expectToolbar && r.toolbarAt !== r.expectToolbar) return false;
   return true;
 }
 function hasOptionChecks(r) {
@@ -2820,7 +2892,8 @@ function hasOptionChecks(r) {
     r.expectNoClass ||
     r.expectOverlay ||
     r.expectBand ||
-    r.expectDescPosition
+    r.expectDescPosition ||
+    r.expectToolbar
   );
 }
 
@@ -3107,6 +3180,7 @@ function report(
         r.expectOverlay && `backdrop ${r.expectOverlay}`,
         r.expectBand && `caption band ${r.expectBand}`,
         r.expectDescPosition && `caption ${r.expectDescPosition}`,
+        r.expectToolbar && `toolbar ${r.expectToolbar}`,
       ]
         .filter(Boolean)
         .join(", ");
@@ -3123,6 +3197,7 @@ function report(
         r.expectOverlay && `backdrop ${r.overlayBg}`,
         r.expectBand && `caption band ${r.bandBg}`,
         r.expectDescPosition && `caption ${r.descPosition || "?"}`,
+        r.expectToolbar && `toolbar ${r.toolbarAt || "?"}`,
       ]
         .filter(Boolean)
         .join(", ");
@@ -3466,6 +3541,22 @@ try {
         doubleBad.length
           ? `DOUBLE-CLICK FAILED (${doubleBad.map((r) => `case ${r.case} img ${r.n}: zoom ${r.doubleClick.zoom}, back ${r.doubleClick.back}`).join(", ")})`
           : "double-click ok",
+      );
+    // The toolbar leaves the opening view clear and its buttons work (see
+    // exercisePanzoom()).
+    const barBad = opened.filter((r) => {
+      const t = r.toolbar;
+      if (!t) return false;
+      const zoomed = t.inOff
+        ? t.zoom === 1
+        : t.zoom > 1.001 && t.zoom <= 1.2501 && t.resetOn;
+      return !(t.clear && t.resetOff && zoomed && t.back);
+    });
+    if (opened.some((r) => r.toolbar))
+      extra.push(
+        barBad.length
+          ? `TOOLBAR FAILED (${barBad.map((r) => `case ${r.case} img ${r.n}: ${JSON.stringify(r.toolbar)}`).join(", ")})`
+          : "toolbar ok",
       );
     const overlaps = opened.filter((r) => r.captionClear === false);
     if (opened.length)

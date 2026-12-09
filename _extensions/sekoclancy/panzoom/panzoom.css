@@ -47,6 +47,8 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-counter-fg: var(--panzoom-button-fg);
   --panzoom-status-bg: var(--panzoom-button-bg);
   --panzoom-status-fg: var(--panzoom-button-fg);
+  --panzoom-toolbar-bg: var(--panzoom-button-bg);
+  --panzoom-toolbar-fg: var(--panzoom-button-fg);
   --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
   /* A side panel (desc-position left or right) is as wide as its text
      needs, between these. */
@@ -114,6 +116,42 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-prev:disabled, .panzoom-next:disabled { opacity: 0.3; cursor: default; }
 .panzoom-prev:focus-visible, .panzoom-next:focus-visible {
   outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
+}
+
+/* Toolbar (zoom out, zoom in, reset): centered TOOLBAR_GAP (panzoom.js)
+   above the bottom of the space the image is shown in, or below its top
+   with `toolbar: top`. That space ends at the caption band, or beside a
+   side panel (--panzoom-band-height and --panzoom-band-width, set by
+   panzoom.js). Its buttons are sized in em, as the buttons above. */
+.panzoom-toolbar {
+  position: absolute; z-index: 1; display: flex;
+  left: 50%; bottom: calc(var(--panzoom-band-height, 0px) + 10px); transform: translateX(-50%);
+  border-radius: 4px; background: var(--panzoom-toolbar-bg); font-size: 2rem; line-height: 1;
+}
+.panzoom-desc-top .panzoom-toolbar { bottom: 10px; }
+.panzoom-desc-left .panzoom-toolbar {
+  bottom: 10px; left: calc(var(--panzoom-band-width, 0px) + (100% - var(--panzoom-band-width, 0px)) / 2);
+}
+.panzoom-desc-right .panzoom-toolbar {
+  bottom: 10px; left: calc((100% - var(--panzoom-band-width, 0px)) / 2);
+}
+.panzoom-toolbar-top .panzoom-toolbar { bottom: auto; top: 10px; }
+.panzoom-toolbar-top.panzoom-desc-top .panzoom-toolbar { top: calc(var(--panzoom-band-height, 0px) + 10px); }
+.panzoom-toolbar button {
+  display: grid; place-items: center; box-sizing: border-box; padding: 0;
+  width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;
+  background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
+}
+.panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
+/* A thin line between the zoom buttons and reset. */
+.panzoom-toolbar-sep {
+  align-self: stretch; width: 1px; margin: 0.2em 0.1em;
+  background: var(--panzoom-toolbar-fg); opacity: 0.4;
+}
+.panzoom-toolbar button:hover:not(:disabled) { background: color-mix(in srgb, var(--panzoom-toolbar-bg), black 25%); }
+.panzoom-toolbar button:disabled { opacity: 0.3; cursor: default; }
+.panzoom-toolbar button:focus-visible {
+  outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
 }
 
 /* While an image loads it is hidden, so the last one doesn't show in its

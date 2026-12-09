@@ -14,9 +14,10 @@
 -- The document setting takes the forms Quarto's `lightbox:` does.
 --
 -- Cell options (`max-zoom`, `hint`, `caption`, `group`, `fit`,
--- `desc-position`, and the styling options below) become `data-panzoom-*`
--- attributes on the cell's images; document options (`max-zoom`, `hint`,
--- `caption`, `loop`, `fit`, `desc-position`, `css-class`, `keys`) go to
+-- `desc-position`, `toolbar`, and the styling options below) become
+-- `data-panzoom-*` attributes on the cell's images; document options
+-- (`max-zoom`, `hint`, `caption`, `loop`, `fit`, `desc-position`,
+-- `toolbar`, `css-class`, `keys`) go to
 -- `window.PANZOOM_OPTIONS`; the document's color options
 -- (`backdrop`, `panel-background`, `panel-color`, `link-color`) set the
 -- viewer's CSS variables in a <style> rule. The styling options
@@ -201,6 +202,8 @@ end
 local FITS = { "auto", "contain", "height", "width" }
 -- Where the caption and description go, as for Quarto's lightbox.
 local POSITIONS = { "bottom", "top", "left", "right" }
+-- Where the toolbar (zoom out, zoom in, reset) goes, or `none`.
+local TOOLBARS = { "bottom", "top", "none" }
 local BOOLEAN = "`true` or `false`"
 -- `hint`: true or `show` (the default), `hide` (starts hidden), or false.
 local HINTS = { "show", "hide" }
@@ -217,6 +220,7 @@ local DOCUMENT_OPTIONS = {
   ["loop"] = { kind = "boolean" },
   ["fit"] = { kind = "enum", values = FITS },
   ["desc-position"] = { kind = "enum", values = POSITIONS },
+  ["toolbar"] = { kind = "enum", values = TOOLBARS },
   ["css-class"] = { kind = "string" },
   ["keys"] = { kind = "keys" },
 }
@@ -228,6 +232,7 @@ local CELL_OPTIONS = {
   ["group"] = { kind = "string" },
   ["fit"] = { kind = "enum", values = FITS },
   ["desc-position"] = { kind = "enum", values = POSITIONS },
+  ["toolbar"] = { kind = "enum", values = TOOLBARS },
   ["description"] = { kind = "strings" },
 }
 -- Options that style the viewer for one image: a cell option, or an
@@ -554,6 +559,15 @@ local function mark(img)
       img.attributes["data-panzoom-desc-position"] = pos
     end
   end
+  -- `toolbar="..."` on the image itself: `bottom`, `top`, or `none`.
+  local bar = img.attributes["toolbar"]
+  if bar ~= nil then
+    img.attributes["toolbar"] = nil
+    if check("toolbar", { kind = "enum", values = TOOLBARS }, bar, bar, bar,
+        "toolbar, on the image " .. img.src) then
+      img.attributes["data-panzoom-toolbar"] = bar
+    end
+  end
   -- `hint="..."` on the image itself: `true`, `false`, `show`, or `hide`.
   local hint = img.attributes["hint"]
   if hint ~= nil then
@@ -769,7 +783,7 @@ local function cell_option(el)
   if value:sub(1, 1) == "{" then
     local cfg, raws = parse_options(value)
     validate_cell(cfg, raws, el)
-    local keys = { "max-zoom", "hint", "caption", "group", "fit", "desc-position" }
+    local keys = { "max-zoom", "hint", "caption", "group", "fit", "desc-position", "toolbar" }
     for _, key in ipairs(STYLE_NAMES) do table.insert(keys, key) end
     for _, key in ipairs(keys) do
       if cfg[key] ~= nil then
@@ -875,6 +889,9 @@ local function setup(meta)
     end
     if cfg["desc-position"] ~= nil then
       options.descPosition = pandoc.utils.stringify(cfg["desc-position"])
+    end
+    if cfg.toolbar ~= nil then
+      options.toolbar = pandoc.utils.stringify(cfg.toolbar)
     end
     -- As Quarto's `lightbox: css-class:`, but added to the viewer as
     -- written, next to `panzoom-overlay` (GLightbox replaces its skin).

@@ -10,6 +10,7 @@ panzoom:
   loop: true
   fit: contain
   desc-position: top
+  toolbar: top
   css-class: my-viewer
   backdrop: "#000"
   panel-background: "#111"
@@ -35,6 +36,7 @@ Every option, with a valid value: the page must render, with no errors.
 #|   group: walks
 #|   fit: width
 #|   desc-position: left
+#|   toolbar: none
 #|   description: "A plot, with $x^2$ in its description."
 #|   css-class: cell-viewer
 #|   backdrop: "rgba(0, 0, 0, 0.8)"
@@ -62,4 +64,4 @@ plot(2)
 ![An image in a div.](../../images/mv-0.jpg){css-class="image-viewer" backdrop="#000"}
 :::
 
-![A marked image.](../../images/mv-1.jpg){.panzoom desc-position="right" panel-background="#222" panel-color="white" link-color="#9cf" hint="show"}
+![A marked image.](../../images/mv-1.jpg){.panzoom desc-position="right" toolbar="bottom" panel-background="#222" panel-color="white" link-color="#9cf" hint="show"}

@@ -32,9 +32,9 @@ Ctrl/Cmd+arrow keys.](images/demo.gif)
 
   | Action                                 | Mouse or trackpad                                                                                   | Touch screen                                                                          | Keyboard                       |
   | -------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------ |
-  | Zoom                                   | scroll or pinch, toward the pointer, or double-click                                                | pinch, or double-tap                                                                  | + or =, and -                  |
+  | Zoom                                   | scroll or pinch, toward the pointer, double-click, or the − and + buttons                           | pinch, double-tap, or the − and + buttons                                             | + or =, and -                  |
   | Pan                                    | drag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)                         | drag                                                                                  | Ctrl+arrow keys (Cmd on a Mac) |
-  | Go back to the opening view            | double-click, once zoomed or panned                                                                 | double-tap, once zoomed or panned                                                     | 0                              |
+  | Go back to the opening view            | double-click, once zoomed or panned, or the reset button                                            | double-tap, once zoomed or panned, or the reset button                                | 0                              |
   | Change image in a gallery              | the previous and next buttons, or a drag sideways on the image                                      | the previous and next buttons, or a swipe sideways                                    | left and right arrow           |
   | Hide or show captions and descriptions |                                                                                                     |                                                                                       | c                              |
   | Hide or show hints                     |                                                                                                     |                                                                                       | h                              |
@@ -457,9 +457,10 @@ These variables have no option, only CSS:
 
   | CSS variables                                  | Element                                              | Default                                                |
   | ---------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
-  | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the four pairs below              | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
+  | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the five pairs below              | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
   | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, icon, focus ring            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, icon, focus ring   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-toolbar-bg`, `--panzoom-toolbar-fg` | Toolbar background, icons, focus ring                | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                          | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-hint-fg`                            | Hint line text                                       | 80% `--panzoom-panel-fg`                               |

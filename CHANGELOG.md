@@ -1,5 +1,13 @@
 ## Unreleased
 
+### Added
+
+- A toolbar with zoom out, zoom in, and reset buttons below the image. The image
+  opens clear of it. The `toolbar` option moves it to the top or removes it
+  (`none`), for a document, a cell, or an image.
+- `--panzoom-toolbar-bg` and `--panzoom-toolbar-fg` CSS variables for the
+  toolbar.
+
 ### Changed
 
 - A double-click or double-tap at the opening view zooms in 2 times at that
