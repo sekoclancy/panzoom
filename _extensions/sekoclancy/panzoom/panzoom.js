@@ -548,14 +548,36 @@
     opening = { s: pz.getScale(), x: p.x, y: p.y };
   }
 
-  // Whether the view is still the opening one: not zoomed or panned.
+  // Whether the view is still the opening one: not zoomed or panned. The
+  // opening view is taken as it sits in the space now: the caption band can
+  // change size after the image opens (math typeset late, a font loading),
+  // and a reset then shows it held in the new space, a pixel or so away.
   function atOpening() {
     if (!pz || !opening) return false;
-    const p = pz.getPan();
+    const p = pz.getPan(),
+      a = area();
+    const ox = containAxis(
+        opening.x,
+        opening.s,
+        img.naturalWidth,
+        a.w,
+        null,
+        a.x,
+        marginX,
+      ),
+      oy = containAxis(
+        opening.y,
+        opening.s,
+        img.naturalHeight,
+        a.h,
+        null,
+        a.y,
+        margin,
+      );
     return (
       Math.abs(pz.getScale() - opening.s) < 1e-6 &&
-      Math.abs(p.x - opening.x) < 0.5 &&
-      Math.abs(p.y - opening.y) < 0.5
+      (Math.abs(p.x - opening.x) < 0.5 || Math.abs(p.x - ox) < 0.5) &&
+      (Math.abs(p.y - opening.y) < 0.5 || Math.abs(p.y - oy) < 0.5)
     );
   }
 
