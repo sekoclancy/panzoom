@@ -226,6 +226,77 @@ for (k in 1:2) {
 cat(":::\n")
 ````
 
+## Tabset with tables from a loop {expect-open="panzoom"}
+
+A tabset written the same way, with an interactive gt table and a plot on each
+tab. With `opt_interactive()`, a gt table becomes an htmlwidget, which needs
+JavaScript on the page. `print()` in a plain loop leaves out the JavaScript,
+with or without `echo: fenced`. `knitr::knit_child()` brings in the table and
+its JavaScript along with the plot. Each plot opens in panzoom on its own.
+
+````source
+```{{r}}
+#| panzoom: true
+#| output: asis
+
+library(gt)
+
+alt <- c(
+  "A sine curve with two cycles, shaded between the curve and y = 0",
+  "A sine curve with four cycles, shaded between the curve and y = 0"
+)
+
+cat("::: {.panel-tabset}\n\n")
+for (k in 1:2) {
+  x <- seq(0, pi, length.out = 5)
+  points <- data.frame(x = round(x, 2), y = round(sin(k * x), 2))
+  cell <- c(
+    "```{r}",
+    "#| echo: false",
+    paste0('#| fig-alt: "', alt[k], '"'),
+    "wave(k)",
+    "opt_interactive(gt(points))",
+    "```"
+  )
+  cat("### Wave ", k, "\n\n", sep = "")
+  cat(knitr::knit_child(text = cell, envir = environment(), quiet = TRUE))
+  cat("\n\n")
+}
+cat(":::\n")
+```
+````
+
+````{r}
+#| panzoom: true
+#| echo: false
+#| output: asis
+
+library(gt)
+
+alt <- c(
+  "A sine curve with two cycles, shaded between the curve and y = 0",
+  "A sine curve with four cycles, shaded between the curve and y = 0"
+)
+
+cat("::: {.panel-tabset}\n\n")
+for (k in 1:2) {
+  x <- seq(0, pi, length.out = 5)
+  points <- data.frame(x = round(x, 2), y = round(sin(k * x), 2))
+  cell <- c(
+    "```{r}",
+    "#| echo: false",
+    paste0('#| fig-alt: "', alt[k], '"'),
+    "wave(k)",
+    "opt_interactive(gt(points))",
+    "```"
+  )
+  cat("### Wave ", k, "\n\n", sep = "")
+  cat(knitr::knit_child(text = cell, envir = environment(), quiet = TRUE))
+  cat("\n\n")
+}
+cat(":::\n")
+````
+
 ## Collage across the screen {expect-fit="height"}
 
 A 25 × 2 inch collage in a `.column-screen` div, so it spans the window. It is
