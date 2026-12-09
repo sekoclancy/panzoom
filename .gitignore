@@ -8,7 +8,7 @@
 **/*.quarto_ipynb
 
 # Tests
-/tests/node_modules/
+/tests/node_modules
 /tests/results/
 /tests/standalone/.quarto/
 /tests/standalone/*.html
@@ -19,7 +19,7 @@
 /tests/options/*.html
 
 # Python
-/.venv/
+/.venv
 
 # Shell history
 .bash_history
