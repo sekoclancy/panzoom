@@ -297,6 +297,13 @@ for (k in 1:2) {
 cat(":::\n")
 ````
 
+To skip writing the tabset markup by hand, use
+[`render_tabset()`](https://sayuks.github.io/quartabs/man/render_tabset.html) in
+`quartabs`,
+[`quarto_tabset()`](https://quartose.djnavarro.net/reference/quarto_tabset.html)
+in `quartose`, or [`maketabs()`](https://hbiostat.org/rflow/rformat) in
+`qreport`.
+
 ## Collage across the screen {expect-fit="height"}
 
 A 25 × 2 inch collage in a `.column-screen` div, so it spans the window. It is
