@@ -654,7 +654,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Jupyter leaves the <code>panzoom</code> and <code>lightbox</code> options out of the code shown on the page. The <strong>Code</strong> button at the top shows the full source.</p>
 <p>The plots share this setup:</p>
-<div id="46fcaa37" class="cell" data-execution_count="1">
+<div id="00a7ae45" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -665,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="plot-with-a-caption" class="level2" data-expect-open="panzoom" data-number="1">
 <h2 data-expect-open="panzoom" data-number="1" class="anchored" data-anchor-id="plot-with-a-caption"><span class="header-section-number">1</span> Plot with a caption</h2>
 <p>A plot with a caption. It opens in panzoom.</p>
-<div id="71c04e6a" class="cell" data-execution_count="2">
+<div id="d22cc314" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave."</span></span>
@@ -686,7 +686,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="plot-without-a-caption" class="level2" data-expect-open="panzoom" data-number="2">
 <h2 data-expect-open="panzoom" data-number="2" class="anchored" data-anchor-id="plot-without-a-caption"><span class="header-section-number">2</span> Plot without a caption</h2>
 <p>A plot without a caption. It opens in panzoom.</p>
-<div id="47057d26" class="cell" data-execution_count="3">
+<div id="e6c2cc02" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a cosine wave"</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -760,7 +760,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 <section id="sec-lightbox-options" class="level2" data-expect-open="glightbox" data-number="4">
 <h2 data-expect-open="glightbox" data-number="4" class="anchored" data-anchor-id="sec-lightbox-options"><span class="header-section-number">4</span> lightbox options</h2>
 <p>One cell with two plots and <code>lightbox:</code> options for a group and a description. Requesting lightbox prevents panzoom from working, as on <a href="c-global-r.html">Global <code>panzoom</code> (R)</a>. With Jupyter, lightbox ignores these options, so each plot opens in lightbox on its own, without the group or description.</p>
-<div id="78927735" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;lightbox&quot;,&quot;value&quot;:{&quot;description&quot;:&quot;Ignored by lightbox with Jupyter.&quot;,&quot;group&quot;:&quot;waves&quot;}}" data-execution_count="5">
+<div id="cb60315a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;lightbox&quot;,&quot;value&quot;:{&quot;description&quot;:&quot;Ignored by lightbox with Jupyter.&quot;,&quot;group&quot;:&quot;waves&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Line plot of a sine wave</span></span>
@@ -795,7 +795,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 <section id="lightbox-off" class="level2" data-expect-open="nothing" data-number="5">
 <h2 data-expect-open="nothing" data-number="5" class="anchored" data-anchor-id="lightbox-off"><span class="header-section-number">5</span> lightbox off</h2>
 <p>A cell with <code>lightbox: false</code>, which panzoom also respects, so clicking the plot does nothing.</p>
-<div id="2c63ce0c" class="cell" data-execution_count="6">
+<div id="ea133938" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave, sin(4x).</span></span>
@@ -816,7 +816,7 @@ Figure&nbsp;1: A sine wave and a cosine wave, sin(2x) and cos(2x).
 <section id="panzoom-on-a-cell" class="level2" data-expect-open="panzoom" data-number="6">
 <h2 data-expect-open="panzoom" data-number="6" class="anchored" data-anchor-id="panzoom-on-a-cell"><span class="header-section-number">6</span> panzoom on a cell</h2>
 <p>A cell with <code>#| panzoom: true</code>. It opens in panzoom, ahead of <code>lightbox: true</code> in the YAML header.</p>
-<div id="93e24b43" class="cell" data-execution_count="7">
+<div id="5ae7ac33" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a cosine wave</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A cosine wave, cos(4x).</span></span>

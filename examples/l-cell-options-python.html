@@ -692,7 +692,7 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Jupyter leaves the <code>panzoom</code> and <code>lightbox</code> options out of the code shown on the page, unlike knitr. The <strong>Code</strong> button at the top shows the full source.</p>
 <p>The plots share this setup and helper:</p>
-<div id="d1d6d1c3" class="cell" data-execution_count="1">
+<div id="3c5c8c44" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -700,7 +700,7 @@ window.Quarto = {
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="11109fab" class="cell" data-execution_count="2">
+<div id="241552c6" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>walk()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -723,7 +723,7 @@ window.Quarto = {
 <section id="panzoom-on-a-cell" class="level2" data-expect-open="panzoom" data-expect-hint="shown" data-number="1">
 <h2 data-expect-open="panzoom" data-expect-hint="shown" data-number="1" class="anchored" data-anchor-id="panzoom-on-a-cell"><span class="header-section-number">1</span> panzoom on a cell</h2>
 <p>A cell with <code>#| panzoom: true</code>. It opens in panzoom, with the hint line.</p>
-<div id="46fdb6a5" class="cell" data-execution_count="3">
+<div id="d19942bf" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave.</span></span>
@@ -745,7 +745,7 @@ window.Quarto = {
 <section id="cell-options" class="level2" data-expect-open="panzoom" data-expect-hint="hidden" data-expect-max-zoom="2" data-number="2">
 <h2 data-expect-open="panzoom" data-expect-hint="hidden" data-expect-max-zoom="2" data-number="2" class="anchored" data-anchor-id="cell-options"><span class="header-section-number">2</span> Cell options</h2>
 <p>A cell with <code>max-zoom: 2</code> and <code>hint: false</code> under the <code>panzoom</code> cell option. It opens in panzoom without the hint line, and zooming in stops at 2 screen pixels per image pixel.</p>
-<div id="0b8377f2" class="cell" data-execution_count="4">
+<div id="eaa14115" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a cosine wave</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A cosine wave, cos(x).</span></span>
@@ -756,7 +756,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(x).</figcaption>
 </figure>
 </div>
@@ -854,7 +854,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="plots-in-a-group" class="level2" data-expect-open="panzoom" data-number="5">
 <h2 data-expect-open="panzoom" data-number="5" class="anchored" data-anchor-id="plots-in-a-group"><span class="header-section-number">5</span> Plots in a group</h2>
 <p>One cell with two plots, joined by <code>group: walks</code> under the <code>panzoom</code> cell option. Either one opens in panzoom, in a two-image gallery.</p>
-<div id="02dbdf44" class="cell" data-execution_count="7">
+<div id="3ecac768" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Line plot of a random walk</span></span>
@@ -889,7 +889,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="wide-collage" class="level2" data-expect-open="panzoom" data-expect-fit="height" data-number="6">
 <h2 data-expect-open="panzoom" data-expect-fit="height" data-number="6" class="anchored" data-anchor-id="wide-collage"><span class="header-section-number">6</span> Wide collage</h2>
 <p>An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at screen height. Jupyter figures are shown at their size in inches × 96 px (Quarto writes it on the image), not shrunk to the column as with knitr. A 25 × 2 in collage would be 2,400 px wide on the page, cut off at the edge of the column. This one fits.</p>
-<div id="b5373505" class="cell" data-execution_count="8">
+<div id="1fcc0e22" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A row of 8 small line plots of random walks</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: An 8 × 0.8 inch collage of 8 random walks.</span></span>
@@ -926,7 +926,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="panzoom">
-<div id="f3ecc414" class="cell" data-execution_count="9">
+<div id="96fa7b20" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -941,7 +941,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="select-with-a-class" class="level2" data-expect-open="panzoom" data-number="8">
 <h2 data-expect-open="panzoom" data-number="8" class="anchored" data-anchor-id="select-with-a-class"><span class="header-section-number">8</span> Select with a class</h2>
 <p>A cell with <code>classes: panzoom</code>, which Quarto puts on the cell as a class. It opens in panzoom, since panzoom takes every image inside an element with that class.</p>
-<div id="bf5c44fb" class="cell panzoom" data-execution_count="10">
+<div id="bdf96212" class="cell panzoom" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| classes: panzoom</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
@@ -963,7 +963,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="sec-lightbox-only" class="level2" data-expect-open="glightbox" data-number="9">
 <h2 data-expect-open="glightbox" data-number="9" class="anchored" data-anchor-id="sec-lightbox-only"><span class="header-section-number">9</span> lightbox only</h2>
 <p>A cell with only <code>#| lightbox: true</code>. It opens in lightbox, not panzoom.</p>
-<div id="8a62e3c6" class="cell" data-execution_count="11">
+<div id="f04e18c2" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave, sin(4x).</span></span>
@@ -984,7 +984,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="plain-cell" class="level2" data-expect-open="nothing" data-number="10">
 <h2 data-expect-open="nothing" data-number="10" class="anchored" data-anchor-id="plain-cell"><span class="header-section-number">10</span> Plain cell</h2>
 <p>A cell with no options. lightbox is not set in the YAML header, so clicking the plot does nothing.</p>
-<div id="04ee22dd" class="cell" data-execution_count="12">
+<div id="f43b0b32" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(5x)."</span></span>
@@ -1005,7 +1005,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="both-options" class="level2" data-expect-open="panzoom" data-number="11">
 <h2 data-expect-open="panzoom" data-number="11" class="anchored" data-anchor-id="both-options"><span class="header-section-number">11</span> Both options</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>lightbox:</code> options for a group and a description. panzoom takes it and drops the lightbox options. With Jupyter, lightbox would ignore those options anyway, unlike with knitr. Only <code>lightbox: true</code> works, as in the <a href="#sec-lightbox-only">lightbox-only cell</a>.</p>
-<div id="b1227f7e" class="cell" data-execution_count="13">
+<div id="a9547cb1" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave, sin(6x).</span></span>
@@ -1026,7 +1026,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="svg" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-expect-format="svg" data-number="12">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-expect-format="svg" data-number="12" class="anchored" data-anchor-id="svg"><span class="header-section-number">12</span> svg</h2>
 <p>Jupyter saves the figure file itself, unlike knitr, and ignores <code>fig-format</code> on a cell, so the cell switches the matplotlib output to svg itself, and back to the default (retina png) after. svg from R is on <a href="e-image-formats-r.html">image formats (R)</a>. The plot opens in panzoom and stays sharp when zoomed, since the viewer redraws svg at each zoom.</p>
-<div id="748e1194" class="cell" data-execution_count="14">
+<div id="832955d3" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a damped sine wave</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A damped sine wave, exp(-x/4) sin(3x).</span></span>
@@ -1049,7 +1049,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="colors-for-one-cell" class="level2" data-expect-open="panzoom" data-expect-overlay="rgba(20, 60, 40, 0.92)" data-expect-band="rgb(232, 243, 234)" data-number="13">
 <h2 data-expect-open="panzoom" data-expect-overlay="rgba(20, 60, 40, 0.92)" data-expect-band="rgb(232, 243, 234)" data-number="13" class="anchored" data-anchor-id="colors-for-one-cell"><span class="header-section-number">13</span> Colors for one cell</h2>
 <p>A cell with colors of its own under the <code>panzoom</code> cell option, as on <a href="n-color-options-r.html">color options (R)</a>. It opens with a deep green backdrop and a pale green caption band.</p>
-<div id="cbaf48ce" class="cell" data-execution_count="15">
+<div id="2a38e7ba" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a slowly rising sine wave</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A rising sine wave, sin(x) + x/5.</span></span>
@@ -1070,7 +1070,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="class-for-one-cell" class="level2" data-expect-open="panzoom" data-expect-class="py-viewer" data-number="14">
 <h2 data-expect-open="panzoom" data-expect-class="py-viewer" data-number="14" class="anchored" data-anchor-id="class-for-one-cell"><span class="header-section-number">14</span> Class for one cell</h2>
 <p>A cell with <code>css-class: py-viewer</code> under the <code>panzoom</code> cell option, as on <a href="o-css-r.html">styling with CSS (R)</a>. It opens with that class on the viewer, for a stylesheet to style.</p>
-<div id="2848da0a" class="cell" data-execution_count="16">
+<div id="4758e8b8" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave with a growing frequency</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave with a growing frequency, sin(x²/4).</span></span>
@@ -1107,11 +1107,11 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="panzoom">
-<div id="78d214e3" class="cell" data-execution_count="17">
+<div id="12e9063f" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(2x).</figcaption>
 </figure>
 </div>
@@ -1122,7 +1122,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="caption-beside-the-image" class="level2" data-expect-open="panzoom" data-expect-desc-position="left" data-number="16">
 <h2 data-expect-open="panzoom" data-expect-desc-position="left" data-number="16" class="anchored" data-anchor-id="caption-beside-the-image"><span class="header-section-number">16</span> Caption beside the image</h2>
 <p>A cell with <code>desc-position: left</code> and a description under the <code>panzoom</code> cell option. It opens in panzoom, with the caption and description in a panel on the left of the image.</p>
-<div id="c4a76c0f" class="cell" data-execution_count="18">
+<div id="77a1e4bb" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave with a slowly growing amplitude</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A growing sine wave.</span></span>
@@ -1133,7 +1133,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-2" data-panzoom-desc-position="left" alt="Line plot of a sine wave with a slowly growing amplitude" width="569" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="left" data-panzoom-desc="panzoom-desc-2" alt="Line plot of a sine wave with a slowly growing amplitude" width="569" height="411"></a></p>
 <figcaption>A growing sine wave.</figcaption>
 </figure>
 </div>
@@ -1146,7 +1146,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="plot-aligned-right" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-number="17">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-number="17" class="anchored" data-anchor-id="plot-aligned-right"><span class="header-section-number">17</span> Plot aligned right</h2>
 <p>A 3 × 2 inch plot with <code>fig-align: right</code>, narrower than the column, so the page puts it at the right edge. It opens in panzoom centered.</p>
-<div id="84ed37c0" class="cell" data-execution_count="19">
+<div id="d3b961ce" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-align: right</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a cosine wave</span></span>
@@ -1173,7 +1173,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="cell-with-a-link" class="level2" data-expect-open="navigation" data-number="18">
 <h2 data-expect-open="navigation" data-number="18" class="anchored" data-anchor-id="cell-with-a-link"><span class="header-section-number">18</span> Cell with a link</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>fig-link</code>, which puts its plot inside a link. Clicking the plot follows the link.</p>
-<div id="ab5cedbe" class="cell" data-execution_count="20">
+<div id="82551654" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-link: https://quarto.org</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
@@ -1195,7 +1195,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="markdown-image-from-code" class="level2" data-expect-open="panzoom" data-number="19">
 <h2 data-expect-open="panzoom" data-number="19" class="anchored" data-anchor-id="markdown-image-from-code"><span class="header-section-number">19</span> Markdown image from code</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>output: asis</code> that prints a markdown image, which Quarto then reads as markdown on the page. It opens in panzoom.</p>
-<div id="0b66edda" class="cell" data-execution_count="21">
+<div id="6734d186" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>

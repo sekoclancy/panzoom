@@ -2242,8 +2242,8 @@
     "objectID": "examples/f-cell-options-r.html#cached-cell",
     "href": "examples/f-cell-options-r.html#cached-cell",
     "title": "Cell options (R)",
-    "section": "16 Cached cell",
-    "text": "16 Cached cell\nA cell with #| panzoom: true and cache: true. After the first render, knitr takes its plot from the cache instead of running the cell, and it still opens in panzoom.\n\n```{r}\n#| panzoom: true\n#| cache: true\n#| fig-alt: \"A sine curve, shaded between the curve and y = 0\"\n#| fig-cap: &gt;-\n#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.\n\nwave(k = 2)\n```\n\n\n\n\nWave 2: y = sin(2x); the area between the curve and y = 0 is shaded.",
+    "section": "17 Cached cell",
+    "text": "17 Cached cell\nA cell with #| panzoom: true and cache: true. After the first render, knitr takes its plot from the cache instead of running the cell, and it still opens in panzoom.\n\n```{r}\n#| panzoom: true\n#| cache: true\n#| fig-alt: \"A sine curve, shaded between the curve and y = 0\"\n#| fig-cap: &gt;-\n#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.\n\nwave(k = 2)\n```\n\n\n\n\nWave 2: y = sin(2x); the area between the curve and y = 0 is shaded.",
     "crumbs": [
       "Reference",
       "R",
@@ -2926,8 +2926,8 @@
     "objectID": "examples/p-divs-r.html#collage-across-the-screen",
     "href": "examples/p-divs-r.html#collage-across-the-screen",
     "title": "Divs (R)",
-    "section": "7 Collage across the screen",
-    "text": "7 Collage across the screen\nA 25 × 2 inch collage in a .column-screen div, so it spans the window. It is still a strip, so it opens in panzoom at screen height.\n\n::: {.column-screen}\n```{r}\n#| panzoom: true\n#| fig-width: 25\n#| fig-height: 2\n#| fig-alt: &gt;-\n#|   A row of 12 small line plots of random walks, each in its own color\n#| fig-cap: \"A 25 × 2 inch collage of 12 random walks.\"\n\ncollage(n = 12)\n```\n:::\n\n\n\n\n\n\n\nA 25 × 2 inch collage of 12 random walks.",
+    "section": "9 Collage across the screen",
+    "text": "9 Collage across the screen\nA 25 × 2 inch collage in a .column-screen div, so it spans the window. It is still a strip, so it opens in panzoom at screen height.\n\n::: {.column-screen}\n```{r}\n#| panzoom: true\n#| fig-width: 25\n#| fig-height: 2\n#| fig-alt: &gt;-\n#|   A row of 12 small line plots of random walks, each in its own color\n#| fig-cap: \"A 25 × 2 inch collage of 12 random walks.\"\n\ncollage(n = 12)\n```\n:::\n\n\n\n\n\n\n\nA 25 × 2 inch collage of 12 random walks.",
     "crumbs": [
       "Reference",
       "Divs",
@@ -2938,8 +2938,8 @@
     "objectID": "examples/p-divs-r.html#plot-in-the-page-column",
     "href": "examples/p-divs-r.html#plot-in-the-page-column",
     "title": "Divs (R)",
-    "section": "8 Plot in the page column",
-    "text": "8 Plot in the page column\nA plot with column: page, wider than the text. It opens in panzoom whole.\n\n```{r}\n#| panzoom: true\n#| fig-width: 12\n#| fig-height: 5\n#| column: page\n#| fig-alt: \"A sine curve, shaded between the curve and y = 0\"\n#| fig-cap: &gt;-\n#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.\n\nwave(k = 2)\n```\n\n\n\n\nWave 2: y = sin(2x); the area between the curve and y = 0 is shaded.",
+    "section": "10 Plot in the page column",
+    "text": "10 Plot in the page column\nA plot with column: page, wider than the text. It opens in panzoom whole.\n\n```{r}\n#| panzoom: true\n#| fig-width: 12\n#| fig-height: 5\n#| column: page\n#| fig-alt: \"A sine curve, shaded between the curve and y = 0\"\n#| fig-cap: &gt;-\n#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.\n\nwave(k = 2)\n```\n\n\n\n\nWave 2: y = sin(2x); the area between the curve and y = 0 is shaded.",
     "crumbs": [
       "Reference",
       "Divs",
@@ -2950,8 +2950,8 @@
     "objectID": "examples/p-divs-r.html#plot-in-the-margin",
     "href": "examples/p-divs-r.html#plot-in-the-margin",
     "title": "Divs (R)",
-    "section": "9 Plot in the margin",
-    "text": "9 Plot in the margin\nA plot in a .column-margin div. It opens in panzoom whole, at the size of the screen, not the size it has in the margin.\n\n::: {.column-margin}\n```{r}\n#| panzoom: true\n#| fig-alt: \"A sine curve, shaded between the curve and y = 0\"\n#| fig-cap: &gt;-\n#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.\n\nwave(k = 3)\n```\n:::\n\n\n\n\n\n\n\n\nWave 3: y = sin(3x); the area between the curve and y = 0 is shaded.",
+    "section": "11 Plot in the margin",
+    "text": "11 Plot in the margin\nA plot in a .column-margin div. It opens in panzoom whole, at the size of the screen, not the size it has in the margin.\n\n::: {.column-margin}\n```{r}\n#| panzoom: true\n#| fig-alt: \"A sine curve, shaded between the curve and y = 0\"\n#| fig-cap: &gt;-\n#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.\n\nwave(k = 3)\n```\n:::\n\n\n\n\n\n\n\n\nWave 3: y = sin(3x); the area between the curve and y = 0 is shaded.",
     "crumbs": [
       "Reference",
       "Divs",
@@ -2962,8 +2962,8 @@
     "objectID": "examples/p-divs-r.html#conditional-content",
     "href": "examples/p-divs-r.html#conditional-content",
     "title": "Divs (R)",
-    "section": "10 Conditional content",
-    "text": "10 Conditional content\nAn image with .panzoom in a .content-visible div for HTML. It opens in panzoom. The .content-hidden div next to it leaves nothing on the page.\n\n::: {.content-visible when-format=\"html\"}\n![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg){.panzoom width=30% fig-alt=\"A sailboat with a flag-striped sail off a sandy beach\"}\n:::\n\n::: {.content-hidden when-format=\"html\"}\n![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg){.panzoom}\n:::\n\n\n\n\nA sailboat off Edgartown, Martha’s Vineyard.",
+    "section": "12 Conditional content",
+    "text": "12 Conditional content\nAn image with .panzoom in a .content-visible div for HTML. It opens in panzoom. The .content-hidden div next to it leaves nothing on the page.\n\n::: {.content-visible when-format=\"html\"}\n![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg){.panzoom width=30% fig-alt=\"A sailboat with a flag-striped sail off a sandy beach\"}\n:::\n\n::: {.content-hidden when-format=\"html\"}\n![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg){.panzoom}\n:::\n\n\n\n\nA sailboat off Edgartown, Martha’s Vineyard.",
     "crumbs": [
       "Reference",
       "Divs",
@@ -2974,8 +2974,8 @@
     "objectID": "examples/p-divs-r.html#gallery-from-a-div",
     "href": "examples/p-divs-r.html#gallery-from-a-div",
     "title": "Divs (R)",
-    "section": "11 Gallery from a div",
-    "text": "11 Gallery from a div\nTwo images in a .panzoom div with group=\"div-gallery\". The group on the div joins them, so either opens in panzoom in a two-image gallery.\n\n::: {.panzoom group=\"div-gallery\" layout-ncol=\"2\"}\n![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){fig-alt=\"Waves breaking below grassy clay cliffs at Aquinnah\"}\n\n![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){fig-alt=\"A white lighthouse against a blue sky\"}\n:::\n\n\n\n\n\n\n\nWaves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.\n\n\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.",
+    "section": "13 Gallery from a div",
+    "text": "13 Gallery from a div\nTwo images in a .panzoom div with group=\"div-gallery\". The group on the div joins them, so either opens in panzoom in a two-image gallery.\n\n::: {.panzoom group=\"div-gallery\" layout-ncol=\"2\"}\n![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){fig-alt=\"Waves breaking below grassy clay cliffs at Aquinnah\"}\n\n![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){fig-alt=\"A white lighthouse against a blue sky\"}\n:::\n\n\n\n\n\n\n\nWaves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.\n\n\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.",
     "crumbs": [
       "Reference",
       "Divs",
@@ -2986,8 +2986,8 @@
     "objectID": "examples/p-divs-r.html#opted-out-div",
     "href": "examples/p-divs-r.html#opted-out-div",
     "title": "Divs (R)",
-    "section": "12 Opted-out div",
-    "text": "12 Opted-out div\nA .nopanzoom div inside a .panzoom div, around an image marked .panzoom. The .nopanzoom div wins over both, so clicking the image does nothing.\n\n::: {.panzoom}\n::: {.nopanzoom}\n![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){.panzoom fig-alt=\"A white lighthouse against a blue sky\"}\n:::\n:::\n\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.",
+    "section": "14 Opted-out div",
+    "text": "14 Opted-out div\nA .nopanzoom div inside a .panzoom div, around an image marked .panzoom. The .nopanzoom div wins over both, so clicking the image does nothing.\n\n::: {.panzoom}\n::: {.nopanzoom}\n![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){.panzoom fig-alt=\"A white lighthouse against a blue sky\"}\n:::\n:::\n\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.",
     "crumbs": [
       "Reference",
       "Divs",
@@ -3148,6 +3148,42 @@
       "Reference",
       "Formats",
       "U. Revealjs Slides"
+    ]
+  },
+  {
+    "objectID": "examples/f-cell-options-r.html#gallery-from-a-loop",
+    "href": "examples/f-cell-options-r.html#gallery-from-a-loop",
+    "title": "Cell options (R)",
+    "section": "16 Gallery from a loop",
+    "text": "16 Gallery from a loop\nA cell with #| panzoom: true and output: asis that loops over a data frame of photos and writes a markdown image for each with glue. Joined by group=\"loop\", the three images open in panzoom as a gallery. Each image needs a blank line before and after it, or Quarto reads the images as one paragraph. glue reads { as the start of code, so the braces around the attributes are doubled.\n\n```{r}\n#| panzoom: true\n#| output: asis\n\nlibrary(glue)\n\nphotos &lt;- data.frame(\n  file = c(\"mv-1.jpg\", \"mv-2.jpg\", \"mv-3.jpg\"),\n  caption = c(\n    \"Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.\",\n    \"Edgartown Lighthouse, Martha's Vineyard.\",\n    \"A gingerbread cottage in Oak Bluffs, Martha's Vineyard.\"\n  ),\n  alt = c(\n    \"Waves breaking below grassy clay cliffs at Aquinnah\",\n    \"A white lighthouse against a blue sky\",\n    \"A shingled gingerbread cottage with pink and green trim\"\n  )\n)\n\nfor (i in seq_len(nrow(photos))) {\n  photo &lt;- photos[i, ]\n  image &lt;- glue(\n    \"![{photo$caption}](../images/{photo$file})\",\n    '{{group=\"loop\" width=50% fig-alt=\"{photo$alt}\"}}'\n  )\n  cat(\"\\n\\n\", image, \"\\n\\n\", sep = \"\")\n}\n```\n\n\n\nWaves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.\n\n\n\n\n\nEdgartown Lighthouse, Martha’s Vineyard.\n\n\n\n\n\nA gingerbread cottage in Oak Bluffs, Martha’s Vineyard.",
+    "crumbs": [
+      "Reference",
+      "R",
+      "F. Cell options"
+    ]
+  },
+  {
+    "objectID": "examples/p-divs-r.html#tabset-from-a-loop",
+    "href": "examples/p-divs-r.html#tabset-from-a-loop",
+    "title": "Divs (R)",
+    "section": "7 Tabset from a loop",
+    "text": "7 Tabset from a loop\nA cell with #| panzoom: true and output: asis that writes a tabset, with a heading and a plot for each wave. Each plot opens in panzoom on its own, the second once its tab is selected.\nOn a page without echo: fenced, a plot call or print() in a plain loop puts each plot on its tab. This site sets echo: fenced. With it, quarto holds the plots of a cell until the cell ends, even with echo: false or fig-show: asis, and they land after the tabset. knitr::knit_child() draws each plot in a cell of its own, which keeps it on its tab with any echo setting.\n\n```{r}\n#| panzoom: true\n#| output: asis\n\nalt &lt;- c(\n  \"A sine curve with two cycles, shaded between the curve and y = 0\",\n  \"A sine curve with four cycles, shaded between the curve and y = 0\"\n)\n\ncat(\"::: {.panel-tabset}\\n\\n\")\nfor (k in 1:2) {\n  cell &lt;- c(\n    \"```{r}\",\n    \"#| echo: false\",\n    paste0('#| fig-alt: \"', alt[k], '\"'),\n    \"wave(k)\",\n    \"```\"\n  )\n  cat(\"### Wave \", k, \"\\n\\n\", sep = \"\")\n  cat(knitr::knit_child(text = cell, envir = environment(), quiet = TRUE))\n  cat(\"\\n\\n\")\n}\ncat(\":::\\n\")\n```\n\n\n\nWave 1Wave 2",
+    "crumbs": [
+      "Reference",
+      "Divs",
+      "P. Divs (R)"
+    ]
+  },
+  {
+    "objectID": "examples/p-divs-r.html#tabset-with-tables-from-a-loop",
+    "href": "examples/p-divs-r.html#tabset-with-tables-from-a-loop",
+    "title": "Divs (R)",
+    "section": "8 Tabset with tables from a loop",
+    "text": "8 Tabset with tables from a loop\nA tabset written the same way, with an interactive gt table and a plot on each tab. With opt_interactive(), a gt table becomes an htmlwidget, which needs JavaScript on the page. print() in a plain loop leaves out the JavaScript, with or without echo: fenced. knitr::knit_child() brings in the table and its JavaScript along with the plot. Each plot opens in panzoom on its own.\n\n```{r}\n#| panzoom: true\n#| output: asis\n\nlibrary(gt)\n\nalt &lt;- c(\n  \"A sine curve with two cycles, shaded between the curve and y = 0\",\n  \"A sine curve with four cycles, shaded between the curve and y = 0\"\n)\n\ncat(\"::: {.panel-tabset}\\n\\n\")\nfor (k in 1:2) {\n  x &lt;- seq(0, pi, length.out = 5)\n  points &lt;- data.frame(x = round(x, 2), y = round(sin(k * x), 2))\n  cell &lt;- c(\n    \"```{r}\",\n    \"#| echo: false\",\n    paste0('#| fig-alt: \"', alt[k], '\"'),\n    \"wave(k)\",\n    \"opt_interactive(gt(points))\",\n    \"```\"\n  )\n  cat(\"### Wave \", k, \"\\n\\n\", sep = \"\")\n  cat(knitr::knit_child(text = cell, envir = environment(), quiet = TRUE))\n  cat(\"\\n\\n\")\n}\ncat(\":::\\n\")\n```\n\n\n\nWave 1Wave 2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTo skip writing the tabset markup by hand, use render_tabset() in quartabs, quarto_tabset() in quartose, or maketabs() in qreport.",
+    "crumbs": [
+      "Reference",
+      "Divs",
+      "P. Divs (R)"
     ]
   }
 ]
