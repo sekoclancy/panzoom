@@ -251,11 +251,22 @@ const browser = await puppeteer.launch({
   headless: true,
   args: ["--no-sandbox", "--disable-gpu", "--allow-file-access-from-files"],
 });
+// Waits on one page and turns a thrown error into a result, so a page that
+// fails (an HTTP error, say) is reported with the rest and the browser still
+// closes, instead of rejecting while an earlier page is awaited.
+const settle = (file, run) =>
+  run.catch((error) => ({ name: path.relative(ROOT, file), error }));
 let failed = 0;
 try {
-  const runs = PAGES.map((f) => checkPage(browser, base, f));
+  const runs = PAGES.map((f) => settle(f, checkPage(browser, base, f)));
   for (const run of runs) {
-    const { name, off, lightbox, lightboxDead, results } = await run;
+    const result = await run;
+    if (result.error) {
+      failed++;
+      console.log(`${result.name}: ERROR ${result.error.message}`);
+      continue;
+    }
+    const { name, off, lightbox, lightboxDead, results } = result;
     const bad = results.filter((r) => r.problems.length);
     failed += bad.length;
     const counts = {};
