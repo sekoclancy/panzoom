@@ -43,18 +43,21 @@ const CHROME =
     os.homedir(),
     ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
   );
+// The .html files in `dir`, or `dir` itself when it is missing, so the check
+// that every page exists asks to render first instead of failing here.
+const htmlIn = (dir) =>
+  fs.existsSync(dir)
+    ? fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".html"))
+        .map((f) => path.join(dir, f))
+    : [dir];
 const PAGES =
   process.argv.length > 2
     ? process.argv.slice(2).map((p) => path.resolve(p))
     : [
-        ...fs
-          .readdirSync(path.join(ROOT, "docs", "examples"))
-          .filter((f) => f.endsWith(".html"))
-          .map((f) => path.join(ROOT, "docs", "examples", f)),
-        ...fs
-          .readdirSync(path.join(HERE, "standalone"))
-          .filter((f) => f.endsWith(".html"))
-          .map((f) => path.join(HERE, "standalone", f)),
+        ...htmlIn(path.join(ROOT, "docs", "examples")),
+        ...htmlIn(path.join(HERE, "standalone")),
       ];
 
 // Same test as browser.mjs: no script or stylesheet files of its own.

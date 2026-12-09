@@ -64,6 +64,15 @@ const CHROME =
     os.homedir(),
     ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
   );
+// The .html files in `dir`, or `dir` itself when it is missing, so the check
+// that every page exists asks to render first instead of failing here.
+const htmlIn = (dir) =>
+  fs.existsSync(dir)
+    ? fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".html"))
+        .map((f) => path.join(dir, f))
+    : [dir];
 const PAGES =
   process.argv.length > 2
     ? process.argv.slice(2).map((p) => path.resolve(p))
@@ -71,10 +80,7 @@ const PAGES =
         path.join(SITE, "index.html"),
         path.join(SITE, "reference.html"),
         path.join(SITE, "changelog.html"),
-        ...fs
-          .readdirSync(path.join(SITE, "examples"))
-          .filter((f) => f.endsWith(".html"))
-          .map((f) => path.join(SITE, "examples", f)),
+        ...htmlIn(path.join(SITE, "examples")),
         // The Formats pages; the slides they frame are checked by formats.mjs.
         path.join(SITE, "formats", "u-revealjs-r.html"),
         path.join(SITE, "formats", "v-dashboard-r.html"),
