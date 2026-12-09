@@ -198,7 +198,12 @@ async function checkPage(browser, base, file, dark) {
   const scheme = await page.evaluate(() =>
     document.body.classList.contains("quarto-dark") ? "dark" : "light",
   );
-  const main = await page.evaluate(measure, "main");
+  // The page content: <main>, or on a dashboard, which has none, the element
+  // with its role.
+  const root = await page.evaluate(() =>
+    document.querySelector("main") ? "main" : '[role="main"]',
+  );
+  const main = await page.evaluate(measure, root);
   const found = main.low.map((g) => ({ ...g, where: "page" }));
   const checked = { page: main.checked, viewer: 0 };
   let theme = null;
@@ -284,10 +289,12 @@ try {
     const runs = PAGES.map((f) => checkPage(browser, base, f, dark));
     for (const run of runs) {
       const { name, scheme, checked, found, theme, opened } = await run;
+      // A page with no text measured was not checked at all.
       failed +=
         found.length +
         (Array.isArray(theme) && theme.length ? 1 : 0) +
-        (opened === false ? 1 : 0);
+        (opened === false ? 1 : 0) +
+        (checked.page === 0 ? 1 : 0);
       const themeNote =
         theme === null
           ? ""
@@ -297,7 +304,7 @@ try {
               ? `, THEME FAILED (${theme.join("; ")})`
               : ", theme ok";
       console.log(
-        `${name} (${scheme}): ${checked.page} text runs on the page, ${opened === false ? "VIEWER DID NOT OPEN" : `${checked.viewer} in the viewer`}${themeNote}, ` +
+        `${name} (${scheme}): ${checked.page ? `${checked.page} text runs on the page` : "NO TEXT CHECKED on the page"}, ${opened === false ? "VIEWER DID NOT OPEN" : `${checked.viewer} in the viewer`}${themeNote}, ` +
           (found.length ? `${found.length} LOW CONTRAST` : "ok"),
       );
       for (const g of found.sort((a, b) => a.ratio - b.ratio)) {
