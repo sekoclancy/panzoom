@@ -183,14 +183,6 @@ panzoom:
 
 ## Markdown image
 
-```{r}
-#| include: false
-
-png("images/volcano.png", width = 1600, height = 1100)
-persp(volcano, theta = 135, phi = 30, col = "green3", shade = 0.5, border = NA)
-invisible(dev.off())
-```
-
 Give a markdown image the `.panzoom` class. The text in brackets is the caption,
 and `fig-alt` is the alt text:
 
