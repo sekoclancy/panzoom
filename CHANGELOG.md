@@ -7,6 +7,8 @@
   (`none`), for a document, a cell, or an image.
 - `--panzoom-toolbar-bg` and `--panzoom-toolbar-fg` CSS variables for the
   toolbar.
+- A caption button in the toolbar. It hides or shows the caption and
+  description, as `c` does.
 
 ### Changed
 

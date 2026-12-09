@@ -821,6 +821,7 @@ async function exercisePanzoom(page) {
             Math.abs(b.x - fit.x) < 1 &&
             Math.abs(b.y - fit.y) < 1
           ),
+          controls: await checkControls(page, frames),
         };
       }
     }
@@ -923,6 +924,45 @@ const ISOLATION_KEYS = [
   "Enter",
   " ",
 ];
+
+// The caption button of the toolbar, at the opening view: it shows only
+// for an image with a caption or description, hides and shows them,
+// and says which in aria-pressed. Pressed twice, so the page is left as it
+// was. Returns the failed parts, or [].
+async function checkControls(page, frames) {
+  const look = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay");
+      const q = (s) => o.querySelector(s);
+      const capBtn = q(".panzoom-caption-toggle");
+      return {
+        captioned:
+          !!q(".panzoom-caption").innerHTML ||
+          !!q(".panzoom-description").innerHTML.trim(),
+        capBtn: !capBtn.hidden,
+        pressed: capBtn.getAttribute("aria-pressed") === "true",
+        shown:
+          !q(".panzoom-caption").hidden || !q(".panzoom-description").hidden,
+      };
+    });
+  const bad = [];
+  const s0 = await look();
+  if (s0.capBtn !== s0.captioned) bad.push("caption button");
+  if (s0.capBtn) {
+    if (s0.pressed !== s0.shown) bad.push("aria-pressed");
+    await page.click(".panzoom-caption-toggle");
+    await frames();
+    const s1 = await look();
+    await page.click(".panzoom-caption-toggle");
+    await frames();
+    const s2 = await look();
+    if (s1.shown === s0.shown || s1.pressed === s0.pressed)
+      bad.push("caption button toggle");
+    if (s2.shown !== s0.shown || s2.pressed !== s0.pressed)
+      bad.push("caption button back");
+  }
+  return bad;
+}
 
 async function checkIsolation(page, box) {
   await page.evaluate(() => {
@@ -3543,14 +3583,14 @@ try {
           : "double-click ok",
       );
     // The toolbar leaves the opening view clear and its buttons work (see
-    // exercisePanzoom()).
+    // exercisePanzoom() and checkControls()).
     const barBad = opened.filter((r) => {
       const t = r.toolbar;
       if (!t) return false;
       const zoomed = t.inOff
         ? t.zoom === 1
         : t.zoom > 1.001 && t.zoom <= 1.2501 && t.resetOn;
-      return !(t.clear && t.resetOff && zoomed && t.back);
+      return !(t.clear && t.resetOff && zoomed && t.back && !t.controls.length);
     });
     if (opened.some((r) => r.toolbar))
       extra.push(

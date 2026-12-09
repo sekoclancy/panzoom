@@ -13,6 +13,9 @@
   The hint line names mouse and keyboard controls, so a viewer opened by a
   tap has none.
 
+  Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
+  caption band, as c).
+
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
   typeset math come through. Below it, the image's description: a copy
@@ -110,8 +113,12 @@
     "zoom-in": "M12 5v14M5 12h14",
     // A counterclockwise arrow round a circle (↺).
     reset: "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5",
+    // A box with two lines of text in it, like subtitles. Not an "i",
+    // which reads like a hint.
+    caption:
+      "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h10M7 15.5h6",
   };
-  // Where the toolbar (zoom out, zoom in, reset) goes: below the image (the
+  // Where the toolbar (zoom, reset, caption) goes: below the image (the
   // default), above it, or nowhere.
   const TOOLBARS = ["bottom", "top", "none"];
   // The space between the toolbar and the edge of the image area, px.
@@ -120,6 +127,10 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
     'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
     `stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
+  // A toolbar button: its icon, named by its aria-label.
+  const tool = (name, label, cls, attrs) =>
+    `<button class="${cls}" aria-label="${label}"${attrs ? ` ${attrs}` : ""}>` +
+    `${icon(name)}</button>`;
   // Per-image color options: data attribute (as in `dataset`) -> CSS variable.
   const STYLES = {
     panzoomBackdrop: "--panzoom-backdrop",
@@ -149,6 +160,7 @@
     zoomOutBtn,
     resetBtn,
     zoomInBtn,
+    captionBtn,
     counter,
     status,
     footer,
@@ -255,8 +267,8 @@
   let openScroll = null;
   // The classes the shown image added to the viewer (see restyle()).
   let imageClasses = [];
-  // The c and h keys hide the caption (with the description) and the hint,
-  // for as long as the page is open, so a gallery stays that way. For the
+  // The caption button and the c key hide the caption (with the
+  // description), and the h key the hint, for as long as the page is open, so a gallery stays that way. For the
   // hint, h flips each image's own start (shown, or hidden with `hint:
   // hide`); an image with no hint ignores it.
   let hideCaption = false,
@@ -615,16 +627,19 @@
   }
 
   // Shows or hides the caption band's parts (see hideCaption), and the band
-  // itself when all of them are hidden.
+  // itself when all of them are hidden. The caption button shows only for
+  // an image with a caption or description.
   function showFooter() {
+    const captioned = !!caption.innerHTML || !!desc.innerHTML.trim();
     caption.hidden = hideCaption || !caption.innerHTML;
     desc.hidden = hideCaption || !desc.innerHTML.trim();
     hint.hidden =
       opts.hint === "none" || byTouch || (opts.hint === "hide") !== flipHint;
-    fillHint(
-      hint.querySelector(".panzoom-hint-keys"),
-      hintParts(!!caption.innerHTML || !!desc.innerHTML.trim()),
-    );
+    fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts(captioned));
+    captionBtn.hidden = !captioned;
+    captionBtn.setAttribute("aria-pressed", String(!hideCaption));
+    toolbar.querySelector(".panzoom-toolbar-sep-end").hidden =
+      captionBtn.hidden;
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
     overlay.style.setProperty(
@@ -652,7 +667,8 @@
     overlay.classList.toggle("panzoom-toolbar-top", opts.toolbar === "top");
   }
 
-  // c and h ("caption" and "hint"): hide or show the caption or the hint.
+  // c and h ("caption" and "hint"), and the caption button: hide or show
+  // the caption or the hint.
   // The image gets the room the band gave up (or gives it back): an
   // untouched view fits afresh, and a zoomed or panned one keeps its place,
   // held within the new space.
@@ -1283,11 +1299,18 @@
       `<button class="panzoom-prev panzoom-exclude" aria-label="Previous image">${icon("prev")}</button>` +
       `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
       // After previous and next, so Tab reaches the controls top to bottom.
-      '<div class="panzoom-toolbar panzoom-exclude" role="group" aria-label="Zoom">' +
-      `<button class="panzoom-zoom-out" aria-label="Zoom out">${icon("zoom-out")}</button>` +
-      `<button class="panzoom-zoom-in" aria-label="Zoom in">${icon("zoom-in")}</button>` +
+      '<div class="panzoom-toolbar panzoom-exclude" role="group" aria-label="Controls">' +
+      tool("zoom-out", "Zoom out", "panzoom-zoom-out") +
+      tool("zoom-in", "Zoom in", "panzoom-zoom-in") +
       '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
-      `<button class="panzoom-reset" aria-label="Reset zoom">${icon("reset")}</button>` +
+      tool("reset", "Reset zoom", "panzoom-reset") +
+      '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-end" aria-hidden="true"></span>' +
+      tool(
+        "caption",
+        "Caption",
+        "panzoom-caption-toggle",
+        'aria-pressed="true"',
+      ) +
       "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
@@ -1305,6 +1328,7 @@
     zoomOutBtn = overlay.querySelector(".panzoom-zoom-out");
     resetBtn = overlay.querySelector(".panzoom-reset");
     zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
+    captionBtn = overlay.querySelector(".panzoom-caption-toggle");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
     footer = overlay.querySelector(".panzoom-panel");
@@ -1331,6 +1355,7 @@
     zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
     resetBtn.addEventListener("click", resetView);
+    captionBtn.addEventListener("click", () => toggleFooter("caption"));
     // A link in the caption or description (e.g. a cross-reference) leaves
     // the viewer. A plain click follows it once the viewer's history entry
     // is gone, so Back from there returns to the page, not the viewer.

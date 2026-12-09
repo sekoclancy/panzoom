@@ -202,7 +202,7 @@ end
 local FITS = { "auto", "contain", "height", "width" }
 -- Where the caption and description go, as for Quarto's lightbox.
 local POSITIONS = { "bottom", "top", "left", "right" }
--- Where the toolbar (zoom out, zoom in, reset) goes, or `none`.
+-- Where the toolbar (zoom, reset, caption) goes, or `none`.
 local TOOLBARS = { "bottom", "top", "none" }
 local BOOLEAN = "`true` or `false`"
 -- `hint`: true or `show` (the default), `hide` (starts hidden), or false.
