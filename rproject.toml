@@ -14,4 +14,5 @@ dependencies = [
   { name = "ragg" },
   { name = "gifski" },
   { name = "glue" },
+  { name = "gt" },
 ]
