@@ -930,7 +930,8 @@ const ISOLATION_KEYS = [
 // and says which in aria-pressed. The hint button hides and shows the hint
 // line and says which in aria-expanded. With `hint: false` (no hint
 // button), the line stays hidden. Each button is pressed twice, so the
-// page is left as it was. Returns the failed parts, or [].
+// page is left as it was. A focused button names itself in a tooltip.
+// Returns the failed parts, or [].
 async function checkControls(page, frames) {
   const look = () =>
     page.evaluate(() => {
@@ -983,6 +984,27 @@ async function checkControls(page, frames) {
       bad.push("hint button back");
   } else if (h0.hintOff && h0.line) {
     bad.push("hint line with hint: false");
+  }
+  // Focused from the keyboard, a toolbar button shows its name in a
+  // tooltip. On hover it shows the same tooltip, which headless Chrome
+  // can't check: it reports no hover (`hover: none`), as a touch screen
+  // does, even with hover emulated.
+  const tip = (sel) =>
+    page.evaluate((sel) => {
+      const s = getComputedStyle(
+        document.querySelector(`.panzoom-overlay ${sel}`),
+        "::before",
+      );
+      return s.display !== "none" && s.visibility === "visible"
+        ? s.content
+        : "";
+    }, sel);
+  if (!(await page.$eval(".panzoom-toolbar", (t) => t.hidden))) {
+    // A key press first, so the focus shows as keyboard focus.
+    await page.keyboard.press("Shift");
+    await page.focus(".panzoom-zoom-in");
+    const name = await tip(".panzoom-zoom-in");
+    if (name !== '"Zoom in"') bad.push("tooltip");
   }
   return bad;
 }

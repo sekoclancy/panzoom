@@ -153,6 +153,22 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-toolbar button:focus-visible {
   outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
 }
+/* Each toolbar button shows its name in a tooltip, above the toolbar (below
+   it with `toolbar: top`), on hover with a mouse and on keyboard focus. Not
+   `title`, which shows on neither focus nor touch, and which some screen
+   readers read out after the name. */
+.panzoom-toolbar button::before {
+  content: attr(aria-label); position: absolute; left: 50%; bottom: calc(100% + 8px);
+  transform: translateX(-50%); visibility: hidden; pointer-events: none;
+  padding: 0.3rem 0.5rem; border-radius: 4px; white-space: nowrap;
+  background: var(--panzoom-toolbar-bg); color: var(--panzoom-toolbar-fg);
+  font-size: 0.8rem; line-height: 1.2;
+}
+.panzoom-toolbar-top .panzoom-toolbar button::before { bottom: auto; top: calc(100% + 8px); }
+.panzoom-toolbar button:focus-visible::before { visibility: visible; }
+@media (hover: hover) {
+  .panzoom-toolbar button:hover::before { visibility: visible; }
+}
 /* A short bar below the icon marks the caption button while the caption
    shows, and the hint button while the hint shows. */
 .panzoom-toolbar [aria-pressed="true"]::after,

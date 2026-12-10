@@ -9,6 +9,7 @@
   toolbar.
 - A caption button in the toolbar. It hides or shows the caption and
   description, as `c` does.
+- Each toolbar button shows its name in a tooltip on hover and keyboard focus.
 
 ### Changed
 
