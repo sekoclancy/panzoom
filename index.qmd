@@ -107,6 +107,10 @@ On a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never
 changes the image or closes the viewer. A two-finger double tap (smart zoom on a
 Mac) is not a double-click and leaves the view as it is.
 
+In the viewer, Tab moves between the buttons, links, and any caption or
+description too long to fit, which the arrow keys then scroll. Closing returns
+focus to the image.
+
 ## Code cell
 
 Give a code cell the `#| panzoom: true` option, and clicking its plot opens it
