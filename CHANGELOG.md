@@ -21,6 +21,7 @@
   › characters, so they look the same in every font.
 - The close, previous, and next buttons are a few pixels larger at the default
   font size.
+- On a touch screen, the toolbar buttons are 44 px square.
 
 ## 0.4.0
 

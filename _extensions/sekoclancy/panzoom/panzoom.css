@@ -142,6 +142,11 @@ a.panzoom-link:focus-visible { outline: none; }
   width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;
   background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
 }
+/* On a touch screen, 44 px square (with a 16 px root), the size of the
+   close button, for a fingertip. */
+@media (pointer: coarse) {
+  .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
+}
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
 /* Thin lines between the zoom buttons, reset, and caption and hint. */
 .panzoom-toolbar-sep {
