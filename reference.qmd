@@ -186,9 +186,26 @@ panzoom:
   link-color: lightblue
 ```
 
-See [color options](examples/n-color-options-r.qmd) for examples and [styling
-with CSS](examples/o-css-r.qmd) for additional CSS variables and the viewer's
-classes.
+See [color options](examples/n-color-options-r.qmd) for examples, [styling with
+CSS](examples/o-css-r.qmd) for the classes of the viewer, and [CSS
+variables](#css-variables) for the rest.
+
+## CSS variables
+
+These variables have no option. Set them on `.panzoom-overlay` in a stylesheet,
+or on a `css-class` class for some documents only.
+
+  | CSS variables                                  | Element                                              | Default                                                |
+  | ---------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
+  | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the five pairs below              | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
+  | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, icon, focus ring            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, icon, focus ring   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-toolbar-bg`, `--panzoom-toolbar-fg` | Toolbar background, icons, focus ring                | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                          | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-hint-fg`                            | Hint line text                                       | 80% `--panzoom-panel-fg`                               |
+  | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)       | `min(12rem, 32vw)`                                     |
+  | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs       | `min(22rem, 32vw)`                                     |
 
 ## Version shortcode
 
