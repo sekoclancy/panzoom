@@ -207,6 +207,23 @@ or on a `css-class` class for some documents only.
   | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)       | `min(12rem, 32vw)`                                     |
   | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs       | `min(22rem, 32vw)`                                     |
 
+## Self-contained documents
+
+panzoom works in a self-contained document with no internet access:
+
+```yaml
+---
+filters:
+  - panzoom
+embed-resources: true
+---
+```
+
+Math in captions and descriptions needs an internet connection by default.
+MathJax, the Quarto default, loads its fonts from the internet even with
+`self-contained-math: true` set. For math that works fully offline, use
+`html-math-method: mathml`, or `katex` with `self-contained-math: true`.
+
 ## Version shortcode
 
 `{{</* panzoom-version */>}}` prints the version of panzoom installed in the
