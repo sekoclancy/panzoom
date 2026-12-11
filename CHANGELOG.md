@@ -2,9 +2,10 @@
 
 ### Added
 
-- A toolbar with zoom out, zoom in, and reset buttons below the image. The image
-  opens clear of it. The `toolbar` option moves it to the top or removes it
-  (`none`), for a document, a cell, or an image.
+- A toolbar with zoom out, zoom in, and reset buttons in the bottom right corner
+  of the image. The image opens clear of it. The `toolbar` option moves it to
+  another corner, centers it at the bottom or top, or removes it (`none`), for a
+  document, a cell, or an image.
 - `--panzoom-toolbar-bg` and `--panzoom-toolbar-fg` CSS variables for the
   toolbar.
 - A caption button in the toolbar. It hides or shows the caption and
