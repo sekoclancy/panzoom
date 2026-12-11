@@ -37,6 +37,9 @@
 --   code-summary        the summary text of a folded source
 --   code-overflow       wrap or scroll (default: the code-overflow of the page)
 --   code-line-numbers   true or false: number the lines of the source
+--   lst-label           an id that starts with lst-, for @lst-... references
+--   lst-cap             the caption of the source, as "Listing N: ..."
+--                       (needs lst-label)
 --
 -- An unknown option or value stops the render.
 
@@ -69,6 +72,18 @@ local OPTIONS = {
     end
     shown.attributes["code-line-numbers"] = value
   end,
+  ["lst-label"] = function(shown, value)
+    if not value:match("^lst%-[%w%-_]+$") then
+      return "an id that starts with lst-"
+    end
+    shown.identifier = value
+  end,
+  ["lst-cap"] = function(shown, value)
+    if value == "" then
+      return "some text"
+    end
+    shown.attributes["lst-cap"] = value
+  end,
 }
 
 -- Splits the `#|` lines off the top of a block: its options, in order, as
@@ -100,6 +115,9 @@ local function apply_options(shown, options)
     if want then
       error("show-source: " .. option.key .. " should be " .. want .. ", not: " .. option.value)
     end
+  end
+  if shown.attributes["lst-cap"] and shown.identifier == "" then
+    error("show-source: lst-cap needs an lst-label")
   end
 end
 

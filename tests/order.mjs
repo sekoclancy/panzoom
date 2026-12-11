@@ -24,12 +24,12 @@ import { markerBlocks, markerClasses } from "./show-source.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORDER = `panzoom lightbox classes
-  label echo code-fold code-summary code-overflow code-line-numbers include
-  output error cache
+  label lst-label echo code-fold code-summary code-overflow code-line-numbers
+  include output error cache
   fig-width fig-height fig-dpi dev dev.args fig-ext
   out-width fig-align fig-link fig-show animation.hook interval
   renderings column layout layout-ncol layout-nrow
-  fig-alt fig-cap fig-subcap fig-cap-location`.split(/\s+/);
+  fig-alt fig-cap fig-subcap fig-cap-location lst-cap`.split(/\s+/);
 const RANK = new Map(ORDER.map((k, i) => [k, i]));
 const KEY = /^#\|\s?([A-Za-z][\w.-]*):/;
 const FENCE = /^```+(\{\{?(r|python)|[ \t]*(show-source|source)\s*$)/;
