@@ -202,8 +202,12 @@ end
 local FITS = { "auto", "contain", "height", "width" }
 -- Where the caption and description go, as for Quarto's lightbox.
 local POSITIONS = { "bottom", "top", "left", "right" }
--- Where the toolbar (zoom, reset, caption, hint) goes, or `none`.
-local TOOLBARS = { "bottom", "top", "none" }
+-- Where the toolbar (zoom, reset, caption, hint) goes: a corner, centered
+-- at the bottom or top, or `none`.
+local TOOLBARS = {
+  "bottom-right", "bottom-left", "bottom", "top-right", "top-left", "top",
+  "none",
+}
 local BOOLEAN = "`true` or `false`"
 -- `hint`: true or `show` (the default), `hide` (starts hidden), or false
 -- (no hint button or key).
@@ -560,7 +564,7 @@ local function mark(img)
       img.attributes["data-panzoom-desc-position"] = pos
     end
   end
-  -- `toolbar="..."` on the image itself: `bottom`, `top`, or `none`.
+  -- `toolbar="..."` on the image itself: one of TOOLBARS.
   local bar = img.attributes["toolbar"]
   if bar ~= nil then
     img.attributes["toolbar"] = nil

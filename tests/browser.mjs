@@ -474,12 +474,12 @@ async function state(page) {
           .backgroundColor,
         // Where the caption band is: below, above, or beside the image.
         descPosition: a.side,
-        // Where the toolbar is: bottom, top, or none.
+        // Where the toolbar is: a corner (bottom-right and so on), bottom,
+        // top, or none.
         toolbarAt: pz.querySelector(".panzoom-toolbar").hidden
           ? "none"
-          : pz.classList.contains("panzoom-toolbar-top")
-            ? "top"
-            : "bottom",
+          : (/\bpanzoom-toolbar-at-([a-z-]+)/.exec(pz.className) || [])[1] ||
+            "?",
         // Whether the image opened larger than the screen, sideways (overX)
         // or up and down (overY): a strip to scroll along.
         overX: r.width > a.w + 1,
@@ -799,6 +799,34 @@ async function exercisePanzoom(page) {
             i.top >= r.bottom - tol,
           resetOff: o.querySelector(".panzoom-reset").disabled,
           inOff: o.querySelector(".panzoom-zoom-in").disabled,
+          // On the screen and clear of the other controls and the caption
+          // band, wherever the `toolbar` option puts it: the controls it
+          // overlaps, or "screen".
+          overlaps: [
+            ...(r.left < -tol ||
+            r.top < -tol ||
+            r.right > innerWidth + tol ||
+            r.bottom > innerHeight + tol
+              ? ["screen"]
+              : []),
+            ...[
+              ".panzoom-close",
+              ".panzoom-counter",
+              ".panzoom-prev",
+              ".panzoom-next",
+              ".panzoom-panel",
+            ].filter((sel) => {
+              const e = o.querySelector(sel);
+              if (!e || e.hidden || !e.getClientRects().length) return false;
+              const b = e.getBoundingClientRect();
+              return (
+                b.left < r.right - tol &&
+                b.right > r.left + tol &&
+                b.top < r.bottom - tol &&
+                b.bottom > r.top + tol
+              );
+            }),
+          ],
         };
       });
       if (bar) {
@@ -3635,7 +3663,14 @@ try {
       const zoomed = t.inOff
         ? t.zoom === 1
         : t.zoom > 1.001 && t.zoom <= 1.2501 && t.resetOn;
-      return !(t.clear && t.resetOff && zoomed && t.back && !t.controls.length);
+      return !(
+        t.clear &&
+        t.resetOff &&
+        zoomed &&
+        t.back &&
+        !t.controls.length &&
+        !t.overlaps.length
+      );
     });
     if (opened.some((r) => r.toolbar))
       extra.push(

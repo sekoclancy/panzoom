@@ -65,7 +65,8 @@
   Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
   document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
   loop: false, fit: "auto", descPosition (default: where the page puts the
-  caption, see pagePosition()), toolbar: "bottom", cssClass: "", keys: {} };
+  caption, see pagePosition()), toolbar: "bottom-right", cssClass: "",
+  keys: {} };
   cssClass is added to the viewer's classes, for styling it, and keys
   rebinds the viewer's keys (see KEYS). A cell's `#| panzoom:` options
   override maxZoom, hint, caption, fit, descPosition and toolbar per image,
@@ -120,9 +121,18 @@
     // A question mark.
     hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
   };
-  // Where the toolbar (zoom, reset, caption, hint) goes: below the image
-  // (the default), above it, or nowhere.
-  const TOOLBARS = ["bottom", "top", "none"];
+  // Where the toolbar (zoom, reset, caption, hint) goes: in a corner of the
+  // image space (bottom right by default), centered below or above it, or
+  // nowhere.
+  const TOOLBARS = [
+    "bottom-right",
+    "bottom-left",
+    "bottom",
+    "top-right",
+    "top-left",
+    "top",
+    "none",
+  ];
   // The space between the toolbar and the edge of the image area, px.
   const TOOLBAR_GAP = 10;
   const icon = (name) =>
@@ -314,7 +324,7 @@
     return {
       fit: FITS.indexOf(fit) >= 0 ? fit : "auto",
       descPosition: POSITIONS.indexOf(pos) >= 0 ? pos : "bottom",
-      toolbar: TOOLBARS.indexOf(bar) >= 0 ? bar : "bottom",
+      toolbar: TOOLBARS.indexOf(bar) >= 0 ? bar : "bottom-right",
       maxZoom: typeof maxZoom === "number" && maxZoom > 0 ? maxZoom : 4,
       hint: hintMode(d.panzoomHint !== undefined ? d.panzoomHint : o.hint),
       caption: flag(d.panzoomCaption, flag(o.caption, true)),
@@ -686,8 +696,17 @@
     overlay.classList.remove(`panzoom-desc-${side}`);
     side = p;
     overlay.classList.add(`panzoom-desc-${side}`);
+    // A class for the toolbar's place (panzoom-toolbar-at-top-left and so
+    // on), and panzoom-toolbar-top for any place at the top.
     toolbar.hidden = opts.toolbar === "none";
-    overlay.classList.toggle("panzoom-toolbar-top", opts.toolbar === "top");
+    for (const t of TOOLBARS)
+      overlay.classList.remove(`panzoom-toolbar-at-${t}`);
+    if (!toolbar.hidden)
+      overlay.classList.add(`panzoom-toolbar-at-${opts.toolbar}`);
+    overlay.classList.toggle(
+      "panzoom-toolbar-top",
+      opts.toolbar.startsWith("top"),
+    );
   }
 
   // c and h ("caption" and "hint"), and the caption and hint buttons: hide
@@ -723,7 +742,7 @@
       a = { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
     }
     const strip = toolbarStrip();
-    if (opts.toolbar === "top") a.y += strip;
+    if (opts.toolbar.startsWith("top")) a.y += strip;
     a.h -= strip;
     return a;
   }

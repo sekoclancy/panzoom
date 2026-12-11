@@ -45,7 +45,7 @@ expect-errors:
   - "ℹ Did you mean max-zoom?"
   - 'Field "max-zoom" has value lots, which must instead be a number greater than 0'
   - "ℹ The error happened in location panzoom:max-zoom."
-  - 'Field "toolbar" has value sideways, which must instead be one of: `bottom`, `top`, `none`'
+  - 'Field "toolbar" has value sideways, which must instead be one of: `bottom-right`, `bottom-left`, `bottom`, `top-right`, `top-left`, `top`, `none`'
   - "ℹ The error happened in location panzoom:toolbar."
   - "property name zzz is invalid"
   - "ℹ The error happened in location panzoom:zzz."

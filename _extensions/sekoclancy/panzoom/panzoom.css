@@ -118,25 +118,38 @@ a.panzoom-link:focus-visible { outline: none; }
   outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
 }
 
-/* Toolbar (zoom out, zoom in, reset, caption, hint): centered TOOLBAR_GAP
-   (panzoom.js) above the bottom of the space the image is shown in, or
-   below its top with `toolbar: top`. That space ends at the caption band,
-   or beside a side panel (--panzoom-band-height and --panzoom-band-width,
-   set by panzoom.js). Its buttons are sized in em, as the buttons above. */
+/* Toolbar (zoom out, zoom in, reset, caption, hint): TOOLBAR_GAP
+   (panzoom.js) inside the space the image is shown in, in its bottom
+   right corner by default (the `toolbar` option: a corner, centered at the
+   bottom or top, or none). That space ends at the caption band, or beside a
+   side panel (--panzoom-band-height and --panzoom-band-width, set by
+   panzoom.js): its edges are --pz-top, --pz-right, --pz-bottom, and
+   --pz-left from the viewer's own edges. The viewer has a class for the
+   place (panzoom-toolbar-at-top-left and so on), and panzoom-toolbar-top
+   for any place at the top. Its buttons are sized in em, as the buttons
+   above. */
+.panzoom-overlay { --pz-top: 0px; --pz-right: 0px; --pz-bottom: 0px; --pz-left: 0px; }
+.panzoom-desc-bottom { --pz-bottom: var(--panzoom-band-height, 0px); }
+.panzoom-desc-top { --pz-top: var(--panzoom-band-height, 0px); }
+.panzoom-desc-left { --pz-left: var(--panzoom-band-width, 0px); }
+.panzoom-desc-right { --pz-right: var(--panzoom-band-width, 0px); }
 .panzoom-toolbar {
   position: absolute; z-index: 1; display: flex;
-  left: 50%; bottom: calc(var(--panzoom-band-height, 0px) + 10px); transform: translateX(-50%);
+  right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
   border-radius: 4px; background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
 }
-.panzoom-desc-top .panzoom-toolbar { bottom: 10px; }
-.panzoom-desc-left .panzoom-toolbar {
-  bottom: 10px; left: calc(var(--panzoom-band-width, 0px) + (100% - var(--panzoom-band-width, 0px)) / 2);
+.panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
+  right: auto; left: calc(var(--pz-left) + 10px);
 }
-.panzoom-desc-right .panzoom-toolbar {
-  bottom: 10px; left: calc((100% - var(--panzoom-band-width, 0px)) / 2);
+.panzoom-toolbar-at-bottom .panzoom-toolbar, .panzoom-toolbar-at-top .panzoom-toolbar {
+  right: auto; left: calc(var(--pz-left) + (100% - var(--pz-left) - var(--pz-right)) / 2);
+  transform: translateX(-50%);
 }
-.panzoom-toolbar-top .panzoom-toolbar { bottom: auto; top: 10px; }
-.panzoom-toolbar-top.panzoom-desc-top .panzoom-toolbar { top: calc(var(--panzoom-band-height, 0px) + 10px); }
+.panzoom-toolbar-top .panzoom-toolbar { bottom: auto; top: calc(var(--pz-top) + 10px); }
+/* At the top right, left of the close button (2.75rem wide, 14px in). */
+.panzoom-toolbar-at-top-right .panzoom-toolbar { right: calc(var(--pz-right) + 14px + 2.75rem + 10px); }
+/* At the top left, the gallery counter moves below the toolbar. */
+.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2rem + 8px); }
 .panzoom-toolbar button {
   position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
   width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;
@@ -147,6 +160,7 @@ a.panzoom-link:focus-visible { outline: none; }
 @media (pointer: coarse) {
   .panzoom-toolbar { font-size: 2rem; }
   .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
+  .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
 /* Thin lines between the zoom buttons, reset, and caption and hint. */
@@ -171,6 +185,12 @@ a.panzoom-link:focus-visible { outline: none; }
   font-size: 0.8rem; line-height: 1.2;
 }
 .panzoom-toolbar-top .panzoom-toolbar button::before { bottom: auto; top: calc(100% + 8px); }
+/* In a corner, a tooltip starts at its button's outer side, so it stays on
+   the screen. */
+.panzoom-toolbar-at-bottom-left .panzoom-toolbar button::before,
+.panzoom-toolbar-at-top-left .panzoom-toolbar button::before { left: 0; transform: none; }
+.panzoom-toolbar-at-bottom-right .panzoom-toolbar button::before,
+.panzoom-toolbar-at-top-right .panzoom-toolbar button::before { left: auto; right: 0; transform: none; }
 .panzoom-toolbar button:focus-visible::before { visibility: visible; }
 @media (hover: hover) {
   .panzoom-toolbar button:hover::before { visibility: visible; }
