@@ -60,11 +60,14 @@ Biome's version is pinned in `tests/package.json`; its settings are in
 
 ## Release
 
-1. Render the whole site and run every suite:
+1. Render the whole site, run every suite, and render the accessibility check
+   into `_site-axe/`. With `caddy run`, each page under `/axe/` lists its axe
+   violations:
 
    ```bash
    quarto render
    (cd tests && npm run all)
+   quarto render --profile axe
    ```
 
 2. If the viewer looks or behaves differently since the demo was last recorded,
