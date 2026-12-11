@@ -33,9 +33,6 @@ function CodeBlock(el)
   end
   local shown = el:clone()
   shown.classes[1] = "markdown"
-  -- Markdown examples have long lines (an image with its attributes): wrap
-  -- them instead of scrolling.
-  shown.classes:insert("code-overflow-wrap")
   -- Shown like a code cell's code, so cell styling reaches it too.
   shown.classes:insert("cell-code")
   -- A markdown example: the themes wrap it flush left, unlike code.
