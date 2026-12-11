@@ -32,6 +32,8 @@ add a class of its own, which applies while that image is open.
 The rules are in a raw HTML block on this page:
 
 ````show-source
+#| code-fold: true
+#| code-summary: "Style rules"
 ```{=html}
 <style>
 .plum-viewer {
