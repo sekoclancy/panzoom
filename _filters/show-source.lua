@@ -23,15 +23,73 @@
 --   filters:
 --     - path: ../../_filters/show-source.lua
 --       at: pre-ast
+--
+-- Options go in `#|` lines at the top of the block, as in a code cell. They
+-- change how the source is shown, with the meaning quarto gives them on a
+-- cell, and are left out of both the shown source and the rendered markdown:
+--
+--   ```show-source
+--   #| code-overflow: scroll
+--   ![A photo](photo.jpg){.panzoom}
+--   ```
+--
+--   code-overflow   wrap or scroll (default: the code-overflow of the page)
+--
+-- An unknown option or value stops the render.
 
 local MARKERS = { ["show-source"] = true, ["source"] = true }
+
+-- Each option: checks its value, returning what it should be when it is
+-- wrong, and changes the shown block.
+local OPTIONS = {
+  ["code-overflow"] = function(shown, value)
+    if value ~= "wrap" and value ~= "scroll" then
+      return "wrap or scroll"
+    end
+    shown.classes:insert("code-overflow-" .. value)
+  end,
+}
+
+-- Splits the `#|` lines off the top of a block: its options, in order, as
+-- { key, value }, and the rest of its text.
+local function split_options(text)
+  local options = {}
+  while text:match("^#|") do
+    local line, rest = text:match("^([^\n]*)\n?(.*)$")
+    local key, value = line:match("^#|%s*([%w%-]+):%s*(.-)%s*$")
+    if not key then
+      error("show-source: not an option line: " .. line)
+    end
+    value = value:gsub('^"(.*)"$', "%1"):gsub("^'(.*)'$", "%1")
+    table.insert(options, { key = key, value = value })
+    text = rest
+  end
+  return options, text
+end
+
+-- Applies the options to the shown block. An unknown option or a wrong
+-- value stops the render.
+local function apply_options(shown, options)
+  for _, option in ipairs(options) do
+    local apply = OPTIONS[option.key]
+    if not apply then
+      error("show-source: unknown option: " .. option.key)
+    end
+    local want = apply(shown, option.value)
+    if want then
+      error("show-source: " .. option.key .. " should be " .. want .. ", not: " .. option.value)
+    end
+  end
+end
 
 function CodeBlock(el)
   local marker = el.classes[1]
   if not MARKERS[marker] then
     return nil
   end
+  local options, text = split_options(el.text)
   local shown = el:clone()
+  shown.text = text
   shown.classes[1] = "markdown"
   -- Shown like a code cell's code, so cell styling reaches it too.
   shown.classes:insert("cell-code")
@@ -42,9 +100,10 @@ function CodeBlock(el)
     -- {{{< lipsum 4 >}}} as the shortcode it stands for.
     shown.text = shown.text:gsub("{{{<", "{{<"):gsub(">}}}", ">}}")
   end
+  apply_options(shown, options)
   local blocks = pandoc.List({ pandoc.Div({ shown }, pandoc.Attr("", { "cell" })) })
   if marker == "show-source" then
-    blocks:extend(pandoc.read(el.text, "markdown").blocks)
+    blocks:extend(pandoc.read(text, "markdown").blocks)
   end
   return blocks
 end

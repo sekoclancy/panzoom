@@ -3,7 +3,8 @@
   examples read alike: the option being demonstrated (panzoom, lightbox,
   classes) on the first line, then the label, how the cell runs, the figure
   settings, the layout, and the alt text and captions last. Markdown
-  examples written as ```{{r}} count as cells too. A key with continuation
+  examples written as ```{{r}} count as cells too, and so do the options
+  of ```show-source and ```source blocks. A key with continuation
   lines (a nested map, a >- block, a list) counts as one option.
 
   Also checks the markdown examples (```show-source and ```source blocks,
@@ -23,14 +24,14 @@ import { markerBlocks, markerClasses } from "./show-source.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORDER = `panzoom lightbox classes
-  label echo code-fold code-summary include output error cache
+  label echo code-fold code-summary code-overflow include output error cache
   fig-width fig-height fig-dpi dev dev.args fig-ext
   out-width fig-align fig-link fig-show animation.hook interval
   renderings column layout layout-ncol layout-nrow
   fig-alt fig-cap fig-subcap fig-cap-location`.split(/\s+/);
 const RANK = new Map(ORDER.map((k, i) => [k, i]));
 const KEY = /^#\|\s?([A-Za-z][\w.-]*):/;
-const FENCE = /^```+\{\{?(r|python)/;
+const FENCE = /^```+(\{\{?(r|python)|[ \t]*(show-source|source)\s*$)/;
 
 const files = execFileSync("git", ["ls-files", "*.qmd"], {
   cwd: ROOT,
