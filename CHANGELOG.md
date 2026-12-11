@@ -7,7 +7,8 @@
   another corner, centers it at the bottom or top, or removes it (`none`), for a
   document, a cell, or an image.
 - `--panzoom-toolbar-bg` and `--panzoom-toolbar-fg` CSS variables for the
-  toolbar.
+  toolbar. Its icons have no background by default, each with a thin dark
+  outline (`--panzoom-toolbar-outline`) so it shows on light and dark images.
 - A `--panzoom-toolbar-fade-delay` CSS variable. The toolbar fades out after
   this long with no input (default `3s`), and any input brings it back. `none`
   keeps it.

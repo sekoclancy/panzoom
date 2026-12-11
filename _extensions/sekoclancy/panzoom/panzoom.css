@@ -47,8 +47,13 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-counter-fg: var(--panzoom-button-fg);
   --panzoom-status-bg: var(--panzoom-button-bg);
   --panzoom-status-fg: var(--panzoom-button-fg);
-  --panzoom-toolbar-bg: var(--panzoom-button-bg);
+  /* The toolbar has no background of its own: its icons stand on the
+     image, each with a thin dark outline so it shows on a light image as
+     well as a dark one. --panzoom-toolbar-bg gives it a strip again, and
+     a transparent --panzoom-toolbar-outline bare icons. */
+  --panzoom-toolbar-bg: transparent;
   --panzoom-toolbar-fg: var(--panzoom-button-fg);
+  --panzoom-toolbar-outline: rgba(0, 0, 0, 0.8);
   /* How long the toolbar waits with no input before it fades out, or
      `none` to keep it. */
   --panzoom-toolbar-fade-delay: 3s;
@@ -179,12 +184,20 @@ a.panzoom-link:focus-visible { outline: none; }
   .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
-/* Thin lines between the zoom buttons, reset, and caption and hint. */
-.panzoom-toolbar-sep {
-  align-self: stretch; width: 1px; margin: 0.2em 0.1em;
-  background: var(--panzoom-toolbar-fg); opacity: 0.4;
+/* The outline around each icon and the pressed bar: a dark shadow, close
+   in on all sides. */
+.panzoom-toolbar svg,
+.panzoom-toolbar button::after {
+  filter: drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
+    drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
+    drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
 }
-.panzoom-toolbar button:hover:not(:disabled) { background: color-mix(in srgb, var(--panzoom-toolbar-bg), black 25%); }
+/* A gap between the zoom buttons, reset, and caption and hint. */
+.panzoom-toolbar-sep { width: 0.25em; }
+/* Hover and keyboard focus put a dark square behind the button, the
+   background of the close button, so the focus ring shows on any image. */
+.panzoom-toolbar button:hover:not(:disabled),
+.panzoom-toolbar button:focus-visible { background: var(--panzoom-button-bg); }
 .panzoom-toolbar button:disabled { opacity: 0.3; cursor: default; }
 .panzoom-toolbar button:focus-visible {
   outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
@@ -197,7 +210,7 @@ a.panzoom-link:focus-visible { outline: none; }
   content: attr(aria-label); position: absolute; left: 50%; bottom: calc(100% + 8px);
   transform: translateX(-50%); visibility: hidden; pointer-events: none;
   padding: 0.3rem 0.5rem; border-radius: 4px; white-space: nowrap;
-  background: var(--panzoom-toolbar-bg); color: var(--panzoom-toolbar-fg);
+  background: var(--panzoom-button-bg); color: var(--panzoom-toolbar-fg);
   font-size: 0.8rem; line-height: 1.2;
 }
 .panzoom-toolbar-top .panzoom-toolbar button::before { bottom: auto; top: calc(100% + 8px); }
