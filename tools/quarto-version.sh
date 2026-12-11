@@ -1,12 +1,58 @@
 #!/usr/bin/env bash
-# Renders the site with another Quarto release from PyPI and runs the suites
-# that depend on the Quarto version, in a copy of the repo, so docs/ and
-# _freeze/ keep the usual build. A failed run keeps the copy, with its test
-# results, and prints where it is.
-#
-# Usage: tools/quarto-version.sh 1.8.27
+
+# quarto-version.sh
+
 set -euo pipefail
-v=${1:?usage: tools/quarto-version.sh VERSION}
+
+usage() {
+  cat << EOF
+Usage: $0 [OPTIONS] VERSION
+
+Render the site with another quarto release from PyPI and run the suites
+that depend on the quarto version, in a copy of the repo, so docs/ and
+_freeze/ keep the usual build. A failed run keeps the copy, with its test
+results, and prints where it is.
+
+OPTIONS:
+  -h, --help    show this help message
+
+ARGUMENTS:
+  VERSION       a quarto-cli release on PyPI (1.4 or later)
+
+EXAMPLES:
+  $0 1.8.27
+EOF
+}
+
+v=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "error: unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+    *)
+      if [[ -n "$v" ]]; then
+        echo "error: more than one VERSION: $v, $1" >&2
+        usage >&2
+        exit 1
+      fi
+      v=$1
+      shift
+      ;;
+  esac
+done
+if [[ -z "$v" ]]; then
+  echo "error: VERSION is required" >&2
+  usage >&2
+  exit 1
+fi
+
 root=$(git rev-parse --show-toplevel)
 w=$(mktemp -d "${TMPDIR:-/tmp}/panzoom-$v.XXXXXX")
 
