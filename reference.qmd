@@ -78,7 +78,7 @@ See [selecting images](examples/d-selecting-r.qmd) and
   | ---             | ---                                       | ---                  | ---                                                                                                                                                                                           |
   | `match`         | Selected images                           | Document             | Set to `auto` to select every figure and standalone image.                                                                                                                                    |
   | `max-zoom`      | `4`                                       | Document, cell/image | Maximum screen pixels per image pixel.                                                                                                                                                        |
-  | `hint`          | `true`                                    | Document, cell/image | `true` or `show` shows the controls hint; `hide` starts hidden but allows toggling; `false` removes it. Opening by touch hides the hint initially.                                            |
+  | `hint`          | `true`                                    | Document, cell/image | `true` or `show` shows the controls hint; `hide` starts hidden but allows toggling; `false` removes it and the hint button. Opened by a tap, the hint names the touch gestures.               |
   | `caption`       | `true`                                    | Document, cell/image | Show the figure caption in the viewer.                                                                                                                                                        |
   | `loop`          | `false`                                   | Document             | Wrap from the last gallery image to the first, and back, with the buttons and arrow keys.                                                                                                     |
   | `fit`           | `auto`                                    | Document, cell/image | `auto`, `contain`, `height`, or `width`; see below.                                                                                                                                           |
@@ -163,7 +163,8 @@ Down, Home, and End have fixed behavior. Left and Right change gallery images;
 Ctrl/Cmd+arrow pans when the image is larger than the screen.
 
 `hint: false` directly under `keys:` switches off the `h` key only, and the hint
-line stays. To hide the line, set `hint: false` directly under `panzoom:`.
+line and button stay. To remove them, set `hint: false` directly under
+`panzoom:`.
 
 ## Color options
 
