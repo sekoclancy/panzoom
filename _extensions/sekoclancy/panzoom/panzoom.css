@@ -49,6 +49,9 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-status-fg: var(--panzoom-button-fg);
   --panzoom-toolbar-bg: var(--panzoom-button-bg);
   --panzoom-toolbar-fg: var(--panzoom-button-fg);
+  /* How long the toolbar waits with no input before it fades out, or
+     `none` to keep it. */
+  --panzoom-toolbar-fade-delay: 3s;
   --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
   /* A side panel (desc-position left or right) is as wide as its text
      needs, between these. */
@@ -150,6 +153,19 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-toolbar-at-top-right .panzoom-toolbar { right: calc(var(--pz-right) + 14px + 2.75rem + 10px); }
 /* At the top left, the gallery counter moves below the toolbar. */
 .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2rem + 8px); }
+/* Faded out after --panzoom-toolbar-fade-delay with no input (panzoom.js),
+   but not while it has keyboard focus or the mouse is over it. A button
+   focused by a click or a tap doesn't keep it, nor a touch screen's hover,
+   which stays on the last button tapped. Only its opacity: the buttons
+   stay in the tab order and reachable by screen readers. */
+.panzoom-toolbar { transition: opacity 0.3s; }
+.panzoom-toolbar-faded .panzoom-toolbar:not(:has(:focus-visible)) { opacity: 0; }
+@media (hover: hover) {
+  .panzoom-toolbar-faded .panzoom-toolbar:hover { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panzoom-toolbar { transition: none; }
+}
 .panzoom-toolbar button {
   position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
   width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;

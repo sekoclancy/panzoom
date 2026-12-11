@@ -17,6 +17,9 @@
   - double-tap: zooms in 2 times at the opening view, at the spot tapped,
     and returns a zoomed image to its opening view;
   - tap the background: closes the viewer;
+  - toolbar: a tap on + zooms in and one on reset goes back; with no input
+    for 3 s it fades out, and a tap on it then only brings it back; a
+    button with keyboard focus keeps it;
   - hint: a viewer opened by a tap has a hint line that names the touch
     gestures, and a tap on the hint button hides it; one opened with the
     mouse names the mouse controls.
@@ -298,6 +301,53 @@ try {
         Math.abs(z.scale - 1.25 * opening) < 1e-3 &&
         Math.abs(back.scale - opening) < 1e-3,
       `scale ${opening?.toFixed(3)} -> ${z.scale?.toFixed(3)} -> ${back.scale?.toFixed(3)}`,
+    );
+
+    // With no input for --panzoom-toolbar-fade-delay (3 s), the toolbar
+    // fades out. A tap on + then only brings it back, and the next one
+    // zooms in.
+    const faded = () =>
+      page.$eval(".panzoom-overlay", (o) => ({
+        faded: o.classList.contains("panzoom-toolbar-faded"),
+        opacity: getComputedStyle(o.querySelector(".panzoom-toolbar")).opacity,
+      }));
+    await wait(3600);
+    const f0 = await faded();
+    await tap(cdp, zin.x, zin.y);
+    await settle(page);
+    const f1 = await faded(),
+      s1 = await state(page);
+    await tap(cdp, zin.x, zin.y);
+    await settle(page);
+    const s2 = await state(page);
+    check(
+      "toolbar fades, and a tap only brings it back",
+      f0.faded &&
+        f0.opacity === "0" &&
+        !f1.faded &&
+        f1.opacity === "1" &&
+        Math.abs(s1.scale - opening) < 1e-3 &&
+        Math.abs(s2.scale - 1.25 * opening) < 1e-3,
+      `faded ${f0.faded} (opacity ${f0.opacity}), after a tap ${f1.faded} (opacity ${f1.opacity}); scale ${s1.scale?.toFixed(3)} -> ${s2.scale?.toFixed(3)}`,
+    );
+    // A button with keyboard focus keeps the toolbar, faded or not.
+    await page.keyboard.press("Shift");
+    await page.focus(".panzoom-zoom-in");
+    await wait(3600);
+    const f2 = await faded();
+    check(
+      "keyboard focus keeps the toolbar",
+      f2.faded && f2.opacity === "1",
+      `faded ${f2.faded}, opacity ${f2.opacity}`,
+    );
+    // Shown that way, a tap on reset works the first time.
+    await tap(cdp, rb.x, rb.y);
+    await settle(page);
+    const s3 = await state(page);
+    check(
+      "a tap on the toolbar kept by focus works",
+      Math.abs(s3.scale - opening) < 1e-3,
+      `scale ${s2.scale?.toFixed(3)} -> ${s3.scale?.toFixed(3)}`,
     );
   }
   await touch(cdp, "touchStart", [

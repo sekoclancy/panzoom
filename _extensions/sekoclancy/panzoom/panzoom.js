@@ -230,6 +230,33 @@
   function reducedMotion() {
     return !!motion?.matches;
   }
+  // The toolbar fades out after --panzoom-toolbar-fade-delay (panzoom.css)
+  // with no pointer, wheel, key, or focus in the viewer, and comes back on
+  // any of them. It stays while hovered or focused (panzoom.css). A tap on
+  // the faded toolbar only brings it back: `fadedTap` holds whether the
+  // last press found it faded (by its opacity, since keyboard focus keeps
+  // it), and its click is dropped.
+  let fadeTimer = null,
+    fadedTap = false;
+  // The delay in ms, or null for none (`none`, or a value that isn't a time).
+  function fadeDelay() {
+    const v = getComputedStyle(overlay)
+      .getPropertyValue("--panzoom-toolbar-fade-delay")
+      .trim();
+    const m = /^(\d*\.?\d+)(ms|s)$/.exec(v);
+    return m ? +m[1] * (m[2] === "s" ? 1000 : 1) : null;
+  }
+  function wake() {
+    clearTimeout(fadeTimer);
+    fadeTimer = null;
+    overlay.classList.remove("panzoom-toolbar-faded");
+    if (!overlay.classList.contains("open")) return;
+    const delay = fadeDelay();
+    if (delay == null) return;
+    fadeTimer = setTimeout(() => {
+      overlay.classList.add("panzoom-toolbar-faded");
+    }, delay);
+  }
   // Where the image's center is held, on screen, along an axis where it is
   // smaller than the screen ({ x, y }; null: centered). Only zooming sets
   // it (see zoomAt()); opening, reset and zooming out to the whole image
@@ -1174,6 +1201,7 @@
       inHistory = true;
     }
     overlay.classList.add("open");
+    wake();
     // Stop the page scrolling; keep the scrollbar's space, if it has one,
     // so the page behind doesn't shift sideways, and cover that space too.
     const bar = window.innerWidth - html.clientWidth;
@@ -1235,6 +1263,7 @@
     img.style.transform = "";
     delete img.dataset.fit;
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
+    wake();
     restyle(null);
     status.textContent = "";
     inerted.forEach((o) => {
@@ -1412,6 +1441,31 @@
     // A click from the keyboard (Enter or Space) has no detail count.
     hintBtn.addEventListener("click", (e) =>
       toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
+    );
+    // Any input in the viewer brings the toolbar back (see wake()). A press
+    // that finds it faded is noted first, so its click only brings it back.
+    for (const type of ["pointermove", "pointerdown", "wheel", "keydown"])
+      overlay.addEventListener(
+        type,
+        () => {
+          if (type === "pointerdown")
+            fadedTap = +getComputedStyle(toolbar).opacity < 0.5;
+          wake();
+        },
+        { capture: true, passive: true },
+      );
+    overlay.addEventListener("focusin", wake);
+    // A click from the keyboard (no detail count) always goes through.
+    toolbar.addEventListener(
+      "click",
+      (e) => {
+        if (fadedTap && e.detail > 0) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+        fadedTap = false;
+      },
+      true,
     );
     // A link in the caption or description (e.g. a cross-reference) leaves
     // the viewer. A plain click follows it once the viewer's history entry
