@@ -24,7 +24,7 @@ EXAMPLES:
 EOF
 }
 
-v=""
+VERSION=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help)
@@ -37,54 +37,54 @@ while [[ $# -gt 0 ]]; do
       exit 1
       ;;
     *)
-      if [[ -n "$v" ]]; then
-        echo "error: more than one VERSION: $v, $1" >&2
+      if [[ -n "$VERSION" ]]; then
+        echo "error: more than one VERSION: $VERSION, $1" >&2
         usage >&2
         exit 1
       fi
-      v=$1
+      VERSION=$1
       shift
       ;;
   esac
 done
-if [[ -z "$v" ]]; then
+if [[ -z "$VERSION" ]]; then
   echo "error: VERSION is required" >&2
   usage >&2
   exit 1
 fi
 
-root=$(git rev-parse --show-toplevel)
-w=$(mktemp -d "${TMPDIR:-/tmp}/panzoom-$v.XXXXXX")
+ROOT=$(git rev-parse --show-toplevel)
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/panzoom-$VERSION.XXXXXX")
 
 rsync -rlpt --exclude=.git --exclude=/docs --exclude=/_freeze --exclude=/.quarto \
-  "$root/" "$w/"
-cd "$w"
+  "$ROOT/" "$WORK/"
+cd "$WORK"
 # Below quarto-required, Quarto refuses the extension: lower it in the copy.
-perl -pi -e "s/^quarto-required: .*/quarto-required: \">=$v\"/" \
+perl -pi -e "s/^quarto-required: .*/quarto-required: \">=$VERSION\"/" \
   _extensions/sekoclancy/panzoom/_extension.yml
 
-result=0
+RESULT=0
 # The inner script runs in the copy, with that quarto first on PATH.
 # shellcheck disable=SC2016
-if uv run --no-project --with "quarto-cli==$v" bash -c '
+if uv run --no-project --with "quarto-cli==$VERSION" bash -c '
   set -u
   quarto render || exit 1
   # Quarto 1.7 and earlier print a refusal but exit 0.
   ls docs/examples/*.html >/dev/null || exit 1
   cd tests
-  status=0
-  for suite in test options standalone nojs; do
-    npm run "$suite" || status=1
+  STATUS=0
+  for SUITE in test options standalone nojs; do
+    npm run "$SUITE" || STATUS=1
   done
-  exit $status
+  exit $STATUS
 '; then
-  cd "$root"
-  rm -rf "$w"
-  echo "Quarto $v: all pass."
+  cd "$ROOT"
+  rm -rf "$WORK"
+  echo "Quarto $VERSION: all pass."
 else
-  result=1
-  echo "Quarto $v: failed. The copy is kept in $w (results in tests/results/)."
+  RESULT=1
+  echo "Quarto $VERSION: failed. The copy is kept in $WORK (results in tests/results/)."
 fi
 echo "Update the table in tests/README.md (Other Quarto versions)."
 echo "uv cache prune removes the Quarto environment (about 1.3 GB)."
-exit $result
+exit $RESULT
