@@ -33,9 +33,10 @@
 --   ![A photo](photo.jpg){.panzoom}
 --   ```
 --
---   code-fold       true, false, or show: fold the source behind a summary
---   code-summary    the summary text of a folded source
---   code-overflow   wrap or scroll (default: the code-overflow of the page)
+--   code-fold           true, false, or show: fold the source behind a summary
+--   code-summary        the summary text of a folded source
+--   code-overflow       wrap or scroll (default: the code-overflow of the page)
+--   code-line-numbers   true or false: number the lines of the source
 --
 -- An unknown option or value stops the render.
 
@@ -61,6 +62,12 @@ local OPTIONS = {
       return "wrap or scroll"
     end
     shown.classes:insert("code-overflow-" .. value)
+  end,
+  ["code-line-numbers"] = function(shown, value)
+    if value ~= "true" and value ~= "false" then
+      return "true or false"
+    end
+    shown.attributes["code-line-numbers"] = value
   end,
 }
 
