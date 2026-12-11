@@ -107,6 +107,8 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    PREK_ALLOW_NO_CONFIG=1 quarto publish gh-pages --no-render --no-prompt --no-browser
    ```
 
+### Quarto Publish Setup
+
 The first publish needs a `gh-pages` branch. Create it once, without touching
 the working tree:
 
