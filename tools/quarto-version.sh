@@ -11,25 +11,33 @@ Usage: $0 [OPTIONS] VERSION
 Render the site with another quarto release from PyPI and run the suites
 that depend on the quarto version, in a copy of the repo, so docs/ and
 _freeze/ keep the usual build. A failed run keeps the copy, with its test
-results, and prints where it is.
+results, and prints where it is. Afterwards uv cache prune removes the
+quarto environment.
 
 OPTIONS:
   -h, --help    show this help message
+  --no-prune    keep the quarto environment in the uv cache
 
 ARGUMENTS:
   VERSION       a quarto-cli release on PyPI (1.4 or later)
 
 EXAMPLES:
   $0 1.8.27
+  $0 --no-prune 1.8.27
 EOF
 }
 
 VERSION=""
+PRUNE=true
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help)
       usage
       exit 0
+      ;;
+    --no-prune)
+      PRUNE=false
+      shift
       ;;
     -*)
       echo "error: unknown option: $1" >&2
@@ -86,5 +94,7 @@ else
   echo "Quarto $VERSION: failed. The copy is kept in $WORK (results in tests/results/)."
 fi
 echo "Update the table in tests/README.md (Other Quarto versions)."
-echo "uv cache prune removes the Quarto environment (about 1.3 GB)."
+if [[ "$PRUNE" == true ]]; then
+  uv cache prune
+fi
 exit $RESULT
