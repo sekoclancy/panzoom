@@ -11,6 +11,14 @@ uv sync          # Python packages, from uv.lock
 rv sync          # R packages, from rv.lock
 ```
 
+The tests drive Chrome Headless Shell through [Puppeteer](https://pptr.dev).
+Install both once:
+
+```bash
+quarto install chrome-headless-shell --no-prompt
+(cd tests && npm install)    # Puppeteer, axe-core, and Biome
+```
+
 ## Update packages
 
 ```bash
