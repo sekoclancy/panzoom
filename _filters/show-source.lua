@@ -33,6 +33,8 @@
 --   ![A photo](photo.jpg){.panzoom}
 --   ```
 --
+--   code-fold       true, false, or show: fold the source behind a summary
+--   code-summary    the summary text of a folded source
 --   code-overflow   wrap or scroll (default: the code-overflow of the page)
 --
 -- An unknown option or value stops the render.
@@ -42,6 +44,18 @@ local MARKERS = { ["show-source"] = true, ["source"] = true }
 -- Each option: checks its value, returning what it should be when it is
 -- wrong, and changes the shown block.
 local OPTIONS = {
+  ["code-fold"] = function(shown, value)
+    if value ~= "true" and value ~= "false" and value ~= "show" then
+      return "true, false, or show"
+    end
+    shown.attributes["code-fold"] = value
+  end,
+  ["code-summary"] = function(shown, value)
+    if value == "" then
+      return "some text"
+    end
+    shown.attributes["code-summary"] = value
+  end,
   ["code-overflow"] = function(shown, value)
     if value ~= "wrap" and value ~= "scroll" then
       return "wrap or scroll"
