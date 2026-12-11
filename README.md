@@ -9,7 +9,7 @@ viewer, built on [Panzoom](https://github.com/timmywil/panzoom) and inspired by
 the built-in Quarto
 [lightbox](https://quarto.org/docs/output-formats/html-lightbox-figures.html).
 
-**Documentation and examples:** <https://sekoclancy.github.io/panzoom/>
+**Live demo:** <https://sekoclancy.github.io/panzoom/>
 
 ![Opening a gallery image, zooming with the wheel, dragging, resetting with a
 double-click, stepping to the next image, and panning a wide figure with
@@ -17,12 +17,14 @@ Ctrl/Cmd+arrow keys.](images/demo.gif)
 
 ## Installation
 
+You can install this extension using the Quarto CLI (Quarto >=1.8.27):
+
 ```bash
 quarto add sekoclancy/panzoom
 ```
 
-Requires Quarto 1.8.27 or later. Check the `_extensions` folder into version
-control.
+This will install the extension under the `_extensions` subdirectory. If you're
+using version control, you will want to check in this directory.
 
 ## Usage
 
