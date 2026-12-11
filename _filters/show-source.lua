@@ -32,8 +32,7 @@ function CodeBlock(el)
     return nil
   end
   local shown = el:clone()
-  shown.classes:remove(1)
-  shown.classes:insert(1, "markdown")
+  shown.classes[1] = "markdown"
   -- Markdown examples have long lines (an image with its attributes): wrap
   -- them instead of scrolling.
   shown.classes:insert("code-overflow-wrap")
