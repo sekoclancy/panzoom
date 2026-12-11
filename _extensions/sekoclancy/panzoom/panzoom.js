@@ -10,11 +10,11 @@
   elsewhere, 0 resets to fit, +/- zoom, Esc / x /
   background click closes, c hides or shows the caption and description, h
   the hint line. The document's `keys:` option changes these keys (see KEYS).
-  The hint line names mouse and keyboard controls, so a viewer opened by a
-  tap has none.
+  The hint line names the mouse and keyboard controls, or the touch
+  gestures in a viewer opened by a tap.
 
   Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
-  caption band, as c).
+  caption band, as c) and hint (hides or shows the hint line, as h).
 
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
@@ -117,9 +117,11 @@
     // which reads like a hint.
     caption:
       "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h10M7 15.5h6",
+    // A question mark.
+    hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
   };
-  // Where the toolbar (zoom, reset, caption) goes: below the image (the
-  // default), above it, or nowhere.
+  // Where the toolbar (zoom, reset, caption, hint) goes: below the image
+  // (the default), above it, or nowhere.
   const TOOLBARS = ["bottom", "top", "none"];
   // The space between the toolbar and the edge of the image area, px.
   const TOOLBAR_GAP = 10;
@@ -161,6 +163,7 @@
     resetBtn,
     zoomInBtn,
     captionBtn,
+    hintBtn,
     counter,
     status,
     footer,
@@ -188,9 +191,12 @@
   // bottom instead of left or right on a narrow screen.
   let side = "bottom";
   // Whether the viewer was opened with the mouse or a tap (see close()),
-  // and whether by a tap (no hint line; see showFooter()).
+  // and whether by a tap (see hintParts()).
   let byPointer = false,
     byTouch = false;
+  // Whether the hint line names the touch gestures: set when a tap opens
+  // the viewer, and by each press of the hint button (see hintParts()).
+  let touchHint = false;
   // The page's own inline overflow and scrollbar-gutter, put back on close.
   let pageStyle = null;
   // The page behind the open viewer is inert, so focus, Tab, and screen
@@ -268,9 +274,10 @@
   // The classes the shown image added to the viewer (see restyle()).
   let imageClasses = [];
   // The caption button and the c key hide the caption (with the
-  // description), and the h key the hint, for as long as the page is open, so a gallery stays that way. For the
-  // hint, h flips each image's own start (shown, or hidden with `hint:
-  // hide`); an image with no hint ignores it.
+  // description), and the hint button and the h key the hint, for as long
+  // as the page is open, so a gallery stays that way. For the hint, they
+  // flip each image's own start (shown, or hidden with `hint: hide`); an
+  // image with no hint ignores them.
   let hideCaption = false,
     flipHint = false;
   // The document's keys (see keys()): action -> list of keys.
@@ -287,7 +294,7 @@
     const o = window.PANZOOM_OPTIONS || {};
     const d = el?.dataset || {};
     // `hint`: true or "show" (the default), "hide" (starts hidden), or
-    // false (none: the hint key does nothing).
+    // false (none: no hint button, and the hint key does nothing).
     const hintMode = (v) => {
       if (v === false || v === "false") return "none";
       return v === "hide" ? "hide" : "show";
@@ -357,8 +364,18 @@
   // show it. "captions"/"hints", not "the caption"/"the hint": both keys
   // stay in effect for as long as the page is open (see hideCaption),
   // not just this image. Opened from the keyboard, the hint names the keys
-  // for zooming, panning, and resetting in place of the mouse.
+  // for zooming, panning, and resetting in place of the mouse. Opened by a
+  // tap, or shown by a tap on the hint button, it names the touch gestures
+  // and no keys.
   function hintParts(captioned) {
+    if (touchHint) {
+      return [
+        "pinch to zoom",
+        "drag to pan",
+        "double-tap to zoom",
+        "swipe up or down to close",
+      ];
+    }
     const named = (a) =>
       keys()
         [a].map((k) => (k === "Escape" ? "Esc" : k))
@@ -628,18 +645,24 @@
 
   // Shows or hides the caption band's parts (see hideCaption), and the band
   // itself when all of them are hidden. The caption button shows only for
-  // an image with a caption or description.
+  // an image with a caption or description, and the hint button only for
+  // an image with a hint.
   function showFooter() {
     const captioned = !!caption.innerHTML || !!desc.innerHTML.trim();
     caption.hidden = hideCaption || !caption.innerHTML;
     desc.hidden = hideCaption || !desc.innerHTML.trim();
-    hint.hidden =
-      opts.hint === "none" || byTouch || (opts.hint === "hide") !== flipHint;
+    hint.hidden = opts.hint === "none" || (opts.hint === "hide") !== flipHint;
     fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts(captioned));
+    hint.querySelector(".panzoom-hint-gallery .panzoom-hint-part").textContent =
+      touchHint
+        ? "swipe sideways for other images"
+        : "\u2190 \u2192 for other images";
     captionBtn.hidden = !captioned;
     captionBtn.setAttribute("aria-pressed", String(!hideCaption));
+    hintBtn.hidden = opts.hint === "none";
+    hintBtn.setAttribute("aria-expanded", String(!hint.hidden));
     toolbar.querySelector(".panzoom-toolbar-sep-end").hidden =
-      captionBtn.hidden;
+      captionBtn.hidden && hintBtn.hidden;
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
     overlay.style.setProperty(
@@ -667,15 +690,18 @@
     overlay.classList.toggle("panzoom-toolbar-top", opts.toolbar === "top");
   }
 
-  // c and h ("caption" and "hint"), and the caption button: hide or show
-  // the caption or the hint.
-  // The image gets the room the band gave up (or gives it back): an
-  // untouched view fits afresh, and a zoomed or panned one keeps its place,
-  // held within the new space.
-  function toggleFooter(which) {
+  // c and h ("caption" and "hint"), and the caption and hint buttons: hide
+  // or show the caption or the hint. The image gets the room the band gave
+  // up (or gives it back): an untouched view fits afresh, and a zoomed or
+  // panned one keeps its place, held within the new space. `touch`, from
+  // the hint button only: whether a tap pressed it (see touchHint).
+  function toggleFooter(which, touch) {
     if (which === "caption") hideCaption = !hideCaption;
     else if (opts.hint === "none") return;
-    else flipHint = !flipHint;
+    else {
+      flipHint = !flipHint;
+      if (touch !== undefined) touchHint = touch;
+    }
     const refit = atOpening();
     showFooter();
     if (refit) fit();
@@ -1108,6 +1134,7 @@
     returnFocus = document.activeElement;
     byPointer = !!pointer;
     byTouch = byPointer && lastPointer === "touch";
+    touchHint = byTouch;
     gallery = galleryOf(el);
     const html = document.documentElement;
     if (!overlay.classList.contains("open")) {
@@ -1311,13 +1338,19 @@
         "panzoom-caption-toggle",
         'aria-pressed="true"',
       ) +
+      tool(
+        "hint",
+        "Hints",
+        "panzoom-hint-toggle",
+        'aria-expanded="true" aria-controls="panzoom-hint"',
+      ) +
       "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
       '<div class="panzoom-description"></div>' +
-      '<div class="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
+      '<div class="panzoom-hint" id="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
-      '<span class="panzoom-hint-part">&larr; &rarr; for other images</span></span></div>' +
+      '<span class="panzoom-hint-part"></span></span></div>' +
       "</div>";
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
@@ -1329,6 +1362,7 @@
     resetBtn = overlay.querySelector(".panzoom-reset");
     zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
     captionBtn = overlay.querySelector(".panzoom-caption-toggle");
+    hintBtn = overlay.querySelector(".panzoom-hint-toggle");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
     footer = overlay.querySelector(".panzoom-panel");
@@ -1356,6 +1390,10 @@
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
     resetBtn.addEventListener("click", resetView);
     captionBtn.addEventListener("click", () => toggleFooter("caption"));
+    // A click from the keyboard (Enter or Space) has no detail count.
+    hintBtn.addEventListener("click", (e) =>
+      toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
+    );
     // A link in the caption or description (e.g. a cross-reference) leaves
     // the viewer. A plain click follows it once the viewer's history entry
     // is gone, so Back from there returns to the page, not the viewer.

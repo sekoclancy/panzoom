@@ -927,14 +927,17 @@ const ISOLATION_KEYS = [
 
 // The caption button of the toolbar, at the opening view: it shows only
 // for an image with a caption or description, hides and shows them,
-// and says which in aria-pressed. Pressed twice, so the page is left as it
-// was. Returns the failed parts, or [].
+// and says which in aria-pressed. The hint button hides and shows the hint
+// line and says which in aria-expanded. With `hint: false` (no hint
+// button), the line stays hidden. Each button is pressed twice, so the
+// page is left as it was. Returns the failed parts, or [].
 async function checkControls(page, frames) {
   const look = () =>
     page.evaluate(() => {
       const o = document.querySelector(".panzoom-overlay");
       const q = (s) => o.querySelector(s);
-      const capBtn = q(".panzoom-caption-toggle");
+      const capBtn = q(".panzoom-caption-toggle"),
+        hintBtn = q(".panzoom-hint-toggle");
       return {
         captioned:
           !!q(".panzoom-caption").innerHTML ||
@@ -943,6 +946,10 @@ async function checkControls(page, frames) {
         pressed: capBtn.getAttribute("aria-pressed") === "true",
         shown:
           !q(".panzoom-caption").hidden || !q(".panzoom-description").hidden,
+        hintBtn: !hintBtn.hidden && !q(".panzoom-toolbar").hidden,
+        hintOff: hintBtn.hidden,
+        expanded: hintBtn.getAttribute("aria-expanded") === "true",
+        line: !q(".panzoom-hint").hidden,
       };
     });
   const bad = [];
@@ -960,6 +967,22 @@ async function checkControls(page, frames) {
       bad.push("caption button toggle");
     if (s2.shown !== s0.shown || s2.pressed !== s0.pressed)
       bad.push("caption button back");
+  }
+  const h0 = await look();
+  if (h0.hintBtn) {
+    if (h0.expanded !== h0.line) bad.push("aria-expanded");
+    await page.click(".panzoom-hint-toggle");
+    await frames();
+    const h1 = await look();
+    await page.click(".panzoom-hint-toggle");
+    await frames();
+    const h2 = await look();
+    if (h1.line === h0.line || h1.expanded !== h1.line)
+      bad.push("hint button toggle");
+    if (h2.line !== h0.line || h2.expanded !== h0.expanded)
+      bad.push("hint button back");
+  } else if (h0.hintOff && h0.line) {
+    bad.push("hint line with hint: false");
   }
   return bad;
 }

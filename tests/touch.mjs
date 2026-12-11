@@ -17,8 +17,9 @@
   - double-tap: zooms in 2 times at the opening view, at the spot tapped,
     and returns a zoomed image to its opening view;
   - tap the background: closes the viewer;
-  - hint: a viewer opened by a tap has no hint line (it names mouse and
-    keyboard controls); one opened with the mouse still has it.
+  - hint: a viewer opened by a tap has a hint line that names the touch
+    gestures, and a tap on the hint button hides it; one opened with the
+    mouse names the mouse controls.
   - caption position: a caption set beside the image (desc-position left
     or right) shows below it, as lightbox does on narrow screens.
 
@@ -476,29 +477,55 @@ try {
       : "not open before the swipe",
   );
 
-  // The hint line (page F, "Default hint", which has it): not after a tap,
-  // but after a mouse click.
-  const hintShown = () =>
+  // The hint line (page F, "Default hint", which has it): the touch
+  // gestures after a tap, the mouse controls after a mouse click.
+  const hintText = () =>
     page.evaluate(() => {
       const h = document.querySelector(".panzoom-overlay.open .panzoom-hint");
-      return !!h && !h.hidden;
+      return h && !h.hidden ? h.textContent : "";
     });
   await page.goto(`${base}f-cell-options-r.html`, {
     waitUntil: "networkidle0",
   });
   s = await openImage(page, cdp, "section#default-hint img.panzoom");
-  const tapped = await hintShown();
+  const tapped = await hintText();
   check(
-    "no hint line after a tap",
-    s.open && !tapped,
-    s.open ? (tapped ? "shown" : "hidden") : "viewer not open",
+    "touch hint line after a tap",
+    s.open && tapped.includes("pinch to zoom") && !tapped.includes("Esc"),
+    s.open ? tapped || "hidden" : "viewer not open",
+  );
+  // A tap on the hint button hides the line, and a second one shows it
+  // again. What the button does lasts for the page, so this leaves the
+  // next viewer as it would be without the taps. The button moves with the
+  // caption band, so it is found again before each tap.
+  const hintButton = () =>
+    page.$eval(".panzoom-hint-toggle", (e) => {
+      const r = e.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+  let hb = await hintButton();
+  await tap(cdp, hb.x, hb.y);
+  await settle(page);
+  const hidden = await hintText();
+  hb = await hintButton();
+  await tap(cdp, hb.x, hb.y);
+  await settle(page);
+  const back = await hintText();
+  check(
+    "hint button tap hides and shows the line",
+    !hidden && back.includes("pinch to zoom"),
+    `after one tap: ${hidden || "hidden"}; after two: ${back || "hidden"}`,
   );
   await page.keyboard.press("Escape");
   await settle(page);
   await page.click("section#default-hint img.panzoom");
   await settle(page);
-  const clicked = await hintShown();
-  check("hint line after a mouse click", clicked, clicked ? "shown" : "hidden");
+  const clicked = await hintText();
+  check(
+    "mouse hint line after a mouse click",
+    clicked.includes("scroll to zoom"),
+    clicked || "hidden",
+  );
   await page.keyboard.press("Escape");
   await settle(page);
 
