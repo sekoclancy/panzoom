@@ -202,6 +202,7 @@ or on a `css-class` class for some documents only.
   | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, icon, focus ring            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, icon, focus ring   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-toolbar-bg`, `--panzoom-toolbar-fg` | Toolbar background, icons, focus ring                | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-toolbar-fade-delay`                 | Toolbar fade-out after no input                      | `3s` (`none` keeps it)                                 |
   | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                          | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-hint-fg`                            | Hint line text                                       | 80% `--panzoom-panel-fg`                               |

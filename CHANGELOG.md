@@ -8,6 +8,9 @@
   document, a cell, or an image.
 - `--panzoom-toolbar-bg` and `--panzoom-toolbar-fg` CSS variables for the
   toolbar.
+- A `--panzoom-toolbar-fade-delay` CSS variable. The toolbar fades out after
+  this long with no input (default `3s`), and any input brings it back. `none`
+  keeps it.
 - A caption button in the toolbar. It hides or shows the caption and
   description, as `c` does.
 - A hint button in the toolbar. It hides or shows the hint line, as `h` does.
