@@ -439,7 +439,8 @@ wave(k = 2)
 ## No toolbar {expect-open="panzoom" expect-toolbar="none"}
 
 An R cell with `toolbar: none` under the `panzoom` cell option. It opens in
-panzoom without the zoom out, zoom in, and reset buttons.
+panzoom with no toolbar: no zoom, reset, caption, or hint buttons. The keys and
+gestures still work.
 
 ```{r}
 #| panzoom:
