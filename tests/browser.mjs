@@ -1958,6 +1958,9 @@ async function checkPage(browser, base, file) {
             expectDescPosition: each(img, sec, i, "expectDescPosition"),
             // `expect-toolbar`: where the toolbar shows (bottom, top, or none).
             expectToolbar: each(img, sec, i, "expectToolbar"),
+            // `expect-fade="none"`: the toolbar never fades out (page O, a
+            // `--panzoom-toolbar-fade-delay: none` rule).
+            expectFade: sec.dataset.expectFade || null,
             // `expect-steps="true"`: a gallery stepped through (see checkPage).
             expectSteps: !!sec.dataset.expectSteps,
             expectReferences: "expectReferences" in sec.dataset,
@@ -2842,6 +2845,23 @@ async function checkPage(browser, base, file) {
     }
   }
 
+  // The toolbar fade (`expect-fade="none"`): with no input for longer than
+  // the default delay (3 s), the toolbar is still there.
+  for (const r of results.filter(
+    (r) => r.opened === "panzoom" && r.expectFade,
+  )) {
+    await openImage(page, r);
+    await new Promise((done) => setTimeout(done, 3600));
+    r.fadeShown = await page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay");
+      return (
+        !o.classList.contains("panzoom-toolbar-faded") &&
+        getComputedStyle(o.querySelector(".panzoom-toolbar")).opacity === "1"
+      );
+    });
+    await closeAll(page);
+  }
+
   await page.close();
   const network = {
     url: url.startsWith("file:") ? "file://" : "http",
@@ -2991,6 +3011,7 @@ function optionsOk(r) {
   if (r.expectDescPosition && r.descPosition !== r.expectDescPosition)
     return false;
   if (r.expectToolbar && r.toolbarAt !== r.expectToolbar) return false;
+  if (r.expectFade === "none" && r.fadeShown !== true) return false;
   return true;
 }
 function hasOptionChecks(r) {
@@ -3006,7 +3027,8 @@ function hasOptionChecks(r) {
     r.expectOverlay ||
     r.expectBand ||
     r.expectDescPosition ||
-    r.expectToolbar
+    r.expectToolbar ||
+    r.expectFade
   );
 }
 
@@ -3294,6 +3316,7 @@ function report(
         r.expectBand && `caption band ${r.expectBand}`,
         r.expectDescPosition && `caption ${r.expectDescPosition}`,
         r.expectToolbar && `toolbar ${r.expectToolbar}`,
+        r.expectFade && `toolbar fade ${r.expectFade}`,
       ]
         .filter(Boolean)
         .join(", ");
@@ -3311,6 +3334,8 @@ function report(
         r.expectBand && `caption band ${r.bandBg}`,
         r.expectDescPosition && `caption ${r.descPosition || "?"}`,
         r.expectToolbar && `toolbar ${r.toolbarAt || "?"}`,
+        r.expectFade &&
+          `toolbar ${r.fadeShown ? "still shown" : "**faded**"} after 3.6 s`,
       ]
         .filter(Boolean)
         .join(", ");

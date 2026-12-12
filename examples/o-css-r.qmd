@@ -61,6 +61,9 @@ The rules are in a raw HTML block on this page:
 .sea-viewer .panzoom-caption {
   font-style: normal;
 }
+.still-viewer {
+  --panzoom-toolbar-fade-delay: none;
+}
 </style>
 ```
 ````
@@ -210,4 +213,22 @@ the `.plum-viewer` rules above:
 
 ```show-source
 ![A sailboat off Edgartown, Martha's Vineyard ([photo](https://unsplash.com/photos/IiLiz7XpQpI)).](../images/mv-4.jpg){.panzoom css-class="amber-viewer" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}
+```
+
+## Toolbar that doesn't fade {expect-open="panzoom" expect-class="still-viewer" expect-fade="none"}
+
+A markdown image with `.panzoom` and `css-class="still-viewer"`. Its toolbar
+stays in view instead of fading out after 3 seconds with no input, set by this
+rule in the style rules above:
+
+```css
+.still-viewer {
+  --panzoom-toolbar-fade-delay: none;
+}
+```
+
+A time such as `8s` in place of `none` sets a longer or shorter delay.
+
+```show-source
+![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){.panzoom css-class="still-viewer" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
 ```
