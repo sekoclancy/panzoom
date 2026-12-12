@@ -1956,7 +1956,8 @@ async function checkPage(browser, base, file) {
             // `expect-desc-position`: where the caption and description show
             // (top, bottom, left or right), in panzoom or lightbox.
             expectDescPosition: each(img, sec, i, "expectDescPosition"),
-            // `expect-toolbar`: where the toolbar shows (bottom, top, or none).
+            // `expect-toolbar`: where the toolbar shows (a corner such as
+            // top-left, bottom or top centered, or none).
             expectToolbar: each(img, sec, i, "expectToolbar"),
             // `expect-fade="none"`: the toolbar never fades out (page O, a
             // `--panzoom-toolbar-fade-delay: none` rule).
