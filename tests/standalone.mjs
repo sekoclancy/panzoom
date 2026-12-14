@@ -19,6 +19,7 @@
     css-class.qmd             css-class and the viewer's CSS variables
     desc-position.qmd         desc-position: document, image, gallery
     keys.qmd                  keys: rebound, added, and switched-off keys
+    no-alt.qmd                an image with no alt text ("Open image")
     other-formats.qmd         also rendered to docx, epub, and gfm: no
                               warnings, and plain images in the gfm output
 

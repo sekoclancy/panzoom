@@ -1,0 +1,20 @@
+---
+title: "An image with no alt text"
+subtitle: "panzoom: no alt text"
+filters:
+  - panzoom
+---
+
+::: {.callout-note}
+## About this page
+
+This page **tests an image with `.panzoom` and no alt text**. It opens in
+panzoom with no caption, and the link around it is labeled "Open image" for
+screen readers. With no caption it isn't a figure, so it sits at the left like
+any image in a paragraph. It is not part of the website, whose accessibility
+check would report the missing alt text.
+:::
+
+## No alt text {expect-open="panzoom" expect-caption="none"}
+
+![](../../images/mv-4.jpg){.panzoom width=40%}
