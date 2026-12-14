@@ -1,21 +1,23 @@
-## Unreleased
+## 0.5.0
 
 ### Added
 
-- A toolbar with zoom out, zoom in, and reset buttons in the bottom right corner
-  of the image. The image opens clear of it. The `toolbar` option moves it to
-  another corner, centers it at the bottom or top, or removes it (`none`), for a
-  document, a cell, or an image.
-- `--panzoom-toolbar-bg` and `--panzoom-toolbar-fg` CSS variables for the
-  toolbar. Its icons have no background by default, each with a thin dark
-  outline (`--panzoom-toolbar-outline`) so it shows on light and dark images.
-- A `--panzoom-toolbar-fade-delay` CSS variable. The toolbar fades out after
-  this long with no input (default `3s`), and any input brings it back. `none`
-  keeps it.
+- A toolbar with zoom out, zoom in, and reset buttons. The image opens clear of
+  it.
+- A toolbar position option, `toolbar`. It puts the toolbar in another corner,
+  at the top or bottom center, or removes it (`none`), for a document, a cell,
+  or an image.
+- Toolbar color CSS variables, `--panzoom-toolbar-bg` and
+  `--panzoom-toolbar-fg`.
+- A thin dark outline on each toolbar icon, so the icons show on light and dark
+  images. `--panzoom-toolbar-outline` sets its color.
+- A toolbar fade after 3 seconds with no input. Any input brings the toolbar
+  back. `--panzoom-toolbar-fade-delay` sets the delay, and `none` turns the fade
+  off.
 - A caption button in the toolbar. It hides or shows the caption and
-  description, as `c` does.
-- A hint button in the toolbar. It hides or shows the hint line, as `h` does.
-  With `hint: false` there is no hint button.
+  description.
+- A hint button in the toolbar. It hides or shows the hint line. With
+  `hint: false` there is no hint button.
 - Each toolbar button shows its name in a tooltip on hover and keyboard focus.
 - On a touch screen, the toolbar buttons are 44 px square.
 
