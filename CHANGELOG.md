@@ -15,7 +15,9 @@
 - A caption button in the toolbar. It hides or shows the caption and
   description, as `c` does.
 - A hint button in the toolbar. It hides or shows the hint line, as `h` does.
+  With `hint: false` there is no hint button.
 - Each toolbar button shows its name in a tooltip on hover and keyboard focus.
+- On a touch screen, the toolbar buttons are 44 px square.
 
 ### Changed
 
@@ -27,7 +29,6 @@
   › characters, so they look the same in every font.
 - The close, previous, and next buttons are a few pixels larger at the default
   font size.
-- On a touch screen, the toolbar buttons are 44 px square.
 - A viewer opened by a tap shows the hint line, naming the touch gestures.
 
 ## 0.4.0
