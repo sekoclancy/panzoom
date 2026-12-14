@@ -87,7 +87,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-07f5f16b50604ce812eb654449a50945.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dark-b5e16ba2206ece56ae362b1d821adea3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.min.js"></script>
 <script src="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.js"></script>
@@ -756,7 +756,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(x).</figcaption>
 </figure>
 </div>
@@ -914,7 +914,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <h2 data-expect-open="nothing" data-number="7" class="anchored" data-anchor-id="opt-out-a-cell"><span class="header-section-number">7</span> Opt out a cell</h2>
 <p>A cell with <code>#| panzoom: false</code> inside a <code>.panzoom</code> div. The cell option wins over the div, so clicking the plot does nothing.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode markdown code-overflow-wrap markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: false</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
@@ -1060,7 +1060,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-panel-background="#e8f3ea" data-panzoom-panel-color="#173d24" data-panzoom-backdrop="rgba(20, 60, 40, 0.92)" alt="Line plot of a slowly rising sine wave" width="571" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-panel-color="#173d24" data-panzoom-backdrop="rgba(20, 60, 40, 0.92)" data-panzoom-panel-background="#e8f3ea" alt="Line plot of a slowly rising sine wave" width="571" height="411"></a></p>
 <figcaption>A rising sine wave, sin(x) + x/5.</figcaption>
 </figure>
 </div>
@@ -1092,7 +1092,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <h2 data-expect-open="panzoom" data-expect-hint="hidden" data-expect-max-zoom="2" data-number="15" class="anchored" data-anchor-id="options-on-a-cell-in-a-.panzoom-div"><span class="header-section-number">15</span> Options on a cell in a <code>.panzoom</code> div</h2>
 <p>A cell with <code>max-zoom: 2</code> and <code>hint: false</code> under the <code>panzoom</code> cell option, inside a <code>.panzoom</code> div. The options on the cell apply as they do outside the div: it opens in panzoom without the hint line, and zooming in stops at 2 screen pixels per image pixel.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode markdown code-overflow-wrap markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#|   max-zoom: 2</span></span>
@@ -1111,7 +1111,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(2x).</figcaption>
 </figure>
 </div>

@@ -6,11 +6,15 @@
   Panzoom does the panning and zooming: drag (or one-finger drag) pans,
   two-finger pinch zooms. This file adds the viewer around it: click image ->
   overlay, wheel / trackpad pinch zooms toward the cursor, double-click (or a
-  double-tap; see release()) or 0 resets to fit, +/- zoom, Esc / x /
+  double-tap; see doubleZoom()) zooms in at the opening view and resets
+  elsewhere, 0 resets to fit, +/- zoom, Esc / x /
   background click closes, c hides or shows the caption and description, h
   the hint line. The document's `keys:` option changes these keys (see KEYS).
-  The hint line names mouse and keyboard controls, so a viewer opened by a
-  tap has none.
+  The hint line names the mouse and keyboard controls, or the touch
+  gestures in a viewer opened by a tap.
+
+  Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
+  caption band, as c) and hint (hides or shows the hint line, as h).
 
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
@@ -55,19 +59,21 @@
   `fit: contain | height | width` forces one of these. Zooming out always
   goes down to the whole image. A strip clicked on the page opens with the
   clicked spot (its focal point) in the middle (as far as its ends allow);
-  opened from the keyboard, at its left end (or top). Reset (0, double-click)
-  returns to the opening view.
+  opened from the keyboard, at its left end (or top). Reset (0, or a
+  double-click once zoomed or panned) returns to the opening view.
 
   Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
   document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
   loop: false, fit: "auto", descPosition (default: where the page puts the
-  caption, see pagePosition()), cssClass: "", keys: {} }; cssClass is added
-  to the viewer's classes, for styling it, and keys rebinds the viewer's keys
-  (see KEYS). A cell's `#| panzoom:` options override maxZoom, hint, caption,
-  fit and descPosition per image, via `data-panzoom-max-zoom`,
-  `data-panzoom-hint`, `data-panzoom-caption`, `data-panzoom-fit` and
-  `data-panzoom-desc-position` on the <img> (the last also from
-  `desc-position="..."` on a markdown image). The styling options of a cell
+  caption, see pagePosition()), toolbar: "bottom-right", cssClass: "",
+  keys: {} };
+  cssClass is added to the viewer's classes, for styling it, and keys
+  rebinds the viewer's keys (see KEYS). A cell's `#| panzoom:` options
+  override maxZoom, hint, caption, fit, descPosition and toolbar per image,
+  via `data-panzoom-max-zoom`, `data-panzoom-hint`, `data-panzoom-caption`,
+  `data-panzoom-fit`, `data-panzoom-desc-position` and
+  `data-panzoom-toolbar` on the <img> (the last two also from
+  `desc-position="..."` and `toolbar="..."` on a markdown image). The styling options of a cell
   or an image (`data-panzoom-css-class` and the colors, see STYLES) apply
   while that image is shown, on top of the document's.
 */
@@ -83,6 +89,7 @@
     SWIPE_CLOSE_TOUCH = 0.3;
   const DOUBLETAP_MS = 350; // max gap between two taps counted as a double-tap
   const DOUBLETAP_PX = 60; // max distance between them, a finger being imprecise
+  const DOUBLE_ZOOM = 2; // zoom of a double-click or double-tap (doubleZoom())
   const THIN = 0.25; // fit: auto fills the screen below this fraction of it
   const STRIP = 3; // ...but only for images at least this many times wider than tall (or vice versa)
   const BOUNCE = 40; // px a key or scroll pan overshoots an image's end
@@ -96,6 +103,46 @@
   // for Up/Down, instead of doing nothing); not user-rebindable (see KEYS).
   const KEYS_PAN = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
   const NARROW = 769; // px: below this width, left and right show below (as lightbox)
+  // Button icons: strokes on a 24 px grid, drawn in the button text color.
+  // An SVG looks the same in every font (slide fonts drew the ×, ‹ and ›
+  // characters thin or off-center) and follows forced colors.
+  const ICONS = {
+    close: "M6 6l12 12M18 6 6 18",
+    prev: "M15 4l-8 8 8 8",
+    next: "M9 4l8 8-8 8",
+    "zoom-out": "M5 12h14",
+    "zoom-in": "M12 5v14M5 12h14",
+    // A counterclockwise arrow round a circle (↺).
+    reset: "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5",
+    // A box with two lines of text in it, like subtitles. Not an "i",
+    // which reads like a hint.
+    caption:
+      "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h10M7 15.5h6",
+    // A question mark.
+    hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
+  };
+  // Where the toolbar (zoom, reset, caption, hint) goes: in a corner of the
+  // image space (bottom right by default), centered below or above it, or
+  // nowhere.
+  const TOOLBARS = [
+    "bottom-right",
+    "bottom-left",
+    "bottom",
+    "top-right",
+    "top-left",
+    "top",
+    "none",
+  ];
+  // The space between the toolbar and the edge of the image area, px.
+  const TOOLBAR_GAP = 10;
+  const icon = (name) =>
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
+    `stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
+  // A toolbar button: its icon, named by its aria-label.
+  const tool = (name, label, cls, attrs) =>
+    `<button class="${cls}" aria-label="${label}"${attrs ? ` ${attrs}` : ""}>` +
+    `${icon(name)}</button>`;
   // Per-image color options: data attribute (as in `dataset`) -> CSS variable.
   const STYLES = {
     panzoomBackdrop: "--panzoom-backdrop",
@@ -121,6 +168,12 @@
     closeBtn,
     prevBtn,
     nextBtn,
+    toolbar,
+    zoomOutBtn,
+    resetBtn,
+    zoomInBtn,
+    captionBtn,
+    hintBtn,
     counter,
     status,
     footer,
@@ -148,9 +201,12 @@
   // bottom instead of left or right on a narrow screen.
   let side = "bottom";
   // Whether the viewer was opened with the mouse or a tap (see close()),
-  // and whether by a tap (no hint line; see showFooter()).
+  // and whether by a tap (see hintParts()).
   let byPointer = false,
     byTouch = false;
+  // Whether the hint line names the touch gestures: set when a tap opens
+  // the viewer, and by each press of the hint button (see hintParts()).
+  let touchHint = false;
   // The page's own inline overflow and scrollbar-gutter, put back on close.
   let pageStyle = null;
   // The page behind the open viewer is inert, so focus, Tab, and screen
@@ -173,6 +229,33 @@
     : null;
   function reducedMotion() {
     return !!motion?.matches;
+  }
+  // The toolbar fades out after --panzoom-toolbar-fade-delay (panzoom.css)
+  // with no pointer, wheel, key, or focus in the viewer, and comes back on
+  // any of them. It stays while hovered or focused (panzoom.css). A tap on
+  // the faded toolbar only brings it back: `fadedTap` holds whether the
+  // last press found it faded (by its opacity, since keyboard focus keeps
+  // it), and its click is dropped.
+  let fadeTimer = null,
+    fadedTap = false;
+  // The delay in ms, or null for none (`none`, or a value that isn't a time).
+  function fadeDelay() {
+    const v = getComputedStyle(overlay)
+      .getPropertyValue("--panzoom-toolbar-fade-delay")
+      .trim();
+    const m = /^(\d*\.?\d+)(ms|s)$/.exec(v);
+    return m ? +m[1] * (m[2] === "s" ? 1000 : 1) : null;
+  }
+  function wake() {
+    clearTimeout(fadeTimer);
+    fadeTimer = null;
+    overlay.classList.remove("panzoom-toolbar-faded");
+    if (!overlay.classList.contains("open")) return;
+    const delay = fadeDelay();
+    if (delay == null) return;
+    fadeTimer = setTimeout(() => {
+      overlay.classList.add("panzoom-toolbar-faded");
+    }, delay);
   }
   // Where the image's center is held, on screen, along an axis where it is
   // smaller than the screen ({ x, y }; null: centered). Only zooming sets
@@ -227,10 +310,11 @@
   let openScroll = null;
   // The classes the shown image added to the viewer (see restyle()).
   let imageClasses = [];
-  // The c and h keys hide the caption (with the description) and the hint,
-  // for as long as the page is open, so a gallery stays that way. For the
-  // hint, h flips each image's own start (shown, or hidden with `hint:
-  // hide`); an image with no hint ignores it.
+  // The caption button and the c key hide the caption (with the
+  // description), and the hint button and the h key the hint, for as long
+  // as the page is open, so a gallery stays that way. For the hint, they
+  // flip each image's own start (shown, or hidden with `hint: hide`); an
+  // image with no hint ignores them.
   let hideCaption = false,
     flipHint = false;
   // The document's keys (see keys()): action -> list of keys.
@@ -247,7 +331,7 @@
     const o = window.PANZOOM_OPTIONS || {};
     const d = el?.dataset || {};
     // `hint`: true or "show" (the default), "hide" (starts hidden), or
-    // false (none: the hint key does nothing).
+    // false (none: no hint button, and the hint key does nothing).
     const hintMode = (v) => {
       if (v === false || v === "false") return "none";
       return v === "hide" ? "hide" : "show";
@@ -257,6 +341,7 @@
     const maxZoom =
       d.panzoomMaxZoom !== undefined ? Number(d.panzoomMaxZoom) : o.maxZoom;
     const fit = d.panzoomFit !== undefined ? d.panzoomFit : o.fit;
+    const bar = d.panzoomToolbar !== undefined ? d.panzoomToolbar : o.toolbar;
     const pos =
       d.panzoomDescPosition !== undefined
         ? d.panzoomDescPosition
@@ -266,6 +351,7 @@
     return {
       fit: FITS.indexOf(fit) >= 0 ? fit : "auto",
       descPosition: POSITIONS.indexOf(pos) >= 0 ? pos : "bottom",
+      toolbar: TOOLBARS.indexOf(bar) >= 0 ? bar : "bottom-right",
       maxZoom: typeof maxZoom === "number" && maxZoom > 0 ? maxZoom : 4,
       hint: hintMode(d.panzoomHint !== undefined ? d.panzoomHint : o.hint),
       caption: flag(d.panzoomCaption, flag(o.caption, true)),
@@ -315,8 +401,18 @@
   // show it. "captions"/"hints", not "the caption"/"the hint": both keys
   // stay in effect for as long as the page is open (see hideCaption),
   // not just this image. Opened from the keyboard, the hint names the keys
-  // for zooming, panning, and resetting in place of the mouse.
+  // for zooming, panning, and resetting in place of the mouse. Opened by a
+  // tap, or shown by a tap on the hint button, it names the touch gestures
+  // and no keys.
   function hintParts(captioned) {
+    if (touchHint) {
+      return [
+        "pinch to zoom",
+        "drag to pan",
+        "double-tap to zoom",
+        "swipe up or down to close",
+      ];
+    }
     const named = (a) =>
       keys()
         [a].map((k) => (k === "Escape" ? "Esc" : k))
@@ -324,7 +420,7 @@
     const cap = captioned ? named("caption") : "",
       hin = named("hint"),
       shut = named("close");
-    let parts = ["scroll to zoom", "drag to pan", "double-click to reset"];
+    let parts = ["scroll to zoom", "drag to pan", "double-click to zoom"];
     if (!byPointer) {
       const zin = keys()["zoom-in"][0],
         zout = keys()["zoom-out"][0],
@@ -504,7 +600,9 @@
       (0.95 * vh) / h,
       1,
     );
-    const mode = fitMode(w, h, vw, vh, whole);
+    // A strip is too thin to read by the screen height without the
+    // toolbar, so the toolbar doesn't change which way an image opens.
+    const mode = fitMode(w, h, vw, vh + toolbarStrip(), whole);
     let s = whole,
       cx = a.x + vw / 2,
       cy = a.y + vh / 2;
@@ -534,7 +632,7 @@
       cursor: "grab",
       setTransform: paint,
       startScale: s,
-      // The opening view is also where reset (0, double-click) returns.
+      // The opening view is also where reset (0, see doubleZoom()) returns.
       startX: containAxis((cx - w / 2) / s, s, w, vw, null, a.x, marginX),
       startY: containAxis((cy - h / 2) / s, s, h, vh, null, a.y, margin),
       minScale: Math.min(whole, s),
@@ -546,30 +644,62 @@
     pz.pan((cx - w / 2) / s, (cy - h / 2) / s, { animate: false, force: true });
     const p = pz.getPan();
     opening = { s: pz.getScale(), x: p.x, y: p.y };
+    updateToolbar();
   }
 
-  // Whether the view is still the opening one: not zoomed or panned.
+  // Whether the view is still the opening one: not zoomed or panned. The
+  // opening view is taken as it sits in the space now: the caption band can
+  // change size after the image opens (math typeset late, a font loading),
+  // and a reset then shows it held in the new space, a pixel or so away.
   function atOpening() {
     if (!pz || !opening) return false;
-    const p = pz.getPan();
+    const p = pz.getPan(),
+      a = area();
+    const ox = containAxis(
+        opening.x,
+        opening.s,
+        img.naturalWidth,
+        a.w,
+        null,
+        a.x,
+        marginX,
+      ),
+      oy = containAxis(
+        opening.y,
+        opening.s,
+        img.naturalHeight,
+        a.h,
+        null,
+        a.y,
+        margin,
+      );
     return (
       Math.abs(pz.getScale() - opening.s) < 1e-6 &&
-      Math.abs(p.x - opening.x) < 0.5 &&
-      Math.abs(p.y - opening.y) < 0.5
+      (Math.abs(p.x - opening.x) < 0.5 || Math.abs(p.x - ox) < 0.5) &&
+      (Math.abs(p.y - opening.y) < 0.5 || Math.abs(p.y - oy) < 0.5)
     );
   }
 
   // Shows or hides the caption band's parts (see hideCaption), and the band
-  // itself when all of them are hidden.
+  // itself when all of them are hidden. The caption button shows only for
+  // an image with a caption or description, and the hint button only for
+  // an image with a hint.
   function showFooter() {
+    const captioned = !!caption.innerHTML || !!desc.innerHTML.trim();
     caption.hidden = hideCaption || !caption.innerHTML;
     desc.hidden = hideCaption || !desc.innerHTML.trim();
-    hint.hidden =
-      opts.hint === "none" || byTouch || (opts.hint === "hide") !== flipHint;
-    fillHint(
-      hint.querySelector(".panzoom-hint-keys"),
-      hintParts(!!caption.innerHTML || !!desc.innerHTML.trim()),
-    );
+    hint.hidden = opts.hint === "none" || (opts.hint === "hide") !== flipHint;
+    fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts(captioned));
+    hint.querySelector(".panzoom-hint-gallery .panzoom-hint-part").textContent =
+      touchHint
+        ? "swipe sideways for other images"
+        : "\u2190 \u2192 for other images";
+    captionBtn.hidden = !captioned;
+    captionBtn.setAttribute("aria-pressed", String(!hideCaption));
+    hintBtn.hidden = opts.hint === "none";
+    hintBtn.setAttribute("aria-expanded", String(!hint.hidden));
+    toolbar.querySelector(".panzoom-toolbar-sep-end").hidden =
+      captionBtn.hidden && hintBtn.hidden;
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
     overlay.style.setProperty(
@@ -593,33 +723,79 @@
     overlay.classList.remove(`panzoom-desc-${side}`);
     side = p;
     overlay.classList.add(`panzoom-desc-${side}`);
+    // A class for the toolbar's place (panzoom-toolbar-at-top-left and so
+    // on), and panzoom-toolbar-top for any place at the top.
+    toolbar.hidden = opts.toolbar === "none";
+    for (const t of TOOLBARS)
+      overlay.classList.remove(`panzoom-toolbar-at-${t}`);
+    if (!toolbar.hidden)
+      overlay.classList.add(`panzoom-toolbar-at-${opts.toolbar}`);
+    overlay.classList.toggle(
+      "panzoom-toolbar-top",
+      opts.toolbar.startsWith("top"),
+    );
   }
 
-  // c and h ("caption" and "hint"): hide or show the caption or the hint.
-  // The image gets the room the band gave up (or gives it back): an
-  // untouched view fits afresh, and a zoomed or panned one keeps its place,
-  // held within the new space.
-  function toggleFooter(which) {
+  // c and h ("caption" and "hint"), and the caption and hint buttons: hide
+  // or show the caption or the hint. The image gets the room the band gave
+  // up (or gives it back): an untouched view fits afresh, and a zoomed or
+  // panned one keeps its place, held within the new space. `touch`, from
+  // the hint button only: whether a tap pressed it (see touchHint).
+  function toggleFooter(which, touch) {
     if (which === "caption") hideCaption = !hideCaption;
     else if (opts.hint === "none") return;
-    else flipHint = !flipHint;
+    else {
+      flipHint = !flipHint;
+      if (touch !== undefined) touchHint = touch;
+    }
     const refit = atOpening();
     showFooter();
     if (refit) fit();
     else contain();
   }
 
-  // The space the image is shown in: the overlay less the caption band,
-  // starting at (x, y) in the overlay.
+  // The space the image is shown in: the overlay less the caption band and
+  // the toolbar strip, starting at (x, y) in the overlay. The opening view
+  // fits in it, so the toolbar never covers an image that isn't zoomed.
   function area() {
     const w = overlay.clientWidth,
       h = overlay.clientHeight;
+    let a;
     if (side === "left" || side === "right") {
       const bw = footer.offsetWidth;
-      return { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
+      a = { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
+    } else {
+      const bh = footer.offsetHeight;
+      a = { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
     }
-    const bh = footer.offsetHeight;
-    return { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
+    const strip = toolbarStrip();
+    if (opts.toolbar.startsWith("top")) a.y += strip;
+    a.h -= strip;
+    return a;
+  }
+
+  // The height the toolbar takes from the image space: the toolbar and its
+  // gap, or 0 with no toolbar.
+  function toolbarStrip() {
+    return toolbar && !toolbar.hidden ? toolbar.offsetHeight + TOOLBAR_GAP : 0;
+  }
+
+  // Greys out the toolbar buttons that would do nothing: zoom out at the
+  // whole image, zoom in at max-zoom, reset at the opening view. A focused
+  // button that greys out hands focus to one that still works, so focus
+  // stays in the viewer.
+  function updateToolbar() {
+    if (!pz || !toolbar || toolbar.hidden) return;
+    const o = pz.getOptions(),
+      s = pz.getScale();
+    zoomOutBtn.disabled = s <= o.minScale + 1e-9;
+    zoomInBtn.disabled = s >= o.maxScale - 1e-9;
+    resetBtn.disabled = atOpening();
+    const focused = document.activeElement;
+    if (focused?.disabled && toolbar.contains(focused)) {
+      const other = [zoomInBtn, resetBtn, zoomOutBtn].find((b) => !b.disabled);
+      (other || overlay).focus();
+    }
   }
 
   // Which ways the image is larger than that space less its margins (zoomed
@@ -702,6 +878,7 @@
   function paint(el, v) {
     const p = shown(v.x, v.y, v.scale);
     el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
+    updateToolbar();
   }
 
   // Runs after every Panzoom change and moves Panzoom's own pan inside too,
@@ -828,6 +1005,15 @@
     stopBounce();
     held = { x: null, y: null };
     if (pz) pz.reset({ animate: false });
+  }
+
+  // A double-click or double-tap at (px, py): at the opening view, zooms in
+  // DOUBLE_ZOOM times there (up to max-zoom), as photo viewers do on a
+  // phone. Once zoomed or panned, back to the opening view. A touch screen
+  // can then zoom without a pinch (WCAG 2.5.1).
+  function doubleZoom(px, py) {
+    if (atOpening()) zoomAt(DOUBLE_ZOOM, px, py);
+    else resetView();
   }
 
   // Pan the view by (dx, dy) screen px: the image moves the other way.
@@ -994,6 +1180,7 @@
     returnFocus = document.activeElement;
     byPointer = !!pointer;
     byTouch = byPointer && lastPointer === "touch";
+    touchHint = byTouch;
     gallery = galleryOf(el);
     const html = document.documentElement;
     if (!overlay.classList.contains("open")) {
@@ -1014,6 +1201,7 @@
       inHistory = true;
     }
     overlay.classList.add("open");
+    wake();
     // Stop the page scrolling; keep the scrollbar's space, if it has one,
     // so the page behind doesn't shift sideways, and cover that space too.
     const bar = window.innerWidth - html.clientWidth;
@@ -1075,6 +1263,7 @@
     img.style.transform = "";
     delete img.dataset.fit;
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
+    wake();
     restyle(null);
     status.textContent = "";
     inerted.forEach((o) => {
@@ -1181,21 +1370,47 @@
       '<img alt="" draggable="false">' +
       '<div class="panzoom-counter panzoom-exclude" aria-live="polite"></div>' +
       '<div class="panzoom-status panzoom-exclude" role="status"></div>' +
-      '<button class="panzoom-close panzoom-exclude" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
-      '<button class="panzoom-prev panzoom-exclude" aria-label="Previous image"><span aria-hidden="true">&lsaquo;</span></button>' +
-      '<button class="panzoom-next panzoom-exclude" aria-label="Next image"><span aria-hidden="true">&rsaquo;</span></button>' +
+      `<button class="panzoom-close panzoom-exclude" aria-label="Close">${icon("close")}</button>` +
+      `<button class="panzoom-prev panzoom-exclude" aria-label="Previous image">${icon("prev")}</button>` +
+      `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
+      // After previous and next, so Tab reaches the controls top to bottom.
+      '<div class="panzoom-toolbar panzoom-exclude" role="group" aria-label="Controls">' +
+      tool("zoom-out", "Zoom out", "panzoom-zoom-out") +
+      tool("zoom-in", "Zoom in", "panzoom-zoom-in") +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
+      tool("reset", "Reset zoom", "panzoom-reset") +
+      '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-end" aria-hidden="true"></span>' +
+      tool(
+        "caption",
+        "Caption",
+        "panzoom-caption-toggle",
+        'aria-pressed="true"',
+      ) +
+      tool(
+        "hint",
+        "Hints",
+        "panzoom-hint-toggle",
+        'aria-expanded="true" aria-controls="panzoom-hint"',
+      ) +
+      "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
       '<div class="panzoom-description"></div>' +
-      '<div class="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
+      '<div class="panzoom-hint" id="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
-      '<span class="panzoom-hint-part">&larr; &rarr; for other images</span></span></div>' +
+      '<span class="panzoom-hint-part"></span></span></div>' +
       "</div>";
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
     closeBtn = overlay.querySelector(".panzoom-close");
     prevBtn = overlay.querySelector(".panzoom-prev");
     nextBtn = overlay.querySelector(".panzoom-next");
+    toolbar = overlay.querySelector(".panzoom-toolbar");
+    zoomOutBtn = overlay.querySelector(".panzoom-zoom-out");
+    resetBtn = overlay.querySelector(".panzoom-reset");
+    zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
+    captionBtn = overlay.querySelector(".panzoom-caption-toggle");
+    hintBtn = overlay.querySelector(".panzoom-hint-toggle");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
     footer = overlay.querySelector(".panzoom-panel");
@@ -1212,6 +1427,46 @@
     nextBtn.addEventListener("click", () => {
       step(1);
     });
+    // The toolbar zooms around the middle of the image area, by the steps
+    // of the + and - keys.
+    const zoomMiddle = (factor) => {
+      const a = area(),
+        box = overlay.getBoundingClientRect();
+      zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2);
+    };
+    zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
+    zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
+    resetBtn.addEventListener("click", resetView);
+    captionBtn.addEventListener("click", () => toggleFooter("caption"));
+    // A click from the keyboard (Enter or Space) has no detail count.
+    hintBtn.addEventListener("click", (e) =>
+      toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
+    );
+    // Any input in the viewer brings the toolbar back (see wake()). A press
+    // that finds it faded is noted first, so its click only brings it back.
+    for (const type of ["pointermove", "pointerdown", "wheel", "keydown"])
+      overlay.addEventListener(
+        type,
+        () => {
+          if (type === "pointerdown")
+            fadedTap = +getComputedStyle(toolbar).opacity < 0.5;
+          wake();
+        },
+        { capture: true, passive: true },
+      );
+    overlay.addEventListener("focusin", wake);
+    // A click from the keyboard (no detail count) always goes through.
+    toolbar.addEventListener(
+      "click",
+      (e) => {
+        if (fadedTap && e.detail > 0) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+        fadedTap = false;
+      },
+      true,
+    );
     // A link in the caption or description (e.g. a cross-reference) leaves
     // the viewer. A plain click follows it once the viewer's history entry
     // is gone, so Back from there returns to the page, not the viewer.
@@ -1356,11 +1611,12 @@
         press.axis === "y" &&
         Math.abs(dy) >=
           (press.touch ? SWIPE_CLOSE_TOUCH * window.innerHeight : SWIPE_CLOSE);
-      // A second same-spot tap within DOUBLETAP_MS resets the view, as
-      // "dblclick" below does for a mouse. WebKit never synthesizes a
-      // "dblclick" from two taps once Panzoom's own pointerdown handler has
-      // called preventDefault() on them (needed for its drag/pinch
-      // gesture), so touch needs its own detection instead of that event.
+      // A second same-spot tap within DOUBLETAP_MS zooms in or resets (see
+      // doubleZoom()), as "dblclick" below does for a mouse. WebKit never
+      // synthesizes a "dblclick" from two taps once Panzoom's own
+      // pointerdown handler has called preventDefault() on them (needed for
+      // its drag/pinch gesture), so touch needs its own detection instead of
+      // that event.
       const tap = single && !moved && e.pointerType === "touch";
       const doubleTap =
         tap &&
@@ -1374,7 +1630,7 @@
           : null;
       press = null;
       overlay.classList.remove("dragging");
-      if (doubleTap) resetView();
+      if (doubleTap) doubleZoom(e.clientX, e.clientY);
       else if (clickedBackground || swipeClose) close();
       else if (!(swipe && step(dx < 0 ? 1 : -1, true))) settle();
     }
@@ -1382,8 +1638,12 @@
     document.addEventListener("pointercancel", release);
 
     // Desktop double-click; see release() above for a double-tap's own path.
+    // Some browsers also send "dblclick" after a double-tap: release() has
+    // handled it already, and a second doubleZoom() would undo the first.
     overlay.addEventListener("dblclick", (e) => {
-      if (!e.target.closest(".panzoom-exclude")) resetView();
+      if (lastPointer === "touch") return;
+      if (!e.target.closest(".panzoom-exclude"))
+        doubleZoom(e.clientX, e.clientY);
     });
     // Resize events can fire many times a frame; lay out once per frame.
     let resizeFrame = 0;

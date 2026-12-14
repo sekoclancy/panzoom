@@ -1,0 +1,350 @@
+img.panzoom:not(.nopanzoom) {
+  cursor: zoom-in;
+}
+/* An image in an author's link follows the link instead. */
+a:not(.panzoom-link) img.panzoom {
+  cursor: pointer;
+}
+img.panzoom:not(.nopanzoom):focus-visible,
+a.panzoom-link:focus-visible img {
+  outline: 3px solid var(--bs-link-color, Highlight); outline-offset: 2px;
+}
+a.panzoom-link:focus-visible { outline: none; }
+/* No ring on the image focus returns to after a viewer opened with the
+   mouse or a tap (panzoom.js), until the next key press. */
+.panzoom-no-ring img.panzoom:not(.nopanzoom):focus-visible,
+.panzoom-no-ring a.panzoom-link:focus-visible img {
+  outline: none;
+}
+/* Quarto pins a permalink icon to the top-right corner of every labeled
+   figure (`.quarto-figure > .anchorjs-link`), which can land on a marked
+   image's own top-right corner. It's invisible until :hover, so there's no
+   hover on touch to warn a tap is about to hit it instead of the image. */
+@media (hover: none) {
+  .quarto-figure:has(img.panzoom) > .anchorjs-link { pointer-events: none; }
+}
+
+/* As Quarto's lightbox: the page shows through a dark overlay, and the
+   caption takes the page's own colors, so it follows a light or dark
+   theme. The fallbacks are system colors, for a page without the Quarto or
+   Bootstrap variables, and for forced colors. The variables are
+   for restyling the viewer; :where() gives them no specificity, so any
+   rule that sets them wins, whatever order the stylesheets load in. */
+:where(.panzoom-overlay) {
+  --panzoom-backdrop: rgba(0, 0, 0, 0.7);
+  --panzoom-panel-bg: var(--quarto-body-bg, var(--bs-body-bg, Canvas));
+  --panzoom-panel-fg: var(--quarto-body-color, var(--bs-body-color, CanvasText));
+  --panzoom-link: var(--bs-link-color, LinkText);
+  /* Shared default for the close button, the previous/next pair, the
+     counter, and the status, each stylable on its own below. */
+  --panzoom-button-bg: rgba(0, 0, 0, 0.6);
+  --panzoom-button-fg: #eee;
+  --panzoom-close-bg: var(--panzoom-button-bg);
+  --panzoom-close-fg: var(--panzoom-button-fg);
+  --panzoom-nav-bg: var(--panzoom-button-bg);
+  --panzoom-nav-fg: var(--panzoom-button-fg);
+  --panzoom-counter-bg: var(--panzoom-button-bg);
+  --panzoom-counter-fg: var(--panzoom-button-fg);
+  --panzoom-status-bg: var(--panzoom-button-bg);
+  --panzoom-status-fg: var(--panzoom-button-fg);
+  /* The toolbar has no background of its own: its icons stand on the
+     image, each with a thin dark outline so it shows on a light image as
+     well as a dark one. --panzoom-toolbar-bg gives it a strip again, and
+     a transparent --panzoom-toolbar-outline bare icons. */
+  --panzoom-toolbar-bg: transparent;
+  --panzoom-toolbar-fg: var(--panzoom-button-fg);
+  --panzoom-toolbar-outline: rgba(0, 0, 0, 0.8);
+  /* How long the toolbar waits with no input before it fades out, or
+     `none` to keep it. */
+  --panzoom-toolbar-fade-delay: 3s;
+  --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
+  /* A side panel (desc-position left or right) is as wide as its text
+     needs, between these. */
+  --panzoom-panel-min-width: min(12rem, 32vw);
+  --panzoom-panel-max-width: min(22rem, 32vw);
+}
+.panzoom-overlay {
+  position: fixed; inset: 0; z-index: 100000; display: none;
+  overflow: hidden; background: var(--panzoom-backdrop);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  /* The slide font in revealjs (set on .reveal, not on the body the viewer
+     is in), else the page font Bootstrap sets, else a plain sans-serif in
+     place of the browser default serif. */
+  font-family: var(--r-main-font, var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif));
+}
+.panzoom-overlay.open { display: block; }
+.panzoom-overlay img {
+  position: absolute; top: 0; left: 0;
+  max-width: none; max-height: none; will-change: transform; cursor: grab;
+}
+.panzoom-overlay.dragging img { cursor: grabbing; }
+/* The backdrop pans too (Panzoom sets `grab` on it inline, hence
+   !important); the counter, status and caption band don't, so they keep
+   the arrow (text and links in the caption have their own cursors). */
+.panzoom-overlay.dragging { cursor: grabbing !important; }
+.panzoom-counter, .panzoom-status, .panzoom-panel { cursor: default; }
+/* will-change keeps panning large bitmaps smooth, but makes the browser
+   scale one cached bitmap of an svg, which blurs it when zoomed in. */
+.panzoom-overlay img.panzoom-vector { will-change: auto; }
+
+/* The buttons are sized in em of their font size (with a 16 px root, 44 px
+   square for close, 52 by 60 px for previous and next), so a page that sets
+   a font size on one scales it, icon and all. The icon (an SVG, see ICONS
+   in panzoom.js) sits in the middle. */
+.panzoom-close, .panzoom-prev, .panzoom-next {
+  display: grid; place-items: center; box-sizing: border-box; padding: 0;
+}
+.panzoom-close svg { width: 0.75em; height: 0.75em; }
+.panzoom-prev svg, .panzoom-next svg { width: 0.8em; height: 0.8em; }
+.panzoom-close {
+  position: absolute; top: 10px; right: 14px; z-index: 1;
+  width: 1.375em; height: 1.375em;
+  border: 0; border-radius: 4px;
+  background: var(--panzoom-close-bg); color: var(--panzoom-close-fg); font-size: 2rem; line-height: 1;
+  cursor: pointer;
+}
+/* Hover: the button background with a quarter black mixed in, which takes
+   the default 0.6 black to 0.7. */
+.panzoom-close:hover { background: color-mix(in srgb, var(--panzoom-close-bg), black 25%); }
+.panzoom-close:focus-visible { outline: 2px solid var(--panzoom-close-fg); outline-offset: 2px; }
+.panzoom-overlay:focus { outline: none; }
+
+.panzoom-overlay [hidden] { display: none !important; }
+
+.panzoom-prev, .panzoom-next {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 1;
+  width: 1.3em; height: 1.5em;
+  border: 0; border-radius: 4px;
+  background: var(--panzoom-nav-bg); color: var(--panzoom-nav-fg);
+  font-size: 2.5rem; line-height: 1; cursor: pointer;
+}
+.panzoom-prev { left: 10px; }
+.panzoom-next { right: 10px; }
+.panzoom-prev:hover, .panzoom-next:hover { background: color-mix(in srgb, var(--panzoom-nav-bg), black 25%); }
+.panzoom-prev:disabled, .panzoom-next:disabled { opacity: 0.3; cursor: default; }
+.panzoom-prev:focus-visible, .panzoom-next:focus-visible {
+  outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
+}
+
+/* Toolbar (zoom out, zoom in, reset, caption, hint): TOOLBAR_GAP
+   (panzoom.js) inside the space the image is shown in, in its bottom
+   right corner by default (the `toolbar` option: a corner, centered at the
+   bottom or top, or none). That space ends at the caption band, or beside a
+   side panel (--panzoom-band-height and --panzoom-band-width, set by
+   panzoom.js): its edges are --pz-top, --pz-right, --pz-bottom, and
+   --pz-left from the viewer's own edges. The viewer has a class for the
+   place (panzoom-toolbar-at-top-left and so on), and panzoom-toolbar-top
+   for any place at the top. Its buttons are sized in em, as the buttons
+   above. */
+.panzoom-overlay { --pz-top: 0px; --pz-right: 0px; --pz-bottom: 0px; --pz-left: 0px; }
+.panzoom-desc-bottom { --pz-bottom: var(--panzoom-band-height, 0px); }
+.panzoom-desc-top { --pz-top: var(--panzoom-band-height, 0px); }
+.panzoom-desc-left { --pz-left: var(--panzoom-band-width, 0px); }
+.panzoom-desc-right { --pz-right: var(--panzoom-band-width, 0px); }
+.panzoom-toolbar {
+  position: absolute; z-index: 1; display: flex;
+  right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
+  border-radius: 4px; background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
+}
+.panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
+  right: auto; left: calc(var(--pz-left) + 10px);
+}
+.panzoom-toolbar-at-bottom .panzoom-toolbar, .panzoom-toolbar-at-top .panzoom-toolbar {
+  right: auto; left: calc(var(--pz-left) + (100% - var(--pz-left) - var(--pz-right)) / 2);
+  transform: translateX(-50%);
+}
+.panzoom-toolbar-top .panzoom-toolbar { bottom: auto; top: calc(var(--pz-top) + 10px); }
+/* At the top right, left of the close button (2.75rem wide, 14px in). */
+.panzoom-toolbar-at-top-right .panzoom-toolbar { right: calc(var(--pz-right) + 14px + 2.75rem + 10px); }
+/* At the top left, the gallery counter moves below the toolbar. */
+.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2rem + 8px); }
+/* Faded out after --panzoom-toolbar-fade-delay with no input (panzoom.js),
+   but not while it has keyboard focus or the mouse is over it. A button
+   focused by a click or a tap doesn't keep it, nor a touch screen's hover,
+   which stays on the last button tapped. Only its opacity: the buttons
+   stay in the tab order and reachable by screen readers. */
+.panzoom-toolbar { transition: opacity 0.3s; }
+.panzoom-toolbar-faded .panzoom-toolbar:not(:has(:focus-visible)) { opacity: 0; }
+@media (hover: hover) {
+  .panzoom-toolbar-faded .panzoom-toolbar:hover { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panzoom-toolbar { transition: none; }
+}
+.panzoom-toolbar button {
+  position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
+  width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;
+  background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
+}
+/* On a touch screen, 44 px square buttons (with a 16 px root), the size of
+   the close button, for a fingertip. */
+@media (pointer: coarse) {
+  .panzoom-toolbar { font-size: 2rem; }
+  .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
+  .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
+}
+.panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
+/* The outline around each icon and the pressed bar: a dark shadow, close
+   in on all sides. */
+.panzoom-toolbar svg,
+.panzoom-toolbar button::after {
+  filter: drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
+    drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
+    drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
+}
+/* A gap between the zoom buttons, reset, and caption and hint. */
+.panzoom-toolbar-sep { width: 0.25em; }
+/* Hover and keyboard focus put a dark square behind the button, the
+   background of the close button, so the focus ring shows on any image.
+   Not a touch screen's hover, which stays on the last button tapped. */
+.panzoom-toolbar button:focus-visible { background: var(--panzoom-button-bg); }
+@media (hover: hover) {
+  .panzoom-toolbar button:hover:not(:disabled) { background: var(--panzoom-button-bg); }
+}
+.panzoom-toolbar button:disabled { opacity: 0.3; cursor: default; }
+.panzoom-toolbar button:focus-visible {
+  outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
+}
+/* Each toolbar button shows its name in a tooltip, above the toolbar (below
+   it with `toolbar: top`), on hover with a mouse and on keyboard focus. Not
+   `title`, which shows on neither focus nor touch, and which some screen
+   readers read out after the name. */
+.panzoom-toolbar button::before {
+  content: attr(aria-label); position: absolute; left: 50%; bottom: calc(100% + 8px);
+  transform: translateX(-50%); visibility: hidden; pointer-events: none;
+  padding: 0.3rem 0.5rem; border-radius: 4px; white-space: nowrap;
+  background: var(--panzoom-button-bg); color: var(--panzoom-toolbar-fg);
+  font-size: 0.8rem; line-height: 1.2;
+}
+.panzoom-toolbar-top .panzoom-toolbar button::before { bottom: auto; top: calc(100% + 8px); }
+/* In a corner, a tooltip starts at its button's outer side, so it stays on
+   the screen. */
+.panzoom-toolbar-at-bottom-left .panzoom-toolbar button::before,
+.panzoom-toolbar-at-top-left .panzoom-toolbar button::before { left: 0; transform: none; }
+.panzoom-toolbar-at-bottom-right .panzoom-toolbar button::before,
+.panzoom-toolbar-at-top-right .panzoom-toolbar button::before { left: auto; right: 0; transform: none; }
+.panzoom-toolbar button:focus-visible::before { visibility: visible; }
+@media (hover: hover) {
+  .panzoom-toolbar button:hover::before { visibility: visible; }
+}
+/* A short bar below the icon marks the caption button while the caption
+   shows, and the hint button while the hint shows. */
+.panzoom-toolbar [aria-pressed="true"]::after,
+.panzoom-toolbar [aria-expanded="true"]::after {
+  content: ""; position: absolute; left: 30%; right: 30%; bottom: 0.1em;
+  height: 2px; border-radius: 1px; background: currentColor;
+}
+
+/* While an image loads it is hidden, so the last one doesn't show in its
+   place; "Loading image" (after a moment) or an error shows instead. */
+.panzoom-overlay.panzoom-loading img,
+.panzoom-overlay.panzoom-error img { visibility: hidden; }
+.panzoom-status {
+  position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%);
+  border-radius: 4px; padding: 0.4em 0.8em;
+  background: var(--panzoom-status-bg); color: var(--panzoom-status-fg); font-size: 1rem;
+}
+.panzoom-status:empty { display: none; }
+
+.panzoom-counter {
+  position: absolute; top: 14px; left: 16px; z-index: 1;
+  border-radius: 4px; padding: 0.15em 0.5em;
+  background: var(--panzoom-counter-bg); color: var(--panzoom-counter-fg); font-size: 0.9rem;
+}
+
+/* Caption and hint, below the image (fit() leaves room for this). They
+   share one column, as wide as the widest of them and centered; the hint
+   is centered in it, the caption and description start at its left edge,
+   as in lightbox. */
+.panzoom-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 0.5rem 1rem 0.6rem; text-align: center;
+  display: grid; grid-template-columns: fit-content(min(60rem, 100%)); justify-content: center;
+  background: var(--panzoom-panel-bg);
+}
+/* desc-position (panzoom.js sets the class, and the band's size as
+   --panzoom-band-height and --panzoom-band-width): the band above the
+   image, or a panel beside it with its text centered up and down, and the
+   buttons it would cover moved out of its way. */
+.panzoom-desc-top .panzoom-panel { top: 0; bottom: auto; }
+/* A panel beside the image is as wide as its text needs, between 12rem and
+   22rem (and no more than a third of the screen), so a short caption leaves
+   the image more room. */
+.panzoom-desc-left .panzoom-panel,
+.panzoom-desc-right .panzoom-panel {
+  top: 0; bottom: 0; box-sizing: border-box;
+  width: fit-content; min-width: var(--panzoom-panel-min-width); max-width: var(--panzoom-panel-max-width);
+  display: flex; flex-direction: column; padding: 1rem; text-align: left;
+}
+.panzoom-desc-left .panzoom-panel { left: 0; right: auto; }
+.panzoom-desc-right .panzoom-panel { right: 0; left: auto; }
+.panzoom-desc-left .panzoom-panel::before, .panzoom-desc-left .panzoom-panel::after,
+.panzoom-desc-right .panzoom-panel::before, .panzoom-desc-right .panzoom-panel::after {
+  content: ""; flex: 1 1 0;
+}
+.panzoom-desc-left .panzoom-caption, .panzoom-desc-left .panzoom-description,
+.panzoom-desc-right .panzoom-caption, .panzoom-desc-right .panzoom-description {
+  width: auto; max-width: none; margin: 0; max-height: none; min-height: 0; flex: 0 1 auto;
+}
+.panzoom-desc-left .panzoom-hint, .panzoom-desc-right .panzoom-hint { flex: none; margin-top: 0.5rem; text-align: center; }
+/* In a panel beside the image, one hint part per line, each but the last
+   ending in its dot. */
+.panzoom-desc-left .panzoom-hint-sep::after, .panzoom-desc-right .panzoom-hint-sep::after {
+  content: "\A"; white-space: pre;
+}
+.panzoom-desc-top .panzoom-close { top: calc(var(--panzoom-band-height, 0px) + 10px); }
+.panzoom-desc-top .panzoom-counter { top: calc(var(--panzoom-band-height, 0px) + 14px); }
+.panzoom-desc-left .panzoom-prev { left: calc(var(--panzoom-band-width, 0px) + 10px); }
+.panzoom-desc-left .panzoom-counter { left: calc(var(--panzoom-band-width, 0px) + 16px); }
+.panzoom-desc-right .panzoom-next { right: calc(var(--panzoom-band-width, 0px) + 10px); }
+.panzoom-desc-right .panzoom-close { right: calc(var(--panzoom-band-width, 0px) + 14px); }
+
+/* Padding, not margin, below each panel: an inline box reaching past the
+   last line (code in some fonts, as Safari's SF Mono) stays inside it, so a
+   short panel doesn't scroll. */
+.panzoom-caption, .panzoom-description {
+  min-width: 0; margin: 0; padding-bottom: 0.3rem; text-align: start;
+  overflow-y: auto; line-height: 1.4;
+  user-select: text; -webkit-user-select: text; cursor: auto;
+}
+.panzoom-caption a, .panzoom-description a { color: var(--panzoom-link); }
+/* Inline code in the band follows its colors, not the page theme's (a light
+   code background under the band's light text in a dark theme). */
+.panzoom-caption code, .panzoom-description code {
+  color: inherit;
+  background: color-mix(in srgb, var(--panzoom-panel-fg) 12%, var(--panzoom-panel-bg));
+}
+/* MathJax's inline math boxes reach below the line, which made a one-line
+   caption or description with math scroll; clip keeps the math in place. */
+.panzoom-caption mjx-container[jax]:not([display="true"]),
+.panzoom-description mjx-container[jax]:not([display="true"]) {
+  display: inline-block; overflow: clip;
+}
+.panzoom-scrollable:focus-visible { outline: 2px solid var(--panzoom-link); outline-offset: 2px; }
+/* Caption and description text as in lightbox: the page font size, weight
+   500, and 0.86em, in the panel text color (tests/lightbox-match.mjs). */
+.panzoom-caption {
+  max-height: 35vh; color: var(--panzoom-panel-fg); font-size: 1em; font-weight: 500;
+}
+.panzoom-caption-parent {
+  margin-top: 0.2rem; font-size: 0.85rem;
+  color: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
+}
+.panzoom-description { max-height: 25vh; font-size: 0.86em; color: var(--panzoom-panel-fg); }
+.panzoom-description p { margin: 0 0 0.3rem; }
+.panzoom-description p:last-child { margin-bottom: 0; }
+.panzoom-hint-part { white-space: nowrap; }
+.panzoom-hint {
+  font-size: 0.8rem; user-select: text; -webkit-user-select: text;
+  color: var(--panzoom-hint-fg);
+}
+
+/* Descriptions, rendered on the page for the viewer to copy (panzoom.lua) */
+.panzoom-desc { display: none; }
+
+/* Printed with the viewer open: the page, not the viewer, and all of it
+   (panzoom.js stops the page scrolling while the viewer is open). */
+@media print {
+  .panzoom-overlay { display: none !important; }
+  html:has(.panzoom-overlay.open) { overflow: visible !important; }
+}
