@@ -195,9 +195,12 @@ a.panzoom-link:focus-visible { outline: none; }
 /* A gap between the zoom buttons, reset, and caption and hint. */
 .panzoom-toolbar-sep { width: 0.25em; }
 /* Hover and keyboard focus put a dark square behind the button, the
-   background of the close button, so the focus ring shows on any image. */
-.panzoom-toolbar button:hover:not(:disabled),
+   background of the close button, so the focus ring shows on any image.
+   Not a touch screen's hover, which stays on the last button tapped. */
 .panzoom-toolbar button:focus-visible { background: var(--panzoom-button-bg); }
+@media (hover: hover) {
+  .panzoom-toolbar button:hover:not(:disabled) { background: var(--panzoom-button-bg); }
+}
 .panzoom-toolbar button:disabled { opacity: 0.3; cursor: default; }
 .panzoom-toolbar button:focus-visible {
   outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
