@@ -149,10 +149,11 @@ for i in range(2):
 
 ## Wide collage {expect-open="panzoom" expect-fit="height"}
 
-An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at screen height.
-Jupyter figures are shown at their size in inches × 96 px (Quarto writes it on
-the image), not shrunk to the column as with knitr. A 25 × 2 in collage would be
-2,400 px wide on the page, cut off at the edge of the column. This one fits.
+An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at [screen
+height](h-wide-and-tall-r.html#at-screen-height). Jupyter figures are shown at
+their size in inches × 96 px (Quarto writes it on the image), not shrunk to the
+column as with knitr. A 25 × 2 in collage would be 2,400 px wide on the page,
+cut off at the edge of the column. This one fits.
 
 ```{python}
 #| panzoom: true

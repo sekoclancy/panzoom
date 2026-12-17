@@ -15,13 +15,14 @@ Collages (25 × 2 inches) and tall strips in galleries, as subfigures, and in a
 layout div. The same shapes on their own, and the `fit` option, are on [wide and
 tall figures](h-wide-and-tall-r.html).
 
-Wide figures open at screen height, and tall ones at screen width. The one you
-click opens at the spot you clicked, and stepping to another in a gallery starts
-it at its left end or top. The left and right arrow keys always step through the
-gallery, the same as the previous and next buttons; Ctrl/Cmd+arrow pans a wide
-figure instead, in any direction, without changing image. The viewer keeps the
-sides of the screen free for the previous and next buttons, so a figure shown
-whole, or panned to its end, is never under one.
+Wide figures open at [screen height](h-wide-and-tall-r.html#at-screen-height),
+and tall ones at screen width. The one you click opens at the spot you clicked,
+and stepping to another in a gallery starts it at its left end or top. The left
+and right arrow keys always step through the gallery, the same as the previous
+and next buttons; Ctrl/Cmd+arrow pans a wide figure instead, in any direction,
+without changing image. The viewer keeps the sides of the screen free for the
+previous and next buttons, so a figure shown whole, or panned to its end, is
+never under one.
 
 The plots are drawn with these helpers:
 

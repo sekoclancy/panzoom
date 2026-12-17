@@ -337,7 +337,8 @@ wave(6)
 ## Collage across the screen {expect-fit="height"}
 
 An 8 × 0.8 inch collage in a `.column-screen` div, so it spans the window. It is
-a strip, so it opens in panzoom at screen height.
+a strip, so it opens in panzoom at [screen
+height](h-wide-and-tall-r.html#at-screen-height).
 
 ````source
 ::: {.column-screen}

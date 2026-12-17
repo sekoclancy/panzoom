@@ -307,7 +307,8 @@ in `quartose`, or [`maketabs()`](https://hbiostat.org/rflow/rformat) in
 ## Collage across the screen {expect-fit="height"}
 
 A 25 × 2 inch collage in a `.column-screen` div, so it spans the window. It is
-still a strip, so it opens in panzoom at screen height.
+still a strip, so it opens in panzoom at [screen
+height](h-wide-and-tall-r.html#at-screen-height).
 
 ````source
 ::: {.column-screen}

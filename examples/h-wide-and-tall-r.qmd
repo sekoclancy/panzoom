@@ -24,6 +24,11 @@ With `fit: auto`, the default, a figure opens by its shape:
   | Wide strip: at least 3 times wider than tall, and under a quarter of the screen tall when whole  | at screen height, at the spot you clicked |
   | Tall strip: at least 3 times taller than wide, and under a quarter of the screen wide when whole | at screen width, at the spot you clicked  |
 
+[At screen height]{#at-screen-height} means scaled to the height of the screen,
+less a small margin and the toolbar, but never larger than its real size: a
+strip only 2 inches tall stays at its own size. At screen width is the same
+across.
+
 `fit: contain`, `height`, or `width` sets this for one figure. A small image
 opens at its own size, and scrolling still zooms it in, up to `max-zoom`.
 
