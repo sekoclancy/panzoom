@@ -82,7 +82,9 @@ Aquinnah and Edgartown Lighthouse, on Martha's Vineyard. For heights of Maunga W
 ## Image in a link {#sec-image-in-a-link expect-open="navigation"}
 
 An image with `.panzoom` inside a link. panzoom leaves linked images alone, so
-clicking the image follows the link.
+clicking the image follows the link. Quarto's lightbox (as of 1.11.9) handles
+this differently: it removes the link and doesn't open the image, so clicking
+does nothing.
 
 ```show-source
 [![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg){.panzoom width=30% fig-alt="A sailboat with a flag-striped sail off a sandy beach; opens the Quarto website"}](https://quarto.org)
