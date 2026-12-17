@@ -339,9 +339,9 @@ wave(1)
 
 ## png and pdf {expect-open="panzoom" expect-fit="contain"}
 
-A plot written as both png and pdf. Jupyter ignores `fig-format` on a cell, so
-the cell switches the matplotlib output to png and pdf itself, and back to the
-default (retina png) after. The page shows the png, which opens in panzoom.
+A plot written as both a png and a pdf. Jupyter ignores `fig-format` on a cell,
+so the cell switches the matplotlib output to png and pdf itself, and back to
+the default (retina png) after. The page shows the png, which opens in panzoom.
 
 ```{python}
 #| panzoom: true
@@ -356,7 +356,7 @@ wave(2)
 
 ## jpeg {expect-open="panzoom" expect-fit="contain"}
 
-A plot written as jpeg, set the same way. It opens in panzoom.
+A plot written as a jpeg, set the same way. It opens in panzoom.
 
 ```{python}
 #| panzoom: true
@@ -417,10 +417,11 @@ collage(n=3, height=3)
 ## Gallery of two collages {expect-fit="height"}
 
 Two collages in a gallery, 6.4 × 0.8 inches (12 panels) and 8 × 0.8 inches (15
-panels), so their panels have the same shape. Each opens at screen height. The
-left and right arrow keys always switch between them, the same as the previous
-and next buttons; Ctrl/Cmd+arrow (or dragging) pans along a collage instead. The
-viewer keeps the sides of the screen free for the buttons.
+panels), so their panels have the same shape. Each opens at [screen
+height](h-wide-and-tall-r.html#at-screen-height). The left and right arrow keys
+always switch between them, the same as the previous and next buttons;
+Ctrl/Cmd+arrow (or dragging) pans along a collage instead. The viewer keeps the
+sides of the screen free for the buttons.
 
 ```{python}
 #| panzoom:
