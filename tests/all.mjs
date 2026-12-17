@@ -6,10 +6,11 @@
 
   Usage, from tests/ (after `quarto render` from the repo root):
     npm run all
-    JOBS=1 npm run all     # one at a time
+    JOBS=1 WORKERS=1 npm run all   # one at a time
 */
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 
 // Machine-dependent (bench), Linux only and slow (offline), or not a test
 // (lint runs from prek).
@@ -44,7 +45,12 @@ const SECONDS = {
   order: 0,
 };
 
-const JOBS = Number(process.env.JOBS) || 4;
+// Suites at once, and pages at once inside a suite that splits its pages
+// (a11y). 2 each by default, as CRAN allows and a GitHub runner has; set
+// more on a bigger machine: JOBS=4 WORKERS=8 npm run all.
+const CORES = os.availableParallelism();
+const JOBS = Number(process.env.JOBS) || Math.min(2, CORES);
+const WORKERS = Number(process.env.WORKERS) || Math.min(2, CORES);
 
 const { scripts } = JSON.parse(
   fs.readFileSync(new URL("package.json", import.meta.url)),
@@ -61,7 +67,11 @@ function run(name) {
     const start = Date.now();
     const out = [];
     const child = spawn("npm", ["run", "-s", name], {
-      env: { ...process.env, FORCE_COLOR: process.stdout.isTTY ? "1" : "0" },
+      env: {
+        ...process.env,
+        WORKERS: String(WORKERS),
+        FORCE_COLOR: process.stdout.isTTY ? "1" : "0",
+      },
     });
     child.stdout.on("data", (d) => out.push(d));
     child.stderr.on("data", (d) => out.push(d));
@@ -105,6 +115,6 @@ for (const [name, { ok, seconds }] of done)
 const failed = [...done].filter(([, r]) => !r.ok).map(([n]) => n);
 console.log(
   `\n${failed.length ? `${failed.length} failed: ${failed.join(", ")}` : "All passed"}` +
-    ` in ${((Date.now() - t0) / 1000).toFixed(0)} s (${JOBS} at a time)`,
+    ` in ${((Date.now() - t0) / 1000).toFixed(0)} s (${JOBS} suites, ${WORKERS} workers)`,
 );
 process.exit(failed.length ? 1 : 0);

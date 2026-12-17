@@ -267,11 +267,12 @@ async function checkPage(browser, base, file, dark) {
   const status = out.length
     ? `${out.length} RULE${out.length > 1 ? "S" : ""} FAILED`
     : "ok";
-  console.log(
+  const text = [
     `${name} (${scheme}): ${viewer}, ${status}${notes.length ? `, ${notes.length} page finding${notes.length > 1 ? "s" : ""}` : ""}`,
-  );
-  for (const l of out.concat(notes)) console.log(l);
-  return out.length;
+    ...out,
+    ...notes,
+  ].join("\n");
+  return { failed: out.length, text };
 }
 
 // Every page must exist: a missing one would load the empty 404 page.
@@ -285,16 +286,41 @@ for (const file of PAGES) {
 }
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const browser = await puppeteer.launch({
-  executablePath: CHROME,
-  headless: true,
-  args: ["--no-sandbox", "--disable-gpu"],
-});
+// Pages at once, each check in its own Chrome (focus stays per window).
+// 2 by default (see all.mjs); WORKERS=8 for more.
+const WORKERS =
+  Number(process.env.WORKERS) || Math.min(2, os.availableParallelism());
+const checks = [false, true].flatMap((dark) =>
+  PAGES.map((file) => ({ file, dark })),
+);
+const results = new Array(checks.length);
+const browsers = [];
 let failed = 0;
 try {
-  for (const dark of [false, true]) {
-    for (const file of PAGES)
-      failed += (await checkPage(browser, base, file, dark)) ? 1 : 0;
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(WORKERS, checks.length) }, async () => {
+      const browser = await puppeteer.launch({
+        executablePath: CHROME,
+        headless: true,
+        args: ["--no-sandbox", "--disable-gpu"],
+      });
+      browsers.push(browser);
+      while (next < checks.length) {
+        const i = next++;
+        results[i] = await checkPage(
+          browser,
+          base,
+          checks[i].file,
+          checks[i].dark,
+        );
+      }
+    }),
+  );
+  // In order, as one at a time printed them.
+  for (const r of results) {
+    console.log(r.text);
+    if (r.failed) failed++;
   }
   console.log(
     failed
@@ -302,7 +328,7 @@ try {
       : `all ${PAGES.length * 2} page checks ok`,
   );
 } finally {
-  await browser.close();
+  await Promise.all(browsers.map((b) => b.close()));
   server.close();
 }
 process.exit(failed ? 1 : 0);

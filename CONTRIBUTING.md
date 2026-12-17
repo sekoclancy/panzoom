@@ -70,6 +70,9 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    quarto render --profile axe
    ```
 
+   `npm run all` runs 2 suites at a time; on a machine with more cores, set
+   `JOBS` and `WORKERS` (see [tests/README.md](tests/README.md)).
+
 2. If the viewer looks or behaves differently since the demo was last recorded,
    re-record it and commit the five files in `images/`:
 

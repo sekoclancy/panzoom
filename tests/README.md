@@ -38,7 +38,19 @@ cd tests && npm run all
   | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; the `panzoomopen` and `panzoomclose` events; the hint after the button on the front page; printing with the viewer open                           | ~3 s   |
   | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                                             | ~30 s  |
   | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last; pages with markdown examples list `show-source.lua` first, at `pre-ast`                                                           | ~1 s   |
-  | `npm run all`        | Every suite above, in `package.json` order, except `offline`, `bench`, and `demo`; stops at the first that fails                                                                                                               | ~9 min |
+  | `npm run all`        | Every suite above, except `offline`, `bench`, and `demo`, a few at a time (below); every suite runs, and a summary lists each one's result                                                                                     | varies |
+
+`npm run all` runs 2 suites at a time (`JOBS`), longest first, and
+`npm run a11y` checks 2 pages at a time (`WORKERS`), each in its own Chrome. 2
+is the default because CI runners and CRAN checks assume 2 cores; on a bigger
+machine raise either, and `JOBS=1 WORKERS=1` runs one at a time:
+
+```bash
+JOBS=4 WORKERS=8 npm run all
+```
+
+`nojs` waits for `standalone`, whose pages it reads. Each suite's output is
+printed whole when it ends.
 
 Each prints one line per page and exits with an error if a check fails. The
 tests read `docs/`, so render again after changing the extension or a page. To
