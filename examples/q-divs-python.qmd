@@ -51,14 +51,15 @@ def wave(k=1):
 #| code-fold: true
 #| code-summary: "collage()"
 
-def collage(n=12, height=0.8, width=8):
+def collage(seed=1, n=12, height=0.8, width=8):
     """Draw random walks in side-by-side panels.
 
+    seed: random seed for the walks.
     n: number of panels.
     height: figure height in inches.
     width: figure width in inches.
     """
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(seed)
     fig, axes = plt.subplots(1, n, figsize=(width, height), layout="constrained")
     for i, ax in enumerate(axes):
         ax.plot(np.cumsum(rng.normal(size=200)), color=plt.cm.viridis(i / n))
@@ -348,7 +349,7 @@ height](h-wide-and-tall-r.html#at-screen-height).
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "An 8 × 0.8 inch collage of 12 random walks."
 
-collage(n=12)
+collage(seed=1, n=12)
 ```
 :::
 ````
@@ -361,7 +362,7 @@ collage(n=12)
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "An 8 × 0.8 inch collage of 12 random walks."
 
-collage(n=12)
+collage(seed=1, n=12)
 ```
 :::
 
