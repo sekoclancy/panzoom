@@ -49,9 +49,10 @@ The plots are drawn with these helpers:
 
 #' Draw random walks in side-by-side panels.
 #'
+#' @param seed Random seed.
 #' @param n Number of panels.
-collage <- function(n = 12) {
-  set.seed(1)
+collage <- function(seed = 1, n = 12) {
+  set.seed(seed)
   par(mfrow = c(1, n), mar = c(3, 3, 2, 1))
   for (i in seq_len(n)) {
     plot(
@@ -145,7 +146,7 @@ moves sideways.
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "A 25 × 2 inch collage of 12 random walks."
 
-collage(n = 12)
+collage(seed = 1, n = 12)
 ```
 
 ## Whole figure {expect-fit="contain" shift-scroll="none"}
@@ -162,7 +163,7 @@ thin strip.
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "A 25 × 2 inch collage of 12 random walks."
 
-collage(n = 12)
+collage(seed = 1, n = 12)
 ```
 
 ## Moderately wide figure {expect-fit="contain"}
@@ -177,7 +178,7 @@ whole.
 #| fig-alt: "A row of 4 small line plots of random walks, each in its own color"
 #| fig-cap: "A 16 × 4 inch collage of 4 random walks."
 
-collage(n = 4)
+collage(seed = 2, n = 4)
 ```
 
 ## Tall strip {expect-fit="width" shift-scroll="none" alt-scroll="y"}
@@ -293,7 +294,7 @@ the spot you clicked, and zooms out to the whole figure.
 #| fig-alt: "A row of 3 small line plots of random walks, each in its own color"
 #| fig-cap: "A 12 × 4.5 inch collage of 3 random walks."
 
-collage(n = 3)
+collage(seed = 3, n = 3)
 ```
 
 ## Long description {expect-open="panzoom" expect-fit="height" expect-zoom-out="yes"}
@@ -322,7 +323,7 @@ half.
 #|   A row of 3 small line plots of random walks, each in its own color
 #| fig-cap: "Three random walks side by side."
 
-collage(n = 3)
+collage(seed = 3, n = 3)
 ```
 
 ## Plot shown at half width {expect-open="panzoom" expect-fit="contain"}

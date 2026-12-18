@@ -24,9 +24,10 @@ The plots are drawn with these helpers:
 
 #' Draw random walks in side-by-side panels.
 #'
+#' @param seed Random seed.
 #' @param n Number of panels.
-collage <- function(n = 12) {
-  set.seed(1)
+collage <- function(seed = 1, n = 12) {
+  set.seed(seed)
   par(mfrow = c(1, n), mar = c(3, 3, 2, 1))
   for (i in seq_len(n)) {
     plot(
@@ -320,7 +321,7 @@ height](h-wide-and-tall-r.html#at-screen-height).
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "A 25 × 2 inch collage of 12 random walks."
 
-collage(n = 12)
+collage(seed = 1, n = 12)
 ```
 :::
 ````
@@ -335,7 +336,7 @@ collage(n = 12)
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "A 25 × 2 inch collage of 12 random walks."
 
-collage(n = 12)
+collage(seed = 1, n = 12)
 ```
 :::
 

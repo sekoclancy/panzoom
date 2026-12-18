@@ -32,9 +32,10 @@ The plots are drawn with these helpers:
 
 #' Draw random walks in side-by-side panels.
 #'
+#' @param seed Random seed.
 #' @param n Number of panels.
-collage <- function(n = 12) {
-  set.seed(1)
+collage <- function(seed = 1, n = 12) {
+  set.seed(seed)
   par(mfrow = c(1, n), mar = c(3, 3, 2, 1))
   for (i in seq_len(n)) {
     plot(
@@ -107,8 +108,8 @@ buttons; Ctrl/Cmd+arrow (or dragging) pans along a collage instead.
 #|   - "A 25 × 2 inch collage of 12 random walks."
 #|   - "A 25 × 2 inch collage of 15 random walks."
 
-collage(n = 12)
-collage(n = 15)
+collage(seed = 1, n = 12)
+collage(seed = 2, n = 15)
 ```
 
 ## Gallery of two tall strips {expect-fit="width"}
@@ -153,8 +154,8 @@ form a gallery.
 #| fig-cap: "Collages of 12 and 15 random walks, stacked."
 #| fig-subcap: ["First collage", "Second collage"]
 
-collage(n = 12)
-collage(n = 15)
+collage(seed = 3, n = 12)
+collage(seed = 4, n = 15)
 ```
 
 ## Strips side by side {expect-fit="width"}
@@ -242,7 +243,7 @@ collage stays clear of it. Here we use `fig-dpi: 48` to keep the files small.
 #|   A row of 24 small line plots of random walks, each in its own color
 #| fig-cap: "A 40 × 2 inch collage of 24 random walks."
 
-collage(n = 24)
+collage(seed = 5, n = 24)
 ```
 
 ```{r}
@@ -259,7 +260,7 @@ collage(n = 24)
 #|   A row of 12 small line plots of random walks, each in its own color
 #| fig-cap: "A 24 × 2 inch collage of 12 random walks."
 
-collage(n = 12)
+collage(seed = 6, n = 12)
 ```
 
 ## Strips of different lengths {expect-fit="width"}
@@ -338,9 +339,9 @@ gallery in reading order.
 #| fig-cap: "Collages of 12, 15, and 9 random walks."
 #| fig-subcap: ["First collage", "Second collage", "Third collage"]
 
-collage(n = 12)
-collage(n = 15)
-collage(n = 9)
+collage(seed = 7, n = 12)
+collage(seed = 8, n = 15)
+collage(seed = 9, n = 9)
 ```
 
 ## Collages in a layout with a gap {expect-fit="height" expect-steps="true"}
@@ -366,7 +367,7 @@ order.
 #| fig-cap: "Collages of 12, 15, and 9 random walks."
 #| fig-subcap: ["First collage", "Second collage", "Third collage"]
 
-collage(n = 12)
-collage(n = 15)
-collage(n = 9)
+collage(seed = 10, n = 12)
+collage(seed = 11, n = 15)
+collage(seed = 12, n = 9)
 ```
