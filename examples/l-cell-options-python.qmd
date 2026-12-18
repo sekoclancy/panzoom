@@ -128,23 +128,26 @@ plt.show()
 
 ## Plots in a group {expect-open="panzoom"}
 
-One cell with two plots, joined by `group: walks` under the `panzoom` cell
+One cell with two plots, joined by `group: random` under the `panzoom` cell
 option. Either one opens in panzoom, in a two-image gallery.
 
 ```{python}
 #| panzoom:
-#|   group: walks
+#|   group: random
 #| fig-alt:
 #|   - "Line plot of a random walk"
-#|   - "Line plot of a random walk"
+#|   - "Orange bar chart of five random counts"
 #| fig-cap:
 #|   - "A random walk of 200 steps."
-#|   - "Another random walk of 200 steps."
+#|   - "Five random counts."
 
-for i in range(2):
-    fig, ax = plt.subplots()
-    walk(ax)
-    plt.show()
+fig, ax = plt.subplots()
+walk(ax)
+plt.show()
+
+fig, ax = plt.subplots()
+ax.bar(list("ABCDE"), rng.integers(5, 20, size=5), color="#D55E00")
+plt.show()
 ```
 
 ## Wide collage {expect-open="panzoom" expect-fit="height"}
