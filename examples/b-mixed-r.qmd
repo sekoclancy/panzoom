@@ -140,12 +140,12 @@ plot(pressure, type = "o", pch = 19, col = "#D55E00")
 hist(cars$dist, main = "", xlab = "Stopping distance (ft)", col = "#0072B2")
 ```
 
-## Grouped cells {expect-open="panzoom glightbox"}
+## Grouped cells {expect-open="panzoom panzoom glightbox"}
 
-Two R cells in the group `r-graph`, each with a description. The first sets both
-under the `panzoom` cell option, so it opens in panzoom on its own. The second
-sets both under `lightbox`, so it opens in lightbox as the only image in its
-group.
+Three R cells in the group `r-graph`, each with a description. The first two set
+both under the `panzoom` cell option, so they open in panzoom, in a two-image
+gallery. The third sets both under `lightbox`, so it opens in lightbox as the
+only image in its group: a group never spans the two viewers.
 
 ```{r}
 #| panzoom:
@@ -156,6 +156,17 @@ group.
 #|   Ten random points against their index.
 
 plot(1:10, rnorm(10))
+```
+
+```{r}
+#| panzoom:
+#|   group: r-graph
+#|   description: Death rates in Virginia in 1940, by age group.
+#| fig-alt: >-
+#|   Bar chart of death rates by age group, for rural and urban men and women
+#| fig-cap: "Death rates per 1,000 in Virginia in 1940."
+
+barplot(VADeaths, beside = TRUE, col = hcl.colors(5, "Dark 3"))
 ```
 
 ```{r}
