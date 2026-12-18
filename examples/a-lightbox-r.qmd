@@ -127,8 +127,7 @@ hist(cars$dist, main = "", xlab = "Stopping distance (ft)", col = "#0072B2")
 ## Grouped cells {expect-open="glightbox"}
 
 Two R cells, joined by `group: r-graph` under the `lightbox` cell option. Either
-plot opens in lightbox, in a two-image gallery, with its own description on the
-right.
+plot opens in lightbox, in a two-image gallery, with its own description.
 
 ```{r}
 #| lightbox:
