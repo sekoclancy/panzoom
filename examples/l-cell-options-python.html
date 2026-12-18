@@ -89,9 +89,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-b5e16ba2206ece56ae362b1d821adea3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.4.0/panzoom.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -692,7 +692,7 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Jupyter leaves the <code>panzoom</code> and <code>lightbox</code> options out of the code shown on the page, unlike knitr. The <strong>Code</strong> button at the top shows the full source.</p>
 <p>The plots share this setup and helper:</p>
-<div id="3c5c8c44" class="cell" data-execution_count="1">
+<div id="b22d346b" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -700,7 +700,7 @@ window.Quarto = {
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="241552c6" class="cell" data-execution_count="2">
+<div id="17e0fd5b" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>walk()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -723,7 +723,7 @@ window.Quarto = {
 <section id="panzoom-on-a-cell" class="level2" data-expect-open="panzoom" data-expect-hint="shown" data-number="1">
 <h2 data-expect-open="panzoom" data-expect-hint="shown" data-number="1" class="anchored" data-anchor-id="panzoom-on-a-cell"><span class="header-section-number">1</span> panzoom on a cell</h2>
 <p>A cell with <code>#| panzoom: true</code>. It opens in panzoom, with the hint line.</p>
-<div id="d19942bf" class="cell" data-execution_count="3">
+<div id="aa30abb7" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave.</span></span>
@@ -745,7 +745,7 @@ window.Quarto = {
 <section id="cell-options" class="level2" data-expect-open="panzoom" data-expect-hint="hidden" data-expect-max-zoom="2" data-number="2">
 <h2 data-expect-open="panzoom" data-expect-hint="hidden" data-expect-max-zoom="2" data-number="2" class="anchored" data-anchor-id="cell-options"><span class="header-section-number">2</span> Cell options</h2>
 <p>A cell with <code>max-zoom: 2</code> and <code>hint: false</code> under the <code>panzoom</code> cell option. It opens in panzoom without the hint line, and zooming in stops at 2 screen pixels per image pixel.</p>
-<div id="eaa14115" class="cell" data-execution_count="4">
+<div id="3a851524" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a cosine wave</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A cosine wave, cos(x).</span></span>
@@ -756,7 +756,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-5-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(x).</figcaption>
 </figure>
 </div>
@@ -853,25 +853,28 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 </section>
 <section id="plots-in-a-group" class="level2" data-expect-open="panzoom" data-number="5">
 <h2 data-expect-open="panzoom" data-number="5" class="anchored" data-anchor-id="plots-in-a-group"><span class="header-section-number">5</span> Plots in a group</h2>
-<p>One cell with two plots, joined by <code>group: walks</code> under the <code>panzoom</code> cell option. Either one opens in panzoom, in a two-image gallery.</p>
-<div id="3ecac768" class="cell" data-execution_count="7">
+<p>One cell with two plots, joined by <code>group: random</code> under the <code>panzoom</code> cell option. Either one opens in panzoom, in a two-image gallery.</p>
+<div id="bf086085" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Line plot of a random walk</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Line plot of a random walk</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Orange bar chart of five random counts</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A random walk of 200 steps.</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Another random walk of 200 steps.</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - Five random counts.</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>):</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    walk(ax)</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>walk(ax)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ax.bar(<span class="bu">list</span>(<span class="st">"ABCDE"</span>), rng.integers(<span class="dv">5</span>, <span class="dv">20</span>, size<span class="op">=</span><span class="dv">5</span>), color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-8-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-8-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="walks" alt="Line plot of a random walk" width="578" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-8-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-8-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="random" alt="Line plot of a random walk" width="578" height="411"></a></p>
 <figcaption>A random walk of 200 steps.</figcaption>
 </figure>
 </div>
@@ -879,8 +882,8 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-8-output-2.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-8-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="walks" alt="Line plot of a random walk" width="566" height="411"></a></p>
-<figcaption>Another random walk of 200 steps.</figcaption>
+<p><a href="l-cell-options-python_files/figure-html/cell-8-output-2.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-8-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="random" alt="Orange bar chart of five random counts" width="579" height="411"></a></p>
+<figcaption>Five random counts.</figcaption>
 </figure>
 </div>
 </div>
@@ -888,8 +891,8 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 </section>
 <section id="wide-collage" class="level2" data-expect-open="panzoom" data-expect-fit="height" data-number="6">
 <h2 data-expect-open="panzoom" data-expect-fit="height" data-number="6" class="anchored" data-anchor-id="wide-collage"><span class="header-section-number">6</span> Wide collage</h2>
-<p>An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at screen height. Jupyter figures are shown at their size in inches × 96 px (Quarto writes it on the image), not shrunk to the column as with knitr. A 25 × 2 in collage would be 2,400 px wide on the page, cut off at the edge of the column. This one fits.</p>
-<div id="1fcc0e22" class="cell" data-execution_count="8">
+<p>An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at <a href="h-wide-and-tall-r.html#at-screen-height">screen height</a>. Jupyter figures are shown at their size in inches × 96 px (Quarto writes it on the image), not shrunk to the column as with knitr. A 25 × 2 in collage would be 2,400 px wide on the page, cut off at the edge of the column. This one fits.</p>
+<div id="5f661aec" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A row of 8 small line plots of random walks</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: An 8 × 0.8 inch collage of 8 random walks.</span></span>
@@ -926,7 +929,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="panzoom">
-<div id="96fa7b20" class="cell" data-execution_count="9">
+<div id="053e4158" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -941,7 +944,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="select-with-a-class" class="level2" data-expect-open="panzoom" data-number="8">
 <h2 data-expect-open="panzoom" data-number="8" class="anchored" data-anchor-id="select-with-a-class"><span class="header-section-number">8</span> Select with a class</h2>
 <p>A cell with <code>classes: panzoom</code>, which Quarto puts on the cell as a class. It opens in panzoom, since panzoom takes every image inside an element with that class.</p>
-<div id="bdf96212" class="cell panzoom" data-execution_count="10">
+<div id="4a05bfe4" class="cell panzoom" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| classes: panzoom</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
@@ -963,7 +966,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="sec-lightbox-only" class="level2" data-expect-open="glightbox" data-number="9">
 <h2 data-expect-open="glightbox" data-number="9" class="anchored" data-anchor-id="sec-lightbox-only"><span class="header-section-number">9</span> lightbox only</h2>
 <p>A cell with only <code>#| lightbox: true</code>. It opens in lightbox, not panzoom.</p>
-<div id="f04e18c2" class="cell" data-execution_count="11">
+<div id="5e7d7107" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave, sin(4x).</span></span>
@@ -984,7 +987,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="plain-cell" class="level2" data-expect-open="nothing" data-number="10">
 <h2 data-expect-open="nothing" data-number="10" class="anchored" data-anchor-id="plain-cell"><span class="header-section-number">10</span> Plain cell</h2>
 <p>A cell with no options. lightbox is not set in the YAML header, so clicking the plot does nothing.</p>
-<div id="f43b0b32" class="cell" data-execution_count="12">
+<div id="e21d1ae2" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(5x)."</span></span>
@@ -1005,7 +1008,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="both-options" class="level2" data-expect-open="panzoom" data-number="11">
 <h2 data-expect-open="panzoom" data-number="11" class="anchored" data-anchor-id="both-options"><span class="header-section-number">11</span> Both options</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>lightbox:</code> options for a group and a description. panzoom takes it and drops the lightbox options. With Jupyter, lightbox would ignore those options anyway, unlike with knitr. Only <code>lightbox: true</code> works, as in the <a href="#sec-lightbox-only">lightbox-only cell</a>.</p>
-<div id="a9547cb1" class="cell" data-execution_count="13">
+<div id="23976310" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave, sin(6x).</span></span>
@@ -1026,7 +1029,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="svg" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-expect-format="svg" data-number="12">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-expect-format="svg" data-number="12" class="anchored" data-anchor-id="svg"><span class="header-section-number">12</span> svg</h2>
 <p>Jupyter saves the figure file itself, unlike knitr, and ignores <code>fig-format</code> on a cell, so the cell switches the matplotlib output to svg itself, and back to the default (retina png) after. svg from R is on <a href="e-image-formats-r.html">image formats (R)</a>. The plot opens in panzoom and stays sharp when zoomed, since the viewer redraws svg at each zoom.</p>
-<div id="832955d3" class="cell" data-execution_count="14">
+<div id="bf8c0926" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a damped sine wave</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A damped sine wave, exp(-x/4) sin(3x).</span></span>
@@ -1049,7 +1052,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="colors-for-one-cell" class="level2" data-expect-open="panzoom" data-expect-overlay="rgba(20, 60, 40, 0.92)" data-expect-band="rgb(232, 243, 234)" data-number="13">
 <h2 data-expect-open="panzoom" data-expect-overlay="rgba(20, 60, 40, 0.92)" data-expect-band="rgb(232, 243, 234)" data-number="13" class="anchored" data-anchor-id="colors-for-one-cell"><span class="header-section-number">13</span> Colors for one cell</h2>
 <p>A cell with colors of its own under the <code>panzoom</code> cell option, as on <a href="n-color-options-r.html">color options (R)</a>. It opens with a deep green backdrop and a pale green caption band.</p>
-<div id="2a38e7ba" class="cell" data-execution_count="15">
+<div id="a7ce5be4" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a slowly rising sine wave</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A rising sine wave, sin(x) + x/5.</span></span>
@@ -1060,7 +1063,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-panel-color="#173d24" data-panzoom-backdrop="rgba(20, 60, 40, 0.92)" data-panzoom-panel-background="#e8f3ea" alt="Line plot of a slowly rising sine wave" width="571" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-backdrop="rgba(20, 60, 40, 0.92)" data-panzoom-panel-color="#173d24" data-panzoom-panel-background="#e8f3ea" alt="Line plot of a slowly rising sine wave" width="571" height="411"></a></p>
 <figcaption>A rising sine wave, sin(x) + x/5.</figcaption>
 </figure>
 </div>
@@ -1070,7 +1073,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="class-for-one-cell" class="level2" data-expect-open="panzoom" data-expect-class="py-viewer" data-number="14">
 <h2 data-expect-open="panzoom" data-expect-class="py-viewer" data-number="14" class="anchored" data-anchor-id="class-for-one-cell"><span class="header-section-number">14</span> Class for one cell</h2>
 <p>A cell with <code>css-class: py-viewer</code> under the <code>panzoom</code> cell option, as on <a href="o-css-r.html">styling with CSS (R)</a>. It opens with that class on the viewer, for a stylesheet to style.</p>
-<div id="4758e8b8" class="cell" data-execution_count="16">
+<div id="3cfaad02" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave with a growing frequency</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A sine wave with a growing frequency, sin(x²/4).</span></span>
@@ -1107,11 +1110,11 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="panzoom">
-<div id="12e9063f" class="cell" data-execution_count="17">
+<div id="be24f37f" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-hint="false" data-panzoom-max-zoom="2" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-max-zoom="2" data-panzoom-hint="false" alt="Line plot of a cosine wave" width="591" height="411"></a></p>
 <figcaption>A cosine wave, cos(2x).</figcaption>
 </figure>
 </div>
@@ -1122,7 +1125,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="caption-beside-the-image" class="level2" data-expect-open="panzoom" data-expect-desc-position="left" data-number="16">
 <h2 data-expect-open="panzoom" data-expect-desc-position="left" data-number="16" class="anchored" data-anchor-id="caption-beside-the-image"><span class="header-section-number">16</span> Caption beside the image</h2>
 <p>A cell with <code>desc-position: left</code> and a description under the <code>panzoom</code> cell option. It opens in panzoom, with the caption and description in a panel on the left of the image.</p>
-<div id="77a1e4bb" class="cell" data-execution_count="18">
+<div id="55bc0d38" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave with a slowly growing amplitude</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A growing sine wave.</span></span>
@@ -1133,7 +1136,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="left" data-panzoom-desc="panzoom-desc-2" alt="Line plot of a sine wave with a slowly growing amplitude" width="569" height="411"></a></p>
+<p><a href="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom-link"><img src="l-cell-options-python_files/figure-html/cell-19-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-2" data-panzoom-desc-position="left" alt="Line plot of a sine wave with a slowly growing amplitude" width="569" height="411"></a></p>
 <figcaption>A growing sine wave.</figcaption>
 </figure>
 </div>
@@ -1146,7 +1149,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="plot-aligned-right" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-number="17">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-number="17" class="anchored" data-anchor-id="plot-aligned-right"><span class="header-section-number">17</span> Plot aligned right</h2>
 <p>A 3 × 2 inch plot with <code>fig-align: right</code>, narrower than the column, so the page puts it at the right edge. It opens in panzoom centered.</p>
-<div id="d3b961ce" class="cell" data-execution_count="19">
+<div id="04b76533" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-align: right</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a cosine wave</span></span>
@@ -1173,7 +1176,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="cell-with-a-link" class="level2" data-expect-open="navigation" data-number="18">
 <h2 data-expect-open="navigation" data-number="18" class="anchored" data-anchor-id="cell-with-a-link"><span class="header-section-number">18</span> Cell with a link</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>fig-link</code>, which puts its plot inside a link. Clicking the plot follows the link.</p>
-<div id="82551654" class="cell" data-execution_count="20">
+<div id="bb7d47fc" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-link: https://quarto.org</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: Line plot of a sine wave</span></span>
@@ -1195,7 +1198,7 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <section id="markdown-image-from-code" class="level2" data-expect-open="panzoom" data-number="19">
 <h2 data-expect-open="panzoom" data-number="19" class="anchored" data-anchor-id="markdown-image-from-code"><span class="header-section-number">19</span> Markdown image from code</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>output: asis</code> that prints a markdown image, which Quarto then reads as markdown on the page. It opens in panzoom.</p>
-<div id="6734d186" class="cell" data-execution_count="21">
+<div id="5322f8eb" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1936,288 +1939,292 @@ Figure&nbsp;2: A random walk of 200 steps, and a histogram of 500 normal draws.
 <span id="cb23-140"><a href="#cb23-140" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-141"><a href="#cb23-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plots in a group {expect-open="panzoom"}</span></span>
 <span id="cb23-142"><a href="#cb23-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-143"><a href="#cb23-143" aria-hidden="true" tabindex="-1"></a>One cell with two plots, joined by <span class="in">`group: walks`</span> under the <span class="in">`panzoom`</span> cell</span>
+<span id="cb23-143"><a href="#cb23-143" aria-hidden="true" tabindex="-1"></a>One cell with two plots, joined by <span class="in">`group: random`</span> under the <span class="in">`panzoom`</span> cell</span>
 <span id="cb23-144"><a href="#cb23-144" aria-hidden="true" tabindex="-1"></a>option. Either one opens in panzoom, in a two-image gallery.</span>
 <span id="cb23-145"><a href="#cb23-145" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-148"><a href="#cb23-148" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb23-149"><a href="#cb23-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb23-150"><a href="#cb23-150" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: walks</span></span>
+<span id="cb23-150"><a href="#cb23-150" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: random</span></span>
 <span id="cb23-151"><a href="#cb23-151" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb23-152"><a href="#cb23-152" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Line plot of a random walk"</span></span>
-<span id="cb23-153"><a href="#cb23-153" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Line plot of a random walk"</span></span>
+<span id="cb23-153"><a href="#cb23-153" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Orange bar chart of five random counts"</span></span>
 <span id="cb23-154"><a href="#cb23-154" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
 <span id="cb23-155"><a href="#cb23-155" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A random walk of 200 steps."</span></span>
-<span id="cb23-156"><a href="#cb23-156" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Another random walk of 200 steps."</span></span>
+<span id="cb23-156"><a href="#cb23-156" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Five random counts."</span></span>
 <span id="cb23-157"><a href="#cb23-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-158"><a href="#cb23-158" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>):</span>
-<span id="cb23-159"><a href="#cb23-159" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb23-160"><a href="#cb23-160" aria-hidden="true" tabindex="-1"></a>    walk(ax)</span>
-<span id="cb23-161"><a href="#cb23-161" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
-<span id="cb23-162"><a href="#cb23-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-163"><a href="#cb23-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-164"><a href="#cb23-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Wide collage {expect-open="panzoom" expect-fit="height"}</span></span>
-<span id="cb23-165"><a href="#cb23-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-166"><a href="#cb23-166" aria-hidden="true" tabindex="-1"></a>An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at screen height.</span>
-<span id="cb23-167"><a href="#cb23-167" aria-hidden="true" tabindex="-1"></a>Jupyter figures are shown at their size in inches × 96 px (Quarto writes it on</span>
-<span id="cb23-168"><a href="#cb23-168" aria-hidden="true" tabindex="-1"></a>the image), not shrunk to the column as with knitr. A 25 × 2 in collage would be</span>
-<span id="cb23-169"><a href="#cb23-169" aria-hidden="true" tabindex="-1"></a>2,400 px wide on the page, cut off at the edge of the column. This one fits.</span>
-<span id="cb23-170"><a href="#cb23-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-173"><a href="#cb23-173" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-174"><a href="#cb23-174" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb23-175"><a href="#cb23-175" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A row of 8 small line plots of random walks"</span></span>
-<span id="cb23-176"><a href="#cb23-176" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "An 8 × 0.8 inch collage of 8 random walks."</span></span>
-<span id="cb23-177"><a href="#cb23-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-178"><a href="#cb23-178" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">8</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">0.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb23-179"><a href="#cb23-179" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
-<span id="cb23-180"><a href="#cb23-180" aria-hidden="true" tabindex="-1"></a>    walk(ax)</span>
-<span id="cb23-181"><a href="#cb23-181" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(labelsize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb23-182"><a href="#cb23-182" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-183"><a href="#cb23-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-184"><a href="#cb23-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-185"><a href="#cb23-185" aria-hidden="true" tabindex="-1"></a><span class="fu">## Opt out a cell {expect-open="nothing"}</span></span>
-<span id="cb23-186"><a href="#cb23-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-187"><a href="#cb23-187" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: false`</span> inside a <span class="in">`.panzoom`</span> div. The cell option wins</span>
-<span id="cb23-188"><a href="#cb23-188" aria-hidden="true" tabindex="-1"></a>over the div, so clicking the plot does nothing.</span>
-<span id="cb23-189"><a href="#cb23-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-190"><a href="#cb23-190" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
-<span id="cb23-191"><a href="#cb23-191" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom}</span></span>
-<span id="cb23-192"><a href="#cb23-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-193"><a href="#cb23-193" aria-hidden="true" tabindex="-1"></a><span class="in">#| panzoom: false</span></span>
-<span id="cb23-194"><a href="#cb23-194" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-195"><a href="#cb23-195" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: "A sine wave, sin(2x)."</span></span>
-<span id="cb23-196"><a href="#cb23-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-197"><a href="#cb23-197" aria-hidden="true" tabindex="-1"></a><span class="in">plt.plot(x, np.sin(2 * x))</span></span>
-<span id="cb23-198"><a href="#cb23-198" aria-hidden="true" tabindex="-1"></a><span class="in">plt.show()</span></span>
-<span id="cb23-199"><a href="#cb23-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-200"><a href="#cb23-200" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
-<span id="cb23-201"><a href="#cb23-201" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
-<span id="cb23-202"><a href="#cb23-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-203"><a href="#cb23-203" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
-<span id="cb23-206"><a href="#cb23-206" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-207"><a href="#cb23-207" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: false</span></span>
-<span id="cb23-208"><a href="#cb23-208" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb23-209"><a href="#cb23-209" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-210"><a href="#cb23-210" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(2x)."</span></span>
-<span id="cb23-211"><a href="#cb23-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-212"><a href="#cb23-212" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">2</span> <span class="op">*</span> x))</span>
-<span id="cb23-213"><a href="#cb23-213" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-214"><a href="#cb23-214" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-215"><a href="#cb23-215" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb23-216"><a href="#cb23-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-217"><a href="#cb23-217" aria-hidden="true" tabindex="-1"></a><span class="fu">## Select with a class {expect-open="panzoom"}</span></span>
-<span id="cb23-218"><a href="#cb23-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-219"><a href="#cb23-219" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`classes: panzoom`</span>, which Quarto puts on the cell as a class. It</span>
-<span id="cb23-220"><a href="#cb23-220" aria-hidden="true" tabindex="-1"></a>opens in panzoom, since panzoom takes every image inside an element with that</span>
-<span id="cb23-221"><a href="#cb23-221" aria-hidden="true" tabindex="-1"></a>class.</span>
+<span id="cb23-158"><a href="#cb23-158" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb23-159"><a href="#cb23-159" aria-hidden="true" tabindex="-1"></a>walk(ax)</span>
+<span id="cb23-160"><a href="#cb23-160" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-161"><a href="#cb23-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-162"><a href="#cb23-162" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb23-163"><a href="#cb23-163" aria-hidden="true" tabindex="-1"></a>ax.bar(<span class="bu">list</span>(<span class="st">"ABCDE"</span>), rng.integers(<span class="dv">5</span>, <span class="dv">20</span>, size<span class="op">=</span><span class="dv">5</span>), color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb23-164"><a href="#cb23-164" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-165"><a href="#cb23-165" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-166"><a href="#cb23-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-167"><a href="#cb23-167" aria-hidden="true" tabindex="-1"></a><span class="fu">## Wide collage {expect-open="panzoom" expect-fit="height"}</span></span>
+<span id="cb23-168"><a href="#cb23-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-169"><a href="#cb23-169" aria-hidden="true" tabindex="-1"></a>An 8 × 0.8 inch collage. It is a strip, so it opens in panzoom at [screen</span>
+<span id="cb23-170"><a href="#cb23-170" aria-hidden="true" tabindex="-1"></a>height](h-wide-and-tall-r.html#at-screen-height). Jupyter figures are shown at</span>
+<span id="cb23-171"><a href="#cb23-171" aria-hidden="true" tabindex="-1"></a>their size in inches × 96 px (Quarto writes it on the image), not shrunk to the</span>
+<span id="cb23-172"><a href="#cb23-172" aria-hidden="true" tabindex="-1"></a>column as with knitr. A 25 × 2 in collage would be 2,400 px wide on the page,</span>
+<span id="cb23-173"><a href="#cb23-173" aria-hidden="true" tabindex="-1"></a>cut off at the edge of the column. This one fits.</span>
+<span id="cb23-174"><a href="#cb23-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-177"><a href="#cb23-177" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-178"><a href="#cb23-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb23-179"><a href="#cb23-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A row of 8 small line plots of random walks"</span></span>
+<span id="cb23-180"><a href="#cb23-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "An 8 × 0.8 inch collage of 8 random walks."</span></span>
+<span id="cb23-181"><a href="#cb23-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-182"><a href="#cb23-182" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">8</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">0.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb23-183"><a href="#cb23-183" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb23-184"><a href="#cb23-184" aria-hidden="true" tabindex="-1"></a>    walk(ax)</span>
+<span id="cb23-185"><a href="#cb23-185" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(labelsize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb23-186"><a href="#cb23-186" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-187"><a href="#cb23-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-188"><a href="#cb23-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-189"><a href="#cb23-189" aria-hidden="true" tabindex="-1"></a><span class="fu">## Opt out a cell {expect-open="nothing"}</span></span>
+<span id="cb23-190"><a href="#cb23-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-191"><a href="#cb23-191" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: false`</span> inside a <span class="in">`.panzoom`</span> div. The cell option wins</span>
+<span id="cb23-192"><a href="#cb23-192" aria-hidden="true" tabindex="-1"></a>over the div, so clicking the plot does nothing.</span>
+<span id="cb23-193"><a href="#cb23-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-194"><a href="#cb23-194" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
+<span id="cb23-195"><a href="#cb23-195" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom}</span></span>
+<span id="cb23-196"><a href="#cb23-196" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-197"><a href="#cb23-197" aria-hidden="true" tabindex="-1"></a><span class="in">#| panzoom: false</span></span>
+<span id="cb23-198"><a href="#cb23-198" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-199"><a href="#cb23-199" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: "A sine wave, sin(2x)."</span></span>
+<span id="cb23-200"><a href="#cb23-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-201"><a href="#cb23-201" aria-hidden="true" tabindex="-1"></a><span class="in">plt.plot(x, np.sin(2 * x))</span></span>
+<span id="cb23-202"><a href="#cb23-202" aria-hidden="true" tabindex="-1"></a><span class="in">plt.show()</span></span>
+<span id="cb23-203"><a href="#cb23-203" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-204"><a href="#cb23-204" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
+<span id="cb23-205"><a href="#cb23-205" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb23-206"><a href="#cb23-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-207"><a href="#cb23-207" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
+<span id="cb23-210"><a href="#cb23-210" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-211"><a href="#cb23-211" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: false</span></span>
+<span id="cb23-212"><a href="#cb23-212" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb23-213"><a href="#cb23-213" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-214"><a href="#cb23-214" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(2x)."</span></span>
+<span id="cb23-215"><a href="#cb23-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-216"><a href="#cb23-216" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">2</span> <span class="op">*</span> x))</span>
+<span id="cb23-217"><a href="#cb23-217" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-218"><a href="#cb23-218" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-219"><a href="#cb23-219" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb23-220"><a href="#cb23-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-221"><a href="#cb23-221" aria-hidden="true" tabindex="-1"></a><span class="fu">## Select with a class {expect-open="panzoom"}</span></span>
 <span id="cb23-222"><a href="#cb23-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-225"><a href="#cb23-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-226"><a href="#cb23-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| classes: panzoom</span></span>
-<span id="cb23-227"><a href="#cb23-227" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-228"><a href="#cb23-228" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(3x)."</span></span>
-<span id="cb23-229"><a href="#cb23-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-230"><a href="#cb23-230" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">3</span> <span class="op">*</span> x))</span>
-<span id="cb23-231"><a href="#cb23-231" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-232"><a href="#cb23-232" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-223"><a href="#cb23-223" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`classes: panzoom`</span>, which Quarto puts on the cell as a class. It</span>
+<span id="cb23-224"><a href="#cb23-224" aria-hidden="true" tabindex="-1"></a>opens in panzoom, since panzoom takes every image inside an element with that</span>
+<span id="cb23-225"><a href="#cb23-225" aria-hidden="true" tabindex="-1"></a>class.</span>
+<span id="cb23-226"><a href="#cb23-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-229"><a href="#cb23-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-230"><a href="#cb23-230" aria-hidden="true" tabindex="-1"></a><span class="co">#| classes: panzoom</span></span>
+<span id="cb23-231"><a href="#cb23-231" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-232"><a href="#cb23-232" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(3x)."</span></span>
 <span id="cb23-233"><a href="#cb23-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-234"><a href="#cb23-234" aria-hidden="true" tabindex="-1"></a><span class="fu">## lightbox only {#sec-lightbox-only expect-open="glightbox"}</span></span>
-<span id="cb23-235"><a href="#cb23-235" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-236"><a href="#cb23-236" aria-hidden="true" tabindex="-1"></a>A cell with only <span class="in">`#| lightbox: true`</span>. It opens in lightbox, not panzoom.</span>
+<span id="cb23-234"><a href="#cb23-234" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">3</span> <span class="op">*</span> x))</span>
+<span id="cb23-235"><a href="#cb23-235" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-236"><a href="#cb23-236" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-237"><a href="#cb23-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-240"><a href="#cb23-240" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-241"><a href="#cb23-241" aria-hidden="true" tabindex="-1"></a><span class="co">#| lightbox: true</span></span>
-<span id="cb23-242"><a href="#cb23-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-243"><a href="#cb23-243" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(4x)."</span></span>
-<span id="cb23-244"><a href="#cb23-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-245"><a href="#cb23-245" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">4</span> <span class="op">*</span> x))</span>
-<span id="cb23-246"><a href="#cb23-246" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-247"><a href="#cb23-247" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-238"><a href="#cb23-238" aria-hidden="true" tabindex="-1"></a><span class="fu">## lightbox only {#sec-lightbox-only expect-open="glightbox"}</span></span>
+<span id="cb23-239"><a href="#cb23-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-240"><a href="#cb23-240" aria-hidden="true" tabindex="-1"></a>A cell with only <span class="in">`#| lightbox: true`</span>. It opens in lightbox, not panzoom.</span>
+<span id="cb23-241"><a href="#cb23-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-244"><a href="#cb23-244" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-245"><a href="#cb23-245" aria-hidden="true" tabindex="-1"></a><span class="co">#| lightbox: true</span></span>
+<span id="cb23-246"><a href="#cb23-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-247"><a href="#cb23-247" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(4x)."</span></span>
 <span id="cb23-248"><a href="#cb23-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-249"><a href="#cb23-249" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plain cell {expect-open="nothing"}</span></span>
-<span id="cb23-250"><a href="#cb23-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-251"><a href="#cb23-251" aria-hidden="true" tabindex="-1"></a>A cell with no options. lightbox is not set in the YAML header, so clicking the</span>
-<span id="cb23-252"><a href="#cb23-252" aria-hidden="true" tabindex="-1"></a>plot does nothing.</span>
-<span id="cb23-253"><a href="#cb23-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-256"><a href="#cb23-256" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-257"><a href="#cb23-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-258"><a href="#cb23-258" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(5x)."</span></span>
-<span id="cb23-259"><a href="#cb23-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-260"><a href="#cb23-260" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">5</span> <span class="op">*</span> x))</span>
-<span id="cb23-261"><a href="#cb23-261" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-262"><a href="#cb23-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-249"><a href="#cb23-249" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">4</span> <span class="op">*</span> x))</span>
+<span id="cb23-250"><a href="#cb23-250" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-251"><a href="#cb23-251" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-252"><a href="#cb23-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-253"><a href="#cb23-253" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plain cell {expect-open="nothing"}</span></span>
+<span id="cb23-254"><a href="#cb23-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-255"><a href="#cb23-255" aria-hidden="true" tabindex="-1"></a>A cell with no options. lightbox is not set in the YAML header, so clicking the</span>
+<span id="cb23-256"><a href="#cb23-256" aria-hidden="true" tabindex="-1"></a>plot does nothing.</span>
+<span id="cb23-257"><a href="#cb23-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-260"><a href="#cb23-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-261"><a href="#cb23-261" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-262"><a href="#cb23-262" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(5x)."</span></span>
 <span id="cb23-263"><a href="#cb23-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-264"><a href="#cb23-264" aria-hidden="true" tabindex="-1"></a><span class="fu">## Both options {expect-open="panzoom"}</span></span>
-<span id="cb23-265"><a href="#cb23-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-266"><a href="#cb23-266" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`lightbox:`</span> options for a group and a</span>
-<span id="cb23-267"><a href="#cb23-267" aria-hidden="true" tabindex="-1"></a>description. panzoom takes it and drops the lightbox options. With Jupyter,</span>
-<span id="cb23-268"><a href="#cb23-268" aria-hidden="true" tabindex="-1"></a>lightbox would ignore those options anyway, unlike with knitr. Only</span>
-<span id="cb23-269"><a href="#cb23-269" aria-hidden="true" tabindex="-1"></a><span class="in">`lightbox: true`</span> works, as in the <span class="co">[</span><span class="ot">lightbox-only cell</span><span class="co">](#sec-lightbox-only)</span>.</span>
-<span id="cb23-270"><a href="#cb23-270" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-273"><a href="#cb23-273" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-274"><a href="#cb23-274" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb23-275"><a href="#cb23-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| lightbox:</span></span>
-<span id="cb23-276"><a href="#cb23-276" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: both</span></span>
-<span id="cb23-277"><a href="#cb23-277" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: "Should not reach lightbox."</span></span>
-<span id="cb23-278"><a href="#cb23-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-279"><a href="#cb23-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(6x)."</span></span>
-<span id="cb23-280"><a href="#cb23-280" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-281"><a href="#cb23-281" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">6</span> <span class="op">*</span> x))</span>
-<span id="cb23-282"><a href="#cb23-282" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-283"><a href="#cb23-283" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-264"><a href="#cb23-264" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">5</span> <span class="op">*</span> x))</span>
+<span id="cb23-265"><a href="#cb23-265" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-266"><a href="#cb23-266" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-267"><a href="#cb23-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-268"><a href="#cb23-268" aria-hidden="true" tabindex="-1"></a><span class="fu">## Both options {expect-open="panzoom"}</span></span>
+<span id="cb23-269"><a href="#cb23-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-270"><a href="#cb23-270" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`lightbox:`</span> options for a group and a</span>
+<span id="cb23-271"><a href="#cb23-271" aria-hidden="true" tabindex="-1"></a>description. panzoom takes it and drops the lightbox options. With Jupyter,</span>
+<span id="cb23-272"><a href="#cb23-272" aria-hidden="true" tabindex="-1"></a>lightbox would ignore those options anyway, unlike with knitr. Only</span>
+<span id="cb23-273"><a href="#cb23-273" aria-hidden="true" tabindex="-1"></a><span class="in">`lightbox: true`</span> works, as in the <span class="co">[</span><span class="ot">lightbox-only cell</span><span class="co">](#sec-lightbox-only)</span>.</span>
+<span id="cb23-274"><a href="#cb23-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-277"><a href="#cb23-277" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-278"><a href="#cb23-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb23-279"><a href="#cb23-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| lightbox:</span></span>
+<span id="cb23-280"><a href="#cb23-280" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: both</span></span>
+<span id="cb23-281"><a href="#cb23-281" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: "Should not reach lightbox."</span></span>
+<span id="cb23-282"><a href="#cb23-282" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-283"><a href="#cb23-283" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(6x)."</span></span>
 <span id="cb23-284"><a href="#cb23-284" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-285"><a href="#cb23-285" aria-hidden="true" tabindex="-1"></a><span class="fu">## svg {expect-open="panzoom" expect-fit="contain" expect-format="svg"}</span></span>
-<span id="cb23-286"><a href="#cb23-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-287"><a href="#cb23-287" aria-hidden="true" tabindex="-1"></a>Jupyter saves the figure file itself, unlike knitr, and ignores <span class="in">`fig-format`</span> on</span>
-<span id="cb23-288"><a href="#cb23-288" aria-hidden="true" tabindex="-1"></a>a cell, so the cell switches the matplotlib output to svg itself, and back to</span>
-<span id="cb23-289"><a href="#cb23-289" aria-hidden="true" tabindex="-1"></a>the default (retina png) after. svg from R is on [image formats</span>
-<span id="cb23-290"><a href="#cb23-290" aria-hidden="true" tabindex="-1"></a>(R)](e-image-formats-r.html). The plot opens in panzoom and stays sharp when</span>
-<span id="cb23-291"><a href="#cb23-291" aria-hidden="true" tabindex="-1"></a>zoomed, since the viewer redraws svg at each zoom.</span>
-<span id="cb23-292"><a href="#cb23-292" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-295"><a href="#cb23-295" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-296"><a href="#cb23-296" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb23-297"><a href="#cb23-297" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a damped sine wave"</span></span>
-<span id="cb23-298"><a href="#cb23-298" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A damped sine wave, exp(-x/4) sin(3x)."</span></span>
-<span id="cb23-299"><a href="#cb23-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-300"><a href="#cb23-300" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"svg"</span>]</span>
-<span id="cb23-301"><a href="#cb23-301" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.exp(<span class="op">-</span>x <span class="op">/</span> <span class="dv">4</span>) <span class="op">*</span> np.sin(<span class="dv">3</span> <span class="op">*</span> x))</span>
-<span id="cb23-302"><a href="#cb23-302" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-303"><a href="#cb23-303" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"retina"</span>]</span>
-<span id="cb23-304"><a href="#cb23-304" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-305"><a href="#cb23-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-306"><a href="#cb23-306" aria-hidden="true" tabindex="-1"></a><span class="fu">## Colors for one cell {expect-open="panzoom" expect-overlay="rgba(20, 60, 40, 0.92)" expect-band="rgb(232, 243, 234)"}</span></span>
-<span id="cb23-307"><a href="#cb23-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-308"><a href="#cb23-308" aria-hidden="true" tabindex="-1"></a>A cell with colors of its own under the <span class="in">`panzoom`</span> cell option, as on [color</span>
-<span id="cb23-309"><a href="#cb23-309" aria-hidden="true" tabindex="-1"></a>options (R)](n-color-options-r.html). It opens with a deep green backdrop and a</span>
-<span id="cb23-310"><a href="#cb23-310" aria-hidden="true" tabindex="-1"></a>pale green caption band.</span>
+<span id="cb23-285"><a href="#cb23-285" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(<span class="dv">6</span> <span class="op">*</span> x))</span>
+<span id="cb23-286"><a href="#cb23-286" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-287"><a href="#cb23-287" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-288"><a href="#cb23-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-289"><a href="#cb23-289" aria-hidden="true" tabindex="-1"></a><span class="fu">## svg {expect-open="panzoom" expect-fit="contain" expect-format="svg"}</span></span>
+<span id="cb23-290"><a href="#cb23-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-291"><a href="#cb23-291" aria-hidden="true" tabindex="-1"></a>Jupyter saves the figure file itself, unlike knitr, and ignores <span class="in">`fig-format`</span> on</span>
+<span id="cb23-292"><a href="#cb23-292" aria-hidden="true" tabindex="-1"></a>a cell, so the cell switches the matplotlib output to svg itself, and back to</span>
+<span id="cb23-293"><a href="#cb23-293" aria-hidden="true" tabindex="-1"></a>the default (retina png) after. svg from R is on [image formats</span>
+<span id="cb23-294"><a href="#cb23-294" aria-hidden="true" tabindex="-1"></a>(R)](e-image-formats-r.html). The plot opens in panzoom and stays sharp when</span>
+<span id="cb23-295"><a href="#cb23-295" aria-hidden="true" tabindex="-1"></a>zoomed, since the viewer redraws svg at each zoom.</span>
+<span id="cb23-296"><a href="#cb23-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-299"><a href="#cb23-299" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-300"><a href="#cb23-300" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb23-301"><a href="#cb23-301" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a damped sine wave"</span></span>
+<span id="cb23-302"><a href="#cb23-302" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A damped sine wave, exp(-x/4) sin(3x)."</span></span>
+<span id="cb23-303"><a href="#cb23-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-304"><a href="#cb23-304" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"svg"</span>]</span>
+<span id="cb23-305"><a href="#cb23-305" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.exp(<span class="op">-</span>x <span class="op">/</span> <span class="dv">4</span>) <span class="op">*</span> np.sin(<span class="dv">3</span> <span class="op">*</span> x))</span>
+<span id="cb23-306"><a href="#cb23-306" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-307"><a href="#cb23-307" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"retina"</span>]</span>
+<span id="cb23-308"><a href="#cb23-308" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-309"><a href="#cb23-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-310"><a href="#cb23-310" aria-hidden="true" tabindex="-1"></a><span class="fu">## Colors for one cell {expect-open="panzoom" expect-overlay="rgba(20, 60, 40, 0.92)" expect-band="rgb(232, 243, 234)"}</span></span>
 <span id="cb23-311"><a href="#cb23-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-314"><a href="#cb23-314" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-315"><a href="#cb23-315" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb23-316"><a href="#cb23-316" aria-hidden="true" tabindex="-1"></a><span class="co">#|   backdrop: "rgba(20, 60, 40, 0.92)"</span></span>
-<span id="cb23-317"><a href="#cb23-317" aria-hidden="true" tabindex="-1"></a><span class="co">#|   panel-background: "#e8f3ea"</span></span>
-<span id="cb23-318"><a href="#cb23-318" aria-hidden="true" tabindex="-1"></a><span class="co">#|   panel-color: "#173d24"</span></span>
-<span id="cb23-319"><a href="#cb23-319" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a slowly rising sine wave"</span></span>
-<span id="cb23-320"><a href="#cb23-320" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A rising sine wave, sin(x) + x/5."</span></span>
-<span id="cb23-321"><a href="#cb23-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-322"><a href="#cb23-322" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x) <span class="op">+</span> x <span class="op">/</span> <span class="dv">5</span>)</span>
-<span id="cb23-323"><a href="#cb23-323" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-324"><a href="#cb23-324" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-312"><a href="#cb23-312" aria-hidden="true" tabindex="-1"></a>A cell with colors of its own under the <span class="in">`panzoom`</span> cell option, as on [color</span>
+<span id="cb23-313"><a href="#cb23-313" aria-hidden="true" tabindex="-1"></a>options (R)](n-color-options-r.html). It opens with a deep green backdrop and a</span>
+<span id="cb23-314"><a href="#cb23-314" aria-hidden="true" tabindex="-1"></a>pale green caption band.</span>
+<span id="cb23-315"><a href="#cb23-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-318"><a href="#cb23-318" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-319"><a href="#cb23-319" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb23-320"><a href="#cb23-320" aria-hidden="true" tabindex="-1"></a><span class="co">#|   backdrop: "rgba(20, 60, 40, 0.92)"</span></span>
+<span id="cb23-321"><a href="#cb23-321" aria-hidden="true" tabindex="-1"></a><span class="co">#|   panel-background: "#e8f3ea"</span></span>
+<span id="cb23-322"><a href="#cb23-322" aria-hidden="true" tabindex="-1"></a><span class="co">#|   panel-color: "#173d24"</span></span>
+<span id="cb23-323"><a href="#cb23-323" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a slowly rising sine wave"</span></span>
+<span id="cb23-324"><a href="#cb23-324" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A rising sine wave, sin(x) + x/5."</span></span>
 <span id="cb23-325"><a href="#cb23-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-326"><a href="#cb23-326" aria-hidden="true" tabindex="-1"></a><span class="fu">## Class for one cell {expect-open="panzoom" expect-class="py-viewer"}</span></span>
-<span id="cb23-327"><a href="#cb23-327" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-328"><a href="#cb23-328" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`css-class: py-viewer`</span> under the <span class="in">`panzoom`</span> cell option, as on</span>
-<span id="cb23-329"><a href="#cb23-329" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">styling with CSS (R)</span><span class="co">](o-css-r.html)</span>. It opens with that class on the viewer,</span>
-<span id="cb23-330"><a href="#cb23-330" aria-hidden="true" tabindex="-1"></a>for a stylesheet to style.</span>
+<span id="cb23-326"><a href="#cb23-326" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x) <span class="op">+</span> x <span class="op">/</span> <span class="dv">5</span>)</span>
+<span id="cb23-327"><a href="#cb23-327" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-328"><a href="#cb23-328" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-329"><a href="#cb23-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-330"><a href="#cb23-330" aria-hidden="true" tabindex="-1"></a><span class="fu">## Class for one cell {expect-open="panzoom" expect-class="py-viewer"}</span></span>
 <span id="cb23-331"><a href="#cb23-331" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-334"><a href="#cb23-334" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-335"><a href="#cb23-335" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb23-336"><a href="#cb23-336" aria-hidden="true" tabindex="-1"></a><span class="co">#|   css-class: py-viewer</span></span>
-<span id="cb23-337"><a href="#cb23-337" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave with a growing frequency"</span></span>
-<span id="cb23-338"><a href="#cb23-338" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave with a growing frequency, sin(x²/4)."</span></span>
-<span id="cb23-339"><a href="#cb23-339" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-340"><a href="#cb23-340" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">4</span>))</span>
-<span id="cb23-341"><a href="#cb23-341" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-342"><a href="#cb23-342" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-332"><a href="#cb23-332" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`css-class: py-viewer`</span> under the <span class="in">`panzoom`</span> cell option, as on</span>
+<span id="cb23-333"><a href="#cb23-333" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">styling with CSS (R)</span><span class="co">](o-css-r.html)</span>. It opens with that class on the viewer,</span>
+<span id="cb23-334"><a href="#cb23-334" aria-hidden="true" tabindex="-1"></a>for a stylesheet to style.</span>
+<span id="cb23-335"><a href="#cb23-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-338"><a href="#cb23-338" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-339"><a href="#cb23-339" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb23-340"><a href="#cb23-340" aria-hidden="true" tabindex="-1"></a><span class="co">#|   css-class: py-viewer</span></span>
+<span id="cb23-341"><a href="#cb23-341" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave with a growing frequency"</span></span>
+<span id="cb23-342"><a href="#cb23-342" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave with a growing frequency, sin(x²/4)."</span></span>
 <span id="cb23-343"><a href="#cb23-343" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-344"><a href="#cb23-344" aria-hidden="true" tabindex="-1"></a><span class="fu">## Options on a cell in a `.panzoom` div {expect-open="panzoom" expect-hint="hidden" expect-max-zoom="2"}</span></span>
-<span id="cb23-345"><a href="#cb23-345" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-346"><a href="#cb23-346" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`max-zoom: 2`</span> and <span class="in">`hint: false`</span> under the <span class="in">`panzoom`</span> cell option,</span>
-<span id="cb23-347"><a href="#cb23-347" aria-hidden="true" tabindex="-1"></a>inside a <span class="in">`.panzoom`</span> div. The options on the cell apply as they do outside the</span>
-<span id="cb23-348"><a href="#cb23-348" aria-hidden="true" tabindex="-1"></a>div: it opens in panzoom without the hint line, and zooming in stops at 2 screen</span>
-<span id="cb23-349"><a href="#cb23-349" aria-hidden="true" tabindex="-1"></a>pixels per image pixel.</span>
-<span id="cb23-350"><a href="#cb23-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-351"><a href="#cb23-351" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
-<span id="cb23-352"><a href="#cb23-352" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom}</span></span>
-<span id="cb23-353"><a href="#cb23-353" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-354"><a href="#cb23-354" aria-hidden="true" tabindex="-1"></a><span class="in">#| panzoom:</span></span>
-<span id="cb23-355"><a href="#cb23-355" aria-hidden="true" tabindex="-1"></a><span class="in">#|   max-zoom: 2</span></span>
-<span id="cb23-356"><a href="#cb23-356" aria-hidden="true" tabindex="-1"></a><span class="in">#|   hint: false</span></span>
-<span id="cb23-357"><a href="#cb23-357" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Line plot of a cosine wave"</span></span>
-<span id="cb23-358"><a href="#cb23-358" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: &gt;-</span></span>
-<span id="cb23-359"><a href="#cb23-359" aria-hidden="true" tabindex="-1"></a><span class="in">#|   A cosine wave, cos(2x).</span></span>
-<span id="cb23-360"><a href="#cb23-360" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-361"><a href="#cb23-361" aria-hidden="true" tabindex="-1"></a><span class="in">plt.plot(x, np.cos(2 * x))</span></span>
-<span id="cb23-362"><a href="#cb23-362" aria-hidden="true" tabindex="-1"></a><span class="in">plt.show()</span></span>
-<span id="cb23-363"><a href="#cb23-363" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-364"><a href="#cb23-364" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
-<span id="cb23-365"><a href="#cb23-365" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
-<span id="cb23-366"><a href="#cb23-366" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-367"><a href="#cb23-367" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
-<span id="cb23-370"><a href="#cb23-370" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-371"><a href="#cb23-371" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb23-372"><a href="#cb23-372" aria-hidden="true" tabindex="-1"></a><span class="co">#|   max-zoom: 2</span></span>
-<span id="cb23-373"><a href="#cb23-373" aria-hidden="true" tabindex="-1"></a><span class="co">#|   hint: false</span></span>
-<span id="cb23-374"><a href="#cb23-374" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb23-375"><a href="#cb23-375" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a cosine wave"</span></span>
-<span id="cb23-376"><a href="#cb23-376" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb23-377"><a href="#cb23-377" aria-hidden="true" tabindex="-1"></a><span class="co">#|   A cosine wave, cos(2x).</span></span>
-<span id="cb23-378"><a href="#cb23-378" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-379"><a href="#cb23-379" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.cos(<span class="dv">2</span> <span class="op">*</span> x))</span>
-<span id="cb23-380"><a href="#cb23-380" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-381"><a href="#cb23-381" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-382"><a href="#cb23-382" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb23-383"><a href="#cb23-383" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-384"><a href="#cb23-384" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption beside the image {expect-open="panzoom" expect-desc-position="left"}</span></span>
-<span id="cb23-385"><a href="#cb23-385" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-386"><a href="#cb23-386" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`desc-position: left`</span> and a description under the <span class="in">`panzoom`</span> cell</span>
-<span id="cb23-387"><a href="#cb23-387" aria-hidden="true" tabindex="-1"></a>option. It opens in panzoom, with the caption and description in a panel on the</span>
-<span id="cb23-388"><a href="#cb23-388" aria-hidden="true" tabindex="-1"></a>left of the image.</span>
+<span id="cb23-344"><a href="#cb23-344" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">4</span>))</span>
+<span id="cb23-345"><a href="#cb23-345" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-346"><a href="#cb23-346" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-347"><a href="#cb23-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-348"><a href="#cb23-348" aria-hidden="true" tabindex="-1"></a><span class="fu">## Options on a cell in a `.panzoom` div {expect-open="panzoom" expect-hint="hidden" expect-max-zoom="2"}</span></span>
+<span id="cb23-349"><a href="#cb23-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-350"><a href="#cb23-350" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`max-zoom: 2`</span> and <span class="in">`hint: false`</span> under the <span class="in">`panzoom`</span> cell option,</span>
+<span id="cb23-351"><a href="#cb23-351" aria-hidden="true" tabindex="-1"></a>inside a <span class="in">`.panzoom`</span> div. The options on the cell apply as they do outside the</span>
+<span id="cb23-352"><a href="#cb23-352" aria-hidden="true" tabindex="-1"></a>div: it opens in panzoom without the hint line, and zooming in stops at 2 screen</span>
+<span id="cb23-353"><a href="#cb23-353" aria-hidden="true" tabindex="-1"></a>pixels per image pixel.</span>
+<span id="cb23-354"><a href="#cb23-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-355"><a href="#cb23-355" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
+<span id="cb23-356"><a href="#cb23-356" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom}</span></span>
+<span id="cb23-357"><a href="#cb23-357" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-358"><a href="#cb23-358" aria-hidden="true" tabindex="-1"></a><span class="in">#| panzoom:</span></span>
+<span id="cb23-359"><a href="#cb23-359" aria-hidden="true" tabindex="-1"></a><span class="in">#|   max-zoom: 2</span></span>
+<span id="cb23-360"><a href="#cb23-360" aria-hidden="true" tabindex="-1"></a><span class="in">#|   hint: false</span></span>
+<span id="cb23-361"><a href="#cb23-361" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Line plot of a cosine wave"</span></span>
+<span id="cb23-362"><a href="#cb23-362" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: &gt;-</span></span>
+<span id="cb23-363"><a href="#cb23-363" aria-hidden="true" tabindex="-1"></a><span class="in">#|   A cosine wave, cos(2x).</span></span>
+<span id="cb23-364"><a href="#cb23-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-365"><a href="#cb23-365" aria-hidden="true" tabindex="-1"></a><span class="in">plt.plot(x, np.cos(2 * x))</span></span>
+<span id="cb23-366"><a href="#cb23-366" aria-hidden="true" tabindex="-1"></a><span class="in">plt.show()</span></span>
+<span id="cb23-367"><a href="#cb23-367" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-368"><a href="#cb23-368" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
+<span id="cb23-369"><a href="#cb23-369" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb23-370"><a href="#cb23-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-371"><a href="#cb23-371" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
+<span id="cb23-374"><a href="#cb23-374" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-375"><a href="#cb23-375" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb23-376"><a href="#cb23-376" aria-hidden="true" tabindex="-1"></a><span class="co">#|   max-zoom: 2</span></span>
+<span id="cb23-377"><a href="#cb23-377" aria-hidden="true" tabindex="-1"></a><span class="co">#|   hint: false</span></span>
+<span id="cb23-378"><a href="#cb23-378" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb23-379"><a href="#cb23-379" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a cosine wave"</span></span>
+<span id="cb23-380"><a href="#cb23-380" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb23-381"><a href="#cb23-381" aria-hidden="true" tabindex="-1"></a><span class="co">#|   A cosine wave, cos(2x).</span></span>
+<span id="cb23-382"><a href="#cb23-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-383"><a href="#cb23-383" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.cos(<span class="dv">2</span> <span class="op">*</span> x))</span>
+<span id="cb23-384"><a href="#cb23-384" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-385"><a href="#cb23-385" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-386"><a href="#cb23-386" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb23-387"><a href="#cb23-387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-388"><a href="#cb23-388" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption beside the image {expect-open="panzoom" expect-desc-position="left"}</span></span>
 <span id="cb23-389"><a href="#cb23-389" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-392"><a href="#cb23-392" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-393"><a href="#cb23-393" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb23-394"><a href="#cb23-394" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: left</span></span>
-<span id="cb23-395"><a href="#cb23-395" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: "The amplitude grows along the axis."</span></span>
-<span id="cb23-396"><a href="#cb23-396" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave with a slowly growing amplitude"</span></span>
-<span id="cb23-397"><a href="#cb23-397" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A growing sine wave."</span></span>
-<span id="cb23-398"><a href="#cb23-398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-399"><a href="#cb23-399" aria-hidden="true" tabindex="-1"></a>plt.plot(x, (<span class="dv">1</span> <span class="op">+</span> x <span class="op">/</span> <span class="dv">4</span>) <span class="op">*</span> np.sin(x))</span>
-<span id="cb23-400"><a href="#cb23-400" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-401"><a href="#cb23-401" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-390"><a href="#cb23-390" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`desc-position: left`</span> and a description under the <span class="in">`panzoom`</span> cell</span>
+<span id="cb23-391"><a href="#cb23-391" aria-hidden="true" tabindex="-1"></a>option. It opens in panzoom, with the caption and description in a panel on the</span>
+<span id="cb23-392"><a href="#cb23-392" aria-hidden="true" tabindex="-1"></a>left of the image.</span>
+<span id="cb23-393"><a href="#cb23-393" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-396"><a href="#cb23-396" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-397"><a href="#cb23-397" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb23-398"><a href="#cb23-398" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: left</span></span>
+<span id="cb23-399"><a href="#cb23-399" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: "The amplitude grows along the axis."</span></span>
+<span id="cb23-400"><a href="#cb23-400" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave with a slowly growing amplitude"</span></span>
+<span id="cb23-401"><a href="#cb23-401" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A growing sine wave."</span></span>
 <span id="cb23-402"><a href="#cb23-402" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-403"><a href="#cb23-403" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plot aligned right {expect-open="panzoom" expect-fit="contain"}</span></span>
-<span id="cb23-404"><a href="#cb23-404" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-405"><a href="#cb23-405" aria-hidden="true" tabindex="-1"></a>A 3 × 2 inch plot with <span class="in">`fig-align: right`</span>, narrower than the column, so the page</span>
-<span id="cb23-406"><a href="#cb23-406" aria-hidden="true" tabindex="-1"></a>puts it at the right edge. It opens in panzoom centered.</span>
-<span id="cb23-407"><a href="#cb23-407" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-410"><a href="#cb23-410" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-411"><a href="#cb23-411" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb23-412"><a href="#cb23-412" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-align: right</span></span>
-<span id="cb23-413"><a href="#cb23-413" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a cosine wave"</span></span>
-<span id="cb23-414"><a href="#cb23-414" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A cosine wave, cos(x)."</span></span>
-<span id="cb23-415"><a href="#cb23-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-416"><a href="#cb23-416" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">3</span>, <span class="dv">2</span>))</span>
-<span id="cb23-417"><a href="#cb23-417" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.cos(x))</span>
-<span id="cb23-418"><a href="#cb23-418" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-419"><a href="#cb23-419" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb23-420"><a href="#cb23-420" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-421"><a href="#cb23-421" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cell with a link {expect-open="navigation"}</span></span>
-<span id="cb23-422"><a href="#cb23-422" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-423"><a href="#cb23-423" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`fig-link`</span>, which puts its plot inside a</span>
-<span id="cb23-424"><a href="#cb23-424" aria-hidden="true" tabindex="-1"></a>link. Clicking the plot follows the link.</span>
-<span id="cb23-425"><a href="#cb23-425" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-428"><a href="#cb23-428" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-429"><a href="#cb23-429" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb23-430"><a href="#cb23-430" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-link: "https://quarto.org"</span></span>
-<span id="cb23-431"><a href="#cb23-431" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
-<span id="cb23-432"><a href="#cb23-432" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(x)."</span></span>
-<span id="cb23-433"><a href="#cb23-433" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-434"><a href="#cb23-434" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x))</span>
-<span id="cb23-435"><a href="#cb23-435" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb23-436"><a href="#cb23-436" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-403"><a href="#cb23-403" aria-hidden="true" tabindex="-1"></a>plt.plot(x, (<span class="dv">1</span> <span class="op">+</span> x <span class="op">/</span> <span class="dv">4</span>) <span class="op">*</span> np.sin(x))</span>
+<span id="cb23-404"><a href="#cb23-404" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-405"><a href="#cb23-405" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-406"><a href="#cb23-406" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-407"><a href="#cb23-407" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plot aligned right {expect-open="panzoom" expect-fit="contain"}</span></span>
+<span id="cb23-408"><a href="#cb23-408" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-409"><a href="#cb23-409" aria-hidden="true" tabindex="-1"></a>A 3 × 2 inch plot with <span class="in">`fig-align: right`</span>, narrower than the column, so the page</span>
+<span id="cb23-410"><a href="#cb23-410" aria-hidden="true" tabindex="-1"></a>puts it at the right edge. It opens in panzoom centered.</span>
+<span id="cb23-411"><a href="#cb23-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-414"><a href="#cb23-414" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-415"><a href="#cb23-415" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb23-416"><a href="#cb23-416" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-align: right</span></span>
+<span id="cb23-417"><a href="#cb23-417" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a cosine wave"</span></span>
+<span id="cb23-418"><a href="#cb23-418" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A cosine wave, cos(x)."</span></span>
+<span id="cb23-419"><a href="#cb23-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-420"><a href="#cb23-420" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">3</span>, <span class="dv">2</span>))</span>
+<span id="cb23-421"><a href="#cb23-421" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.cos(x))</span>
+<span id="cb23-422"><a href="#cb23-422" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-423"><a href="#cb23-423" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-424"><a href="#cb23-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-425"><a href="#cb23-425" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cell with a link {expect-open="navigation"}</span></span>
+<span id="cb23-426"><a href="#cb23-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-427"><a href="#cb23-427" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`fig-link`</span>, which puts its plot inside a</span>
+<span id="cb23-428"><a href="#cb23-428" aria-hidden="true" tabindex="-1"></a>link. Clicking the plot follows the link.</span>
+<span id="cb23-429"><a href="#cb23-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-432"><a href="#cb23-432" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-433"><a href="#cb23-433" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb23-434"><a href="#cb23-434" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-link: "https://quarto.org"</span></span>
+<span id="cb23-435"><a href="#cb23-435" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Line plot of a sine wave"</span></span>
+<span id="cb23-436"><a href="#cb23-436" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A sine wave, sin(x)."</span></span>
 <span id="cb23-437"><a href="#cb23-437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-438"><a href="#cb23-438" aria-hidden="true" tabindex="-1"></a><span class="fu">## Markdown image from code {expect-open="panzoom"}</span></span>
-<span id="cb23-439"><a href="#cb23-439" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-440"><a href="#cb23-440" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`output: asis`</span> that prints a markdown image,</span>
-<span id="cb23-441"><a href="#cb23-441" aria-hidden="true" tabindex="-1"></a>which Quarto then reads as markdown on the page. It opens in panzoom.</span>
-<span id="cb23-442"><a href="#cb23-442" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-445"><a href="#cb23-445" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb23-446"><a href="#cb23-446" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb23-447"><a href="#cb23-447" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
-<span id="cb23-448"><a href="#cb23-448" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-449"><a href="#cb23-449" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
-<span id="cb23-450"><a href="#cb23-450" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="ch">\n</span><span class="st">![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.]"</span></span>
-<span id="cb23-451"><a href="#cb23-451" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(../images/mv-1.jpg)"</span></span>
-<span id="cb23-452"><a href="#cb23-452" aria-hidden="true" tabindex="-1"></a>    <span class="st">'{fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}</span><span class="ch">\n</span><span class="st">'</span></span>
-<span id="cb23-453"><a href="#cb23-453" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb23-454"><a href="#cb23-454" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-438"><a href="#cb23-438" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.sin(x))</span>
+<span id="cb23-439"><a href="#cb23-439" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb23-440"><a href="#cb23-440" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-441"><a href="#cb23-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-442"><a href="#cb23-442" aria-hidden="true" tabindex="-1"></a><span class="fu">## Markdown image from code {expect-open="panzoom"}</span></span>
+<span id="cb23-443"><a href="#cb23-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-444"><a href="#cb23-444" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`output: asis`</span> that prints a markdown image,</span>
+<span id="cb23-445"><a href="#cb23-445" aria-hidden="true" tabindex="-1"></a>which Quarto then reads as markdown on the page. It opens in panzoom.</span>
+<span id="cb23-446"><a href="#cb23-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-449"><a href="#cb23-449" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb23-450"><a href="#cb23-450" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb23-451"><a href="#cb23-451" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb23-452"><a href="#cb23-452" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-453"><a href="#cb23-453" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb23-454"><a href="#cb23-454" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="ch">\n</span><span class="st">![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.]"</span></span>
+<span id="cb23-455"><a href="#cb23-455" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(../images/mv-1.jpg)"</span></span>
+<span id="cb23-456"><a href="#cb23-456" aria-hidden="true" tabindex="-1"></a>    <span class="st">'{fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}</span><span class="ch">\n</span><span class="st">'</span></span>
+<span id="cb23-457"><a href="#cb23-457" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-458"><a href="#cb23-458" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
