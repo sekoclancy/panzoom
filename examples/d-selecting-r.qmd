@@ -118,14 +118,14 @@ One R cell with `#| panzoom: true` and two plots, made subfigures by
 #| label: fig-r-sub
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "Scatter plot of vapor pressure rising steeply with temperature"
-#|   - "Scatter plot of stopping distance against speed for 50 cars"
+#|   - "Orange line plot of vapor pressure rising steeply with temperature"
+#|   - "Blue histogram of stopping distances for 50 cars"
 #| fig-cap: >-
 #|   Vapor pressure of mercury, and stopping distances of cars.
 #| fig-subcap: ["Pressure", "Cars"]
 
-plot(pressure)
-plot(cars)
+plot(pressure, type = "o", pch = 19, col = "#D55E00")
+hist(cars$dist, main = "", xlab = "Stopping distance (ft)", col = "#0072B2")
 ```
 
 ## Grouped cells {#sec-grouped-cells expect-open="panzoom glightbox"}
