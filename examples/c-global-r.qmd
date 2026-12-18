@@ -155,12 +155,17 @@ plot(1:10, rnorm(10))
 ```{r}
 #| lightbox:
 #|   group: r-graph
-#|   description: Stopping distance against speed.
-#| fig-alt: "Scatter plot of stopping distance against speed for 50 cars"
-#| fig-cap: >-
-#|   Stopping distance against speed for 50 cars.
+#|   description: Tooth length at three doses of vitamin C.
+#| fig-alt: "Box plots of guinea pig tooth length at three vitamin C doses"
+#| fig-cap: "Tooth length of 60 guinea pigs by vitamin C dose."
 
-plot(cars)
+boxplot(
+  len ~ dose,
+  data = ToothGrowth,
+  xlab = "Dose (mg/day)",
+  ylab = "Tooth length",
+  col = hcl.colors(3, "Teal")
+)
 ```
 
 ## Two plots in one cell {expect-open="glightbox"}
