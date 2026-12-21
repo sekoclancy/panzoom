@@ -949,7 +949,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fit-to-height" class="level2" data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="no" data-number="8">
 <h2 data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="no" data-number="8" class="anchored" data-anchor-id="fit-to-height"><span class="header-section-number">8</span> Fit to height</h2>
-<p>An ordinary plot with <code>fit: height</code>. On a screen wider than the plot (1.4:1), filling the height already shows the whole plot, so it opens like <code>fit: contain</code> and can’t zoom out. The <a href="#sec-fit-to-height-on-a-wide-figure">wide figure fit to height</a> shows <code>fit: height</code> where it makes a difference.</p>
+<p>An ordinary plot with <code>fit: height</code>. It opens at the screen height, up to its real size. On a screen wider than the plot (1.4:1), that already shows the whole plot, so it opens like <code>fit: contain</code> and can’t zoom out. The <a href="#sec-fit-to-height-on-a-wide-figure">wide figure fit to height</a> shows <code>fit: height</code> where it makes a difference.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -1019,7 +1019,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="long-description" class="level2" data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="yes" data-number="11">
 <h2 data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="yes" data-number="11" class="anchored" data-anchor-id="long-description"><span class="header-section-number">11</span> Long description</h2>
-<p>The <a href="#sec-fit-to-height-on-a-wide-figure">wide figure fit to height</a> with a caption and a long description. <code>fit: height</code> fills the height left above them, so it opens smaller than there. The caption gets at most a quarter of the screen and the description a fifth, each scrolling past that, so the image keeps about half.</p>
+<p>The <a href="#sec-fit-to-height-on-a-wide-figure">wide figure fit to height</a> with a caption and a long description. <code>fit: height</code> fills the height left above them, up to its real size, so it opens smaller than there. The caption gets at most a quarter of the screen and the description a fifth, each scrolling past that, so the image keeps about half.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -1948,11 +1948,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb17-265"><a href="#cb17-265" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-266"><a href="#cb17-266" aria-hidden="true" tabindex="-1"></a><span class="st">## Fit to height {expect-open="panzoom" expect-fit="height" expect-zoom-out="no"}</span></span>
 <span id="cb17-267"><a href="#cb17-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-268"><a href="#cb17-268" aria-hidden="true" tabindex="-1"></a><span class="st">An ordinary plot with `fit: height`. On a screen wider than the plot (1.4:1),</span></span>
-<span id="cb17-269"><a href="#cb17-269" aria-hidden="true" tabindex="-1"></a><span class="st">filling the height already shows the whole plot, so it opens like `fit: contain`</span></span>
-<span id="cb17-270"><a href="#cb17-270" aria-hidden="true" tabindex="-1"></a><span class="st">and can'</span>t zoom out. The [wide figure fit to</span>
-<span id="cb17-271"><a href="#cb17-271" aria-hidden="true" tabindex="-1"></a><span class="ex">height]</span><span class="er">(</span><span class="co">#sec-fit-to-height-on-a-wide-figure) shows `fit: height` where it makes</span></span>
-<span id="cb17-272"><a href="#cb17-272" aria-hidden="true" tabindex="-1"></a><span class="ex">a</span> difference.</span>
+<span id="cb17-268"><a href="#cb17-268" aria-hidden="true" tabindex="-1"></a><span class="st">An ordinary plot with `fit: height`. It opens at the screen height, up to its</span></span>
+<span id="cb17-269"><a href="#cb17-269" aria-hidden="true" tabindex="-1"></a><span class="st">real size. On a screen wider than the plot (1.4:1), that already shows the whole</span></span>
+<span id="cb17-270"><a href="#cb17-270" aria-hidden="true" tabindex="-1"></a><span class="st">plot, so it opens like `fit: contain` and can'</span>t zoom out. The [wide figure fit</span>
+<span id="cb17-271"><a href="#cb17-271" aria-hidden="true" tabindex="-1"></a><span class="ex">to</span> height]<span class="er">(</span><span class="co">#sec-fit-to-height-on-a-wide-figure) shows `fit: height` where it</span></span>
+<span id="cb17-272"><a href="#cb17-272" aria-hidden="true" tabindex="-1"></a><span class="ex">makes</span> a difference.</span>
 <span id="cb17-273"><a href="#cb17-273" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-276"><a href="#cb17-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb17-277"><a href="#cb17-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -2002,9 +2002,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb17-325"><a href="#cb17-325" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-326"><a href="#cb17-326" aria-hidden="true" tabindex="-1"></a><span class="st">The [wide figure fit to height](#sec-fit-to-height-on-a-wide-figure) with a</span></span>
 <span id="cb17-327"><a href="#cb17-327" aria-hidden="true" tabindex="-1"></a><span class="st">caption and a long description. `fit: height` fills the height left above them,</span></span>
-<span id="cb17-328"><a href="#cb17-328" aria-hidden="true" tabindex="-1"></a><span class="st">so it opens smaller than there. The caption gets at most a quarter of the screen</span></span>
-<span id="cb17-329"><a href="#cb17-329" aria-hidden="true" tabindex="-1"></a><span class="st">and the description a fifth, each scrolling past that, so the image keeps about</span></span>
-<span id="cb17-330"><a href="#cb17-330" aria-hidden="true" tabindex="-1"></a><span class="st">half.</span></span>
+<span id="cb17-328"><a href="#cb17-328" aria-hidden="true" tabindex="-1"></a><span class="st">up to its real size, so it opens smaller than there. The caption gets at most a</span></span>
+<span id="cb17-329"><a href="#cb17-329" aria-hidden="true" tabindex="-1"></a><span class="st">quarter of the screen and the description a fifth, each scrolling past that, so</span></span>
+<span id="cb17-330"><a href="#cb17-330" aria-hidden="true" tabindex="-1"></a><span class="st">the image keeps about half.</span></span>
 <span id="cb17-331"><a href="#cb17-331" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-334"><a href="#cb17-334" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb17-335"><a href="#cb17-335" aria-hidden="true" tabindex="-1"></a><span class="st">#| panzoom:</span></span>
