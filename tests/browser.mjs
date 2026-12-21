@@ -1916,13 +1916,13 @@ async function checkPage(browser, base, file) {
             case: +m[1],
             caseTitle: m[2],
             n: i + 1,
-            expectFit: sec.dataset.expectFit || null,
+            expectFit: each(img, sec, i, "expectFit"),
             shiftScroll: sec.dataset.shiftScroll || null,
             altScroll: sec.dataset.altScroll || null,
             expectScale: sec.dataset.expectScale
               ? +sec.dataset.expectScale
               : null,
-            expectZoomOut: sec.dataset.expectZoomOut || null,
+            expectZoomOut: each(img, sec, i, "expectZoomOut"),
             // `expect-scroll="description"` (or "caption"): that panel is too long
             // to fit and must be reachable with Tab and scrolled by keys.
             expectScroll: sec.dataset.expectScroll || null,

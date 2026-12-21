@@ -181,7 +181,7 @@ whole.
 collage(seed = 2, n = 4)
 ```
 
-## Tall strip {expect-fit="width" shift-scroll="none" alt-scroll="y"}
+## Tall strip {#sec-tall-strip expect-fit="width" shift-scroll="none" alt-scroll="y"}
 
 A 4 × 15 inch strip. It opens at screen width from its top, and Alt+scroll moves
 up and down. Shift+scroll doesn't move it.
@@ -243,6 +243,61 @@ fill the screen, and scrolling still zooms in, up to `max-zoom`.
 #| fig-cap: "Vapor pressure of mercury against temperature."
 
 plot(pressure)
+```
+
+## Fit options compared {#sec-fit-options-compared expect-open="panzoom" expect-fit="contain; height; width" expect-zoom-out="no; no; yes"}
+
+The [tall strip](#sec-tall-strip) with each `fit` setting. The default, `auto`,
+picks `width` for this strip.
+
+### `fit: contain`
+
+Opens whole.
+
+```{r}
+#| panzoom:
+#|   fit: contain
+#| fig-width: 4
+#| fig-height: 15
+#| out-width: 30%
+#| fig-alt: "A column of 8 small line plots of random walks"
+#| fig-cap: "A 4 × 15 inch strip of 8 random walks, with `fit: contain`."
+
+strip(seed = 2, n = 8)
+```
+
+### `fit: height`
+
+Looks the same as `contain`, since a strip as tall as the screen already shows
+whole.
+
+```{r}
+#| panzoom:
+#|   fit: height
+#| fig-width: 4
+#| fig-height: 15
+#| out-width: 30%
+#| fig-alt: "A column of 8 small line plots of random walks"
+#| fig-cap: "A 4 × 15 inch strip of 8 random walks, with `fit: height`."
+
+strip(seed = 2, n = 8)
+```
+
+### `fit: width`
+
+Opens at screen width, up to its real size, at the spot you clicked, and zooms
+out to the whole strip.
+
+```{r}
+#| panzoom:
+#|   fit: width
+#| fig-width: 4
+#| fig-height: 15
+#| out-width: 30%
+#| fig-alt: "A column of 8 small line plots of random walks"
+#| fig-cap: "A 4 × 15 inch strip of 8 random walks, with `fit: width`."
+
+strip(seed = 2, n = 8)
 ```
 
 ## Fit to height {expect-open="panzoom" expect-fit="height" expect-zoom-out="no"}
