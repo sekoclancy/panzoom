@@ -10,7 +10,7 @@
 --
 -- A block marked `source` is only shown, the same way, for markdown that can't
 -- be rendered from its source: a code cell (it runs before any filter), or a
--- shortcode shown escaped next to its use.
+-- shortcode, written as usual and shown next to its use.
 --
 -- The marker is the one word after the fence, not a class next to
 -- `markdown`: q2 rejects ```markdown {.show-source}, and panache
@@ -130,15 +130,11 @@ function CodeBlock(el)
   local shown = el:clone()
   shown.text = text
   shown.classes[1] = "markdown"
-  -- Shown like a code cell's code, so cell styling reaches it too.
+  -- Shown like a code cell's code, so cell styling reaches it too, and
+  -- Quarto shows a shortcode as written instead of running it.
   shown.classes:insert("cell-code")
   -- A markdown example: the themes wrap it flush left, unlike code.
   shown.classes:insert("markdown-example")
-  if marker == "source" then
-    -- Quarto leaves shortcodes in cell code alone, escaped ones too: show
-    -- {{{< lipsum 4 >}}} as the shortcode it stands for.
-    shown.text = shown.text:gsub("{{{<", "{{<"):gsub(">}}}", ">}}")
-  end
   apply_options(shown, options)
   local blocks = pandoc.List({ pandoc.Div({ shown }, pandoc.Attr("", { "cell" })) })
   if marker == "show-source" then
