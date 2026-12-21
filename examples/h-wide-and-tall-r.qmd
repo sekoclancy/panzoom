@@ -247,11 +247,11 @@ plot(pressure)
 
 ## Fit to height {expect-open="panzoom" expect-fit="height" expect-zoom-out="no"}
 
-An ordinary plot with `fit: height`. On a screen wider than the plot (1.4:1),
-filling the height already shows the whole plot, so it opens like `fit: contain`
-and can't zoom out. The [wide figure fit to
-height](#sec-fit-to-height-on-a-wide-figure) shows `fit: height` where it makes
-a difference.
+An ordinary plot with `fit: height`. It opens at the screen height, up to its
+real size. On a screen wider than the plot (1.4:1), that already shows the whole
+plot, so it opens like `fit: contain` and can't zoom out. The [wide figure fit
+to height](#sec-fit-to-height-on-a-wide-figure) shows `fit: height` where it
+makes a difference.
 
 ```{r}
 #| panzoom:
@@ -301,9 +301,9 @@ collage(seed = 3, n = 3)
 
 The [wide figure fit to height](#sec-fit-to-height-on-a-wide-figure) with a
 caption and a long description. `fit: height` fills the height left above them,
-so it opens smaller than there. The caption gets at most a quarter of the screen
-and the description a fifth, each scrolling past that, so the image keeps about
-half.
+up to its real size, so it opens smaller than there. The caption gets at most a
+quarter of the screen and the description a fifth, each scrolling past that, so
+the image keeps about half.
 
 ```{r}
 #| panzoom:
