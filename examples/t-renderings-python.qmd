@@ -11,6 +11,14 @@ filters:
   - panzoom
 ---
 
+```{python}
+#| label: setup
+#| include: false
+
+import matplotlib.pyplot as plt
+import numpy as np
+```
+
 Python cells with `renderings: [light, dark]`, which draw one plot for each
 color mode, as [Renderings (R)](s-renderings-r.html) does for R cells. The page
 shows the one for its mode (the toggle in the navbar), and so does the viewer.
@@ -20,11 +28,6 @@ Each case shows its source above the plot: Jupyter leaves `panzoom:` out of the
 echoed code of a cell.
 
 The plots are drawn with this helper:
-
-```{python}
-import matplotlib.pyplot as plt
-import numpy as np
-```
 
 ```{python}
 #| code-fold: true

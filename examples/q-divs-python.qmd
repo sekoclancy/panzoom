@@ -11,6 +11,14 @@ filters:
   - panzoom
 ---
 
+```{python}
+#| label: setup
+#| include: false
+
+import matplotlib.pyplot as plt
+import numpy as np
+```
+
 Python cells inside the divs built into Quarto: callouts, tabsets, and page
 columns, each on its own and inside a `.panzoom` div, as [Divs
 (R)](p-divs-r.html) does for R cells and images. lightbox is off, so clicking a
@@ -23,11 +31,6 @@ Each case shows its source above the plot: Jupyter leaves `panzoom:` out of the
 echoed code of a cell.
 
 The plots are drawn with these helpers:
-
-```{python}
-import matplotlib.pyplot as plt
-import numpy as np
-```
 
 ```{python}
 #| code-fold: true

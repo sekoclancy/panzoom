@@ -91,6 +91,14 @@ references:
         - [2007]
 ---
 
+```{python}
+#| label: setup
+#| include: false
+
+import matplotlib.pyplot as plt
+import numpy as np
+```
+
 This page repeats the R cell-options, caption, format, and shape cases on
 matplotlib figures. The YAML header sets `loop`, so the [looping
 gallery](#sec-looping-gallery) wraps around.
@@ -111,11 +119,6 @@ each figure that width, so one wider than about 8 inches runs past the column.
 The collages here are at most 8 inches wide, where the R pages use 25.
 
 The plots are drawn with these helpers:
-
-```{python}
-import matplotlib.pyplot as plt
-import numpy as np
-```
 
 ```{python}
 #| code-fold: true
