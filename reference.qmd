@@ -4,6 +4,9 @@ sidebar: false
 format:
   html:
     toc: true
+filters:
+  - path: _filters/show-source.lua
+    at: pre-ast
 ---
 
 Enable the extension by adding panzoom to the `filters:` list in the YAML
@@ -229,5 +232,10 @@ MathJax, the Quarto default, loads its fonts from the internet even with
 
 ## Version shortcode
 
-`{{</* panzoom-version */>}}` prints the version of panzoom installed in the
-project: {{< panzoom-version >}} on this site.
+This shortcode prints the version of panzoom installed in the project:
+
+```source
+This site uses panzoom {{< panzoom-version >}}.
+```
+
+This site uses panzoom {{< panzoom-version >}}.
