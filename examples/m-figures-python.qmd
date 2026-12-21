@@ -118,6 +118,9 @@ that, so a figure here opens at up to twice its size on the page. Quarto gives
 each figure that width, so one wider than about 8 inches runs past the column.
 The collages here are at most 8 inches wide, where the R pages use 25.
 
+Jupyter leaves the `panzoom` option out of the code shown on the page. The
+**Code** button at the top shows the full source.
+
 The plots are drawn with these helpers:
 
 ```{python}
