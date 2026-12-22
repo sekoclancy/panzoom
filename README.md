@@ -111,3 +111,7 @@ option, key, and color.
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). 2026
