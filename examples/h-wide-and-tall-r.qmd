@@ -413,3 +413,13 @@ puts it at the right edge. It opens in panzoom centered.
 
 wave(k = 6)
 ```
+
+## Larger file {#sec-larger-file expect-open="panzoom" expect-fit="contain"}
+
+A photo with `full-size`. The page loads a small copy, 600 × 400 px, and panzoom
+opens the original, 2400 × 1600 px. If the larger file fails to load, the small
+one opens.
+
+```show-source
+![A gingerbread cottage in Oak Bluffs, Martha's Vineyard.](../images/mv-3-small.jpg){.panzoom full-size="../images/mv-3.jpg" fig-alt="A shingled gingerbread cottage with pink and green trim, behind a garden path"}
+```

@@ -1,3 +1,10 @@
+## Unreleased
+
+### Added
+
+- An image option, `full-size`, for a larger file. The page shows the small
+  image, and the viewer opens the larger one.
+
 ## 0.5.0
 
 ### Added

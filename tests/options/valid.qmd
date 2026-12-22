@@ -64,4 +64,4 @@ plot(2)
 ![An image in a div.](../../images/mv-0.jpg){css-class="image-viewer" backdrop="#000"}
 :::
 
-![A marked image.](../../images/mv-1.jpg){.panzoom desc-position="right" toolbar="bottom" panel-background="#222" panel-color="white" link-color="#9cf" hint="show"}
+![A marked image.](../../images/mv-1.jpg){.panzoom desc-position="right" toolbar="bottom" panel-background="#222" panel-color="white" link-color="#9cf" hint="show" full-size="../../images/mv-3.jpg"}

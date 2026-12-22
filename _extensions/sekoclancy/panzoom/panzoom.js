@@ -1096,21 +1096,25 @@
     delete img.dataset.fit;
     img.alt = el.alt || "";
     img.style.backgroundColor = backdropOf(el);
-    load(el.currentSrc || el.src);
-    // Vector images stay sharp when zoomed only if the browser may redraw
-    // them at the new scale (see panzoom.css).
-    img.classList.toggle(
-      "panzoom-vector",
-      /\.svg([?#]|$)/i.test(img.src) || /^data:image\/svg/i.test(img.src),
-    );
+    const inline = el.currentSrc || el.src;
+    load(fullSizeOf(el) || inline, inline);
+  }
+
+  // The larger file to open for an image with `full-size`. The link around
+  // the image has its path as quarto resolved it. An image added by a script
+  // may have no link, only the attribute.
+  function fullSizeOf(el) {
+    const file = el.dataset.panzoomFullSize;
+    return file && (el.closest("a.panzoom-link[href]")?.href || file);
   }
 
   // Loads `src` into the viewer and fits it once it has loaded. Each load
   // gets a number, and only the latest one's events count: a slow image
   // that finishes after the viewer closed, or after another image was
   // shown, does nothing. While loading, the image is hidden, and after a
-  // moment "Loading image" shows; if it fails, a message says so.
-  function load(src) {
+  // moment "Loading image" shows. If it fails, `fallback` (the image on the
+  // page) loads in its place, and if that fails too, a message says so.
+  function load(src, fallback) {
     const id = ++loadId;
     clearTimeout(loadTimer);
     overlay.classList.remove("panzoom-error");
@@ -1123,9 +1127,17 @@
       if (id === loadId) loaded();
     };
     img.onerror = () => {
-      if (id === loadId) failed();
+      if (id !== loadId) return;
+      if (src !== fallback) load(fallback, fallback);
+      else failed();
     };
     img.src = src;
+    // Vector images stay sharp when zoomed only if the browser may redraw
+    // them at the new scale (see panzoom.css).
+    img.classList.toggle(
+      "panzoom-vector",
+      /\.svg([?#]|$)/i.test(img.src) || /^data:image\/svg/i.test(img.src),
+    );
     if (img.complete && img.naturalWidth) loaded();
   }
 

@@ -582,6 +582,13 @@ local function mark(img)
       img.attributes["data-panzoom-hint"] = hint
     end
   end
+  -- `full-size="..."`: a larger file, which the viewer opens in place of the
+  -- one on the page.
+  local full = img.attributes["full-size"]
+  if full ~= nil then
+    img.attributes["full-size"] = nil
+    if full ~= "" then img.attributes["data-panzoom-full-size"] = full end
+  end
   -- Styling options written on the image itself.
   local given = {}
   for key in pairs(ALIASES) do
@@ -1037,7 +1044,11 @@ return {
     end,
     Image = function(img)
       if has(img.classes, "panzoom") and not has(img.classes, "nopanzoom") and not off then
-        local link = pandoc.Link({ img }, img.src, "", pandoc.Attr("", { "panzoom-link" }))
+        -- With `full-size`, the link goes to the larger file: quarto copies
+        -- the file into the site, and fixes its path, only because of the
+        -- link. panzoom.js reads the path from there.
+        local file = img.attributes["data-panzoom-full-size"] or img.src
+        local link = pandoc.Link({ img }, file, "", pandoc.Attr("", { "panzoom-link" }))
         -- An image with no alt text would leave the link with no name for
         -- screen readers.
         local alt = img.attributes["alt"]

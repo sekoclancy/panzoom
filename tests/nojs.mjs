@@ -9,7 +9,8 @@
   Opens each rendered page in headless Chrome with JavaScript disabled and
   checks every image the viewer would open (`img.panzoom`, not
   `.nopanzoom`):
-    - it sits in an `a.panzoom-link` whose href is the image's own file,
+    - it sits in an `a.panzoom-link` whose href is the image's own file
+      (or its larger one, with `full-size`),
       or in an author's link, which is left alone;
     - panzoom's link has a name for screen readers (the image's alt text,
       or `aria-label` when it has none);
@@ -164,6 +165,9 @@ async function checkPage(browser, base, file) {
           idx: i,
           where: sec ? sec.id : "",
           src: img.src,
+          file: img.dataset.panzoomFullSize
+            ? new URL(img.dataset.panzoomFullSize, location.href).href
+            : img.src,
           wrapper: !a
             ? "none"
             : a.classList.contains("panzoom-link")
@@ -198,7 +202,7 @@ async function checkPage(browser, base, file) {
     else if (img.wrapper === "panzoom-link" && !img.named)
       r.problems.push("link has no accessible name");
     else if (img.wrapper === "lightbox") r.problems.push("in a lightbox link");
-    else if (img.wrapper === "panzoom-link" && img.href !== img.src) {
+    else if (img.wrapper === "panzoom-link" && img.href !== img.file) {
       // Self-contained: the image is a data: URL, the link its source file,
       // which may or may not still exist next to the page.
       if (url.startsWith("file:") && img.src.startsWith("data:"))

@@ -11,6 +11,9 @@
     doesn't replace it;
   - failed: an image that fails shows an error message, the viewer still
     closes with Esc and gives focus back, and the image opens again later.
+  On page H, the image with `full-size`:
+  - the page loads only the small file, and the viewer opens the larger one;
+  - with the larger file refused, the small one opens, with no error.
 
   Usage, from tests/:
     npm run loading
@@ -296,6 +299,38 @@ try {
     `error ${s.error}, fit ${s.fit}`,
   );
   await close(page);
+
+  // A larger file (`full-size`): requested only when the viewer opens.
+  const FULL = "#sec-larger-file img.panzoom";
+  const asked = [];
+  page.on("request", (r) => asked.push(new URL(r.url()).pathname));
+  await page.goto(`${base}h-wide-and-tall-r.html`, {
+    waitUntil: "networkidle0",
+  });
+  const small = await srcOf(page, FULL);
+  const large = await page.$eval(FULL, (el) =>
+    decodeURIComponent(new URL(el.closest("a.panzoom-link").href).pathname),
+  );
+  const early = asked.includes(large);
+  await open(page, FULL);
+  s = await fitted(page);
+  check(
+    "a full-size file loads only when the viewer opens",
+    small !== large && !early && s.open && s.src === large && !!s.fit,
+    `${early ? "loaded with the page, " : ""}showing ${path.basename(s.src || "none")}`,
+  );
+  await close(page);
+  refused.add(large);
+  await page.reload({ waitUntil: "networkidle0" });
+  await open(page, FULL);
+  s = await fitted(page);
+  check(
+    "...and the image on the page opens when it fails",
+    s.open && !s.error && !s.status && s.src === small && !!s.fit,
+    `error ${s.error}, showing ${path.basename(s.src || "none")}`,
+  );
+  await close(page);
+  refused.delete(large);
 
   check("no page errors", errors.length === 0, errors.join("; ") || "none");
 } finally {
