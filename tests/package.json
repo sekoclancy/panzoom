@@ -22,6 +22,7 @@
     "api": "node api.mjs",
     "order": "node order.mjs",
     "formats": "node formats.mjs",
+    "canary": "node canary.mjs",
     "demo": "node demo.mjs"
   },
   "type": "module",
