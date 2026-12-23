@@ -69,6 +69,15 @@ $navbar-fg: #ffffff;
   color: var(--bs-body-color);
 }
 
+/* Dark mode: code in previous and next page labels (6.97:1), and the footer of
+   a page without a table of contents, with its source link (4.6:1). */
+.quarto-dark :is(.nav-page .nav-page-text code, .nav-footer, .nav-footer a) {
+  color: var(--bs-body-color);
+}
+
+/* Dark mode: code in links. The link color is 5.3:1 on the code background. */
+.quarto-dark main a > code:not(.sourceCode) { color: #00e3a9; }
+
 /* Dark mode: code in figure captions (5.9:1 on its background). */
 .quarto-dark figcaption :is(code, code.sourceCode) { color: #d1d1d1; }
 

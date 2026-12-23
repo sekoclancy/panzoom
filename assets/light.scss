@@ -19,6 +19,15 @@ $body-secondary: #4f5963;
    above: the Bootstrap one is under 7:1 here. */
 .nav-page .nav-page-text { color: $body-secondary; }
 
+/* The current page in the breadcrumbs (4.7:1), and the footer of a page
+   without a table of contents, with its source link (4.6:1). */
+nav.quarto-title-breadcrumbs .breadcrumb li:last-of-type :is(a, code),
+.nav-footer,
+.nav-footer a { color: $body-secondary; }
+
+/* Code in links: the link color is 6.7:1 on the code background. */
+main a > code:not(.sourceCode) { color: #0c5a4b; }
+
 /* Fold summaries use page text to meet the site's 7:1 contrast target. */
 details.code-fold > summary { color: var(--bs-body-color); }
 

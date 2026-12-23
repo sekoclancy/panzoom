@@ -51,3 +51,8 @@
 .nav-page .nav-page-text {
   color: var(--bs-secondary-color);
 }
+
+/* Quarto fades small headings and the text of the page appendix (references)
+   to 90%, which takes their code and links under 7:1. */
+h3, h4, h5, h6,
+#quarto-appendix.default section > *:not(a) { opacity: 1; }
