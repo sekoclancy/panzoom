@@ -123,6 +123,9 @@
     hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
     // Four corners, pointing out, and pointing in to leave full screen.
     full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+    // Two links of a chain.
+    share:
+      "M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1",
     "full-exit": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
   };
   // Where the toolbar (zoom, reset, caption, hint, full screen) goes: in a corner of the
@@ -179,6 +182,7 @@
     captionBtn,
     hintBtn,
     fullBtn,
+    shareBtn,
     counter,
     status,
     footer,
@@ -221,6 +225,8 @@
   // The kind of pointer last pressed: a click doesn't say whether it came
   // from a tap in every browser.
   let lastPointer = "";
+  // The page's address when the viewer opened (see show()).
+  let pageAddress = null;
   let bouncing = false,
     bounceTimer = null;
   // A held scroll or key sends a run of pans (see panPx()): whether this
@@ -348,10 +354,15 @@
   // The button shows only where the page can go full screen (not on an
   // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
   // in full screen, which closes when full screen ends.
+  // The divider before the last group, with nothing after it, goes too.
+  function showLastSep() {
+    toolbar.querySelector(".panzoom-toolbar-sep-full").hidden =
+      fullBtn.hidden && shareBtn.hidden;
+  }
   function showFull() {
     const full = ownFull();
     fullBtn.hidden = inFullscreen || !document.fullscreenEnabled;
-    toolbar.querySelector(".panzoom-toolbar-sep-full").hidden = fullBtn.hidden;
+    showLastSep();
     fullBtn.setAttribute(
       "aria-label",
       full ? "Exit full screen" : "Full screen",
@@ -629,6 +640,126 @@
       (x) => groupOf(x) === g && opens(x) && !otherRendering(x),
     );
     return all.includes(el) ? all : [el];
+  }
+
+  // Links that open an image: `#panzoom=` and the id of the image or of the
+  // figure it is alone in, else its gallery and `&slide=` its place there,
+  // else its number among the marked images of the page.
+  const isSlides = () => !!document.querySelector(".reveal > .slides");
+  const marked = (root) =>
+    Array.prototype.filter.call(
+      root.querySelectorAll(SELECTOR),
+      (x) => opens(x) && !otherRendering(x),
+    );
+
+  // The image a link's parameters name, or null.
+  function linked(params) {
+    const name = params.get("panzoom"),
+      slide = params.get("slide");
+    if (!name) return null;
+    if (slide) {
+      return (
+        marked(document).filter((x) => groupOf(x) === name)[slide - 1] || null
+      );
+    }
+    const at = document.getElementById(name);
+    if (at) {
+      if (at.matches(SELECTOR)) return opens(at) ? at : null;
+      const inside = marked(at);
+      return inside.length === 1 ? inside[0] : null;
+    }
+    return /^\d+$/.test(name) ? marked(document)[name - 1] || null : null;
+  }
+
+  // The link to `el`, or null if none leads back to it (an image a script
+  // opened, not marked) or the page has no address (a frame's `srcdoc`).
+  // Slides keep the slide in the hash, so there the link is in the query.
+  function linkTo(el) {
+    if (!/^(https?|file):$/.test(location.protocol)) return null;
+    const tries = [];
+    // Not the id of a section or a tab, where a second image may come later.
+    const FIGURES = "figure, .quarto-float, .quarto-figure, .cell";
+    for (let at = el; at; at = at.parentElement?.closest(FIGURES))
+      if (at.id) tries.push({ panzoom: at.id });
+    const g = groupOf(el);
+    if (g) tries.push({ panzoom: g, slide: galleryOf(el).indexOf(el) + 1 });
+    tries.push({ panzoom: marked(document).indexOf(el) + 1 });
+    const found = tries.find((t) => linked(new URLSearchParams(t)) === el);
+    if (!found) return null;
+    const url = new URL(location.href);
+    if (isSlides()) {
+      for (const k in found) url.searchParams.set(k, found[k]);
+    } else url.hash = new URLSearchParams(found);
+    return url.href;
+  }
+
+  // Not every page may change its address (a sandboxed frame).
+  function setAddress(state, url) {
+    try {
+      history.replaceState(state, "", url || undefined);
+    } catch {
+      // The viewer works without it.
+    }
+  }
+
+  // Copies the link to the image shown, and says so for a moment.
+  async function copyLink() {
+    const url = linkTo(gallery[index]);
+    if (!url) return;
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      copied = copyOld(url);
+    }
+    if (!isOpen()) return;
+    // No way to copy: show the link, to copy by hand.
+    if (!copied) {
+      window.prompt("Copy this link:", url);
+      return;
+    }
+    const was = status.textContent,
+      said = "Link copied";
+    status.textContent = said;
+    setTimeout(() => {
+      if (status.textContent === said)
+        status.textContent = was === said ? "" : was;
+    }, 1500);
+  }
+
+  // Copying on a page without https, which has no `navigator.clipboard`.
+  function copyOld(text) {
+    const box = document.createElement("textarea"),
+      focused = document.activeElement;
+    box.value = text;
+    box.style.cssText = "position:fixed;opacity:0";
+    overlay.appendChild(box);
+    box.select();
+    const ok = document.execCommand("copy");
+    box.remove();
+    focused?.focus({ preventScroll: true });
+    return ok;
+  }
+
+  // Opens the image the page's address links to, if any. The link comes off
+  // the address first, so closing the viewer leaves the plain page.
+  function openLinked() {
+    const url = new URL(location.href),
+      inHash = new URLSearchParams(url.hash.slice(1)),
+      params = inHash.has("panzoom") ? inHash : url.searchParams;
+    if (!params.has("panzoom")) return;
+    const el = linked(params);
+    if (params === inHash) url.hash = "";
+    else {
+      url.searchParams.delete("panzoom");
+      url.searchParams.delete("slide");
+    }
+    setAddress(null, url.href);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    if (matchMedia("(hover: none)").matches) lastPointer = "touch";
+    open(el, null, true);
+    returnFocus = el.closest("a.panzoom-link") || el;
   }
 
   // Which way to open the image (see the header): "contain", "height" or
@@ -1171,6 +1302,12 @@
     img.style.backgroundColor = backdropOf(el);
     const inline = el.currentSrc || el.src;
     load(fullSizeOf(el) || inline, inline);
+    const link = linkTo(el);
+    shareBtn.hidden = !link;
+    showLastSep();
+    // The address follows the image, on the viewer's own history entry, so
+    // closing brings back the page's. Slides keep theirs (see linkTo()).
+    if (inHistory && !isSlides()) setAddress({ panzoom: true }, link);
   }
 
   // The larger file to open for an image with `full-size`. The link around
@@ -1283,6 +1420,7 @@
       showFull();
     }
     if (!inHistory && !stepping && !inFullscreen) {
+      pageAddress = location.href;
       history.pushState({ panzoom: true }, "");
       inHistory = true;
     }
@@ -1324,6 +1462,9 @@
       inHistory = false;
       if (fromHistory !== true) {
         stepping = true;
+        // The page's address first: a step back that changes the hash has
+        // Quarto scroll the page by the height of its navbar.
+        if (!isSlides()) setAddress(history.state, pageAddress);
         history.back();
       }
       // Either way, the browser just put back the scroll position of the
@@ -1333,9 +1474,19 @@
       // `leaving` case below).
       if (openScroll) {
         const pos = openScroll;
-        setTimeout(() => {
-          window.scrollTo(pos.x, pos.y);
-        }, 0);
+        const back = () => {
+          setTimeout(() => {
+            window.scrollTo(pos.x, pos.y);
+          }, 0);
+        };
+        back();
+        // Back changed the hash: once more, after Quarto's scroll.
+        if (fromHistory === true && !isSlides()) {
+          window.addEventListener("hashchange", back, { once: true });
+          setTimeout(() => {
+            window.removeEventListener("hashchange", back);
+          }, 300);
+        }
       }
     }
     stopBounce();
@@ -1486,6 +1637,7 @@
       "</span>" +
       '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-full" aria-hidden="true"></span>' +
       '<span class="panzoom-toolbar-group">' +
+      tool("share", "Copy link", "panzoom-share") +
       tool("full", "Full screen", "panzoom-full") +
       "</span>" +
       "</div>" +
@@ -1508,6 +1660,7 @@
     captionBtn = overlay.querySelector(".panzoom-caption-toggle");
     hintBtn = overlay.querySelector(".panzoom-hint-toggle");
     fullBtn = overlay.querySelector(".panzoom-full");
+    shareBtn = overlay.querySelector(".panzoom-share");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
     footer = overlay.querySelector(".panzoom-panel");
@@ -1544,6 +1697,7 @@
     nameKeys(resetBtn, keys().reset);
     nameKeys(captionBtn, keys().caption);
     nameKeys(hintBtn, keys().hint);
+    shareBtn.addEventListener("click", copyLink);
     fullBtn.addEventListener("click", toggleFull);
     document.addEventListener("fullscreenchange", showFull);
     // Any input in the viewer brings the toolbar back (see wake()). A press
@@ -1842,8 +1996,11 @@
       stepping = false;
       // Opened again before the step back landed: add its entry now.
       if (overlay.classList.contains("open") && !inFullscreen) {
+        pageAddress = location.href;
         history.pushState({ panzoom: true }, "");
         inHistory = true;
+        const link = linkTo(gallery[index]);
+        if (!isSlides()) setAddress({ panzoom: true }, link);
         return;
       }
     }
@@ -1970,8 +2127,26 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       makeFocusable();
+      openAtLoad();
     });
-  } else makeFocusable();
+  } else {
+    makeFocusable();
+    openAtLoad();
+  }
+
+  // Slides open it once they are ready: the first slide change would close
+  // the viewer.
+  function openAtLoad() {
+    const deck = isSlides() && window.Reveal;
+    if (deck && !deck.isReady?.())
+      deck.on("ready", () => setTimeout(openLinked, 0));
+    else openLinked();
+  }
+  // A link followed on the page it leads to. An entry of the viewer's own is
+  // the popstate listener's.
+  window.addEventListener("hashchange", () => {
+    if (!history.state?.panzoom) openLinked();
+  });
 
   function isOpen() {
     return !!overlay && overlay.classList.contains("open");

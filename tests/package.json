@@ -21,6 +21,7 @@
     "offline": "node standalone.mjs --offline && node browser.mjs --offline ../docs/examples/*.html standalone/*.html",
     "options": "node options.mjs",
     "api": "node api.mjs",
+    "share": "node share.mjs",
     "order": "node order.mjs",
     "formats": "node formats.mjs",
     "canary": "node canary.mjs",

@@ -39,6 +39,7 @@ const SECONDS = {
   "mobile-nav": 22,
   nojs: 20,
   options: 18,
+  share: 20,
   touch: 15,
   lightbox: 13,
   api: 8,

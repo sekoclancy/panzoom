@@ -277,9 +277,10 @@ rule turns it off.
 ## Toolbar shapes and dividers {expect-open="panzoom" expect-steps="true" expect-class="oval-toolbar; divided-toolbar"}
 
 A gallery of two images, each with a `css-class` of its own. The buttons of the
-toolbar are in three groups: zoom and reset, caption and hints, and full screen.
-The first image opens with a dark oval behind each group, and the second with a
-thin line between the groups, set by these rules in the style rules above:
+toolbar are in three groups: zoom and reset, caption and hints, and copy link
+and full screen. The first image opens with a dark oval behind each group, and
+the second with a thin line between the groups, set by these rules in the style
+rules above:
 
 ```css
 .oval-toolbar {

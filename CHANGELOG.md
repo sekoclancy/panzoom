@@ -9,6 +9,9 @@
   Safari on an iPhone, don't show the button.
 - A CSS variable, `--panzoom-toolbar-hover-bg`, for the background of a hovered
   or focused toolbar button and its tooltip.
+- A "Copy link" button in the toolbar copies a link that opens the page with
+  this image in the viewer, at its place in its gallery. The address of the page
+  follows the image while the viewer is open.
 - CSS variables for the shape of the toolbar and the dividers between its groups
   of buttons: `--panzoom-toolbar-radius`, `--panzoom-toolbar-group-bg`,
   `--panzoom-toolbar-gap`, and `--panzoom-toolbar-divider`.
