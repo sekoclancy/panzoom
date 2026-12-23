@@ -958,7 +958,8 @@ const ISOLATION_KEYS = [
 // and says which in aria-pressed. The hint button hides and shows the hint
 // line and says which in aria-expanded. With `hint: false` (no hint
 // button), the line stays hidden. Each button is pressed twice, so the
-// page is left as it was. A focused button names itself in a tooltip.
+// page is left as it was. A focused button names itself, and its key, in a
+// tooltip.
 // Returns the failed parts, or [].
 async function checkControls(page, frames) {
   const look = () =>
@@ -1030,9 +1031,28 @@ async function checkControls(page, frames) {
   if (!(await page.$eval(".panzoom-toolbar", (t) => t.hidden))) {
     // A key press first, so the focus shows as keyboard focus.
     await page.keyboard.press("Shift");
-    await page.focus(".panzoom-zoom-in");
-    const name = await tip(".panzoom-zoom-in");
-    if (name !== '"Zoom in"') bad.push("tooltip");
+    // Each button that works at the opening view (a disabled one takes no
+    // focus), with the page's own `keys:` where it sets them.
+    const set = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys || {});
+    for (const [sel, name, action, usual, spoken] of [
+      [".panzoom-zoom-in", "Zoom in", "zoom-in", ["+", "="], "Plus ="],
+      [".panzoom-caption-toggle", "Caption", "caption", ["c"], "c"],
+      [".panzoom-hint-toggle", "Hints", "hint", ["h"], "h"],
+    ]) {
+      if (await page.$eval(sel, (b) => b.hidden)) continue;
+      await page.focus(sel);
+      const list = set[action] === false ? [] : set[action] || usual;
+      const want = list.length
+        ? `"${name} (${list[0] === "Escape" ? "Esc" : list[0]})"`
+        : `"${name}"`;
+      const said = await page.$eval(sel, (b) =>
+        b.getAttribute("aria-keyshortcuts"),
+      );
+      const got = await tip(sel);
+      if (got !== want) bad.push(`tooltip ${got}, not ${want}`);
+      const speak = set[action] === undefined ? spoken : list.join(" ") || null;
+      if (said !== speak) bad.push(`aria-keyshortcuts ${said}, not ${speak}`);
+    }
   }
   return bad;
 }

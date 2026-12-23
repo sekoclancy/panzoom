@@ -337,7 +337,9 @@ const full = () =>
     return {
       full: !!document.fullscreenElement,
       open: !!document.querySelector(".panzoom-overlay.open"),
-      label: b.checkVisibility() ? b.getAttribute("aria-label") : null,
+      label: b.checkVisibility()
+        ? b.getAttribute("aria-label") + (b.dataset.key || "")
+        : null,
       y: Math.round(window.scrollY),
     };
   });
@@ -356,7 +358,7 @@ const y0 = await page.evaluate(() => Math.round(window.scrollY));
 let fs1 = await openFull();
 check(
   "full screen: the button enters it",
-  is(fs1, true, true, "Exit full screen"),
+  is(fs1, true, true, "Exit full screen (Esc)"),
   fs1,
 );
 await page.click(".panzoom-full");

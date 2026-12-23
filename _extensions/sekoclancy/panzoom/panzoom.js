@@ -357,6 +357,7 @@
       full ? "Exit full screen" : "Full screen",
     );
     fullBtn.innerHTML = icon(full ? "full-exit" : "full");
+    nameKeys(fullBtn, full ? ["Escape"] : []);
   }
   // The page's scroll position right as the viewer opened. The viewer's
   // pushState keeps the page's URL, including any #anchor, so stepping back
@@ -452,6 +453,25 @@
     return null;
   }
 
+  // A key as the hint line and the tooltips show it.
+  const keyName = (k) => (k === "Escape" ? "Esc" : k);
+
+  // Names a toolbar button's first key in its tooltip (panzoom.css), and all
+  // its keys for screen readers, apart from the button's name. The attribute
+  // separates keys with spaces and spells out the plus sign.
+  function nameKeys(button, list) {
+    if (list.length) {
+      button.dataset.key = ` (${keyName(list[0])})`;
+      button.setAttribute(
+        "aria-keyshortcuts",
+        list.map((k) => (k === "+" ? "Plus" : k)).join(" "),
+      );
+    } else {
+      delete button.dataset.key;
+      button.removeAttribute("aria-keyshortcuts");
+    }
+  }
+
   // The hint line's parts, naming the keys bound: the caption key only when
   // the image has a caption or description, to hide it or, once hidden, to
   // show it. "captions"/"hints", not "the caption"/"the hint": both keys
@@ -469,10 +489,7 @@
         "swipe up or down to close",
       ];
     }
-    const named = (a) =>
-      keys()
-        [a].map((k) => (k === "Escape" ? "Esc" : k))
-        .join(" or ");
+    const named = (a) => keys()[a].map(keyName).join(" or ");
     const cap = captioned ? named("caption") : "",
       hin = named("hint"),
       shut = named("close");
@@ -1516,6 +1533,11 @@
     hintBtn.addEventListener("click", (e) =>
       toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
     );
+    nameKeys(zoomOutBtn, keys()["zoom-out"]);
+    nameKeys(zoomInBtn, keys()["zoom-in"]);
+    nameKeys(resetBtn, keys().reset);
+    nameKeys(captionBtn, keys().caption);
+    nameKeys(hintBtn, keys().hint);
     fullBtn.addEventListener("click", toggleFull);
     document.addEventListener("fullscreenchange", showFull);
     // Any input in the viewer brings the toolbar back (see wake()). A press

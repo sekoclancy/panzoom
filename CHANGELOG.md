@@ -9,6 +9,7 @@
   Safari on an iPhone, don't show the button.
 - A CSS variable, `--panzoom-toolbar-hover-bg`, for the background of a hovered
   or focused toolbar button and its tooltip.
+- The tooltip of a toolbar button names its key, such as "Zoom in (+)".
 
 ## 0.5.0
 
