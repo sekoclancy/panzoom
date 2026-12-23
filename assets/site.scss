@@ -56,3 +56,10 @@
    to 90%, which takes their code and links under 7:1. */
 h3, h4, h5, h6,
 #quarto-appendix.default section > *:not(a) { opacity: 1; }
+
+/* Jupyter plots have a fixed width in Quarto (no `img-fluid`), which runs off
+   a phone screen. */
+main img.figure-img {
+  max-width: 100%;
+  height: auto;
+}

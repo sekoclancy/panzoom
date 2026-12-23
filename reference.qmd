@@ -60,6 +60,7 @@ images marked for panzoom. Add `match: auto` to the map, or write
 
 ## Selecting images
 
+::: {.table-responsive}
   | Setting                                                           | Applies to                                                               |
   | ---                                                               | ---                                                                      |
   | `panzoom: true` or `panzoom: auto`                                | Every figure and every image alone in its paragraph.                     |
@@ -68,6 +69,7 @@ images marked for panzoom. Add `match: auto` to the map, or write
   | `#| panzoom: true`                                                | All plots from that code cell. A cell option map also selects its plots. |
   | `.panzoom` on an image or div                                     | That image, or every image inside the div.                               |
   | `.nopanzoom` on an image or div, or `#| panzoom: false` on a cell | Excludes the image, every image inside the div, or the cell's plots.     |
+:::
 
 See [selecting images](examples/d-selecting-r.qmd) and
 [divs](examples/p-divs-r.qmd) for examples.
@@ -77,6 +79,7 @@ See [selecting images](examples/d-selecting-r.qmd) and
 "Document" means the document's `panzoom:` map; "cell/image" means a cell's
 `#| panzoom:` map or an attribute on a markdown image.
 
+::: {.table-responsive}
   | Option          | Default                                   | Scope                | Description                                                                                                                                                                                                |
   | ---             | ---                                       | ---                  | ---                                                                                                                                                                                                        |
   | `match`         | Selected images                           | Document             | Set to `auto` to select every figure and standalone image.                                                                                                                                                 |
@@ -92,6 +95,7 @@ See [selecting images](examples/d-selecting-r.qmd) and
   | `group`         | Automatic for subfigures                  | Cell/image           | Give images the same group name to form a gallery. Also supported on `.panzoom` divs.                                                                                                                      |
   | `description`   | None                                      | Cell/image           | Markdown text below the caption. A cell can use a list with one description per plot, in order.                                                                                                            |
   | `full-size`     | None                                      | Image                | Path or URL of a larger file to open in place of the image on the page. If it fails to load, the image on the page opens.                                                                                  |
+:::
 
 With `fit: auto`, most images open whole. Very wide images open at screen
 height, and very tall images at screen width, each at the clicked spot (from the
@@ -150,6 +154,7 @@ Unknown options and invalid values stop the render with a validation error.
 Set `keys` in the document's `panzoom:` map. Each action accepts one key, a list
 of keys, or `false` to disable its binding. Omitted actions keep their defaults.
 
+::: {.table-responsive}
   | Action | Default | Behavior |
   | --- | --- | --- |
   | `caption` | `c` | Hide or show the caption and description. |
@@ -158,6 +163,7 @@ of keys, or `false` to disable its binding. Omitted actions keep their defaults.
   | `reset` | `"0"` | Return to the opening view. |
   | `zoom-in` | `["+", "="]` | Zoom in. |
   | `zoom-out` | `"-"` | Zoom out. |
+:::
 
 ```yaml
 panzoom:
@@ -182,12 +188,14 @@ These options work at document, cell, and image scope. Colors accept CSS values,
 a `_brand.yml` palette name, or a brand role such as `primary`. Quote hex colors
 in YAML. `panel-colour` and `link-colour` are aliases.
 
+::: {.table-responsive}
   | Option             | Default              | CSS variable         | Applies to                          |
   | ---                | ---                  | ---                  | ---                                 |
   | `backdrop`         | `rgba(0, 0, 0, 0.7)` | `--panzoom-backdrop` | Layer over the page.                |
   | `panel-background` | Page background      | `--panzoom-panel-bg` | Caption band or side panel.         |
   | `panel-color`      | Page text color      | `--panzoom-panel-fg` | Caption, description, and hint.     |
   | `link-color`       | Page link color      | `--panzoom-link`     | Links in captions and descriptions. |
+:::
 
 ```yaml
 panzoom:
@@ -206,6 +214,7 @@ variables](#css-variables) for the rest.
 These variables have no option. Set them on `.panzoom-overlay` in a stylesheet,
 or on a `css-class` class for some documents only.
 
+::: {.table-responsive}
   | CSS variables                                  | Element                                              | Default                                                |
   | ---------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
   | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the five pairs below              | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
@@ -219,6 +228,7 @@ or on a `css-class` class for some documents only.
   | `--panzoom-hint-fg`                            | Hint line text                                       | 80% `--panzoom-panel-fg`                               |
   | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)       | `min(12rem, 32vw)`                                     |
   | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs       | `min(22rem, 32vw)`                                     |
+:::
 
 ## Self-contained documents
 

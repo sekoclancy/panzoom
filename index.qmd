@@ -93,6 +93,7 @@ This website was rendered with Quarto {{< version >}} and panzoom
 
 Click a figure to open it, or reach it with Tab and press Enter.
 
+::: {.table-responsive}
   | Action                                 | Mouse or trackpad                                                                                   | Touch screen                                                                          | Keyboard                       |
   | -------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------ |
   | Zoom                                   | scroll or pinch, toward the pointer, double-click, or the − and + buttons                           | pinch, double-tap, or the − and + buttons                                             | + or =, and -                  |
@@ -103,6 +104,7 @@ Click a figure to open it, or reach it with Tab and press Enter.
   | Hide or show hints                     | the hint button                                                                                     | the hint button                                                                       | h                              |
   | Go full screen, or leave it            | the full screen button                                                                              | the full screen button (not on an iPhone)                                             | Esc leaves it                  |
   | Close                                  | the × button, a click on the background, a drag up or down on the image, or the browser Back button | the × button, a tap on the background, a swipe up or down, or the browser Back button | Esc                            |
+:::
 
 On a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never
 changes the image or closes the viewer. A two-finger double tap (smart zoom on a
