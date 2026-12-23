@@ -56,6 +56,13 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-toolbar-outline: rgba(0, 0, 0, 0.8);
   /* Behind a hovered or focused button, and its tooltip. */
   --panzoom-toolbar-hover-bg: var(--panzoom-button-bg);
+  /* The corners of the toolbar, its groups, and its buttons (999px for ovals
+     and round buttons); a background for each group; and between groups, the
+     space and a divider in it, as a border (`1px solid`). */
+  --panzoom-toolbar-radius: 4px;
+  --panzoom-toolbar-group-bg: transparent;
+  --panzoom-toolbar-gap: 0.25em;
+  --panzoom-toolbar-divider: none;
   /* How long the toolbar waits with no input before it fades out, or
      `none` to keep it. */
   --panzoom-toolbar-fade-delay: 3s;
@@ -146,7 +153,7 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-toolbar {
   position: absolute; z-index: 1; display: flex;
   right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
-  border-radius: 4px; background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
+  border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
 }
 .panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
   right: auto; left: calc(var(--pz-left) + 10px);
@@ -175,7 +182,7 @@ a.panzoom-link:focus-visible { outline: none; }
 }
 .panzoom-toolbar button {
   position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
-  width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;
+  width: 1.25em; height: 1.25em; border: 0; border-radius: var(--panzoom-toolbar-radius);
   background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
 }
 /* On a touch screen, 44 px square buttons (with a 16 px root), the size of
@@ -186,17 +193,23 @@ a.panzoom-link:focus-visible { outline: none; }
   .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
-/* The outline around each icon and the pressed bar: a dark shadow, close
-   in on all sides. */
+/* The outline around each icon, divider, and pressed bar: a dark shadow,
+   close in on all sides. */
 .panzoom-toolbar svg,
+.panzoom-toolbar-sep::before,
 .panzoom-toolbar button::after {
   filter: drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
     drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
     drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
 }
-/* A gap between the zoom buttons, reset, caption and hint, and full
-   screen. */
-.panzoom-toolbar-sep { width: 0.25em; }
+/* The groups: zoom and reset, caption and hint, and full screen. */
+.panzoom-toolbar-group {
+  display: flex; border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-group-bg);
+}
+.panzoom-toolbar-sep {
+  display: grid; place-items: center; width: var(--panzoom-toolbar-gap); color: var(--panzoom-toolbar-fg);
+}
+.panzoom-toolbar-sep::before { content: ""; height: 0.75em; border-left: var(--panzoom-toolbar-divider); }
 /* Hover and keyboard focus put a dark square behind the button, by
    default the background of the close button, so the focus ring shows on any image.
    Not a touch screen's hover, which stays on the last button tapped. */

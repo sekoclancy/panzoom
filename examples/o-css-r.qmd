@@ -70,6 +70,16 @@ The rules are in a raw HTML block on this page:
   --panzoom-toolbar-hover-bg: #1b5345;
   --panzoom-toolbar-outline: transparent;
 }
+.oval-toolbar {
+  --panzoom-toolbar-radius: 999px;
+  --panzoom-toolbar-group-bg: #1c1c1c;
+  --panzoom-toolbar-hover-bg: #444;
+  --panzoom-toolbar-outline: transparent;
+}
+.divided-toolbar {
+  --panzoom-toolbar-divider: 1px solid;
+  --panzoom-toolbar-gap: 0.5em;
+}
 </style>
 ```
 ````
@@ -262,4 +272,34 @@ rule turns it off.
 
 ```show-source
 ![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg){.panzoom css-class="green-toolbar" fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}
+```
+
+## Toolbar shapes and dividers {expect-open="panzoom" expect-steps="true" expect-class="oval-toolbar; divided-toolbar"}
+
+A gallery of two images, each with a `css-class` of its own. The buttons of the
+toolbar are in three groups: zoom and reset, caption and hints, and full screen.
+The first image opens with a dark oval behind each group, and the second with a
+thin line between the groups, set by these rules in the style rules above:
+
+```css
+.oval-toolbar {
+  --panzoom-toolbar-radius: 999px;
+  --panzoom-toolbar-group-bg: #1c1c1c;
+  --panzoom-toolbar-hover-bg: #444;
+  --panzoom-toolbar-outline: transparent;
+}
+.divided-toolbar {
+  --panzoom-toolbar-divider: 1px solid;
+  --panzoom-toolbar-gap: 0.5em;
+}
+```
+
+A smaller radius, such as `8px`, makes rounded boxes, and `--panzoom-toolbar-bg`
+in place of `--panzoom-toolbar-group-bg` makes one shape around all the buttons.
+The divider takes any CSS border, such as `2px dotted` or `1px solid gold`.
+
+```show-source
+![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){.panzoom group="shapes" css-class="oval-toolbar" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
+
+![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg){.panzoom group="shapes" css-class="divided-toolbar" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}
 ```

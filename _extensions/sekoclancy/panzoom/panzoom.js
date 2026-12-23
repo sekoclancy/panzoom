@@ -1463,11 +1463,14 @@
       `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
       // After previous and next, so Tab reaches the controls top to bottom.
       '<div class="panzoom-toolbar panzoom-exclude" role="group" aria-label="Controls">' +
+      // In groups, which a stylesheet can give a background, with dividers.
+      '<span class="panzoom-toolbar-group">' +
       tool("zoom-out", "Zoom out", "panzoom-zoom-out") +
       tool("zoom-in", "Zoom in", "panzoom-zoom-in") +
-      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
       tool("reset", "Reset zoom", "panzoom-reset") +
+      "</span>" +
       '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-end" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-group">' +
       tool(
         "caption",
         "Caption",
@@ -1480,8 +1483,11 @@
         "panzoom-hint-toggle",
         'aria-expanded="true" aria-controls="panzoom-hint"',
       ) +
+      "</span>" +
       '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-full" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-group">' +
       tool("full", "Full screen", "panzoom-full") +
+      "</span>" +
       "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
