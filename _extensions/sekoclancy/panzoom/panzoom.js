@@ -14,7 +14,8 @@
   gestures in a viewer opened by a tap.
 
   Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
-  caption band, as c) and hint (hides or shows the hint line, as h).
+  caption band, as c), hint (hides or shows the hint line, as h), and full
+  screen (see toggleFull()).
 
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
@@ -120,8 +121,11 @@
       "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h10M7 15.5h6",
     // A question mark.
     hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
+    // Four corners, pointing out, and pointing in to leave full screen.
+    full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+    "full-exit": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
   };
-  // Where the toolbar (zoom, reset, caption, hint) goes: in a corner of the
+  // Where the toolbar (zoom, reset, caption, hint, full screen) goes: in a corner of the
   // image space (bottom right by default), centered below or above it, or
   // nowhere.
   const TOOLBARS = [
@@ -174,6 +178,7 @@
     zoomInBtn,
     captionBtn,
     hintBtn,
+    fullBtn,
     counter,
     status,
     footer,
@@ -282,6 +287,10 @@
   // listener). It adds no history entry then: Firefox leaves full screen
   // when a framed page changes its history.
   let inFullscreen = false;
+  // Leaving the full screen the viewer's own button asked for has started
+  // but not landed (it is asynchronous): a viewer opened meanwhile was not
+  // opened in full screen.
+  let leavingFull = false;
   // The pages this one is framed in, as far up as the same origin allows,
   // each with the frame that holds the page below it. A page around this
   // one may put that frame in full screen (a Full screen button on it), and
@@ -301,6 +310,53 @@
         return !!full && full.contains(f.frame);
       })
     );
+  }
+  // In full screen by the viewer's own button.
+  function ownFull() {
+    return (
+      !inFullscreen && document.fullscreenElement === document.documentElement
+    );
+  }
+  // The full screen button. It asks for the whole page, not the viewer, so
+  // the backdrop still shows the page through it. Escape then leaves full
+  // screen first, and closes the viewer when pressed again: most browsers
+  // keep that first Escape to themselves, and onKey() does the same with one
+  // that reaches the page.
+  function toggleFull() {
+    if (ownFull()) return leaveFull();
+    document.documentElement.requestFullscreen().then(
+      () => {
+        // Closed before the browser got there.
+        if (!overlay.classList.contains("open")) leaveFull();
+      },
+      () => {},
+    );
+  }
+  // Going in and out of full screen can move the page behind the viewer;
+  // `pos` puts it back to that scroll position.
+  function leaveFull(pos) {
+    leavingFull = true;
+    document
+      .exitFullscreen()
+      .catch(() => {})
+      .then(() => {
+        leavingFull = false;
+        if (pos && !overlay.classList.contains("open"))
+          window.scrollTo(pos.x, pos.y);
+      });
+  }
+  // The button shows only where the page can go full screen (not on an
+  // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
+  // in full screen, which closes when full screen ends.
+  function showFull() {
+    const full = ownFull();
+    fullBtn.hidden = inFullscreen || !document.fullscreenEnabled;
+    toolbar.querySelector(".panzoom-toolbar-sep-full").hidden = fullBtn.hidden;
+    fullBtn.setAttribute(
+      "aria-label",
+      full ? "Exit full screen" : "Full screen",
+    );
+    fullBtn.innerHTML = icon(full ? "full-exit" : "full");
   }
   // The page's scroll position right as the viewer opened. The viewer's
   // pushState keeps the page's URL, including any #anchor, so stepping back
@@ -1206,7 +1262,8 @@
         inerted.push({ el: el, was: el.inert });
         el.inert = true;
       });
-      inFullscreen = isFullscreen();
+      inFullscreen = isFullscreen() && !leavingFull;
+      showFull();
     }
     if (!inHistory && !stepping && !inFullscreen) {
       history.pushState({ panzoom: true }, "");
@@ -1244,6 +1301,8 @@
 
   // `fromHistory`: Back closed the viewer, so its history entry is gone.
   function close(fromHistory) {
+    // Following a link in the caption scrolls the page itself.
+    if (ownFull()) leaveFull(leaving ? null : openScroll);
     if (inHistory) {
       inHistory = false;
       if (fromHistory !== true) {
@@ -1404,6 +1463,8 @@
         "panzoom-hint-toggle",
         'aria-expanded="true" aria-controls="panzoom-hint"',
       ) +
+      '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-full" aria-hidden="true"></span>' +
+      tool("full", "Full screen", "panzoom-full") +
       "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
@@ -1423,6 +1484,7 @@
     zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
     captionBtn = overlay.querySelector(".panzoom-caption-toggle");
     hintBtn = overlay.querySelector(".panzoom-hint-toggle");
+    fullBtn = overlay.querySelector(".panzoom-full");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
     footer = overlay.querySelector(".panzoom-panel");
@@ -1454,6 +1516,8 @@
     hintBtn.addEventListener("click", (e) =>
       toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
     );
+    fullBtn.addEventListener("click", toggleFull);
+    document.addEventListener("fullscreenchange", showFull);
     // Any input in the viewer brings the toolbar back (see wake()). A press
     // that finds it faded is noted first, so its click only brings it back.
     for (const type of ["pointermove", "pointerdown", "wheel", "keydown"])
@@ -1700,7 +1764,8 @@
         i = list.indexOf(active),
         n = list.length;
       if (n) list[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
-    } else if (action === "close") close();
+    } else if (e.key === "Escape" && ownFull()) leaveFull();
+    else if (action === "close") close();
     // A focused caption or description panel takes the scrolling keys.
     else if (
       active.classList.contains("panzoom-scrollable") &&

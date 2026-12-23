@@ -85,7 +85,7 @@ option, key, and color.
 ## Features
 
 - Zoom toward the pointer in steps up to `max-zoom`, on any screen
-- A toolbar to zoom, reset, and show the caption or the hint
+- A toolbar to zoom, reset, show the caption or the hint, and go full screen
 - [Captions and
   descriptions](https://sekoclancy.github.io/panzoom/examples/g-captions-r.html)
   with math, citations, and cross-references

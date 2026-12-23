@@ -126,7 +126,7 @@ a.panzoom-link:focus-visible { outline: none; }
   outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
 }
 
-/* Toolbar (zoom out, zoom in, reset, caption, hint): TOOLBAR_GAP
+/* Toolbar (zoom out, zoom in, reset, caption, hint, full screen): TOOLBAR_GAP
    (panzoom.js) inside the space the image is shown in, in its bottom
    right corner by default (the `toolbar` option: a corner, centered at the
    bottom or top, or none). That space ends at the caption band, or beside a
@@ -192,7 +192,8 @@ a.panzoom-link:focus-visible { outline: none; }
     drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
     drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
 }
-/* A gap between the zoom buttons, reset, and caption and hint. */
+/* A gap between the zoom buttons, reset, caption and hint, and full
+   screen. */
 .panzoom-toolbar-sep { width: 0.25em; }
 /* Hover and keyboard focus put a dark square behind the button, the
    background of the close button, so the focus ring shows on any image.

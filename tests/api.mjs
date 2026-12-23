@@ -15,6 +15,11 @@
     gallery. Opened over an open viewer, the close comes before its
     onClose. The same image opened again sends none. An image not on the
     page sends them from the document;
+  - full screen: the toolbar button enters and leaves it with the viewer
+    still open, Esc leaves it before it closes the viewer, closing leaves it
+    and keeps the page where it was, a viewer opened right after stays open,
+    and there is no button in a viewer opened in full screen or in a browser
+    without it;
   - print: with the viewer open, the page prints, not the viewer.
 
   Usage, from tests/:
@@ -324,6 +329,113 @@ check(
   looseEvents,
 );
 await page.evaluate(() => window.__stopEvents());
+
+// The full screen button.
+const full = () =>
+  page.evaluate(() => {
+    const b = document.querySelector(".panzoom-full");
+    return {
+      full: !!document.fullscreenElement,
+      open: !!document.querySelector(".panzoom-overlay.open"),
+      label: b.checkVisibility() ? b.getAttribute("aria-label") : null,
+      y: Math.round(window.scrollY),
+    };
+  });
+const openFull = async () => {
+  await page.evaluate(() => window.__open());
+  await wait(150);
+  await page.click(".panzoom-full");
+  await wait(400);
+  return full();
+};
+const is = (s, isFull, open, label) =>
+  s.full === isFull && s.open === open && (!open || s.label === label);
+await page.evaluate(() => window.scrollTo(0, 700));
+await wait(100);
+const y0 = await page.evaluate(() => Math.round(window.scrollY));
+let fs1 = await openFull();
+check(
+  "full screen: the button enters it",
+  is(fs1, true, true, "Exit full screen"),
+  fs1,
+);
+await page.click(".panzoom-full");
+await wait(400);
+fs1 = await full();
+check(
+  "full screen: the button leaves it, viewer open",
+  is(fs1, false, true, "Full screen"),
+  fs1,
+);
+await page.click(".panzoom-full");
+await wait(400);
+await page.keyboard.press("Escape");
+await wait(400);
+fs1 = await full();
+check(
+  "full screen: Esc leaves it, viewer open",
+  is(fs1, false, true, "Full screen"),
+  fs1,
+);
+await page.keyboard.press("Escape");
+await wait(300);
+fs1 = await full();
+check("full screen: Esc again closes the viewer", is(fs1, false, false), fs1);
+for (const name of ["close button", "Back", "close()"]) {
+  const before = await openFull();
+  await CLOSERS[name]();
+  await wait(400);
+  fs1 = await full();
+  check(
+    `full screen: ${name} closes the viewer, leaves it, and keeps the page's place`,
+    before.full && is(fs1, false, false) && fs1.y === y0,
+    { before, after: fs1, y0 },
+  );
+}
+await openFull();
+await page.evaluate(() => {
+  window.QuartoPanzoom.close();
+  window.__open();
+});
+await wait(500);
+fs1 = await full();
+check(
+  "full screen: a viewer opened while leaving it stays open",
+  is(fs1, false, true, "Full screen"),
+  fs1,
+);
+await page.evaluate(() => window.QuartoPanzoom.close());
+await wait(200);
+await page.evaluate(() => document.documentElement.requestFullscreen());
+await page.evaluate(() => window.__open());
+await wait(200);
+fs1 = await full();
+check(
+  "full screen: no button in a viewer opened in it",
+  is(fs1, true, true, null),
+  fs1,
+);
+await page.evaluate(() => document.exitFullscreen());
+await wait(400);
+await page.evaluate(() => {
+  Object.defineProperty(document, "fullscreenEnabled", {
+    configurable: true,
+    value: false,
+  });
+  window.__open();
+});
+await wait(200);
+fs1 = await full();
+check(
+  "full screen: no button in a browser without it",
+  is(fs1, false, true, null),
+  fs1,
+);
+await page.evaluate(() => {
+  delete document.fullscreenEnabled;
+  window.QuartoPanzoom.close();
+});
+await wait(200);
 
 // An unmarked image in a group, given to open(): it opens alone, though
 // the marked images of that group form a gallery.

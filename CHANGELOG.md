@@ -4,6 +4,9 @@
 
 - An image option, `full-size`, for a larger file. The page shows the small
   image, and the viewer opens the larger one.
+- A full screen button in the toolbar. Esc leaves full screen, and closes the
+  viewer when pressed again. Browsers without full screen for pages, such as
+  Safari on an iPhone, don't show the button.
 
 ## 0.5.0
 
