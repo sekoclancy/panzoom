@@ -12,10 +12,11 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 
-// Machine-dependent (bench), Linux only and slow (offline), or not a test
-// (lint runs from prek).
+// Machine-dependent (bench), Linux only and slow (offline), needs its own
+// render (axe-site), or not a test (lint runs from prek).
 const SKIP = [
   "all",
+  "axe-site",
   "lint",
   "lint:fix",
   "bench",

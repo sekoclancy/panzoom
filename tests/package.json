@@ -12,6 +12,7 @@
     "contrast": "node contrast.mjs",
     "lightbox": "node lightbox-match.mjs",
     "a11y": "node a11y.mjs",
+    "axe-site": "node axe-site.mjs",
     "touch": "node touch.mjs",
     "mobile-nav": "node mobile-nav.mjs",
     "loading": "node loading.mjs",

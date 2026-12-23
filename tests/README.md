@@ -21,24 +21,25 @@ quarto render
 cd tests && npm run all
 ```
 
-  | Command              | Checks                                                                                                                                                                                                                         | Time   |
-  | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-  | `npm test`           | The front page and the example pages (A–T): the viewer per image, zoom, pan, keys, galleries, captions                                                                                                                         | ~2 min |
-  | `npm run touch`      | The viewer on an emulated phone: tap, pinch, drag, swipe                                                                                                                                                                       | ~10 s  |
-  | `npm run mobile-nav` | The site's menus on an emulated phone: the sidebar's last link and every navbar Examples item can be reached and tapped                                                                                                        | ~10 s  |
-  | `npm run loading`    | Slow and failed images: loading message, late arrivals, error message                                                                                                                                                          | ~5 s   |
-  | `npm run nojs`       | Every page with JavaScript off: each marked image links to its file                                                                                                                                                            | ~10 s  |
-  | `npm run contrast`   | Text contrast in light and dark mode, and that the viewer follows the theme                                                                                                                                                    | ~7 s   |
-  | `npm run lightbox`   | Caption text, band colors, and backdrop the same as lightbox, light and dark                                                                                                                                                   | ~5 s   |
-  | `npm run a11y`       | axe-core at WCAG 2.2 AAA plus best practices, on each page and with the viewer open, light and dark. Only panzoom's own markup fails it; theme and content findings, and results axe can't decide ("needs review"), are listed | ~80 s  |
-  | `npm run standalone` | Renders and checks the pages outside the site (self-contained, math, `panzoom:` forms, other formats)                                                                                                                          | ~25 s  |
-  | `npm run offline`    | The standalone and site pages with no network                                                                                                                                                                                  | ~70 s  |
-  | `npm run bench`      | Weight and speed against a saved baseline (`bench:save` saves a new one)                                                                                                                                                       | ~1 min |
-  | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                                        | ~15 s  |
-  | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; the `panzoomopen` and `panzoomclose` events; the hint after the button on the front page; printing with the viewer open                           | ~3 s   |
-  | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                                             | ~30 s  |
-  | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last; pages with markdown examples list `show-source.lua` first, at `pre-ast`                                                           | ~1 s   |
-  | `npm run all`        | Every suite above, except `offline`, `bench`, and `demo`, a few at a time (below); every suite runs, and a summary lists each one's result                                                                                     | varies |
+  | Command              | Checks                                                                                                                                                                                                          | Time   |
+  | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+  | `npm test`           | The front page and the example pages (A–T): the viewer per image, zoom, pan, keys, galleries, captions                                                                                                          | ~2 min |
+  | `npm run touch`      | The viewer on an emulated phone: tap, pinch, drag, swipe                                                                                                                                                        | ~10 s  |
+  | `npm run mobile-nav` | The site's menus on an emulated phone: the sidebar's last link and every navbar Examples item can be reached and tapped                                                                                         | ~10 s  |
+  | `npm run loading`    | Slow and failed images: loading message, late arrivals, error message                                                                                                                                           | ~5 s   |
+  | `npm run nojs`       | Every page with JavaScript off: each marked image links to its file                                                                                                                                             | ~10 s  |
+  | `npm run contrast`   | Text contrast in light and dark mode, and that the viewer follows the theme                                                                                                                                     | ~7 s   |
+  | `npm run lightbox`   | Caption text, band colors, and backdrop the same as lightbox, light and dark                                                                                                                                    | ~5 s   |
+  | `npm run a11y`       | axe-core at WCAG 2.2 AAA plus best practices, on panzoom's own markup in each page and on the open viewer, light and dark. Results axe can't decide are listed ("needs review") and don't fail it               | ~75 s  |
+  | `npm run axe-site`   | Quarto's axe report on every page of the site, light and dark, and alt text that repeats the caption; fails on anything not in its list of exceptions. For a release: needs `quarto render --profile axe` first | ~60 s  |
+  | `npm run standalone` | Renders and checks the pages outside the site (self-contained, math, `panzoom:` forms, other formats)                                                                                                           | ~25 s  |
+  | `npm run offline`    | The standalone and site pages with no network                                                                                                                                                                   | ~70 s  |
+  | `npm run bench`      | Weight and speed against a saved baseline (`bench:save` saves a new one)                                                                                                                                        | ~1 min |
+  | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                         | ~15 s  |
+  | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; the `panzoomopen` and `panzoomclose` events; the hint after the button on the front page; printing with the viewer open            | ~3 s   |
+  | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                              | ~30 s  |
+  | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last; pages with markdown examples list `show-source.lua` first, at `pre-ast`                                            | ~1 s   |
+  | `npm run all`        | Every suite above, except `axe-site`, `offline`, `bench`, and `demo`, a few at a time (below); every suite runs, and a summary lists each one's result                                                          | varies |
 
 `npm run all` runs 2 suites at a time (`JOBS`), longest first, and
 `npm run a11y` checks 2 pages at a time (`WORKERS`), each in its own Chrome. 2
@@ -68,6 +69,9 @@ WCAG 2.2 AAA plus best practices on the page itself. It renders into
 ```bash
 quarto render --profile axe    # then, with caddy run, open /axe/
 ```
+
+`npm run axe-site` reads those reports and fails on any violation it doesn't
+name as an exception.
 
 ## Setup
 
