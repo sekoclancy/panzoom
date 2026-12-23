@@ -1962,6 +1962,9 @@ async function checkPage(browser, base, file) {
             // `expect-fade="none"`: the toolbar never fades out (page O, a
             // `--panzoom-toolbar-fade-delay: none` rule).
             expectFade: sec.dataset.expectFade || null,
+            // `expect-toolbar-colors`: the toolbar's background, a focused
+            // button's, and its icon, with ` | ` between them (page O).
+            expectToolbarColors: sec.dataset.expectToolbarColors || null,
             // `expect-steps="true"`: a gallery stepped through (see checkPage).
             expectSteps: !!sec.dataset.expectSteps,
             expectReferences: "expectReferences" in sec.dataset,
@@ -2863,6 +2866,32 @@ async function checkPage(browser, base, file) {
     await closeAll(page);
   }
 
+  // The toolbar colors (`expect-toolbar-colors`), with a button focused from
+  // the keyboard: headless Chrome reports no hover. The tooltip shares the
+  // focused button's background.
+  for (const r of results.filter(
+    (r) => r.opened === "panzoom" && r.expectToolbarColors,
+  )) {
+    await openImage(page, r);
+    await page.keyboard.press("Shift");
+    await page.focus(".panzoom-zoom-in");
+    r.toolbarColors = await page.evaluate(() => {
+      const css = (sel, pseudo) =>
+        getComputedStyle(
+          document.querySelector(`.panzoom-overlay ${sel}`),
+          pseudo,
+        );
+      const button = css(".panzoom-zoom-in").backgroundColor;
+      const tip = css(".panzoom-zoom-in", "::before").backgroundColor;
+      return [
+        css(".panzoom-toolbar").backgroundColor,
+        tip === button ? button : `${button}, tooltip ${tip}`,
+        css(".panzoom-zoom-in svg").color,
+      ].join(" | ");
+    });
+    await closeAll(page);
+  }
+
   await page.close();
   const network = {
     url: url.startsWith("file:") ? "file://" : "http",
@@ -3013,6 +3042,8 @@ function optionsOk(r) {
     return false;
   if (r.expectToolbar && r.toolbarAt !== r.expectToolbar) return false;
   if (r.expectFade === "none" && r.fadeShown !== true) return false;
+  if (r.expectToolbarColors && r.toolbarColors !== r.expectToolbarColors)
+    return false;
   return true;
 }
 function hasOptionChecks(r) {
@@ -3029,7 +3060,8 @@ function hasOptionChecks(r) {
     r.expectBand ||
     r.expectDescPosition ||
     r.expectToolbar ||
-    r.expectFade
+    r.expectFade ||
+    r.expectToolbarColors
   );
 }
 
@@ -3318,6 +3350,7 @@ function report(
         r.expectDescPosition && `caption ${r.expectDescPosition}`,
         r.expectToolbar && `toolbar ${r.expectToolbar}`,
         r.expectFade && `toolbar fade ${r.expectFade}`,
+        r.expectToolbarColors && `toolbar colors ${r.expectToolbarColors}`,
       ]
         .filter(Boolean)
         .join(", ");
@@ -3337,6 +3370,7 @@ function report(
         r.expectToolbar && `toolbar ${r.toolbarAt || "?"}`,
         r.expectFade &&
           `toolbar ${r.fadeShown ? "still shown" : "**faded**"} after 3.6 s`,
+        r.expectToolbarColors && `toolbar colors ${r.toolbarColors || "?"}`,
       ]
         .filter(Boolean)
         .join(", ");

@@ -64,6 +64,12 @@ The rules are in a raw HTML block on this page:
 .still-viewer {
   --panzoom-toolbar-fade-delay: none;
 }
+.green-toolbar {
+  --panzoom-toolbar-bg: #12382f;
+  --panzoom-toolbar-fg: #d8f5ea;
+  --panzoom-toolbar-hover-bg: #1b5345;
+  --panzoom-toolbar-outline: transparent;
+}
 </style>
 ```
 ````
@@ -231,4 +237,29 @@ A time such as `8s` in place of `none` sets a longer or shorter delay.
 
 ```show-source
 ![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){.panzoom css-class="still-viewer" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
+```
+
+## Toolbar colors {expect-open="panzoom" expect-class="green-toolbar" expect-toolbar-colors="rgb(18, 56, 47) | rgb(27, 83, 69) | rgb(216, 245, 234)"}
+
+A markdown image with `.panzoom` and `css-class="green-toolbar"`. It opens with
+a dark green toolbar and pale green icons, set by this rule in the style rules
+above. A button turns a lighter green while the mouse is over it or it has
+keyboard focus, and so does its tooltip. The rest of the viewer stays plum, from
+the YAML header:
+
+```css
+.green-toolbar {
+  --panzoom-toolbar-bg: #12382f;
+  --panzoom-toolbar-fg: #d8f5ea;
+  --panzoom-toolbar-hover-bg: #1b5345;
+  --panzoom-toolbar-outline: transparent;
+}
+```
+
+By default the toolbar has no background, and a thin dark outline keeps its
+icons visible on any image. With a background the outline isn't needed, so the
+rule turns it off.
+
+```show-source
+![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg){.panzoom css-class="green-toolbar" fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}
 ```

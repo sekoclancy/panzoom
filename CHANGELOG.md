@@ -7,6 +7,8 @@
 - A full screen button in the toolbar. Esc leaves full screen, and closes the
   viewer when pressed again. Browsers without full screen for pages, such as
   Safari on an iPhone, don't show the button.
+- A CSS variable, `--panzoom-toolbar-hover-bg`, for the background of a hovered
+  or focused toolbar button and its tooltip.
 
 ## 0.5.0
 
