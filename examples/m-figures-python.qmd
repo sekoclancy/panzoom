@@ -219,9 +219,7 @@ panzoom as a two-image gallery, each with its own caption.
 ```{python}
 #| panzoom:
 #|   group: printed
-#| fig-alt:
-#|   - "A sine curve, shaded between the curve and y = 0"
-#|   - "A sine curve, shaded between the curve and y = 0"
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
 #| fig-cap:
 #|   - "Wave 1: y = sin(x); the area between the curve and y = 0 is
 #|     shaded."
