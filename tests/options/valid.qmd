@@ -20,6 +20,7 @@ panzoom:
   keys:
     caption: [k, R]
     hint: false
+    help: ["?", F]
     close: [Escape, q]
     reset: "\\>"
     zoom-in: "+"

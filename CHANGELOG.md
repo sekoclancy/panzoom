@@ -4,6 +4,13 @@
 
 - A CSS variable for the size of the toolbar buttons, `--panzoom-toolbar-size`.
 
+### Changed
+
+- The `?` or `/` key opens the list of all controls, and the `h` key hides or
+  shows the hint line again, as before 0.6.0. Under `keys`, `help` is the list
+  and `hint` the hint line. A page that set `hint` to change the key of the list
+  now sets `help`.
+
 ### Fixed
 
 - The toolbar buttons in revealjs slides, and on other pages without Bootstrap,

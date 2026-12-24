@@ -1,0 +1,16 @@
+---
+title: "Keys that are a default elsewhere"
+filters:
+  - panzoom
+panzoom:
+  keys:
+    caption: h
+    close: [Escape, /, r]
+expect-errors:
+  - 'Field "keys" gives the key h to both caption and hint'
+  - "ℹ The error happened in location panzoom:keys."
+  - "ℹ h is the default key of hint: give hint another key, or `false`."
+---
+
+The key of an action left out can't go to another action. `/` and `r` can: these
+newer defaults give way, so they are not reported.

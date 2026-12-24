@@ -212,7 +212,7 @@ local TOOLBARS = {
 local TOOLS = { "zoom", "reset", "rotate", "flip", "caption", "help", "link", "full-screen" }
 local BOOLEAN = "`true` or `false`"
 -- `hint`: true or `show` (the default), `hide` (starts hidden), or false
--- (no hint button or key).
+-- (no hint line; its key does nothing).
 local HINTS = { "show", "hide" }
 
 -- What each option accepts: a check on the value, given as
@@ -313,10 +313,11 @@ end
 -- The viewer's actions that `keys:` can rebind, in the order they are
 -- reported, and their default keys (as in panzoom.js). Keys are named as in
 -- KeyboardEvent.key: one character, or one of NAMED_KEYS.
-local ACTIONS = { "caption", "hint", "close", "reset", "zoom-in", "zoom-out", "rotate-right", "rotate-left", "flip" }
+local ACTIONS = { "caption", "hint", "help", "close", "reset", "zoom-in", "zoom-out", "rotate-right", "rotate-left", "flip" }
 local DEFAULT_KEYS = {
   ["caption"] = { "c" },
   ["hint"] = { "h" },
+  ["help"] = { "?", "/" },
   ["close"] = { "Escape" },
   ["reset"] = { "0" },
   ["zoom-in"] = { "+", "=" },
@@ -327,7 +328,7 @@ local DEFAULT_KEYS = {
 }
 -- Actions added after `keys:` was: their default keys give way to a page
 -- that already uses the key for something else (as in panzoom.js).
-local YIELDS = { ["rotate-right"] = true, ["rotate-left"] = true, ["flip"] = true }
+local YIELDS = { ["help"] = true, ["rotate-right"] = true, ["rotate-left"] = true, ["flip"] = true }
 local NAMED_KEYS = { "Escape", "Backspace", "Delete", "Insert" }
 -- Keys the viewer keeps for itself: focus, buttons, panning, gallery
 -- steps, and scrolling a long caption. (Function keys pass through to the

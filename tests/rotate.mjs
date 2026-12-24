@@ -276,7 +276,7 @@ check(
 z = await press(page, "r", "r", "r");
 check("three fast turns", z.way === "1 0 0 1", z.way);
 // The panel.
-await page.keyboard.press("h");
+await page.keyboard.press("?");
 const rowOf = async (name) => {
   await page.evaluate((name) => {
     [...document.querySelectorAll(".panzoom-sheet-rows button")]
@@ -310,7 +310,7 @@ const kbd = await page.$$eval(".panzoom-sheet-rows button", (l) =>
     .filter((k) => /^(Shift.)?[rf]$/i.test(k)),
 );
 check("keys shown", kbd.join() === "r,Shift+R,f", kbd);
-await page.keyboard.press("h");
+await page.keyboard.press("?");
 // Closing undoes it.
 await page.evaluate(() => window.QuartoPanzoom.close());
 await wait(200);

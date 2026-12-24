@@ -7,6 +7,7 @@ panzoom:
   keys:
     caption: [k, x]
     hint: false
+    help: false
     close: [Escape, q]
     zoom-out: false
 number-sections: true
@@ -15,11 +16,11 @@ number-sections: true
 ::: {.callout-note}
 ## About this page
 
-This page **tests `keys:`**: k or x hides the caption instead of c, the key for
-the list of all controls is switched off (h does nothing), q closes the viewer
-as well as Esc, and - does not zoom out. The hint line names "Esc or q", says
-nothing about all controls, and opened by keyboard, says "+ to zoom in". It is
-not part of the website.
+This page **tests `keys:`**: k or x hides the caption instead of c, the keys for
+the hint line and the list of all controls are switched off (h and ? do
+nothing), q closes the viewer as well as Esc, and - does not zoom out. The hint
+line names "Esc or q", says nothing about all controls, and opened by keyboard,
+says "+ to zoom in". It is not part of the website.
 :::
 
 ## Marked figure {expect-open="panzoom"}

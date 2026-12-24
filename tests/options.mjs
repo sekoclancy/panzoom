@@ -12,6 +12,7 @@
     cells-r.qmd        mistakes in knitr cells' #| panzoom:, and a div's panzoom=
     cells-python.qmd   the same in Jupyter cells
     keys.qmd           mistakes in keys:
+    keys-defaults.qmd  a key that is the default of an action left out
     aliases.qmd        British spellings (panel-colour) and brand colors,
                        which render
     descriptions-r.qmd, descriptions-python.qmd
@@ -83,6 +84,40 @@ function render(page) {
 }
 
 let failed = 0;
+
+// The default keys, and which of them give way to a page's own, are written
+// twice: in the filter, which checks a page's keys, and in the viewer.
+{
+  const EXT = path.join(HERE, "..", "_extensions", "sekoclancy", "panzoom");
+  const lua = fs.readFileSync(path.join(EXT, "panzoom.lua"), "utf8");
+  const js = fs.readFileSync(path.join(EXT, "panzoom.js"), "utf8");
+  const words = (s) => [...s.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const table = (text, start, end, row) =>
+    [...text.split(start)[1].split(end)[0].matchAll(row)]
+      .map((m) => `${m[1]}: ${words(m[2]).join(" ")}`)
+      .sort();
+  const inLua = [
+    ...table(
+      lua,
+      "local DEFAULT_KEYS = {",
+      "\n}",
+      /\["([\w-]+)"\] = \{(.*)\}/g,
+    ),
+    ...words(lua.split("local YIELDS = {")[1].split("}")[0]).sort(),
+  ];
+  const inJs = [
+    ...table(js, "const KEYS = {", "\n  };", /"?([\w-]+)"?: \[(.*)\]/g),
+    ...words(js.split("const YIELDS = [")[1].split("]")[0]).sort(),
+  ];
+  const same = inLua.length > 10 && inLua.join("|") === inJs.join("|");
+  if (!same) failed++;
+  console.log(
+    same
+      ? "default keys: the same in panzoom.lua and panzoom.js"
+      : `default keys: DIFFERENT, ${inLua.join(", ")} and ${inJs.join(", ")}`,
+  );
+}
+
 for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
   const want = expected(page);
   if (want === null) {

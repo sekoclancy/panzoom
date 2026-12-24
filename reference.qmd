@@ -48,6 +48,7 @@ panzoom:
   keys:
     caption: c
     hint: h
+    help: ["?", "/"]
     close: Escape
     reset: "0"
     zoom-in: ["+", "="]
@@ -88,7 +89,7 @@ See [selecting images](examples/d-selecting-r.qmd) and
   | ---               | ---                                               | ---                  | ---                                                                                                                                                                                                                                    |
   | `match`           | Selected images                                   | Document             | Set to `auto` to select every figure and standalone image.                                                                                                                                                                             |
   | `max-zoom`        | `4`                                               | Document, cell/image | Maximum screen pixels per image pixel.                                                                                                                                                                                                 |
-  | `hint`            | `true`                                            | Document, cell/image | `true` or `show` shows the hint line; `hide` starts with it hidden, and the list of all controls can show it; `false` removes it. The list stays, on the ? button and the `h` key. Opened by a tap, the hint names the touch gestures. |
+  | `hint`            | `true`                                            | Document, cell/image | `true` or `show` shows the hint line; `hide` starts with it hidden, and the list of all controls can show it; `false` removes it. The list stays, on the ? button and the `?` key. Opened by a tap, the hint names the touch gestures. |
   | `caption`         | `true`                                            | Document, cell/image | Show the figure caption in the viewer.                                                                                                                                                                                                 |
   | `loop`            | `false`                                           | Document             | Wrap from the last gallery image to the first, and back, with the buttons and arrow keys.                                                                                                                                              |
   | `fit`             | `auto`                                            | Document, cell/image | `auto`, `contain`, `height`, or `width`; see below.                                                                                                                                                                                    |
@@ -163,7 +164,8 @@ of keys, or `false` to disable its binding. Omitted actions keep their defaults.
   | Action | Default | Behavior |
   | --- | --- | --- |
   | `caption` | `c` | Hide or show the caption and description. |
-  | `hint` | `h` | Open or close the list of all controls. |
+  | `hint` | `h` | Hide or show the hint line. |
+  | `help` | `["?", "/"]` | Open or close the list of all controls. |
   | `close` | `Escape` | Close the viewer. |
   | `reset` | `"0"` | Return to the opening view. |
   | `zoom-in` | `["+", "="]` | Zoom in. |
@@ -183,14 +185,13 @@ panzoom:
 
 A key is one character, or `Escape`, `Backspace`, `Delete`, or `Insert`. Each
 key can serve only one action, but a key you give to another action takes the
-place of a default `r`, `R`, or `f`. Turning or flipping lasts until the viewer
-closes or shows another image. Tab, Enter, Space, arrow keys, Page Up, Page
-Down, Home, and End have fixed behavior. Left and Right change gallery images;
-Ctrl/Cmd+arrow pans when the image is larger than the screen.
+place of a default `?`, `/`, `r`, `R`, or `f`. Turning or flipping lasts until
+the viewer closes or shows another image. Tab, Enter, Space, arrow keys, Page
+Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery
+images; Ctrl/Cmd+arrow pans when the image is larger than the screen.
 
-`hint: false` directly under `keys:` switches off the `h` key only, and the ?
-button still opens the list. To remove the hint line, set `hint: false` directly
-under `panzoom:`.
+`hint: false` directly under `keys:` switches off the `h` key only. To remove
+the hint line, set `hint: false` directly under `panzoom:`.
 
 ## Color options
 

@@ -458,7 +458,7 @@ async function state(page) {
           / for all controls/.test(
             pz.querySelector(".panzoom-hint-keys").textContent,
           ) ===
-          (window.PANZOOM_OPTIONS?.keys?.hint !== false),
+          (window.PANZOOM_OPTIONS?.keys?.help !== false),
         overlayClass: pz.className,
         overlayBg: getComputedStyle(pz).backgroundColor,
         bandBg: getComputedStyle(pz.querySelector(".panzoom-panel"))
@@ -936,7 +936,9 @@ const ISOLATION_KEYS = [
   "d",
   "l",
   "s",
+  // Opens the list of all controls, and ? closes it.
   "/",
+  "?",
   "Enter",
   " ",
 ];
@@ -1020,7 +1022,7 @@ async function checkControls(page, frames) {
     for (const [sel, name, action, usual, spoken] of [
       [".panzoom-zoom-in", "Zoom in", "zoom-in", ["+", "="], "Plus ="],
       [".panzoom-caption-toggle", "Caption", "caption", ["c"], "c"],
-      [".panzoom-hint-toggle", "All controls", "hint", ["h"], "h"],
+      [".panzoom-hint-toggle", "All controls", "help", ["?", "/"], "? /"],
     ]) {
       if (await page.$eval(sel, (b) => b.hidden)) continue;
       await page.focus(sel);
@@ -1297,13 +1299,15 @@ async function checkKeyboard(page, handle) {
   // c (or the page's `keys:`) hides the caption (with the description), and
   // the list's "Hint line" row the hint, and show them again; with both
   // hidden the caption band goes, and the image, still at its opening view,
-  // fits the room it leaves. h opens and closes the list. A key set to false
-  // does nothing, and c and h then stand in for it, doing nothing either.
+  // fits the room it leaves. h does what the row does, and ? opens and closes
+  // the list. A key set to false does nothing, and c, h and ? then stand in
+  // for it, doing nothing either.
   const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys || {});
   const first = (a, dflt) =>
     bound[a] === false ? null : (bound[a] || [dflt])[0];
   const capKey = first("caption", "c"),
-    hintKey = first("hint", "h");
+    hintKey = first("hint", "h"),
+    helpKey = first("help", "?");
   const named = (a, dflt) =>
     (bound[a] === false ? [] : bound[a] || dflt)
       .map((k) => (k === "Escape" ? "Esc" : k))
@@ -1316,8 +1320,8 @@ async function checkKeyboard(page, handle) {
   // Each bound key is its own item on the hint line.
   const items = hintText.split(/\s\u00b7\s/);
   out.hintNamesKeys =
-    (hintKey
-      ? items.includes(`${hintKey} for all controls`)
+    (helpKey
+      ? items.includes(`${helpKey} for all controls`)
       : !hintText.includes("all controls")) &&
     (shut ? items.includes(`${shut} to close`) : !hintText.includes("close"));
   const band = () =>
@@ -1358,10 +1362,17 @@ async function checkKeyboard(page, handle) {
   const b3 = await band();
   const listOpen = () =>
     page.$eval(".panzoom-sheet", (x) => !x.hidden && x.offsetHeight > 0);
-  await page.keyboard.press(hintKey || "h");
+  await page.keyboard.press(helpKey || "?");
   const l1 = await listOpen();
-  await page.keyboard.press(hintKey || "h");
+  await page.keyboard.press(helpKey || "?");
   const l2 = await listOpen();
+  await page.keyboard.press(hintKey || "h");
+  await settle(page);
+  const h1 = await band();
+  const l3 = await listOpen();
+  await page.keyboard.press(hintKey || "h");
+  await settle(page);
+  const h2 = await band();
   out.captionToggles = capKey
     ? !b1.caption &&
       !b1.desc &&
@@ -1373,7 +1384,11 @@ async function checkKeyboard(page, handle) {
   out.hintToggles =
     (rowThere ? b2.hint !== b0.hint : !b0.hint && !b2.hint) &&
     b3.hint === b0.hint;
-  out.hintKeyLists = l1 === !!hintKey && !l2;
+  out.helpKeyLists = l1 === !!helpKey && !l2;
+  out.hintKeyToggles =
+    (h1.hint !== b3.hint) === (!!hintKey && rowThere) &&
+    h2.hint === b3.hint &&
+    !l3;
   out.bandGoes = capKey && !b2.hint ? !b2.band && b2.imgH >= b0.imgH - 1 : true;
   await page.keyboard.press("Escape");
   await settle(page);
@@ -1652,8 +1667,12 @@ const KEYBOARD_CHECKS = [
     "The Hint line row hides or shows the hint line, and puts it back",
   ],
   [
-    "hintKeyLists",
-    "h (or its keys: key) opens and closes the list of controls",
+    "helpKeyLists",
+    "? (or its keys: key) opens and closes the list of controls",
+  ],
+  [
+    "hintKeyToggles",
+    "h (or its keys: key) hides or shows the hint line, and puts it back",
   ],
   [
     "bandGoes",

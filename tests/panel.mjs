@@ -1,13 +1,14 @@
 /*
   The list of all controls (the "sheet" in panzoom.js), on the front page and
   page F (render first):
-  - the hint button and h open it, with the focus in it, and the rest of the
-    viewer inert; h, Esc, its close button, and a press outside close it, not
+  - the hint button and ? open it, with the focus in it, and the rest of the
+    viewer inert; ?, Esc, its close button, and a press outside close it, not
     the viewer, and the focus goes back;
   - each row does what it says, leaves the list open, and shows its keys and
     state; a row that can do nothing says so and does nothing;
   - Tab stays in it, Up and Down move along its rows, and the viewer's own
     keys still work;
+  - h hides and shows the hint line, with the list closed or open;
   - it is on the screen for each place of the toolbar, and on a small phone
     turned either way, and scrolls if it is longer;
   - axe finds nothing wrong with it, light and dark.
@@ -141,7 +142,8 @@ check("closed at first", s.viewer && !s.list && s.loose, s);
 
 // Ways to open and close it.
 const closers = {
-  h: () => page.keyboard.press("h"),
+  "?": () => page.keyboard.press("?"),
+  "/": () => page.keyboard.press("/"),
   Esc: () => page.keyboard.press("Escape"),
   "its close button": () => page.click(".panzoom-sheet-close"),
   "a press on the background": () => page.mouse.click(20, 400),
@@ -169,9 +171,21 @@ for (const [name, shut] of Object.entries(closers)) {
   );
   check(`focus back after ${name}`, s.focus === "All controls", s.focus);
 }
-await page.keyboard.press("h");
+for (const shown of [false, true]) {
+  await page.keyboard.press("h");
+  await wait(100);
+  s = await look(page);
+  check(`h, hint line ${shown}`, s.hint === shown && !s.list, s);
+}
+await page.keyboard.press("?");
 s = await look(page);
-check("h opens it", s.list && s.focusIn && s.inert, s);
+check("? opens it", s.list && s.focusIn && s.inert, s);
+for (const shown of [false, true]) {
+  await page.keyboard.press("h");
+  await wait(100);
+  s = await look(page);
+  check(`h in the list, hint line ${shown}`, s.hint === shown && s.list, s);
+}
 
 // The rows.
 const names = Object.keys(s.rows).join(", ");
@@ -183,7 +197,9 @@ check(
 );
 check(
   "keys on the rows",
-  s.rows["Zoom in"].keys === "+ or =" && s.rows.Captions.keys === "c",
+  s.rows["Zoom in"].keys === "+ or =" &&
+    s.rows.Captions.keys === "c" &&
+    s.rows["Hint line"].keys === "h",
   s.rows,
 );
 check(
@@ -268,7 +284,7 @@ await page.close();
 
 // On the screen, wherever the toolbar is.
 const fits = async (p, name) => {
-  await p.keyboard.press("h");
+  await p.keyboard.press("?");
   await wait(150);
   const r = await p.evaluate(() => {
     const x = document.querySelector(".panzoom-sheet"),
@@ -295,7 +311,8 @@ const fits = async (p, name) => {
     };
   });
   check(name, r.on && r.close && r.end && r.clear, r);
-  await p.keyboard.press("h");
+  await p.keyboard.press("?");
+  return r;
 };
 const places = await go(
   "examples/f-cell-options-r.html",
@@ -329,7 +346,7 @@ for (const dark of [false, true]) {
   const p = await go("index.html");
   if (dark) await p.evaluate(() => window.quartoToggleColorScheme());
   await wait(400);
-  await p.keyboard.press("h");
+  await p.keyboard.press("?");
   await p.evaluate(AXE);
   const bad = await p.evaluate(async () => {
     const r = await window.axe.run(document.querySelector(".panzoom-sheet"), {
