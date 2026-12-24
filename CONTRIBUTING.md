@@ -60,7 +60,18 @@ Biome's version is pinned in `tests/package.json`; its settings are in
 
 ## Release
 
-1. Render the whole site, run every suite, then render the accessibility check
+1. If the viewer looks or behaves differently since the demo was last recorded,
+   re-record it and commit the five files in `images/`:
+
+   ```bash
+   (cd tests && npm run demo)
+   ```
+
+2. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
+   `version:` in `_extensions/sekoclancy/panzoom/_extension.yml`, and commit as
+   "Bump version to X.Y.Z".
+
+3. Render the whole site, run every suite, then render the accessibility check
    into `_site-axe/` and test it. With `caddy run`, each page under `/axe/`
    lists its axe violations:
 
@@ -74,22 +85,11 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    `npm run all` runs 2 suites at a time; on a machine with more cores, set
    `JOBS` and `WORKERS` (see [tests/README.md](tests/README.md)).
 
-2. If the viewer looks or behaves differently since the demo was last recorded,
-   re-record it and commit the five files in `images/`:
+4. Check that every page loads the new version. This should print one folder,
+   `panzoom-X.Y.Z`:
 
    ```bash
-   (cd tests && npm run demo)
-   ```
-
-3. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
-   `version:` in `_extensions/sekoclancy/panzoom/_extension.yml`, and commit as
-   "Bump version to X.Y.Z".
-
-4. Render the pages that show the version, and check the front page:
-
-   ```bash
-   quarto render index.qmd
-   quarto render changelog.qmd
+   grep -rhoE --include='*.html' 'quarto-contrib/panzoom-[0-9.]+' docs | sort -u
    ```
 
 5. Push, tag, and release, with the version section of `CHANGELOG.md` as the
