@@ -20,6 +20,11 @@
 
 ### Changed
 
+- Images that open in the viewer load as the reader gets near them (`loading` is
+  `lazy`), so a page with many plots opens faster. The page keeps their place
+  until then. The first image, SVG and WebP images, and images from other
+  websites load with the page, as before. So does an image with
+  `loading="eager"`.
 - Each group of toolbar buttons has a dark see-through background, in place of
   the outline around each icon. For the bare icons of 0.5.0, set
   `--panzoom-toolbar-group-bg: transparent` and

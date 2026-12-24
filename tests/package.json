@@ -23,6 +23,7 @@
     "api": "node api.mjs",
     "share": "node share.mjs",
     "zoom": "node zoom.mjs",
+    "lazy": "node lazy.mjs",
     "order": "node order.mjs",
     "formats": "node formats.mjs",
     "canary": "node canary.mjs",

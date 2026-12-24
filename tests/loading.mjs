@@ -169,6 +169,15 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(`${base}b-mixed-r.html`, { waitUntil: "networkidle0" });
+  // Load the page's lazy images too, before the cache goes off: the viewer
+  // then requests each image itself, and only that request is held back or
+  // refused.
+  await page.evaluate(async () => {
+    for (const i of document.images) i.loading = "eager";
+    await Promise.all(
+      [...document.images].map((i) => i.decode().catch(() => {})),
+    );
+  });
   await page.setCacheEnabled(false);
 
   // The page keeps each image it has shown in memory and doesn't request it

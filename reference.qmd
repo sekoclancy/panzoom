@@ -283,6 +283,14 @@ only.
   | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs               | `min(22rem, 32vw)`                                     |
 :::
 
+## Image loading
+
+An image that opens in the viewer loads as the reader gets near it, so a page
+with many plots opens faster. The page keeps its place until then. These load
+with the page: the first such image, SVG and WebP images, images from other
+websites, and a markdown image with `loading="eager"`. Slides, dashboards, and
+self-contained documents are left as they are.
+
 ## Self-contained documents
 
 panzoom works in a self-contained document with no internet access:

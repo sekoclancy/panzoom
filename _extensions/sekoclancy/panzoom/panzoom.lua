@@ -611,6 +611,71 @@ local function mark(img)
   return img
 end
 
+-- Whether a JPEG's EXIF data turns it on its side: browsers then show it
+-- with width and height swapped, and pandoc gives them unswapped.
+local function on_its_side(bytes)
+  if bytes:sub(1, 2) ~= "\xFF\xD8" then return false end
+  local head = bytes:sub(1, 65536)
+  local o = head:match("Exif%z%zII.-\x12\x01\x03%z\x01%z%z%z(.)")
+    or head:match("Exif%z%zMM.-\x01\x12%z\x03%z%z%z\x01%z(.)")
+  return o ~= nil and o:byte() >= 5
+end
+
+-- The size of a bitmap image in px, or nil: from the web, not found, or of
+-- another kind (an SVG's own size is not always in px, and pandoc misreads
+-- some WebP ones).
+local function image_size(src)
+  local file = src:gsub("[?#].*$", ""):gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end)
+  local ext = (file:match("%.(%w+)$") or ""):lower()
+  if file:match("^%a[%w+.-]+:") or file:match("^//")
+      or not has(pandoc.List({ "png", "jpg", "jpeg", "gif" }), ext) then
+    return nil
+  end
+  local dir = quarto.doc.input_file and pandoc.path.directory(quarto.doc.input_file) or "."
+  if file:sub(1, 1) == "/" then
+    if not (quarto.project and quarto.project.directory) then return nil end
+    file = quarto.project.directory .. file
+  else
+    file = pandoc.path.join({ dir, file })
+  end
+  local f = io.open(file, "rb")
+  if not f then return nil end
+  local bytes = f:read("a")
+  f:close()
+  local ok, size = pcall(pandoc.image.size, bytes)
+  if not ok or not size or size.width < 1 or size.height < 1 then return nil end
+  if on_its_side(bytes) then return size.height, size.width end
+  return size.width, size.height
+end
+
+-- Has the browser load a marked image only as the reader gets near it. The
+-- page keeps the image's place until then, so it doesn't jump and links
+-- into it land right: the image needs its size, and one whose size is
+-- unknown loads with the page, as does the first, which is likely on screen
+-- at once. A `loading` attribute on the image is left as it is. Slides load
+-- their images themselves, dashboard cards size theirs, and a
+-- self-contained page has them all in it.
+local n_lazy = 0
+local lazy_page = not quarto.doc.is_format("revealjs") and not quarto.doc.is_format("dashboard")
+local function load_lazily(img)
+  if not lazy_page or img.attributes["loading"] ~= nil then return end
+  n_lazy = n_lazy + 1
+  if n_lazy == 1 then return end
+  local w, h = image_size(img.src)
+  if not w then return end
+  -- Not a `height`: with one, quarto drops the image's `img-fluid`, which
+  -- fits it to a phone. `auto`: the file's own shape, once loaded.
+  if img.attributes["height"] == nil then
+    if img.attributes["width"] == nil then img.attributes["width"] = tostring(w) end
+    local style = img.attributes["style"]
+    img.attributes["style"] = (style and style:gsub(";?%s*$", "; ") or "")
+      .. "aspect-ratio: auto " .. w .. " / " .. h .. ";"
+  elseif img.attributes["width"] == nil then
+    return
+  end
+  img.attributes["loading"] = "lazy"
+end
+
 -- Images that auto mode leaves to Quarto's lightbox.
 local function wants_lightbox(img)
   return has(img.classes, "lightbox") or has(img.classes, "nolightbox")
@@ -869,6 +934,8 @@ end
 -- `lightbox:`, it is `true` or `auto` (every block image), `false` (off),
 -- or a map of options, where `match: auto` means every block image.
 local function setup(meta)
+  -- Written by quarto for pandoc from `embed-resources`.
+  if PANDOC_WRITER_OPTIONS and PANDOC_WRITER_OPTIONS.embed_resources then lazy_page = false end
   local options = {}
   local colors = {}
   local cfg = meta.panzoom
@@ -1044,6 +1111,7 @@ return {
     end,
     Image = function(img)
       if has(img.classes, "panzoom") and not has(img.classes, "nopanzoom") and not off then
+        load_lazily(img)
         -- With `full-size`, the link goes to the larger file: quarto copies
         -- the file into the site, and fixes its path, only because of the
         -- link. panzoom.js reads the path from there.
