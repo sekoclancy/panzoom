@@ -129,8 +129,8 @@ async function move(cdp, from, to, steps = 10) {
 }
 
 // The viewer's state: open, gallery counter, scale, the image's box and
-// the space it is shown in (the screen above the caption band, less the
-// toolbar and its 10 px gap, as panzoom.js's area()).
+// the space it is shown in (the screen above the caption band, as
+// panzoom.js's area()).
 async function state(page) {
   return page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay.open");
@@ -139,11 +139,7 @@ async function state(page) {
       r = img.getBoundingClientRect();
     const m = /scale\(([-\d.e]+)\)/.exec(img.style.transform);
     const c = o.querySelector(".panzoom-counter");
-    const bar = o.querySelector(".panzoom-toolbar");
-    const h =
-      o.clientHeight -
-      o.querySelector(".panzoom-panel").offsetHeight -
-      (bar && !bar.hidden ? bar.offsetHeight + 10 : 0);
+    const h = o.clientHeight - o.querySelector(".panzoom-panel").offsetHeight;
     return {
       open: true,
       counter: c.hidden ? "" : c.textContent,

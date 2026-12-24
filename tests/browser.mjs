@@ -151,9 +151,8 @@ const TEX_RANK = { clean: 0, raw: 1, delimited: 2 };
 function defineTexClass() {
   // The viewer's image space, as panzoom.js's area(): the overlay less the
   // caption band, which desc-position puts below (default), above, or
-  // beside the image, and less the toolbar strip (the toolbar and its
-  // 10 px gap, TOOLBAR_GAP), below or above; { x, y } is where the space
-  // starts in the overlay.
+  // beside the image (the toolbar floats, and takes none); { x, y } is where
+  // the space starts in the overlay.
   window.__area = (o) => {
     const f = o.querySelector(".panzoom-panel");
     const side =
@@ -177,12 +176,6 @@ function defineTexClass() {
             h: h - f.offsetHeight,
             side,
           };
-    const bar = o.querySelector(".panzoom-toolbar");
-    if (bar && !bar.hidden) {
-      const strip = bar.offsetHeight + 10;
-      if (o.classList.contains("panzoom-toolbar-top")) a.y += strip;
-      a.h -= strip;
-    }
     // The margins (as fit() sets them): in a gallery, the sides leave room
     // for the previous and next buttons.
     const prev = o.querySelector(".panzoom-prev");
@@ -784,25 +777,16 @@ async function exercisePanzoom(page) {
         ),
       };
 
-      // The toolbar: the opening view leaves it clear, reset is greyed out
-      // there, + zooms in 1.25 times (less where max-zoom stops it, greyed
-      // out where the image can't zoom in), and reset goes back.
+      // The toolbar: reset is greyed out at the opening view, + zooms in
+      // 1.25 times (less where max-zoom stops it, greyed out where the image
+      // can't zoom in), and reset goes back.
       const bar = await page.evaluate(() => {
         const o = document.querySelector(".panzoom-overlay");
         const t = o.querySelector(".panzoom-toolbar");
         if (!t || t.hidden) return null;
-        const r = t.getBoundingClientRect(),
-          i = o.querySelector("img").getBoundingClientRect();
+        const r = t.getBoundingClientRect();
         const tol = 0.5;
         return {
-          // An image opened taller than the space (at screen width) scrolls
-          // under the toolbar.
-          clear:
-            i.height > window.__area(o).h + 1 ||
-            i.right <= r.left + tol ||
-            i.left >= r.right - tol ||
-            i.bottom <= r.top + tol ||
-            i.top >= r.bottom - tol,
           resetOff: o.querySelector(".panzoom-reset").disabled,
           inOff: o.querySelector(".panzoom-zoom-in").disabled,
           // On the screen and clear of the other controls and the caption
@@ -3750,7 +3734,6 @@ try {
         ? t.zoom === 1
         : t.zoom > 1.001 && t.zoom <= 1.2501 && t.resetOn;
       return !(
-        t.clear &&
         t.resetOff &&
         zoomed &&
         t.back &&

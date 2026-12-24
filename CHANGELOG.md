@@ -19,6 +19,9 @@
 
 ### Changed
 
+- The toolbar floats over the image and takes no space from it, so the image is
+  centered in the open area. It can cover a corner of an image that fills the
+  screen, until it fades out.
 - Zooming with the keys, the toolbar, a double-click, or a mouse wheel, and
   resetting the zoom, glides to the new view instead of jumping. With "reduce
   motion" set on the device, it still jumps.

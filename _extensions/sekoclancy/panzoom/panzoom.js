@@ -145,8 +145,6 @@
     "top",
     "none",
   ];
-  // The space between the toolbar and the edge of the image area, px.
-  const TOOLBAR_GAP = 10;
   const icon = (name) =>
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
     'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
@@ -814,9 +812,7 @@
       (0.95 * vh) / h,
       1,
     );
-    // A strip is too thin to read by the screen height without the
-    // toolbar, so the toolbar doesn't change which way an image opens.
-    const mode = fitMode(w, h, vw, vh + toolbarStrip(), whole);
+    const mode = fitMode(w, h, vw, vh, whole);
     let s = whole,
       cx = a.x + vw / 2,
       cy = a.y + vh / 2;
@@ -968,30 +964,18 @@
     else contain();
   }
 
-  // The space the image is shown in: the overlay less the caption band and
-  // the toolbar strip, starting at (x, y) in the overlay. The opening view
-  // fits in it, so the toolbar never covers an image that isn't zoomed.
+  // The space the image is shown in: the overlay less the caption band,
+  // starting at (x, y) in the overlay. The toolbar takes none of it: it
+  // floats over the image where they meet, and fades out (see wake()).
   function area() {
     const w = overlay.clientWidth,
       h = overlay.clientHeight;
-    let a;
     if (side === "left" || side === "right") {
       const bw = footer.offsetWidth;
-      a = { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
-    } else {
-      const bh = footer.offsetHeight;
-      a = { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
+      return { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
     }
-    const strip = toolbarStrip();
-    if (opts.toolbar.startsWith("top")) a.y += strip;
-    a.h -= strip;
-    return a;
-  }
-
-  // The height the toolbar takes from the image space: the toolbar and its
-  // gap, or 0 with no toolbar.
-  function toolbarStrip() {
-    return toolbar && !toolbar.hidden ? toolbar.offsetHeight + TOOLBAR_GAP : 0;
+    const bh = footer.offsetHeight;
+    return { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
   }
 
   // Greys out the toolbar buttons that would do nothing: zoom out at the
