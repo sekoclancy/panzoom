@@ -152,6 +152,27 @@
     "top",
     "none",
   ];
+  // What `toolbar-buttons` can name, in the toolbar's order, and the buttons
+  // each stands for (classes). The hint button always stays: it opens the
+  // list of all controls, which has the ones left out.
+  const TOOLS = {
+    zoom: ["panzoom-zoom-out", "panzoom-zoom-in"],
+    reset: ["panzoom-reset"],
+    rotate: ["panzoom-rotate-left", "panzoom-rotate-right"],
+    flip: ["panzoom-flip"],
+    caption: ["panzoom-caption-toggle"],
+    help: ["panzoom-hint-toggle"],
+    link: ["panzoom-share"],
+    "full-screen": ["panzoom-full"],
+  };
+  const DEFAULT_TOOLS = [
+    "zoom",
+    "reset",
+    "caption",
+    "help",
+    "link",
+    "full-screen",
+  ];
   const icon = (name) =>
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
     'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
@@ -195,6 +216,7 @@
     zoomOutBtn,
     resetBtn,
     zoomInBtn,
+    flipBtn,
     captionBtn,
     hintBtn,
     fullBtn,
@@ -385,15 +407,40 @@
   // The button shows only where the page can go full screen (not on an
   // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
   // in full screen, which closes when full screen ends.
-  // The divider before the last group, with nothing after it, goes too.
-  function showLastSep() {
-    toolbar.querySelector(".panzoom-toolbar-sep-full").hidden =
-      fullBtn.hidden && shareBtn.hidden;
+  // Hides a group with no button to show, and its divider: each one but the
+  // first shown has one before it.
+  function showGroups() {
+    let first = true;
+    for (const g of toolbar.querySelectorAll(".panzoom-toolbar-group")) {
+      g.hidden = ![...g.children].some(
+        (b) => !b.hidden && !b.classList.contains("panzoom-left-out"),
+      );
+      const sep = g.previousElementSibling;
+      if (sep) sep.hidden = g.hidden || first;
+      if (!g.hidden) first = false;
+    }
+    // The gallery counter goes below a toolbar at the top left.
+    overlay.style.setProperty(
+      "--panzoom-toolbar-height",
+      `${toolbar.offsetHeight}px`,
+    );
+  }
+  // Leaves out the buttons `toolbar-buttons` doesn't name.
+  function pickTools() {
+    const picked = window.PANZOOM_OPTIONS?.toolbarButtons || DEFAULT_TOOLS;
+    for (const [name, buttons] of Object.entries(TOOLS))
+      for (const cls of buttons)
+        toolbar
+          .querySelector(`.${cls}`)
+          .classList.toggle(
+            "panzoom-left-out",
+            name !== "help" && !picked.includes(name),
+          );
   }
   function showFull() {
     const full = ownFull();
     fullBtn.hidden = inFullscreen || !document.fullscreenEnabled;
-    showLastSep();
+    showGroups();
     fullBtn.setAttribute(
       "aria-label",
       full ? "Exit full screen" : "Full screen",
@@ -958,6 +1005,7 @@
         ? "swipe sideways for other images"
         : "\u2190 \u2192 for other images";
     captionBtn.hidden = !captioned;
+    showGroups();
     captionBtn.setAttribute("aria-pressed", String(!hideCaption));
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
@@ -1024,14 +1072,14 @@
       icon: "zoom-in",
       name: () => "Zoom in",
       keys: "zoom-in",
-      run: () => zoomInBtn.click(),
+      run: () => zoomMiddle(1.25),
       works: () => !!pz && pz.getScale() < pz.getOptions().maxScale - 1e-9,
     },
     {
       icon: "zoom-out",
       name: () => "Zoom out",
       keys: "zoom-out",
-      run: () => zoomOutBtn.click(),
+      run: () => zoomMiddle(0.8),
       works: () => !!pz && pz.getScale() > pz.getOptions().minScale + 1e-9,
     },
     {
@@ -1214,9 +1262,12 @@
     zoomOutBtn.disabled = s <= o.minScale + 1e-9;
     zoomInBtn.disabled = s >= o.maxScale - 1e-9;
     resetBtn.disabled = atOpening();
+    flipBtn.setAttribute("aria-pressed", String(turned.mirror < 0));
     const focused = document.activeElement;
     if (focused?.disabled && toolbar.contains(focused)) {
-      const other = [zoomInBtn, resetBtn, zoomOutBtn].find((b) => !b.disabled);
+      const other = [zoomInBtn, resetBtn, zoomOutBtn].find(
+        (b) => !b.disabled && b.offsetParent,
+      );
       (other || overlay).focus();
     }
   }
@@ -1503,6 +1554,13 @@
       spoken.textContent = text;
     }, 50);
   }
+  const zoomMiddle = (factor) => {
+    const a = area(),
+      box = overlay.getBoundingClientRect();
+    glide(() =>
+      zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2),
+    );
+  };
   const isUpright = () => turned.angle % 360 === 0 && turned.mirror === 1;
   // Turns the image a quarter clockwise (1) or counterclockwise (-1), or
   // flips it left to right, as seen on the screen. At the opening view it
@@ -1652,7 +1710,7 @@
     load(fullSizeOf(el) || inline, inline);
     const link = linkTo(el);
     shareBtn.hidden = !link;
-    showLastSep();
+    showGroups();
     // The address follows the image, on the viewer's own history entry, so
     // closing brings back the page's. Slides keep theirs (see linkTo()).
     if (inHistory && !isSlides()) setAddress({ panzoom: true }, link);
@@ -1974,7 +2032,13 @@
       tool("zoom-in", "Zoom in", "panzoom-zoom-in") +
       tool("reset", "Reset zoom", "panzoom-reset") +
       "</span>" +
-      '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-end" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-group">' +
+      tool("rotate-left", "Rotate left", "panzoom-rotate-left") +
+      tool("rotate-right", "Rotate right", "panzoom-rotate-right") +
+      tool("flip", "Flip", "panzoom-flip", 'aria-pressed="false"') +
+      "</span>" +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
       '<span class="panzoom-toolbar-group">' +
       tool(
         "caption",
@@ -1989,7 +2053,7 @@
         'aria-expanded="false" aria-controls="panzoom-sheet" aria-haspopup="dialog"',
       ) +
       "</span>" +
-      '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-full" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
       '<span class="panzoom-toolbar-group">' +
       tool("share", "Copy link", "panzoom-share") +
       tool("full", "Full screen", "panzoom-full") +
@@ -2016,6 +2080,7 @@
     zoomOutBtn = overlay.querySelector(".panzoom-zoom-out");
     resetBtn = overlay.querySelector(".panzoom-reset");
     zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
+    flipBtn = overlay.querySelector(".panzoom-flip");
     captionBtn = overlay.querySelector(".panzoom-caption-toggle");
     hintBtn = overlay.querySelector(".panzoom-hint-toggle");
     fullBtn = overlay.querySelector(".panzoom-full");
@@ -2041,13 +2106,6 @@
     });
     // The toolbar zooms around the middle of the image area, by the steps
     // of the + and - keys.
-    const zoomMiddle = (factor) => {
-      const a = area(),
-        box = overlay.getBoundingClientRect();
-      glide(() =>
-        zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2),
-      );
-    };
     zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
     resetBtn.addEventListener("click", () => glide(resetView));
@@ -2056,6 +2114,16 @@
     hintBtn.addEventListener("click", (e) =>
       openSheet(e.detail > 0 && lastPointer === "touch"),
     );
+    for (const [name, way] of [
+      ["rotate-left", -1],
+      ["rotate-right", 1],
+      ["flip", 0],
+    ]) {
+      const b = overlay.querySelector(`.panzoom-${name}`);
+      b.addEventListener("click", () => turn(way));
+      nameKeys(b, keys()[name]);
+    }
+    pickTools();
     nameKeys(zoomOutBtn, keys()["zoom-out"]);
     nameKeys(zoomInBtn, keys()["zoom-in"]);
     nameKeys(resetBtn, keys().reset);

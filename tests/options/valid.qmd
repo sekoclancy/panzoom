@@ -11,6 +11,7 @@ panzoom:
   fit: contain
   desc-position: top
   toolbar: top
+  toolbar-buttons: [help, zoom, full-screen]
   css-class: my-viewer
   backdrop: "#000"
   panel-background: "#111"

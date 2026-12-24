@@ -208,6 +208,8 @@ local TOOLBARS = {
   "bottom-right", "bottom-left", "bottom", "top-right", "top-left", "top",
   "none",
 }
+-- The buttons in it (as in panzoom.js), each a name in a list.
+local TOOLS = { "zoom", "reset", "rotate", "flip", "caption", "help", "link", "full-screen" }
 local BOOLEAN = "`true` or `false`"
 -- `hint`: true or `show` (the default), `hide` (starts hidden), or false
 -- (no hint button or key).
@@ -226,6 +228,7 @@ local DOCUMENT_OPTIONS = {
   ["fit"] = { kind = "enum", values = FITS },
   ["desc-position"] = { kind = "enum", values = POSITIONS },
   ["toolbar"] = { kind = "enum", values = TOOLBARS },
+  ["toolbar-buttons"] = { kind = "tools" },
   ["css-class"] = { kind = "string" },
   ["keys"] = { kind = "keys" },
 }
@@ -415,6 +418,43 @@ local function validate_keys(cfg)
   cfg.keys = keys
 end
 
+-- Checks the document's `toolbar-buttons:` list (or one name), and replaces
+-- it with the valid names. The ? button can't go: without a keyboard, it is
+-- the only way to the controls left out.
+local function validate_tools(cfg)
+  local v = cfg["toolbar-buttons"]
+  local where = "panzoom:toolbar-buttons"
+  local t = pandoc.utils.type(v)
+  if t == "table" or t == "boolean" then
+    local value, text, shown = meta_value(v)
+    bad_value("toolbar-buttons", shown, "a list of " .. one_of(TOOLS), where, text)
+    cfg["toolbar-buttons"] = nil
+    return
+  end
+  local good, help = {}, false
+  for _, x in ipairs(t == "List" and v or { v }) do
+    local name = pandoc.utils.stringify(x)
+    local known = false
+    for _, k in ipairs(TOOLS) do known = known or k == name end
+    if known then
+      table.insert(good, name)
+      help = help or name == "help"
+    else
+      local lines = { 'Field "toolbar-buttons" has value ' .. name .. ", which must instead be " .. one_of(TOOLS),
+        "\u{2139} The error happened in location " .. where .. "." }
+      local guess = closest(name, TOOLS)
+      if guess then table.insert(lines, "\u{2139} Did you mean " .. guess .. "?") end
+      problem(lines)
+      help = true -- one report is enough
+    end
+  end
+  if not help then
+    quarto.log.warning("panzoom: toolbar-buttons leaves out `help`, but the ? button is shown anyway: "
+      .. "it opens the list of all controls, with the ones left out. Add `help` to the list to stop this warning.")
+  end
+  cfg["toolbar-buttons"] = good
+end
+
 -- Checks the document's `panzoom:` value, and removes the options that
 -- fail, so the rest of the filter uses their defaults until the report.
 local function validate_document(cfg)
@@ -440,6 +480,8 @@ local function validate_document(cfg)
       cfg[key] = nil
     elseif spec.kind == "keys" then
       validate_keys(cfg)
+    elseif spec.kind == "tools" then
+      validate_tools(cfg)
     else
       local value, text, shown = meta_value(v)
       if not check(key, spec, value, text, shown, "panzoom:" .. key) then cfg[key] = nil end
@@ -983,6 +1025,10 @@ local function setup(meta)
     end
     if cfg.toolbar ~= nil then
       options.toolbar = pandoc.utils.stringify(cfg.toolbar)
+    end
+    -- Already checked by validate_tools.
+    if cfg["toolbar-buttons"] ~= nil then
+      options.toolbarButtons = cfg["toolbar-buttons"]
     end
     -- As Quarto's `lightbox: css-class:`, but added to the viewer as
     -- written, next to `panzoom-overlay` (GLightbox replaces its skin).

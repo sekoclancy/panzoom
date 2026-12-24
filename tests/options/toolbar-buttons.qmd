@@ -1,0 +1,12 @@
+---
+title: "Toolbar without the ? button"
+filters:
+  - panzoom
+panzoom:
+  toolbar-buttons: [zoom, reset, rotate]
+expect-errors: []
+expect-warnings:
+  - "toolbar-buttons leaves out `help`, but the ? button is shown anyway: it opens the list of all controls, with the ones left out. Add `help` to the list to stop this warning."
+---
+
+A `toolbar-buttons:` list without `help`: the page must render, with a warning.

@@ -9,6 +9,7 @@ filters:
   - panzoom
 panzoom:
   hint: false
+  toolbar-buttons: [zoom, reset, rotate, caption, help]
 ---
 
 Figures of different shapes, each opened on its own, and the `fit` option. All
@@ -28,6 +29,10 @@ With `fit: auto`, the default, a figure opens by its shape:
 less a small margin and the toolbar, but never larger than its real size: a
 strip only 2 inches tall stays at its own size. At screen width is the same
 across.
+
+The toolbar on this page has rotate buttons, set by
+`toolbar-buttons: [zoom, reset, rotate, caption, help]` in the YAML header. A
+wide figure can be easier to read on its side on a phone.
 
 `fit: contain`, `height`, or `width` sets this for one figure. A small image
 opens at its own size, and scrolling still zooms it in, up to `max-zoom`.

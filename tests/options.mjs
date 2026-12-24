@@ -18,7 +18,11 @@
                        descriptions with quotes, commas, braces, and text
                        like `, "hint":`, which must come through whole
 
-  A page can also list `expect-descriptions:`, the text of each description
+    toolbar-buttons.qmd, toolbar-names.qmd
+                       toolbar-buttons: without `help`, which renders with a
+                       warning, and with names it doesn't know
+  A page can also list `expect-warnings:`, the warnings about
+  toolbar-buttons, and `expect-descriptions:`, the text of each description
   in the rendered page, in order (Quarto's curly quotes included).
 
   options/_extensions is a symlink to the repo's _extensions/, as for
@@ -101,6 +105,14 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
         `line ${i + 1}: expected ${want[i] === undefined ? "nothing" : `"${want[i]}"`}, got ${got[i] === undefined ? "nothing" : `"${got[i]}"`}`,
       );
   }
+  const warned = log
+    .split("\n")
+    .map((l) => /panzoom: (toolbar-buttons .*)/.exec(l)?.[1])
+    .filter(Boolean)
+    .join("\n");
+  const warnings = (expected(page, "expect-warnings") || []).join("\n");
+  if (warned !== warnings)
+    problems.push(`expected warnings "${warnings}", got "${warned}"`);
   const descs = expected(page, "expect-descriptions");
   if (descs && code === 0) {
     const html = fs.readFileSync(

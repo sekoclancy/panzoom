@@ -39,6 +39,7 @@ panzoom:
   fit: auto
   # desc-position: bottom    # default: fig-cap-location of the figure
   toolbar: bottom-right
+  toolbar-buttons: [zoom, reset, caption, help, link, full-screen]
   # css-class: my-viewer     # default: none
   backdrop: rgba(0, 0, 0, 0.7)
   # panel-background: white  # default: page background
@@ -83,21 +84,22 @@ See [selecting images](examples/d-selecting-r.qmd) and
 `#| panzoom:` map or an attribute on a markdown image.
 
 ::: {.table-responsive}
-  | Option          | Default                                   | Scope                | Description                                                                                                                                                                                                                                                                       |
-  | ---             | ---                                       | ---                  | ---                                                                                                                                                                                                                                                                               |
-  | `match`         | Selected images                           | Document             | Set to `auto` to select every figure and standalone image.                                                                                                                                                                                                                        |
-  | `max-zoom`      | `4`                                       | Document, cell/image | Maximum screen pixels per image pixel.                                                                                                                                                                                                                                            |
-  | `hint`          | `true`                                    | Document, cell/image | `true` or `show` shows the hint line; `hide` starts with it hidden, and the list of all controls can show it; `false` removes it. The list stays, on the ? button and the `h` key. Opened by a tap, the hint names the touch gestures.                                            |
-  | `caption`       | `true`                                    | Document, cell/image | Show the figure caption in the viewer.                                                                                                                                                                                                                                            |
-  | `loop`          | `false`                                   | Document             | Wrap from the last gallery image to the first, and back, with the buttons and arrow keys.                                                                                                                                                                                         |
-  | `fit`           | `auto`                                    | Document, cell/image | `auto`, `contain`, `height`, or `width`; see below.                                                                                                                                                                                                                               |
-  | `desc-position` | Figure caption position                   | Document, cell/image | Place the caption and description at `bottom`, `top`, `left`, or `right`. Side panels move below the image on screens narrower than 769 px.                                                                                                                                       |
-  | `toolbar`       | `bottom-right`                            | Document, cell/image | Place the toolbar (zoom out, zoom in, reset, caption, all controls, copy link, and full screen buttons) at `bottom-right`, `bottom-left`, `bottom`, `top-right`, `top-left`, or `top` of the image, or remove it with `none`. See [toolbar styles](#toolbar-styles) for its look. |
-  | `css-class`     | None                                      | Document, cell/image | Add a class to the viewer for custom CSS.                                                                                                                                                                                                                                         |
-  | `keys`          | See [Keyboard options](#keyboard-options) | Document             | Change keys for viewer actions.                                                                                                                                                                                                                                                   |
-  | `group`         | Automatic for subfigures                  | Cell/image           | Give images the same group name to form a gallery. Also supported on `.panzoom` divs.                                                                                                                                                                                             |
-  | `description`   | None                                      | Cell/image           | Markdown text below the caption. A cell can use a list with one description per plot, in order.                                                                                                                                                                                   |
-  | `full-size`     | None                                      | Image                | Path or URL of a larger file to open in place of the image on the page. If it fails to load, the image on the page opens.                                                                                                                                                         |
+  | Option            | Default                                           | Scope                | Description                                                                                                                                                                                                                            |
+  | ---               | ---                                               | ---                  | ---                                                                                                                                                                                                                                    |
+  | `match`           | Selected images                                   | Document             | Set to `auto` to select every figure and standalone image.                                                                                                                                                                             |
+  | `max-zoom`        | `4`                                               | Document, cell/image | Maximum screen pixels per image pixel.                                                                                                                                                                                                 |
+  | `hint`            | `true`                                            | Document, cell/image | `true` or `show` shows the hint line; `hide` starts with it hidden, and the list of all controls can show it; `false` removes it. The list stays, on the ? button and the `h` key. Opened by a tap, the hint names the touch gestures. |
+  | `caption`         | `true`                                            | Document, cell/image | Show the figure caption in the viewer.                                                                                                                                                                                                 |
+  | `loop`            | `false`                                           | Document             | Wrap from the last gallery image to the first, and back, with the buttons and arrow keys.                                                                                                                                              |
+  | `fit`             | `auto`                                            | Document, cell/image | `auto`, `contain`, `height`, or `width`; see below.                                                                                                                                                                                    |
+  | `desc-position`   | Figure caption position                           | Document, cell/image | Place the caption and description at `bottom`, `top`, `left`, or `right`. Side panels move below the image on screens narrower than 769 px.                                                                                            |
+  | `toolbar`         | `bottom-right`                                    | Document, cell/image | Place the toolbar at `bottom-right`, `bottom-left`, `bottom`, `top-right`, `top-left`, or `top` of the image, or remove it with `none`. See [toolbar styles](#toolbar-styles) for its look.                                            |
+  | `toolbar-buttons` | `[zoom, reset, caption, help, link, full-screen]` | Document             | The buttons in the toolbar. See [toolbar buttons](#toolbar-buttons).                                                                                                                                                                   |
+  | `css-class`       | None                                              | Document, cell/image | Add a class to the viewer for custom CSS.                                                                                                                                                                                              |
+  | `keys`            | See [Keyboard options](#keyboard-options)         | Document             | Change keys for viewer actions.                                                                                                                                                                                                        |
+  | `group`           | Automatic for subfigures                          | Cell/image           | Give images the same group name to form a gallery. Also supported on `.panzoom` divs.                                                                                                                                                  |
+  | `description`     | None                                              | Cell/image           | Markdown text below the caption. A cell can use a list with one description per plot, in order.                                                                                                                                        |
+  | `full-size`       | None                                              | Image                | Path or URL of a larger file to open in place of the image on the page. If it fails to load, the image on the page opens.                                                                                                              |
 :::
 
 With `fit: auto`, most images open whole. Very wide images open at screen
@@ -218,12 +220,41 @@ CSS](examples/o-css-r.qmd) for the classes of the viewer, [toolbar
 styles](#toolbar-styles) for the toolbar, and [CSS variables](#css-variables)
 for the rest.
 
+## Toolbar buttons
+
+`toolbar-buttons` in the document's `panzoom:` map lists the buttons in the
+toolbar:
+
+::: {.table-responsive}
+  | Name          | Buttons                                            | By default   |
+  | ---           | ---                                                | ---          |
+  | `zoom`        | Zoom out, zoom in                                  | shown        |
+  | `reset`       | Reset zoom                                         | shown        |
+  | `rotate`      | Rotate left, rotate right                          | left out     |
+  | `flip`        | Flip                                               | left out     |
+  | `caption`     | Caption, on an image with a caption or description | shown        |
+  | `help`        | The ? button, for the list of all controls         | always shown |
+  | `link`        | Copy link, on an image that has a link             | shown        |
+  | `full-screen` | Full screen, where the browser allows it           | shown        |
+:::
+
+```yaml
+panzoom:
+  toolbar-buttons: [zoom, reset, rotate, help]
+```
+
+The buttons keep the order of the table. Controls left out stay in the list of
+all controls, and their keys still work. The ? button opens that list, so it is
+shown even if `help` is left out, with a warning when the page renders. To
+remove the whole toolbar, set `toolbar: none`. See [wide and tall
+figures](examples/h-wide-and-tall-r.qmd) for an example.
+
 ## Toolbar styles
 
-The toolbar has three groups of buttons: zoom and reset, caption and all
-controls, and copy link and full screen. It floats over the image, each group on
-a dark see-through background. These CSS variables change its colors, its shape,
-and the dividers between its groups:
+The toolbar shows its buttons in groups. By default there are three: zoom and
+reset, caption and all controls, and copy link and full screen. It floats over
+the image, each group on a dark see-through background. These CSS variables
+change its colors, its shape, and the dividers between its groups:
 
 ::: {.table-responsive}
   | CSS variables                  | Element                                             | Default                                      |

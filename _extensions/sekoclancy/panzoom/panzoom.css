@@ -155,21 +155,36 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-desc-right { --pz-right: var(--panzoom-band-width, 0px); }
 .panzoom-toolbar {
   position: absolute; z-index: 1; display: flex;
+  /* With too many buttons for a narrow screen, whole groups move to a
+     second row. */
+  flex-wrap: wrap; justify-content: flex-end; row-gap: 4px;
+  width: max-content; max-width: calc(100% - var(--pz-left) - var(--pz-right) - 20px);
   right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
   border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
 }
 .panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
-  right: auto; left: calc(var(--pz-left) + 10px);
+  right: auto; left: calc(var(--pz-left) + 10px); justify-content: flex-start;
 }
 .panzoom-toolbar-at-bottom .panzoom-toolbar, .panzoom-toolbar-at-top .panzoom-toolbar {
   right: auto; left: calc(var(--pz-left) + (100% - var(--pz-left) - var(--pz-right)) / 2);
-  transform: translateX(-50%);
+  transform: translateX(-50%); justify-content: center;
 }
-.panzoom-toolbar-top .panzoom-toolbar { bottom: auto; top: calc(var(--pz-top) + 10px); }
+.panzoom-toolbar-top .panzoom-toolbar {
+  bottom: auto; top: calc(var(--pz-top) + 10px);
+  /* Clear of the close button (2.75rem wide, 14px in). */
+  max-width: calc(100% - var(--pz-left) - var(--pz-right) - 2.75rem - 34px);
+}
+.panzoom-toolbar-at-top .panzoom-toolbar { max-width: calc(100% - var(--pz-left) - var(--pz-right) - 5.5rem - 48px); }
 /* At the top right, left of the close button (2.75rem wide, 14px in). */
-.panzoom-toolbar-at-top-right .panzoom-toolbar { right: calc(var(--pz-right) + 14px + 2.75rem + 10px); }
-/* At the top left, the gallery counter moves below the toolbar. */
-.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2rem + 8px); }
+.panzoom-toolbar-at-top-right .panzoom-toolbar {
+  right: calc(var(--pz-right) + 14px + 2.75rem + 10px);
+}
+/* The gallery counter moves below a toolbar at the top left, or on a narrow
+   screen, anywhere at the top. */
+.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 8px); }
+@media (max-width: 600px) {
+  .panzoom-toolbar-top .panzoom-counter { top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 8px); }
+}
 /* Faded out after --panzoom-toolbar-fade-delay with no input (panzoom.js),
    but not while it has keyboard focus or the mouse is over it. A button
    focused by a click or a tap doesn't keep it, nor a touch screen's hover,
@@ -198,7 +213,6 @@ a.panzoom-link:focus-visible { outline: none; }
 @media (pointer: coarse) {
   .panzoom-toolbar { font-size: 2rem; }
   .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
-  .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
 /* The outline around each icon, divider, and pressed bar, if set: a shadow,
@@ -210,10 +224,12 @@ a.panzoom-link:focus-visible { outline: none; }
     drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
     drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
 }
-/* The groups: zoom and reset, caption and hint, and full screen. */
+/* The groups: zoom and reset, rotate and flip, caption and all controls, and
+   copy link and full screen. */
 .panzoom-toolbar-group {
   display: flex; border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-group-bg);
 }
+.panzoom-toolbar .panzoom-left-out { display: none; }
 .panzoom-toolbar-sep {
   display: grid; place-items: center; width: var(--panzoom-toolbar-gap); color: var(--panzoom-toolbar-fg);
 }

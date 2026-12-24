@@ -44,6 +44,7 @@ const SECONDS = {
   lazy: 10,
   panel: 15,
   rotate: 25,
+  toolbar: 10,
   touch: 15,
   lightbox: 13,
   api: 8,

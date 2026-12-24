@@ -1,0 +1,256 @@
+/*
+  The `toolbar-buttons` option, on the front page (render first), set as the
+  filter would set it (options.mjs checks the filter):
+  - the default, and lists of any order, show the buttons named, in the
+    toolbar's own order, with a divider only between two groups;
+  - the hint button always stays, and the panel has every control;
+  - the rotate and flip buttons work, and flip shows its state;
+  - with every button, the toolbar stays on a phone's screen for each place,
+    clear of the close button and the counter.
+
+  Usage, from tests/:
+    npm run toolbar
+*/
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SITE = path.resolve(HERE, "..", "docs");
+const CHROME =
+  process.env.CHROME ||
+  path.join(
+    os.homedir(),
+    ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
+  );
+
+function serve(root) {
+  const TYPES = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
+    ".json": "application/json",
+  };
+  const server = http.createServer((req, res) => {
+    const f = path.join(
+      root,
+      decodeURIComponent(new URL(req.url, "http://localhost").pathname),
+    );
+    if (
+      !f.startsWith(root + path.sep) ||
+      !fs.existsSync(f) ||
+      !fs.statSync(f).isFile()
+    ) {
+      res.writeHead(404);
+      return res.end();
+    }
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(f)] || "application/octet-stream",
+    });
+    fs.createReadStream(f).pipe(res);
+  });
+  return new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve(server)),
+  );
+}
+
+const server = await serve(SITE);
+const base = `http://127.0.0.1:${server.address().port}/`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let failed = 0;
+function check(name, ok, got) {
+  if (ok) return;
+  failed++;
+  console.log(`FAILED ${name}: ${JSON.stringify(got)}`);
+}
+const browser = await puppeteer.launch({
+  executablePath: CHROME,
+  args: ["--no-sandbox"],
+});
+
+const go = async (
+  buttons,
+  size,
+  place,
+  file = "index.html",
+  sel = "img.panzoom",
+) => {
+  const page = await browser.newPage();
+  await page.setViewport(size || { width: 1200, height: 800 });
+  page.on("pageerror", (e) => check("script error", false, e.message));
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.evaluate(
+    (toolbarButtons, toolbar, sel) => {
+      window.PANZOOM_OPTIONS = { ...window.PANZOOM_OPTIONS };
+      if (toolbarButtons)
+        window.PANZOOM_OPTIONS.toolbarButtons = toolbarButtons;
+      if (toolbar) window.PANZOOM_OPTIONS.toolbar = toolbar;
+      window.QuartoPanzoom.open(document.querySelector(sel));
+    },
+    buttons,
+    place,
+    sel,
+  );
+  await page.waitForSelector(".panzoom-overlay.open img[data-fit]");
+  await wait(150);
+  return page;
+};
+// The buttons shown, with "|" for each divider shown.
+const shown = (page) =>
+  page.$eval(".panzoom-toolbar", (t) =>
+    [...t.querySelectorAll("button, .panzoom-toolbar-sep")]
+      .filter((e) => e.checkVisibility())
+      .map((e) => e.getAttribute("aria-label") || "|")
+      .join(", "),
+  );
+const ALL = [
+  "zoom",
+  "reset",
+  "rotate",
+  "flip",
+  "caption",
+  "help",
+  "link",
+  "full-screen",
+];
+const ZOOM = "Zoom out, Zoom in",
+  ROWS =
+    "Zoom in, Zoom out, Reset zoom, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen";
+const checkList = async ([list, want]) => {
+  const p = await go(list);
+  const got = await shown(p);
+  check(`buttons for ${list}`, got === want, got);
+  await p.click(".panzoom-hint-toggle");
+  const rows = await p.$$eval(".panzoom-sheet-rows button", (l) =>
+    l
+      .filter((b) => b.checkVisibility())
+      .map((b) => b.querySelector(".panzoom-sheet-name").textContent)
+      .join(", "),
+  );
+  check(`every control in the panel for ${list}`, rows === ROWS, rows);
+  await p.close();
+};
+await Promise.all(
+  [
+    [
+      null,
+      `${ZOOM}, Reset zoom, |, Caption, All controls, |, Copy link, Full screen`,
+    ],
+    [
+      ALL,
+      `${ZOOM}, Reset zoom, |, Rotate left, Rotate right, Flip, |, Caption, All controls, |, Copy link, Full screen`,
+    ],
+    [
+      ["zoom", "reset", "rotate", "help"],
+      `${ZOOM}, Reset zoom, |, Rotate left, Rotate right, |, All controls`,
+    ],
+    [
+      ["link", "flip", "zoom"],
+      `${ZOOM}, |, Flip, |, All controls, |, Copy link`,
+    ],
+    [["full-screen"], "All controls, |, Full screen"],
+    [[], "All controls"],
+  ].map(checkList),
+);
+
+// The buttons work.
+const p = await go(ALL);
+const way = () =>
+  p.$eval(".panzoom-overlay img", (i) => {
+    const m = new DOMMatrix(getComputedStyle(i).transform),
+      s = Math.hypot(m.a, m.b);
+    return [m.a, m.b, m.c, m.d].map((x) => Math.round(x / s) + 0).join(" ");
+  });
+const press = async (cls) => {
+  await p.click(cls);
+  await wait(400);
+  return way();
+};
+let w = await press(".panzoom-rotate-right");
+check("rotate right button", w === "0 1 -1 0", w);
+w = await press(".panzoom-rotate-left");
+check("rotate left button", w === "1 0 0 1", w);
+w = await press(".panzoom-flip");
+const pressed = () =>
+  p.$eval(".panzoom-flip", (b) => b.getAttribute("aria-pressed"));
+check("flip button", w === "-1 0 0 1" && (await pressed()) === "true", w);
+w = await press(".panzoom-flip");
+check("flip button again", w === "1 0 0 1" && (await pressed()) === "false", w);
+const keys = await p.$$eval(".panzoom-toolbar button", (l) =>
+  l
+    .map((b) => b.getAttribute("aria-keyshortcuts"))
+    .filter((k) => /r|f/i.test(k || "")),
+);
+check("their keys", keys.join() === "Shift+R,r,f", keys);
+await p.close();
+
+// Every button on a phone, in a gallery (with a counter), for each place.
+const PLACES = [
+  "bottom-right",
+  "bottom-left",
+  "bottom",
+  "top-right",
+  "top-left",
+  "top",
+];
+const checkPhone = async (width, height, place) => {
+  const q = await go(
+    ALL,
+    { width, height, hasTouch: true, isMobile: true },
+    place,
+    "examples/b-mixed-r.html",
+    "section[data-number='4'] #fig-md-a img",
+  );
+  const r = await q.evaluate(() => {
+    const box = (s) =>
+      document.querySelector(`.panzoom-overlay ${s}`).getBoundingClientRect();
+    const t = box(".panzoom-toolbar");
+    const hits = (o) =>
+      o.width > 0 &&
+      t.left < o.right &&
+      o.left < t.right &&
+      t.top < o.bottom &&
+      o.top < t.bottom;
+    const buttons = [
+      ...document.querySelectorAll(".panzoom-toolbar button"),
+    ].map((b) => b.getBoundingClientRect());
+    return {
+      box: [t.left, t.top, t.right, t.bottom].map(Math.round),
+      on: buttons.every(
+        (b) =>
+          b.left >= 0 &&
+          b.right <= innerWidth &&
+          b.top >= 0 &&
+          b.bottom <= innerHeight,
+      ),
+      size: Math.min(...buttons.filter((b) => b.width).map((b) => b.width)),
+      close: hits(box(".panzoom-close")),
+      counter: hits(box(".panzoom-counter")),
+      band: hits(box(".panzoom-panel")),
+    };
+  });
+  check(
+    `${place} on ${width} by ${height}`,
+    r.on && !r.close && !r.counter && !r.band && r.size > 43,
+    r,
+  );
+  await q.close();
+};
+for (const [width, height] of [
+  [390, 760],
+  [320, 568],
+])
+  await Promise.all(PLACES.map((place) => checkPhone(width, height, place)));
+
+await browser.close();
+server.close();
+console.log(failed ? `toolbar: ${failed} FAILED` : "toolbar ok");
+if (failed) process.exitCode = 1;

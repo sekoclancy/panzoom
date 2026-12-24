@@ -1,0 +1,15 @@
+---
+title: "Bad toolbar-buttons"
+filters:
+  - panzoom
+panzoom:
+  toolbar-buttons: [zoom, rotat, print]
+expect-errors:
+  - 'Field "toolbar-buttons" has value rotat, which must instead be one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `help`, `link`, `full-screen`'
+  - "ℹ The error happened in location panzoom:toolbar-buttons."
+  - "ℹ Did you mean rotate?"
+  - 'Field "toolbar-buttons" has value print, which must instead be one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `help`, `link`, `full-screen`'
+  - "ℹ The error happened in location panzoom:toolbar-buttons."
+---
+
+Names `toolbar-buttons:` doesn't know, each reported once.

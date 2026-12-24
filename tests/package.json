@@ -26,6 +26,7 @@
     "lazy": "node lazy.mjs",
     "panel": "node panel.mjs",
     "rotate": "node rotate.mjs",
+    "toolbar": "node toolbar.mjs",
     "order": "node order.mjs",
     "formats": "node formats.mjs",
     "canary": "node canary.mjs",
