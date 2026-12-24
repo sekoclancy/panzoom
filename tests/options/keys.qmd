@@ -11,6 +11,8 @@ panzoom:
     reset: true
     zoom-in: plus
     zoom-out: ">"
+    rotate-right: f
+    flip: f
 expect-errors:
   - "property name capton is invalid"
   - "ℹ The error happened in location panzoom:keys:capton."
@@ -26,6 +28,8 @@ expect-errors:
   - "ℹ The error happened in location panzoom:keys:zoom-out."
   - 'ℹ Markdown read the key as formatting: escape it with a backslash, as in "\\>".'
   - 'Field "keys" gives the key x to both caption and close'
+  - "ℹ The error happened in location panzoom:keys."
+  - 'Field "keys" gives the key f to both rotate-right and flip'
   - "ℹ The error happened in location panzoom:keys."
 ---
 

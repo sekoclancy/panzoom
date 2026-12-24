@@ -310,7 +310,7 @@ end
 -- The viewer's actions that `keys:` can rebind, in the order they are
 -- reported, and their default keys (as in panzoom.js). Keys are named as in
 -- KeyboardEvent.key: one character, or one of NAMED_KEYS.
-local ACTIONS = { "caption", "hint", "close", "reset", "zoom-in", "zoom-out" }
+local ACTIONS = { "caption", "hint", "close", "reset", "zoom-in", "zoom-out", "rotate-right", "rotate-left", "flip" }
 local DEFAULT_KEYS = {
   ["caption"] = { "c" },
   ["hint"] = { "h" },
@@ -318,7 +318,13 @@ local DEFAULT_KEYS = {
   ["reset"] = { "0" },
   ["zoom-in"] = { "+", "=" },
   ["zoom-out"] = { "-" },
+  ["rotate-right"] = { "r" },
+  ["rotate-left"] = { "R" },
+  ["flip"] = { "f" },
 }
+-- Actions added after `keys:` was: their default keys give way to a page
+-- that already uses the key for something else (as in panzoom.js).
+local YIELDS = { ["rotate-right"] = true, ["rotate-left"] = true, ["flip"] = true }
 local NAMED_KEYS = { "Escape", "Backspace", "Delete", "Insert" }
 -- Keys the viewer keeps for itself: focus, buttons, panning, gallery
 -- steps, and scrolling a long caption. (Function keys pass through to the
@@ -380,13 +386,19 @@ local function validate_keys(cfg)
       if #good == #list then keys[action] = good end
     end
   end
+  local given = {} -- the keys the page names itself
+  for _, list in pairs(keys) do
+    for _, key in ipairs(list or {}) do given[key] = true end
+  end
   local owner = {}
   for _, action in ipairs(ACTIONS) do
     local list = keys[action]
     if list == nil then list = DEFAULT_KEYS[action] end
     for _, key in ipairs(list or {}) do
       local other = owner[key]
-      if other then
+      if keys[action] == nil and YIELDS[action] and given[key] then
+        -- The viewer drops this default.
+      elseif other then
         local lines = { 'Field "keys" gives the key ' .. key .. " to both " .. other .. " and " .. action,
           "\u{2139} The error happened in location panzoom:keys." }
         for _, a in ipairs({ other, action }) do

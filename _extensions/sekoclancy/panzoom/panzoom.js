@@ -91,6 +91,7 @@
   const DOUBLETAP_MS = 350; // max gap between two taps counted as a double-tap
   const DOUBLETAP_PX = 60; // max distance between them, a finger being imprecise
   const ZOOM_MS = 200; // a zoom step or reset glides this long (glide())
+  const TURN_MS = 250; // a quarter turn or a flip
   const BACK_MS = 350; // a double-click back to the opening view, a longer way
   // A wheel turn of at least this many px is a mouse wheel's notch, which
   // glides. A trackpad sends smaller ones, which follow the fingers.
@@ -131,6 +132,12 @@
     // Two links of a chain.
     share:
       "M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1",
+    // An arrow round a circle, clockwise and counterclockwise, with a dot in
+    // the middle to tell it from reset.
+    "rotate-right": "M20 12a8 8 0 1 1-2.34-5.66L20 9M20 4.5V9h-4.5M12 12v.01",
+    "rotate-left": "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5M12 12v.01",
+    // Two triangles, mirrored across a line.
+    flip: "M12 4v16M8.5 7v10H3zM15.5 7v10H21z",
     "full-exit": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
   };
   // Where the toolbar (zoom, reset, caption, hint, full screen) goes: in a corner of the
@@ -170,7 +177,13 @@
     reset: ["0"],
     "zoom-in": ["+", "="],
     "zoom-out": ["-"],
+    "rotate-right": ["r"],
+    "rotate-left": ["R"],
+    flip: ["f"],
   };
+  // Actions added after `keys:` was: their default keys give way to a page
+  // that already uses the key for something else (as in panzoom.lua).
+  const YIELDS = ["rotate-right", "rotate-left", "flip"];
 
   // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
@@ -188,6 +201,7 @@
     shareBtn,
     counter,
     status,
+    spoken,
     footer,
     caption,
     desc,
@@ -237,7 +251,11 @@
   // the next paint(), and its animation.
   let glideFrom = null,
     glideMs = 0,
-    gliding = null;
+    gliding = null,
+    glideStart = null;
+  // The view paint() last drew: the image's place on screen, its scale and
+  // how it is turned.
+  let drawn = null;
   // The page's address when the viewer opened (see show()).
   let pageAddress = null;
   let bouncing = false,
@@ -404,6 +422,18 @@
   // The opening view fit() set ({ s, x, y }), to tell whether the reader
   // has zoomed or panned since.
   let opening = null;
+  // How the reader turned the image: `angle` in degrees clockwise, before
+  // `mirror` (-1 when flipped left to right on the screen). Another image,
+  // or closing, puts it back.
+  let turned = { angle: 0, mirror: 1 };
+  // The image's size on its own axes (w, h), and as it lies on the screen,
+  // unscaled (across, down): swapped when it is on its side.
+  function dims() {
+    const w = img.naturalWidth,
+      h = img.naturalHeight,
+      onSide = turned.angle % 180 !== 0;
+    return { w: w, h: h, across: onSide ? h : w, down: onSide ? w : h };
+  }
   // The `onClose` of a viewer opened with QuartoPanzoom.open(), called once
   // when it closes.
   let onClose = null;
@@ -468,6 +498,11 @@
     Object.keys(KEYS).forEach((a) => {
       bindings[a] = o[a] === false ? [] : Array.isArray(o[a]) ? o[a] : KEYS[a];
     });
+    YIELDS.filter((a) => !Array.isArray(o[a])).forEach((a) => {
+      bindings[a] = bindings[a].filter(
+        (k) => !Object.values(o).some((l) => Array.isArray(l) && l.includes(k)),
+      );
+    });
     return bindings;
   }
 
@@ -479,7 +514,8 @@
   }
 
   // A key as the hint line and the tooltips show it.
-  const keyName = (k) => (k === "Escape" ? "Esc" : k);
+  const keyName = (k) =>
+    k === "Escape" ? "Esc" : /^[A-Z]$/.test(k) ? `Shift+${k}` : k;
 
   // Names a toolbar button's first key in its tooltip (panzoom.css), and all
   // its keys for screen readers, apart from the button's name. The attribute
@@ -489,7 +525,7 @@
       button.dataset.key = ` (${keyName(list[0])})`;
       button.setAttribute(
         "aria-keyshortcuts",
-        list.map((k) => (k === "+" ? "Plus" : k)).join(" "),
+        list.map((k) => (k === "+" ? "Plus" : keyName(k))).join(" "),
       );
     } else {
       delete button.dataset.key;
@@ -783,14 +819,17 @@
   // the image center and its translate is in unscaled px, so putting the
   // center at screen point (cx, cy) takes a pan of ((cx - w/2) / s,
   // (cy - h/2) / s).
-  function fit() {
+  // `keep` keeps the Panzoom there is: a new one goes to its opening view
+  // once more a moment later, which would undo what turn() does next.
+  function fit(keep) {
     stopBounce();
     held = { x: null, y: null };
     const a = area(),
       vw = a.w,
       vh = a.h;
-    const w = img.naturalWidth,
-      h = img.naturalHeight;
+    const d = dims(),
+      w = d.across,
+      h = d.down;
     if (!w || !h) return;
     // Screen points below are in the overlay; the space starts at (a.x, a.y).
     // No opening view enlarges an image past its real size (1 image px per
@@ -813,7 +852,8 @@
     // A strip starts at its left end (or top), or, if it was clicked on the
     // page, with the clicked spot in the middle of the screen (as far as
     // its ends allow).
-    const at = clicked && clicked.el === gallery[index] ? clicked : null;
+    const at =
+      clicked && clicked.el === gallery[index] && isUpright() ? clicked : null;
     if (mode === "height") {
       s = Math.min((vh - 2 * margin) / h, 1);
       if (w * s > vw)
@@ -827,25 +867,41 @@
     img.dataset.fit = mode;
     // Clear `pz` first: Panzoom fires change events while it starts up, and
     // contain() must not act on the old, destroyed instance.
-    if (pz) {
+    if (pz && !keep) {
       pz.destroy();
       pz = null;
     }
-    pz = Panzoom(img, {
+    const o = {
       canvas: true, // drag anywhere on the overlay, not just the image
       cursor: "grab",
       setTransform: paint,
       startScale: s,
       // The opening view is also where reset (0, see doubleZoom()) returns.
-      startX: containAxis((cx - w / 2) / s, s, w, vw, null, a.x, marginX),
-      startY: containAxis((cy - h / 2) / s, s, h, vh, null, a.y, margin),
+      startX: containAxis(
+        (cx - d.w / 2) / s,
+        s,
+        d.w,
+        w,
+        vw,
+        null,
+        a.x,
+        marginX,
+      ),
+      startY: containAxis((cy - d.h / 2) / s, s, d.h, h, vh, null, a.y, margin),
       minScale: Math.min(whole, s),
       maxScale: Math.max(opts.maxZoom, s),
-    });
+    };
+    if (pz) {
+      pz.setOptions(o);
+      pz.zoom(s, { animate: false, force: true });
+    } else pz = Panzoom(img, o);
     // Panzoom applies startX/startY on a timer after it starts; apply them
     // now, so the image doesn't show at (0, 0) for a frame and an
     // immediate zoom or pan starts from the opening view.
-    pz.pan((cx - w / 2) / s, (cy - h / 2) / s, { animate: false, force: true });
+    pz.pan((cx - d.w / 2) / s, (cy - d.h / 2) / s, {
+      animate: false,
+      force: true,
+    });
     const p = pz.getPan();
     opening = { s: pz.getScale(), x: p.x, y: p.y };
     updateToolbar();
@@ -858,11 +914,13 @@
   function atOpening() {
     if (!pz || !opening) return false;
     const p = pz.getPan(),
-      a = area();
+      a = area(),
+      d = dims();
     const ox = containAxis(
         opening.x,
         opening.s,
-        img.naturalWidth,
+        d.w,
+        d.across,
         a.w,
         null,
         a.x,
@@ -871,7 +929,8 @@
       oy = containAxis(
         opening.y,
         opening.s,
-        img.naturalHeight,
+        d.h,
+        d.down,
         a.h,
         null,
         a.y,
@@ -983,6 +1042,28 @@
       works: () => !atOpening(),
     },
     {
+      icon: "rotate-right",
+      name: () => "Rotate right",
+      keys: "rotate-right",
+      run: () => turn(1),
+      works: () => !!pz,
+    },
+    {
+      icon: "rotate-left",
+      name: () => "Rotate left",
+      keys: "rotate-left",
+      run: () => turn(-1),
+      works: () => !!pz,
+    },
+    {
+      icon: "flip",
+      name: () => "Flip",
+      keys: "flip",
+      run: () => turn(0),
+      works: () => !!pz,
+      on: () => turned.mirror < 0,
+    },
+    {
       icon: "caption",
       name: () => "Captions",
       keys: "caption",
@@ -1091,7 +1172,9 @@
     sheetFrom = document.activeElement;
     sheet.hidden = false;
     fillSheet();
-    for (const el of overlay.children) if (el !== sheet) el.inert = true;
+    // The messages stay live, for screen readers.
+    for (const el of overlay.children)
+      if (el !== sheet && el !== status && el !== spoken) el.inert = true;
     hintBtn.setAttribute("aria-expanded", "true");
     sheet.scrollTop = 0;
     sheet.focus({ preventScroll: true });
@@ -1144,9 +1227,10 @@
   // rather than swipe.
   function overflow() {
     const a = area(),
+      d = dims(),
       s = pz ? pz.getScale() : 0;
-    const x = img.naturalWidth * s > a.w - 2 * marginX + 1;
-    const y = img.naturalHeight * s > a.h - 2 * margin + 1;
+    const x = d.across * s > a.w - 2 * marginX + 1;
+    const y = d.down * s > a.h - 2 * margin + 1;
     return { x: x, y: y, any: x || y };
   }
 
@@ -1157,11 +1241,12 @@
   // ends at the image's ends. At the size where it just fits, both ways
   // give the one centered place, so a zoom across that size doesn't make
   // the image jump. `t` is Panzoom's pan along the axis (unscaled px, see
-  // fit()), `n` the image size and `avail` the space, both along the axis,
+  // fit()), `n` the image's own size, `m` its size as it lies on the
+  // screen (see dims()) and `avail` the space, both along the axis,
   // and `off` where the space starts on screen (the caption band above or
   // to the left); `mg` the margin along the axis (see fit()).
-  function containAxis(t, s, n, avail, hold, off, mg) {
-    const size = n * s;
+  function containAxis(t, s, n, m, avail, hold, off, mg) {
+    const size = m * s;
     off = off || 0;
     if (size <= avail - 2 * mg) {
       let h = hold === null || hold === undefined ? avail / 2 : hold - off;
@@ -1175,10 +1260,11 @@
 
   // The contained pan for (x, y) at scale s.
   function contained(x, y, s) {
-    const a = area();
+    const a = area(),
+      d = dims();
     return {
-      x: containAxis(x, s, img.naturalWidth, a.w, held.x, a.x, marginX),
-      y: containAxis(y, s, img.naturalHeight, a.h, held.y, a.y, margin),
+      x: containAxis(x, s, d.w, d.across, a.w, held.x, a.x, marginX),
+      y: containAxis(y, s, d.h, d.down, a.h, held.y, a.y, margin),
     };
   }
 
@@ -1217,8 +1303,20 @@
   // in an animation frame, so the image is only ever drawn where it shows.
   function paint(el, v) {
     const p = shown(v.x, v.y, v.scale);
-    el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
+    el.style.transform =
+      `scale(${v.scale}) translate(${p.x}px, ${p.y}px)` +
+      (isUpright()
+        ? ""
+        : ` scaleX(${turned.mirror}) rotate(${turned.angle}deg)`);
+    drawn = {
+      x: p.x * v.scale,
+      y: p.y * v.scale,
+      s: v.scale,
+      angle: turned.angle,
+      mirror: turned.mirror,
+    };
     if (glideFrom) startGlide(el);
+    else if (gliding) gliding.effect.setKeyframes(glideFrames());
     updateToolbar();
     fillSheet();
   }
@@ -1246,30 +1344,45 @@
     if (overlay) overlay.classList.toggle("panzoom-moving", on);
   }
 
-  // Runs `zoom` (a zoom step or reset) so the image glides to its new view.
-  // Panzoom is at the new view at once, so steps in quick succession add up;
-  // only the drawing lags, and a new step glides on from where it is. The
-  // browser moves the scale and the place on screen (a matrix's last two
-  // numbers) at the same rate, which keeps the fixed point of the zoom
-  // still. Panzoom's own animation doesn't (see resetView()).
-  function glide(zoom, ms = ZOOM_MS) {
-    const from =
-      pz && !reducedMotion() ? getComputedStyle(img).transform : "none";
-    zoom();
-    glideFrom = from === "none" ? null : from;
+  // Runs `change` (a zoom step, reset or turn) so the image glides to its
+  // new view. Panzoom is at the new view at once, so steps in quick
+  // succession add up; only the drawing lags, and a new step glides on from
+  // where it is. The scale and the place on screen move at the same rate,
+  // which keeps the fixed point of the zoom still. Panzoom's own animation
+  // doesn't (see resetView()).
+  function glide(change, ms = ZOOM_MS) {
+    const from = pz && !reducedMotion() ? glideFrom || viewNow() : null;
+    change();
+    glideFrom = from;
     glideMs = ms;
   }
-  // From paint(), with the new view drawn: with no end given, the animation
-  // ends at the image's own transform.
+  // The view on screen now: the last one drawn, or part of the way there.
+  function viewNow() {
+    const t = gliding?.effect.getComputedTiming().progress;
+    if (!drawn || t === null || t === undefined) return drawn;
+    const v = {};
+    Object.keys(drawn).forEach((k) => {
+      v[k] = glideStart[k] + (drawn[k] - glideStart[k]) * t;
+    });
+    return v;
+  }
+  // The two ends of a glide, written alike so that the browser changes each
+  // number by itself: a turn turns the short way, and a flip folds over.
+  const glideFrames = () => ({
+    transform: [glideStart, drawn].map(
+      (v) =>
+        `translate(${v.x}px, ${v.y}px) scale(${v.s}) ` +
+        `scaleX(${v.mirror}) rotate(${v.angle}deg)`,
+    ),
+  });
+  // From paint(), with the new view drawn.
   function startGlide(el) {
-    const a = el.animate(
-      { transform: [glideFrom], offset: [0] },
-      {
-        duration: glideMs,
-        easing: glideMs > ZOOM_MS ? "ease-in-out" : "ease-out",
-      },
-    );
+    glideStart = glideFrom;
     glideFrom = null;
+    const a = el.animate(glideFrames(), {
+      duration: glideMs,
+      easing: glideMs > ZOOM_MS ? "ease-in-out" : "ease-out",
+    });
     gliding = a;
     overlay.classList.add("panzoom-moving");
     a.onfinish = () => {
@@ -1351,8 +1464,9 @@
       a = area();
     const s = Math.min(o.maxScale, Math.max(o.minScale, s0 * factor));
     const box = overlay.getBoundingClientRect();
-    const w = img.naturalWidth,
-      h = img.naturalHeight;
+    const d = dims(),
+      w = d.w,
+      h = d.h;
     const fx = px - box.left,
       fy = py - box.top,
       f = s / s0;
@@ -1364,11 +1478,11 @@
     const toward = (at, mid) => mid + (at - mid) * k;
     held = {
       x:
-        whole || w * s > a.w
+        whole || d.across * s > a.w
           ? null
           : toward(fx - (fx - (w / 2 + s0 * p.x)) * f, a.x + a.w / 2),
       y:
-        whole || h * s > a.h
+        whole || d.down * s > a.h
           ? null
           : toward(fy - (fy - (h / 2 + s0 * p.y)) * f, a.y + a.h / 2),
     };
@@ -1382,6 +1496,61 @@
   // transitions scale and (unscaled) translate separately, and when the
   // opening scale is tiny (a whole collage) the translate is huge, so the
   // image flies far off-screen mid-animation and snaps back.
+  // Tells screen readers what a turn did; on the screen it shows by itself.
+  function say(text) {
+    spoken.textContent = "";
+    setTimeout(() => {
+      spoken.textContent = text;
+    }, 50);
+  }
+  const isUpright = () => turned.angle % 360 === 0 && turned.mirror === 1;
+  // Turns the image a quarter clockwise (1) or counterclockwise (-1), or
+  // flips it left to right, as seen on the screen. At the opening view it
+  // opens again the new way round; zoomed or panned, the zoom stays, and so
+  // does the spot in the middle of the screen, as far as the ends allow.
+  function turn(quarters) {
+    if (!pz) return;
+    const change = () => {
+      stopBounce();
+      const was = atOpening(),
+        s = pz.getScale(),
+        p = pz.getPan(),
+        a = area(),
+        d = dims(),
+        mx = a.x + a.w / 2,
+        my = a.y + a.h / 2,
+        // From the middle of the space to the middle of the image.
+        dx = d.w / 2 + s * p.x - mx,
+        dy = d.h / 2 + s * p.y - my;
+      turned = quarters
+        ? {
+            // Under a flip, clockwise on the screen is the other way.
+            angle: turned.angle + 90 * quarters * turned.mirror,
+            mirror: turned.mirror,
+          }
+        : { angle: turned.angle, mirror: -turned.mirror };
+      fit(true);
+      if (was) return;
+      const o = pz.getOptions(),
+        z = Math.min(o.maxScale, Math.max(o.minScale, s)),
+        cx = quarters ? -dy * quarters : -dx,
+        cy = quarters ? dx * quarters : dy;
+      pz.zoom(z, { animate: false, force: true });
+      pz.pan(
+        (mx + (cx * z) / s - d.w / 2) / z,
+        (my + (cy * z) / s - d.h / 2) / z,
+        { animate: false, force: true },
+      );
+    };
+    glide(change, TURN_MS);
+    say(
+      quarters
+        ? `Rotated ${quarters > 0 ? "right" : "left"}`
+        : turned.mirror < 0
+          ? "Flipped"
+          : "Flipped back",
+    );
+  }
   function resetView() {
     stopBounce();
     held = { x: null, y: null };
@@ -1474,6 +1643,8 @@
       pz = null;
     }
     img.style.transform = "";
+    turned = { angle: 0, mirror: 1 };
+    drawn = null;
     delete img.dataset.fit;
     img.alt = el.alt || "";
     img.style.backgroundColor = backdropOf(el);
@@ -1678,6 +1849,8 @@
     img.onload = img.onerror = null;
     img.removeAttribute("src");
     img.style.transform = "";
+    turned = { angle: 0, mirror: 1 };
+    drawn = null;
     delete img.dataset.fit;
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
     wake();
@@ -1789,6 +1962,7 @@
       '<img alt="" draggable="false">' +
       '<div class="panzoom-counter panzoom-exclude" aria-live="polite"></div>' +
       '<div class="panzoom-status panzoom-exclude" role="status"></div>' +
+      '<div class="panzoom-spoken" role="status"></div>' +
       `<button class="panzoom-close panzoom-exclude" aria-label="Close">${icon("close")}</button>` +
       `<button class="panzoom-prev panzoom-exclude" aria-label="Previous image">${icon("prev")}</button>` +
       `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
@@ -1848,6 +2022,7 @@
     shareBtn = overlay.querySelector(".panzoom-share");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
+    spoken = overlay.querySelector(".panzoom-spoken");
     footer = overlay.querySelector(".panzoom-panel");
     caption = overlay.querySelector(".panzoom-caption");
     desc = overlay.querySelector(".panzoom-description");
@@ -2168,6 +2343,9 @@
     else if (action === "reset") glide(resetView);
     else if (action === "zoom-in") glide(() => zoomAt(1.25, cx, cy));
     else if (action === "zoom-out") glide(() => zoomAt(0.8, cx, cy));
+    else if (action === "rotate-right") turn(1);
+    else if (action === "rotate-left") turn(-1);
+    else if (action === "flip") turn(0);
     else if (action === "caption") toggleFooter(action);
     else if (action === "hint") {
       if (sheet.hidden) openSheet(false);

@@ -16,6 +16,9 @@
 - CSS variables for the shape of the toolbar and the dividers between its groups
   of buttons: `--panzoom-toolbar-radius`, `--panzoom-toolbar-group-bg`,
   `--panzoom-toolbar-gap`, and `--panzoom-toolbar-divider`.
+- Rotate and flip the image, with the `r`, `R`, and `f` keys or in the list of
+  all controls. The `keys` option can change them (`rotate-right`,
+  `rotate-left`, `flip`).
 - A list of all controls, with their keys, opens with the ? button and the `h`
   key. Each control in it works with a click or a tap.
 - The tooltip of a toolbar button names its key, such as "Zoom in (+)".

@@ -8,6 +8,8 @@ A [Quarto](https://quarto.org) extension that opens figures in a full-screen
 viewer, built on [Panzoom](https://github.com/timmywil/panzoom) and inspired by
 the built-in Quarto
 [lightbox](https://quarto.org/docs/output-formats/html-lightbox-figures.html).
+Rotating, flipping, the floating toolbar, and smooth zooming follow
+[OpenSeadragon](https://openseadragon.github.io).
 
 **Live demo:** <https://sekoclancy.github.io/panzoom/>
 

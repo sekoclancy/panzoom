@@ -328,6 +328,11 @@ a.panzoom-link:focus-visible { outline: none; }
   background: var(--panzoom-status-bg); color: var(--panzoom-status-fg); font-size: 1rem;
 }
 .panzoom-status:empty { display: none; }
+/* For screen readers only. */
+.panzoom-spoken {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
 
 .panzoom-counter {
   position: absolute; top: 14px; left: 16px; z-index: 1;

@@ -17,12 +17,13 @@ panzoom:
   panel-color: "rgb(230, 230, 230)"
   link-color: "#9cf"
   keys:
-    caption: k
+    caption: [k, R]
     hint: false
     close: [Escape, q]
     reset: "\\>"
     zoom-in: "+"
     zoom-out: ["-", "_"]
+    flip: r
 expect-errors: []
 ---
 

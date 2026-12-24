@@ -116,7 +116,7 @@ const look = (page) =>
       focusIn: !!x?.contains(a),
       focus: a?.getAttribute("aria-label") || a?.textContent || "",
       inert: [...(o?.children || [])]
-        .filter((e) => e !== x)
+        .filter((e) => e !== x && e.getAttribute("role") !== "status")
         .every((e) => e.inert),
       loose: [...(o?.children || [])].every((e) => !e.inert),
       scale: +(/scale\(([\d.]+)/.exec(img?.style.transform || "")?.[1] || 0),
@@ -178,7 +178,7 @@ const names = Object.keys(s.rows).join(", ");
 check(
   "rows",
   names ===
-    "Zoom in, Zoom out, Reset zoom, Captions, Hint line, Copy link, Full screen",
+    "Zoom in, Zoom out, Reset zoom, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen",
   names,
 );
 check(

@@ -51,6 +51,9 @@ panzoom:
     reset: "0"
     zoom-in: ["+", "="]
     zoom-out: "-"
+    rotate-right: r
+    rotate-left: R
+    flip: f
 ---
 ```
 
@@ -163,6 +166,9 @@ of keys, or `false` to disable its binding. Omitted actions keep their defaults.
   | `reset` | `"0"` | Return to the opening view. |
   | `zoom-in` | `["+", "="]` | Zoom in. |
   | `zoom-out` | `"-"` | Zoom out. |
+  | `rotate-right` | `r` | Turn the image a quarter clockwise. |
+  | `rotate-left` | `R` | Turn the image a quarter counterclockwise. |
+  | `flip` | `f` | Flip the image left to right, or back. |
 :::
 
 ```yaml
@@ -174,7 +180,9 @@ panzoom:
 ```
 
 A key is one character, or `Escape`, `Backspace`, `Delete`, or `Insert`. Each
-key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page
+key can serve only one action, but a key you give to another action takes the
+place of a default `r`, `R`, or `f`. Turning or flipping lasts until the viewer
+closes or shows another image. Tab, Enter, Space, arrow keys, Page Up, Page
 Down, Home, and End have fixed behavior. Left and Right change gallery images;
 Ctrl/Cmd+arrow pans when the image is larger than the screen.
 
