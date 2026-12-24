@@ -101,14 +101,16 @@ function render() {
   return times;
 }
 
-// Weight: the viewer's own files, under <page>_files/libs/quarto-contrib/.
+// Weight: the viewer's own files, under <page>_files/libs/quarto-contrib/, in
+// the folder the page loads: a render leaves the folders of older versions.
 function weight() {
   const html = fs.readFileSync(path.join(DIR, `${PAGE}.html`));
   const contrib = path.join(DIR, `${PAGE}_files`, "libs", "quarto-contrib");
   const files = [];
   if (fs.existsSync(contrib)) {
     for (const d of fs.readdirSync(contrib)) {
-      if (!d.startsWith("panzoom")) continue;
+      if (!d.startsWith("panzoom") || !html.includes(`quarto-contrib/${d}/`))
+        continue;
       for (const f of fs.readdirSync(path.join(contrib, d), {
         recursive: true,
       })) {

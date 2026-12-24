@@ -85,6 +85,16 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    `npm run all` runs 2 suites at a time; on a machine with more cores, set
    `JOBS` and `WORKERS` (see [tests/README.md](tests/README.md)).
 
+   Then, with nothing else running, compare the size and speed of the viewer
+   with the last release. `npm run all` leaves this out. If a number is over its
+   limit for a good reason, say so in the commit. Save the new baseline either
+   way, and commit it:
+
+   ```bash
+   (cd tests && npm run bench)
+   (cd tests && npm run bench:save)
+   ```
+
 4. Check that every page loads the new version. This should print one folder,
    `panzoom-X.Y.Z`:
 

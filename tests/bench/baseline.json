@@ -1,63 +1,63 @@
 {
-  "date": "2026-12-17 01:04",
+  "date": "2026-12-24 09:10",
   "quarto": "1.11.9",
   "machine": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz (40 threads)",
   "rounds": 5,
   "render": {
-    "median": 8586.613367,
-    "fastest": 8149.384384
+    "median": 11167.116999,
+    "fastest": 10948.003043
   },
   "metrics": {
     "Viewer JS + CSS": {
-      "value": 107090,
+      "value": 140721,
       "kind": "bytes"
     },
     "Viewer JS + CSS, gzipped": {
-      "value": 34473,
+      "value": 44035,
       "kind": "bytes"
     },
     "Page HTML": {
-      "value": 34279,
+      "value": 35101,
       "kind": "bytes"
     },
     "Page load: DOMContentLoaded": {
-      "value": 128.89999771118164,
+      "value": 166.5999984741211,
       "kind": "slowTime"
     },
     "Page load: load": {
-      "value": 225.29999923706055,
+      "value": 301.29999923706055,
       "kind": "slowTime"
     },
     "First open, settled (full speed)": {
-      "value": 40.79999923706055,
+      "value": 56.5,
       "kind": "time"
     },
     "Open, visible (full speed)": {
-      "value": 15.300003051757812,
+      "value": 19.799999237060547,
       "kind": "time"
     },
     "Open, settled (full speed)": {
-      "value": 15.300003051757812,
+      "value": 19.799999237060547,
       "kind": "time"
     },
     "Close (full speed)": {
-      "value": 15.700000762939453,
+      "value": 14.700000762939453,
       "kind": "time"
     },
     "First open, settled (CPU 4x slower)": {
-      "value": 84.10000228881836,
+      "value": 108.39999771118164,
       "kind": "slowTime"
     },
     "Open, visible (CPU 4x slower)": {
-      "value": 34.599998474121094,
+      "value": 33.19999694824219,
       "kind": "slowTime"
     },
     "Open, settled (CPU 4x slower)": {
-      "value": 34.599998474121094,
+      "value": 33.19999694824219,
       "kind": "slowTime"
     },
     "Close (CPU 4x slower)": {
-      "value": 15.900001525878906,
+      "value": 14.800003051757812,
       "kind": "slowTime"
     }
   }
