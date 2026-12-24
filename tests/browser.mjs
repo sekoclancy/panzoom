@@ -1972,8 +1972,8 @@ async function checkPage(browser, base, file) {
             // `expect-fade="none"`: the toolbar never fades out (page O, a
             // `--panzoom-toolbar-fade-delay: none` rule).
             expectFade: sec.dataset.expectFade || null,
-            // `expect-toolbar-colors`: the toolbar's background, a focused
-            // button's, and its icon, with ` | ` between them (page O).
+            // `expect-toolbar-colors`: a toolbar group's background, a
+            // focused button's, and its icon, with ` | ` between them (page O).
             expectToolbarColors: sec.dataset.expectToolbarColors || null,
             // `expect-steps="true"`: a gallery stepped through (see checkPage).
             expectSteps: !!sec.dataset.expectSteps,
@@ -2894,7 +2894,7 @@ async function checkPage(browser, base, file) {
       const button = css(".panzoom-zoom-in").backgroundColor;
       const tip = css(".panzoom-zoom-in", "::before").backgroundColor;
       return [
-        css(".panzoom-toolbar").backgroundColor,
+        css(".panzoom-toolbar-group").backgroundColor,
         tip === button ? button : `${button}, tooltip ${tip}`,
         css(".panzoom-zoom-in svg").color,
       ].join(" | ");

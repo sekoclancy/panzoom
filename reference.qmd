@@ -213,21 +213,23 @@ for the rest.
 ## Toolbar styles
 
 The toolbar has three groups of buttons: zoom and reset, caption and hints, and
-copy link and full screen. By default its icons have a thin outline and no
-background. These CSS variables change its colors, its shape, and the dividers
-between its groups:
+copy link and full screen. It floats over the image, each group on a dark
+see-through background. These CSS variables change its colors, its shape, and
+the dividers between its groups:
 
 ::: {.table-responsive}
-  | CSS variables                                  | Element                                             | Default                                       |
-  | ---                                            | ---                                                 | ---                                           |
-  | `--panzoom-toolbar-bg`, `--panzoom-toolbar-fg` | Toolbar background, icons, focus ring               | `transparent`, `var(--panzoom-button-fg)`     |
-  | `--panzoom-toolbar-hover-bg`                   | Hovered or focused toolbar button, and its tooltip  | `var(--panzoom-button-bg)`                    |
-  | `--panzoom-toolbar-outline`                    | Thin outline around each toolbar icon               | `rgba(0, 0, 0, 0.8)` (`transparent` for none) |
-  | `--panzoom-toolbar-radius`                     | Corners of the toolbar, its groups, and its buttons | `4px` (`999px` for ovals)                     |
-  | `--panzoom-toolbar-group-bg`                   | Background of each group of toolbar buttons         | `transparent`                                 |
-  | `--panzoom-toolbar-gap`                        | Space between the groups                            | `0.25em`                                      |
-  | `--panzoom-toolbar-divider`                    | Divider between the groups, as a CSS border         | `none` (such as `1px solid`)                  |
-  | `--panzoom-toolbar-fade-delay`                 | Toolbar fade-out after no input                     | `3s` (`none` keeps it)                        |
+  | CSS variables                  | Element                                             | Default                                      |
+  | ---                            | ---                                                 | ---                                          |
+  | `--panzoom-toolbar-bg`         | Background behind the whole toolbar                 | `transparent`                                |
+  | `--panzoom-toolbar-fg`         | Icons, tooltip text, focus ring                     | `var(--panzoom-button-fg)`                   |
+  | `--panzoom-toolbar-hover-bg`   | Hovered or focused toolbar button                   | `rgba(255, 255, 255, 0.2)`                   |
+  | `--panzoom-toolbar-tooltip-bg` | Tooltips                                            | `rgba(0, 0, 0, 0.8)`                         |
+  | `--panzoom-toolbar-outline`    | Thin outline around each toolbar icon               | `transparent` (such as `rgba(0, 0, 0, 0.8)`) |
+  | `--panzoom-toolbar-radius`     | Corners of the toolbar, its groups, and its buttons | `4px` (`999px` for ovals)                    |
+  | `--panzoom-toolbar-group-bg`   | Background of each group of toolbar buttons         | `rgba(0, 0, 0, 0.7)`                         |
+  | `--panzoom-toolbar-gap`        | Space between the groups                            | `0.25em`                                     |
+  | `--panzoom-toolbar-divider`    | Divider between the groups, as a CSS border         | `none` (such as `1px solid`)                 |
+  | `--panzoom-toolbar-fade-delay` | Toolbar fade-out after no input                     | `3s` (`none` keeps it)                       |
 :::
 
 Set them on `.panzoom-overlay` in a stylesheet, or on a `css-class` class for
@@ -238,7 +240,15 @@ some documents or images only. This rule puts a dark oval behind each group:
   --panzoom-toolbar-radius: 999px;
   --panzoom-toolbar-group-bg: #1c1c1c;
   --panzoom-toolbar-hover-bg: #444;
-  --panzoom-toolbar-outline: transparent;
+}
+```
+
+This one shows bare icons, each with a thin dark outline:
+
+```css
+.panzoom-overlay {
+  --panzoom-toolbar-group-bg: transparent;
+  --panzoom-toolbar-outline: rgba(0, 0, 0, 0.8);
 }
 ```
 

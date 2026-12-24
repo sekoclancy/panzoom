@@ -47,20 +47,23 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-counter-fg: var(--panzoom-button-fg);
   --panzoom-status-bg: var(--panzoom-button-bg);
   --panzoom-status-fg: var(--panzoom-button-fg);
-  /* The toolbar has no background of its own: its icons stand on the
-     image, each with a thin dark outline so it shows on a light image as
-     well as a dark one. --panzoom-toolbar-bg gives it a strip again, and
-     a transparent --panzoom-toolbar-outline bare icons. */
+  /* The toolbar floats over the image. Each group of its buttons has a dark
+     see-through background, so its icons show on any image; not the backdrop
+     variable, which a page may set to a light color. For bare icons, a
+     transparent --panzoom-toolbar-group-bg, and a dark
+     --panzoom-toolbar-outline around each icon. For one background behind
+     all the groups, --panzoom-toolbar-bg and a transparent group one. */
+  --panzoom-toolbar-group-bg: rgba(0, 0, 0, 0.7);
   --panzoom-toolbar-bg: transparent;
   --panzoom-toolbar-fg: var(--panzoom-button-fg);
-  --panzoom-toolbar-outline: rgba(0, 0, 0, 0.8);
-  /* Behind a hovered or focused button, and its tooltip. */
-  --panzoom-toolbar-hover-bg: var(--panzoom-button-bg);
+  --panzoom-toolbar-outline: transparent;
+  /* Behind a hovered or focused button, and behind the tooltips. */
+  --panzoom-toolbar-hover-bg: rgba(255, 255, 255, 0.2);
+  --panzoom-toolbar-tooltip-bg: rgba(0, 0, 0, 0.8);
   /* The corners of the toolbar, its groups, and its buttons (999px for ovals
-     and round buttons); a background for each group; and between groups, the
-     space and a divider in it, as a border (`1px solid`). */
+     and round buttons); and between groups, the space and a divider in it,
+     as a border (`1px solid`). */
   --panzoom-toolbar-radius: 4px;
-  --panzoom-toolbar-group-bg: transparent;
   --panzoom-toolbar-gap: 0.25em;
   --panzoom-toolbar-divider: none;
   /* How long the toolbar waits with no input before it fades out, or
@@ -172,6 +175,11 @@ a.panzoom-link:focus-visible { outline: none; }
    focused by a click or a tap doesn't keep it, nor a touch screen's hover,
    which stays on the last button tapped. Only its opacity: the buttons
    stay in the tab order and reachable by screen readers. */
+/* Windows high contrast would give the icons the system's button text color
+   (black in a light theme) on this dark background. */
+@media (forced-colors: active) {
+  .panzoom-toolbar { forced-color-adjust: none; }
+}
 .panzoom-toolbar { transition: opacity 0.3s; }
 .panzoom-toolbar-faded .panzoom-toolbar:not(:has(:focus-visible)) { opacity: 0; }
 @media (hover: hover) {
@@ -193,7 +201,7 @@ a.panzoom-link:focus-visible { outline: none; }
   .panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
-/* The outline around each icon, divider, and pressed bar: a dark shadow,
+/* The outline around each icon, divider, and pressed bar, if set: a shadow,
    close in on all sides. */
 .panzoom-toolbar svg,
 .panzoom-toolbar-sep::before,
@@ -229,7 +237,7 @@ a.panzoom-link:focus-visible { outline: none; }
   content: attr(aria-label) attr(data-key); position: absolute; left: 50%; bottom: calc(100% + 8px);
   transform: translateX(-50%); visibility: hidden; pointer-events: none;
   padding: 0.3rem 0.5rem; border-radius: 4px; white-space: nowrap;
-  background: var(--panzoom-toolbar-hover-bg); color: var(--panzoom-toolbar-fg);
+  background: var(--panzoom-toolbar-tooltip-bg); color: var(--panzoom-toolbar-fg);
   font-size: 0.8rem; line-height: 1.2;
 }
 .panzoom-toolbar-top .panzoom-toolbar button::before { bottom: auto; top: calc(100% + 8px); }

@@ -7,8 +7,9 @@
 - A full screen button in the toolbar. Esc leaves full screen, and closes the
   viewer when pressed again. Browsers without full screen for pages, such as
   Safari on an iPhone, don't show the button.
-- A CSS variable, `--panzoom-toolbar-hover-bg`, for the background of a hovered
-  or focused toolbar button and its tooltip.
+- CSS variables for the background of a hovered or focused toolbar button,
+  `--panzoom-toolbar-hover-bg`, and of the tooltips,
+  `--panzoom-toolbar-tooltip-bg`.
 - A "Copy link" button in the toolbar copies a link that opens the page with
   this image in the viewer, at its place in its gallery. The address of the page
   follows the image while the viewer is open.
@@ -19,6 +20,11 @@
 
 ### Changed
 
+- Each group of toolbar buttons has a dark see-through background, in place of
+  the outline around each icon. For the bare icons of 0.5.0, set
+  `--panzoom-toolbar-group-bg: transparent` and
+  `--panzoom-toolbar-outline: rgba(0, 0, 0, 0.8)`. A page that sets
+  `--panzoom-toolbar-bg` may want the first of these too.
 - The toolbar floats over the image and takes no space from it, so the image is
   centered in the open area. It can cover a corner of an image that fills the
   screen, until it fades out.
