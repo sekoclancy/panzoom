@@ -2,52 +2,52 @@
 
 ### Added
 
-- An image option, `full-size`, for a larger file. The page shows the small
-  image, and the viewer opens the larger one.
+- A list of all controls, with their keys. The ? button in the toolbar or the
+  `h` key opens it, and each control in it works with a click or a tap.
+- Rotate and flip the image, with the `r`, `R`, and `f` keys or in the list of
+  all controls. The `keys` option can change the keys (`rotate-right`,
+  `rotate-left`, `flip`).
+- A document option, `toolbar-buttons`, for the buttons in the toolbar, such as
+  `[zoom, reset, rotate, help]`. Controls left out stay in the list of all
+  controls. The ? button is always shown.
 - A full screen button in the toolbar. Esc leaves full screen, and closes the
   viewer when pressed again. Browsers without full screen for pages, such as
   Safari on an iPhone, don't show the button.
-- CSS variables for the background of a hovered or focused toolbar button,
-  `--panzoom-toolbar-hover-bg`, and of the tooltips,
-  `--panzoom-toolbar-tooltip-bg`.
-- A "Copy link" button in the toolbar copies a link that opens the page with
-  this image in the viewer, at its place in its gallery. The address of the page
-  follows the image while the viewer is open.
-- CSS variables for the shape of the toolbar and the dividers between its groups
-  of buttons: `--panzoom-toolbar-radius`, `--panzoom-toolbar-group-bg`,
-  `--panzoom-toolbar-gap`, and `--panzoom-toolbar-divider`.
-- `toolbar-buttons` sets which buttons are in the toolbar, such as
-  `[zoom, reset, rotate, help]`. The ? button is always shown. With more buttons
-  than fit a narrow screen, the toolbar has a second row.
-- Rotate and flip the image, with the `r`, `R`, and `f` keys or in the list of
-  all controls. The `keys` option can change them (`rotate-right`,
-  `rotate-left`, `flip`).
-- A list of all controls, with their keys, opens with the ? button and the `h`
-  key. Each control in it works with a click or a tap.
+- A "Copy link" button in the toolbar. The link opens the page with this image
+  in the viewer, at its place in its gallery. The address of the page follows
+  the image while the viewer is open.
+- An image option, `full-size`, for a larger file. The page shows the small
+  image, and the viewer opens the larger one.
 - The tooltip of a toolbar button names its key, such as "Zoom in (+)".
+- CSS variables for the look of the toolbar: `--panzoom-toolbar-radius`,
+  `--panzoom-toolbar-group-bg`, `--panzoom-toolbar-gap`,
+  `--panzoom-toolbar-divider`, `--panzoom-toolbar-hover-bg`, and
+  `--panzoom-toolbar-tooltip-bg`.
 
 ### Changed
 
+- The `h` key and the ? button open the list of all controls. They no longer
+  hide the hint line; "Hint line" in the list does. `hint: false` removes the
+  line and keeps the button.
 - The hint line is shorter: how to zoom, pan, and close, and the key for the
-  list of all controls. The ? button and `h` open that list, where "Hint line"
-  hides or shows the line, in place of doing so themselves. `hint: false`
-  removes the line and keeps the button.
-- Images that open in the viewer load as the reader gets near them (`loading` is
-  `lazy`), so a page with many plots opens faster. The page keeps their place
-  until then. The first image, SVG and WebP images, and images from other
-  websites load with the page, as before. So does an image with
-  `loading="eager"`.
+  list of all controls.
+- The toolbar floats over the image and takes no space from it, so the image is
+  centered in the open area. It can cover a corner of an image that fills the
+  screen, until it fades out.
 - Each group of toolbar buttons has a dark see-through background, in place of
   the outline around each icon. For the bare icons of 0.5.0, set
   `--panzoom-toolbar-group-bg: transparent` and
   `--panzoom-toolbar-outline: rgba(0, 0, 0, 0.8)`. A page that sets
   `--panzoom-toolbar-bg` may want the first of these too.
-- The toolbar floats over the image and takes no space from it, so the image is
-  centered in the open area. It can cover a corner of an image that fills the
-  screen, until it fades out.
+- On a narrow screen, a toolbar with more buttons than fit has a second row.
 - Zooming with the keys, the toolbar, a double-click, or a mouse wheel, and
   resetting the zoom, glides to the new view instead of jumping. With "reduce
   motion" set on the device, it still jumps.
+- Images that open in the viewer load as the reader gets near them (`loading` is
+  `lazy`), so a page with many plots opens faster. The page keeps their place
+  until then. The first image, SVG and WebP images, and images from other
+  websites load with the page, as before. So does an image with
+  `loading="eager"`.
 
 ## 0.5.0
 
