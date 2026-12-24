@@ -6,7 +6,7 @@
 
   Opens docs/index.html in headless Chrome, plays a short scripted session
   (from the gallery: open its first image, wheel-zoom, drag,
-  double-click to reset, next image, Esc; open the wide figure on its
+  double-click to reset, turn it from the list of all controls, next image, Esc; open the wide figure on its
   highlighted panel and pan with Ctrl plus the right and left arrow keys), with
   a drawn mouse pointer, since headless Chrome draws none, and a label
   naming each click, key, scroll, drag, and double-click, shown before
@@ -297,6 +297,22 @@ async function session(page) {
   await label(page, "double-click");
   await page.mouse.click(mouse.x, mouse.y, { count: 2 });
   await wait(800);
+  // The list of all controls, and a turn from it.
+  p = await pointIn(page, ".panzoom-hint-toggle");
+  await moveTo(page, p.x, p.y, 500);
+  await label(page, "click", 900);
+  await wait(300);
+  await page.mouse.click(p.x, p.y);
+  await wait(900);
+  p = await pointIn(page, ".panzoom-sheet-rows button:nth-child(4)", 0.3);
+  await moveTo(page, p.x, p.y, 400);
+  await label(page, "click", 900);
+  await wait(300);
+  await page.mouse.click(p.x, p.y);
+  await wait(1000);
+  await label(page, "Esc", 700);
+  await page.keyboard.press("Escape");
+  await wait(500);
   p = await pointIn(page, ".panzoom-next");
   await moveTo(page, p.x, p.y, 450);
   await label(page, "click", 1000);

@@ -14,8 +14,9 @@ Rotating, flipping, the floating toolbar, and smooth zooming follow
 **Live demo:** <https://sekoclancy.github.io/panzoom/>
 
 ![Opening a gallery image, zooming with the wheel, dragging, resetting with a
-double-click, stepping to the next image, and panning a wide figure with
-Ctrl/Cmd+arrow keys.](images/demo.gif)
+double-click, turning the image from the list of all controls, stepping to the
+next image, and panning a wide figure with Ctrl/Cmd+arrow
+keys.](images/demo.gif)
 
 ## Installation
 

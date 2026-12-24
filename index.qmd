@@ -51,7 +51,7 @@ This website was rendered with Quarto {{< version >}} and panzoom
 ```{=html}
 <video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.png"
   muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"
-  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
+  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, turning the image from the list of all controls, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
 </video>
 ```
 :::
@@ -60,7 +60,7 @@ This website was rendered with Quarto {{< version >}} and panzoom
 ```{=html}
 <video class="demo-video" src="images/demo-dark.mp4" poster="images/demo-dark-poster.png"
   muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"
-  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
+  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, turning the image from the list of all controls, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
 </video>
 ```
 :::
