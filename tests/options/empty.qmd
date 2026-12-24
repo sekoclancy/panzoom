@@ -1,0 +1,13 @@
+---
+title: "Empty options"
+filters:
+  - panzoom
+panzoom:
+# max-zoom: 6
+expect-errors: []
+---
+
+`panzoom:` with all its options in comments: the page must render, as with no
+options.
+
+![A marked image.](../../images/mv-1.jpg){.panzoom}

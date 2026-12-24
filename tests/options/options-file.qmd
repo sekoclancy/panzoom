@@ -1,0 +1,14 @@
+---
+title: "The options file of the extension"
+metadata-files:
+  - _extensions/sekoclancy/panzoom/_panzoom.yml
+panzoom:
+  keys:
+    caption: r
+expect-errors: []
+---
+
+The options come from the `_panzoom.yml` of the extension, with a key of its
+own: the page must render, with no errors.
+
+![A marked image.](../../images/mv-1.jpg){.panzoom}

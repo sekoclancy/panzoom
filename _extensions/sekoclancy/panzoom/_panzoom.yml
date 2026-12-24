@@ -1,0 +1,39 @@
+# Every panzoom option for a whole project, at its default. Copy this file next
+# to _quarto.yml, keep the options to change, and name it there:
+#
+#   metadata-files: [_panzoom.yml]
+#
+# An option set on a page wins over the same option here. Remove the # in front
+# of an option in a comment to use it.
+
+filters:
+  - panzoom
+
+# css: panzoom.css           # a stylesheet of your own, next to _quarto.yml
+
+panzoom:
+  # match: auto              # default: selected images only
+  max-zoom: 4
+  hint: true
+  caption: true
+  loop: false
+  fit: auto
+  # desc-position: bottom    # default: fig-cap-location of the figure
+  toolbar: bottom-right
+  toolbar-buttons: [zoom, reset, caption, help, link, full-screen]
+  # css-class: my-viewer     # default: none
+  # backdrop: rgba(0, 0, 0, 0.7)
+  # panel-background: white  # default: page background
+  # panel-color: black       # default: page text color
+  # link-color: blue         # default: page link color
+  # keys:
+  #   caption: c
+  #   hint: h
+  #   help: ["?", "/"]
+  #   close: Escape
+  #   reset: "0"
+  #   zoom-in: ["+", "="]
+  #   zoom-out: "-"
+  #   rotate-right: r
+  #   rotate-left: R
+  #   flip: f

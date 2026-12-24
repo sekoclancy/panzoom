@@ -994,6 +994,11 @@ local function setup(meta)
   local options = {}
   local colors = {}
   local cfg = meta.panzoom
+  -- `panzoom:` with nothing under it, such as all its options in comments.
+  if cfg ~= nil and type(cfg) ~= "boolean" and pandoc.utils.type(cfg) ~= "table"
+      and pandoc.utils.stringify(cfg) == "" then
+    cfg = nil
+  end
   validate_document(cfg)
   if cfg == false then
     off = true

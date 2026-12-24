@@ -4,6 +4,9 @@
 
 - `.panzoom` works in the braces of a callout or a tabset, as in
   `{.callout-note .panzoom}`, with a `group` too. So does `.nopanzoom`.
+- A file with every option at its default, `_panzoom.yml`, in the extension
+  folder. A copy of it, named under `metadata-files:` in `_quarto.yml`, sets the
+  options for a whole project.
 - A CSS variable for the size of the toolbar buttons, `--panzoom-toolbar-size`.
 
 ### Changed
@@ -20,6 +23,7 @@
 
 - The toolbar buttons in revealjs slides, and on other pages without Bootstrap,
   were half their size.
+- `panzoom:` with all its options in comments no longer stops the render.
 
 ## 0.6.0
 

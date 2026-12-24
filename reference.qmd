@@ -23,45 +23,40 @@ keyboard controls of the viewer.
 
 ## Defaults
 
-Every document option, at its default. Options in comments have no default value
-to write, so each comment shows an example value and the default.
+Every document option, at its default; an option in a comment shows an example
+or its default. This is the file `_extensions/sekoclancy/panzoom/_panzoom.yml`,
+which comes with the extension. Copy the lines to change into a YAML header, or
+the whole file to [share options across a project](#options-for-a-project).
 
 ```yaml
----
-filters:
-  - panzoom
-panzoom:
-  # match: auto              # default: selected images only
-  max-zoom: 4
-  hint: true
-  caption: true
-  loop: false
-  fit: auto
-  # desc-position: bottom    # default: fig-cap-location of the figure
-  toolbar: bottom-right
-  toolbar-buttons: [zoom, reset, caption, help, link, full-screen]
-  # css-class: my-viewer     # default: none
-  backdrop: rgba(0, 0, 0, 0.7)
-  # panel-background: white  # default: page background
-  # panel-color: black       # default: page text color
-  # link-color: blue         # default: page link color
-  keys:
-    caption: c
-    hint: h
-    help: ["?", "/"]
-    close: Escape
-    reset: "0"
-    zoom-in: ["+", "="]
-    zoom-out: "-"
-    rotate-right: r
-    rotate-left: R
-    flip: f
----
+{{< include _extensions/sekoclancy/panzoom/_panzoom.yml >}}
 ```
 
 The sections below explain each option. A map under `panzoom:` selects only the
 images marked for panzoom. Add `match: auto` to the map, or write
 `panzoom: true` with no options, to select every figure.
+
+## Options for a project
+
+The options can go in a file of their own, so `_quarto.yml` stays short. Copy
+the file above next to `_quarto.yml`, from a terminal in the project folder:
+
+```bash
+cp _extensions/sekoclancy/panzoom/_panzoom.yml .
+```
+
+Then name it in `_quarto.yml`:
+
+```yaml
+metadata-files:
+  - _panzoom.yml
+```
+
+It holds the `filters:` list, the options under `panzoom:`, and with `css:`, a
+stylesheet for the viewer. All pages of the project use it, in subfolders too.
+An option set on a page wins over the same option in the file, and the others
+stay. Change the copy, not the file in `_extensions`: updating the extension
+replaces that one, and a stylesheet next to it is not copied into the site.
 
 ## Selecting images
 
