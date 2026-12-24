@@ -55,8 +55,8 @@ plot(pressure)
 ````
 
 Scroll, pinch, or double-click to zoom, drag to pan, and press Esc to close.
-[Controls](https://sekoclancy.github.io/panzoom/#controls) lists every mouse,
-touch, and keyboard control.
+[Controls](https://sekoclancy.github.io/panzoom/controls.html) lists every
+mouse, touch, and keyboard control.
 
 ## Options
 

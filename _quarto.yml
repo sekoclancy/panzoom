@@ -11,6 +11,7 @@ project:
   render:
     - index.qmd
     - 404.qmd
+    - controls.qmd
     - reference.qmd
     - changelog.qmd
     - examples/*.qmd
@@ -67,6 +68,8 @@ website:
   favicon: assets/favicon.png
   navbar:
     left:
+      - href: controls.qmd
+        text: Controls
       - href: reference.qmd
         text: Reference
       # One item per sidebar section, each to its first page. A list of

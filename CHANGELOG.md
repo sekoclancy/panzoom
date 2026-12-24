@@ -8,6 +8,7 @@
   folder. A copy of it, named under `metadata-files:` in `_quarto.yml`, sets the
   options for a whole project.
 - A CSS variable for the size of the toolbar buttons, `--panzoom-toolbar-size`.
+- A page for all controls on the website.
 
 ### Changed
 
