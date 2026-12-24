@@ -105,12 +105,12 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-08772a2354f4b8dc91155e526cee849b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-35227de66fad95270a705604cb7ab8aa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c97c37925c44befbaa2194362eb02160.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-35227de66fad95270a705604cb7ab8aa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/panzoom-0.6.1/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.6.1/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.6.1/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -380,6 +380,10 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../controls.html"> 
+<span class="menu-text">Controls</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../reference.html"> 
 <span class="menu-text">Reference</span></a>
@@ -714,7 +718,7 @@ window.Quarto = {
 <p>Jupyter figures are shown at their size in inches × 96 px, and written at twice that, so a figure here opens at up to twice its size on the page. Quarto gives each figure that width, so one wider than about 8 inches runs past the column. The collages here are at most 8 inches wide, where the R pages use 25.</p>
 <p>Jupyter leaves the <code>panzoom</code> option out of the code shown on the page. The <strong>Code</strong> button at the top shows the full source.</p>
 <p>The plots are drawn with these helpers:</p>
-<div id="ec481e54" class="cell" data-execution_count="2">
+<div id="0feed6cf" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>wave()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -736,7 +740,7 @@ window.Quarto = {
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="58783f89" class="cell" data-execution_count="3">
+<div id="76303c44" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>collage()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -761,7 +765,7 @@ window.Quarto = {
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="0f4922d1" class="cell" data-execution_count="4">
+<div id="66946b40" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>strip()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -787,7 +791,7 @@ window.Quarto = {
 <section id="sec-looping-gallery" class="level2" data-expect-open="panzoom" data-number="1">
 <h2 data-expect-open="panzoom" data-number="1" class="anchored" data-anchor-id="sec-looping-gallery"><span class="header-section-number">1</span> Looping gallery</h2>
 <p>One cell with three plots, joined by <code>group: waves</code> under the <code>panzoom</code> cell option. Each opens in panzoom, in a three-image gallery. The YAML header sets <code>loop: true</code> under the <code>panzoom:</code> option, so the gallery wraps around: on wave one, the left arrow key or the previous button goes to wave three, and on wave three, the right arrow key or the next button goes back to wave one.</p>
-<div id="a6857b1f" class="cell" data-execution_count="5">
+<div id="673d66ed" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A sine curve, shaded between the curve and y = 0</span></span>
@@ -836,7 +840,7 @@ window.Quarto = {
 <section id="text-between-plots-in-a-group" class="level2" data-expect-open="panzoom" data-expect-steps="true" data-number="2">
 <h2 data-expect-open="panzoom" data-expect-steps="true" data-number="2" class="anchored" data-anchor-id="text-between-plots-in-a-group"><span class="header-section-number">2</span> Text between plots in a group</h2>
 <p>One cell with <code>group: printed</code> under the <code>panzoom</code> cell option, printing text between its two plots. Jupyter keeps the outputs in order, so the text sits between the plots on the page, unlike <a href="f-cell-options-r.html#sec-plots-held-to-the-end-of-a-cell"><code>fig-show: hold</code> in knitr</a>. They open in panzoom as a two-image gallery, each with its own caption.</p>
-<div id="47269175" class="cell" data-execution_count="6">
+<div id="46bac842" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
@@ -875,7 +879,7 @@ window.Quarto = {
 <section id="caption-above-the-image" class="level2" data-expect-open="panzoom" data-expect-desc-position="top" data-number="3">
 <h2 data-expect-open="panzoom" data-expect-desc-position="top" data-number="3" class="anchored" data-anchor-id="caption-above-the-image"><span class="header-section-number">3</span> Caption above the image</h2>
 <p>A cell with <code>desc-position: top</code> under the <code>panzoom</code> cell option. It opens in panzoom, with the caption above the image.</p>
-<div id="4c251d4d" class="cell" data-execution_count="7">
+<div id="644a62ed" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -897,7 +901,7 @@ window.Quarto = {
 <section id="no-caption" class="level2" data-expect-open="panzoom" data-expect-caption="none" data-number="4">
 <h2 data-expect-open="panzoom" data-expect-caption="none" data-number="4" class="anchored" data-anchor-id="no-caption"><span class="header-section-number">4</span> No caption</h2>
 <p>A cell with <code>caption: false</code> under the <code>panzoom</code> cell option. The figure has a caption on the page, but it opens in panzoom without one.</p>
-<div id="a704ea31" class="cell" data-execution_count="8">
+<div id="c7ee7a4d" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -947,7 +951,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="code-in-a-caption" class="level2" data-expect-open="panzoom" data-number="6">
 <h2 data-expect-open="panzoom" data-number="6" class="anchored" data-anchor-id="code-in-a-caption"><span class="header-section-number">6</span> Code in a caption</h2>
 <p>A cell with code in its caption and description. It opens in panzoom with both shown as code.</p>
-<div id="133869c8" class="cell" data-execution_count="10">
+<div id="8686f56f" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -973,7 +977,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="long-description" class="level2" data-expect-open="panzoom" data-expect-scroll="description" data-number="7">
 <h2 data-expect-open="panzoom" data-expect-scroll="description" data-number="7" class="anchored" data-anchor-id="long-description"><span class="header-section-number">7</span> Long description</h2>
 <p>A cell with a description longer than its panel, under the <code>panzoom</code> cell option. It opens in panzoom, and the description panel scrolls. Tab reaches the panel, and the arrow keys, Page Up and Page Down, Home, End, and Space scroll it.</p>
-<div id="0ae581f1" class="cell" data-execution_count="11">
+<div id="550a97a2" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -998,7 +1002,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="png-and-pdf" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-number="8">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-number="8" class="anchored" data-anchor-id="png-and-pdf"><span class="header-section-number">8</span> png and pdf</h2>
 <p>A plot written as both a png and a pdf. Jupyter ignores <code>fig-format</code> on a cell, so the cell switches the matplotlib output to png and pdf itself, and back to the default (retina png) after. The page shows the png, which opens in panzoom.</p>
-<div id="c56e51f8" class="cell" data-execution_count="12">
+<div id="0bb77d7e" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1022,7 +1026,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="jpeg" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-number="9">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-number="9" class="anchored" data-anchor-id="jpeg"><span class="header-section-number">9</span> jpeg</h2>
 <p>A plot written as a jpeg, set the same way. It opens in panzoom.</p>
-<div id="33127aa0" class="cell" data-execution_count="13">
+<div id="d6c65c37" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1046,7 +1050,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="tall-strip" class="level2" data-expect-fit="width" data-shift-scroll="none" data-alt-scroll="y" data-number="10">
 <h2 data-expect-fit="width" data-shift-scroll="none" data-alt-scroll="y" data-number="10" class="anchored" data-anchor-id="tall-strip"><span class="header-section-number">10</span> Tall strip</h2>
 <p>A 3 × 10 inch strip. It opens at screen width from its top, and Alt+scroll moves up and down. Shift+scroll doesn’t move it.</p>
-<div id="5068b9ec" class="cell" data-execution_count="14">
+<div id="622b7b62" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A column of 8 small line plots of random walks</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A 3 × 10 inch strip of 8 random walks.</span></span>
@@ -1066,7 +1070,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="fit-to-width" class="level2" data-expect-open="panzoom" data-expect-fit="width" data-expect-zoom-out="yes" data-number="11">
 <h2 data-expect-open="panzoom" data-expect-fit="width" data-expect-zoom-out="yes" data-number="11" class="anchored" data-anchor-id="fit-to-width"><span class="header-section-number">11</span> Fit to width</h2>
 <p>An ordinary plot with <code>fit: width</code>. Filling the width makes the plot taller than the screen, so it opens cut off at the top and bottom, and zooming out shows the whole plot.</p>
-<div id="009e2558" class="cell" data-execution_count="15">
+<div id="6b00d666" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1088,7 +1092,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="fit-to-height-on-a-wide-figure" class="level2" data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="yes" data-number="12">
 <h2 data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="yes" data-number="12" class="anchored" data-anchor-id="fit-to-height-on-a-wide-figure"><span class="header-section-number">12</span> Fit to height on a wide figure</h2>
 <p>An 8 × 3 inch figure with <code>fit: height</code>. It isn’t a strip, since shown whole it is over a quarter of the screen tall, so <code>fit: auto</code> would open it whole. With <code>fit: height</code>, it opens filling the screen height, up to its real size, at the spot you clicked, and zooms out to the whole figure.</p>
-<div id="d0abbe2b" class="cell" data-execution_count="16">
+<div id="84d766ae" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A row of 3 small line plots of random walks, each in its own color</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: An 8 × 3 inch collage of 3 random walks.</span></span>
@@ -1108,7 +1112,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="gallery-of-two-collages" class="level2" data-expect-fit="height" data-number="13">
 <h2 data-expect-fit="height" data-number="13" class="anchored" data-anchor-id="gallery-of-two-collages"><span class="header-section-number">13</span> Gallery of two collages</h2>
 <p>Two collages in a gallery, 6.4 × 0.8 inches (12 panels) and 8 × 0.8 inches (15 panels), so their panels have the same shape. Each opens at <a href="h-wide-and-tall-r.html#at-screen-height">screen height</a>. The left and right arrow keys always switch between them, the same as the previous and next buttons; Ctrl/Cmd+arrow (or dragging) pans along a collage instead. The viewer keeps the sides of the screen free for the buttons.</p>
-<div id="344c7272" class="cell" data-execution_count="17">
+<div id="928123a3" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A row of 12 small line plots of random walks, each in its own color</span></span>
@@ -1194,7 +1198,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <section id="gallery-with-the-caption-on-the-right" class="level2" data-expect-open="panzoom" data-expect-desc-position="right" data-expect-steps="true" data-number="15">
 <h2 data-expect-open="panzoom" data-expect-desc-position="right" data-expect-steps="true" data-number="15" class="anchored" data-anchor-id="gallery-with-the-caption-on-the-right"><span class="header-section-number">15</span> Gallery with the caption on the right</h2>
 <p>One cell with three plots, joined by <code>group: right-waves</code> and set to <code>desc-position: right</code> under the <code>panzoom</code> cell option. Each opens in panzoom, in a three-image gallery, with its caption in a panel on the right of the image. The captions differ in length, so the panel changes width from one image to the next, and the image refits beside it.</p>
-<div id="522e6207" class="cell" data-execution_count="19">
+<div id="70a0ce8b" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A sine curve, shaded between the curve and y = 0</span></span>
@@ -1242,7 +1246,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <section id="gallery-with-mixed-caption-positions" class="level2" data-expect-open="panzoom" data-expect-desc-position="right; top; bottom" data-expect-steps="true" data-number="16">
 <h2 data-expect-open="panzoom" data-expect-desc-position="right; top; bottom" data-expect-steps="true" data-number="16" class="anchored" data-anchor-id="gallery-with-mixed-caption-positions"><span class="header-section-number">16</span> Gallery with mixed caption positions</h2>
 <p>Three cells joined by <code>group: sides</code> under the <code>panzoom</code> cell option: the first with <code>desc-position: right</code>, the second with <code>desc-position: top</code>, and the third with neither. They open in panzoom as a three-image gallery, with the caption on the right, above, and below in turn; stepping between them moves the caption and refits the image.</p>
-<div id="2dd8f8f4" class="cell" data-execution_count="20">
+<div id="fb7773f9" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1260,7 +1264,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 </div>
 </div>
 </div>
-<div id="af4ab018" class="cell" data-execution_count="21">
+<div id="a82dd8f8" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1278,7 +1282,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 </div>
 </div>
 </div>
-<div id="4af2c3bc" class="cell" data-execution_count="22">
+<div id="2fc5d27b" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1300,7 +1304,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <section id="caption-in-the-margin" class="level2 page-columns page-full" data-expect-open="panzoom" data-expect-desc-position="right" data-number="17">
 <h2 data-expect-open="panzoom" data-expect-desc-position="right" data-number="17" class="anchored" data-anchor-id="caption-in-the-margin"><span class="header-section-number">17</span> Caption in the margin</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>fig-cap-location: margin</code>. The page shows the caption in the margin, beside the plot. It opens in panzoom with the caption in a panel on the right, the margin side, with no <code>desc-position</code> set.</p>
-<div id="bf34ea9c" class="cell page-columns page-full" data-execution_count="23">
+<div id="ebe0321c" class="cell page-columns page-full" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" data-cap-location="margin"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>

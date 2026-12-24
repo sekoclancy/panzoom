@@ -9,12 +9,12 @@
   double-tap; see doubleZoom()) zooms in at the opening view and resets
   elsewhere, 0 resets to fit, +/- zoom, Esc / x /
   background click closes, c hides or shows the caption and description, h
-  the hint line. The document's `keys:` option changes these keys (see KEYS).
+  the hint line, and ? lists all controls. The document's `keys:` option changes these keys (see KEYS).
   The hint line names the mouse and keyboard controls, or the touch
   gestures in a viewer opened by a tap.
 
   Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
-  caption band, as c), hint (hides or shows the hint line, as h), and full
+  caption band, as c), hint (lists all controls, as ?), copy link, and full
   screen (see toggleFull()).
 
   Captions: the viewer shows the image's figure caption, taken from the
@@ -194,6 +194,7 @@
   const KEYS = {
     caption: ["c"],
     hint: ["h"],
+    help: ["?", "/"],
     close: ["Escape"],
     reset: ["0"],
     "zoom-in": ["+", "="],
@@ -204,7 +205,7 @@
   };
   // Actions added after `keys:` was: their default keys give way to a page
   // that already uses the key for something else (as in panzoom.lua).
-  const YIELDS = ["rotate-right", "rotate-left", "flip"];
+  const YIELDS = ["help", "rotate-right", "rotate-left", "flip"];
 
   // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
@@ -458,8 +459,8 @@
   // The classes the shown image added to the viewer (see restyle()).
   let imageClasses = [];
   // The caption button and the c key hide the caption (with the
-  // description), and the hint button and the h key the hint, for as long
-  // as the page is open, so a gallery stays that way. For the hint, they
+  // description), and the h key and the list's "Hint line" row the hint, for
+  // as long as the page is open, so a gallery stays that way. For the hint, they
   // flip each image's own start (shown, or hidden with `hint: hide`); an
   // image with no hint ignores them.
   let hideCaption = false,
@@ -593,7 +594,7 @@
     if (touchHint)
       return ["pinch to zoom", "drag to pan", "swipe up or down to close"];
     const named = (a) => keys()[a].map(keyName).join(" or ");
-    const all = keys().hint[0],
+    const all = keys().help[0],
       shut = named("close");
     let parts = ["scroll to zoom", "drag to pan"];
     if (!byPointer) {
@@ -1059,10 +1060,10 @@
   }
 
   // The sheet: a list of every control, with its keys, and of the gestures.
-  // The hint button and key open it, over the image, by the toolbar (on a
+  // The hint button and the help key open it, over the image, by the toolbar (on a
   // phone, from the bottom of the screen). Each row does what it says and
   // leaves the sheet open; the viewer's keys keep working. Esc, its close
-  // button, the hint key, or a press outside it closes it, not the viewer.
+  // button, the help key, or a press outside it closes it, not the viewer.
   //
   // A row: its icon, its name, the action whose keys it shows, what it
   // does, and, if it has them, whether it applies to the image (`shows`),
@@ -1122,6 +1123,7 @@
     {
       icon: "hint",
       name: () => "Hint line",
+      keys: "hint",
       run: () => toggleFooter("hint"),
       shows: () => opts.hint !== "none",
       on: () => !hint.hidden,
@@ -1212,6 +1214,19 @@
     gestures.filter(Boolean).forEach((g) => {
       ul.appendChild(document.createElement("li")).textContent = g;
     });
+    placeSheet();
+  }
+
+  // Beside the toolbar if the whole list fits there, else over the toolbar
+  // and the caption band too (panzoom-sheet-over). A phone has its own place
+  // for it (panzoom.css).
+  function placeSheet() {
+    if (sheet.hidden) return;
+    sheet.classList.remove("panzoom-sheet-over");
+    sheet.classList.toggle(
+      "panzoom-sheet-over",
+      sheet.scrollHeight > sheet.clientHeight + 1,
+    );
   }
 
   // `touch`: opened by a tap, so it lists the touch gestures.
@@ -2128,7 +2143,7 @@
     nameKeys(zoomInBtn, keys()["zoom-in"]);
     nameKeys(resetBtn, keys().reset);
     nameKeys(captionBtn, keys().caption);
-    nameKeys(hintBtn, keys().hint);
+    nameKeys(hintBtn, keys().help);
     shareBtn.addEventListener("click", copyLink);
     fullBtn.addEventListener("click", toggleFull);
     document.addEventListener("fullscreenchange", showFull);
@@ -2414,8 +2429,8 @@
     else if (action === "rotate-right") turn(1);
     else if (action === "rotate-left") turn(-1);
     else if (action === "flip") turn(0);
-    else if (action === "caption") toggleFooter(action);
-    else if (action === "hint") {
+    else if (action === "caption" || action === "hint") toggleFooter(action);
+    else if (action === "help") {
       if (sheet.hidden) openSheet(false);
       else closeSheet();
     }

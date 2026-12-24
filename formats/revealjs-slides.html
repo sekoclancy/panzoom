@@ -631,12 +631,12 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   double-tap; see doubleZoom()) zooms in at the opening view and resets
   elsewhere, 0 resets to fit, +/- zoom, Esc / x /
   background click closes, c hides or shows the caption and description, h
-  the hint line. The document's `keys:` option changes these keys (see KEYS).
+  the hint line, and ? lists all controls. The document's `keys:` option changes these keys (see KEYS).
   The hint line names the mouse and keyboard controls, or the touch
   gestures in a viewer opened by a tap.
 
   Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
-  caption band, as c), hint (hides or shows the hint line, as h), and full
+  caption band, as c), hint (lists all controls, as ?), copy link, and full
   screen (see toggleFull()).
 
   Captions: the viewer shows the image's figure caption, taken from the
@@ -816,6 +816,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   const KEYS = {
     caption: ["c"],
     hint: ["h"],
+    help: ["?", "/"],
     close: ["Escape"],
     reset: ["0"],
     "zoom-in": ["+", "="],
@@ -826,7 +827,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   };
   // Actions added after `keys:` was: their default keys give way to a page
   // that already uses the key for something else (as in panzoom.lua).
-  const YIELDS = ["rotate-right", "rotate-left", "flip"];
+  const YIELDS = ["help", "rotate-right", "rotate-left", "flip"];
 
   // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
@@ -1080,8 +1081,8 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // The classes the shown image added to the viewer (see restyle()).
   let imageClasses = [];
   // The caption button and the c key hide the caption (with the
-  // description), and the hint button and the h key the hint, for as long
-  // as the page is open, so a gallery stays that way. For the hint, they
+  // description), and the h key and the list's "Hint line" row the hint, for
+  // as long as the page is open, so a gallery stays that way. For the hint, they
   // flip each image's own start (shown, or hidden with `hint: hide`); an
   // image with no hint ignores them.
   let hideCaption = false,
@@ -1215,7 +1216,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     if (touchHint)
       return ["pinch to zoom", "drag to pan", "swipe up or down to close"];
     const named = (a) => keys()[a].map(keyName).join(" or ");
-    const all = keys().hint[0],
+    const all = keys().help[0],
       shut = named("close");
     let parts = ["scroll to zoom", "drag to pan"];
     if (!byPointer) {
@@ -1681,10 +1682,10 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   }
 
   // The sheet: a list of every control, with its keys, and of the gestures.
-  // The hint button and key open it, over the image, by the toolbar (on a
+  // The hint button and the help key open it, over the image, by the toolbar (on a
   // phone, from the bottom of the screen). Each row does what it says and
   // leaves the sheet open; the viewer's keys keep working. Esc, its close
-  // button, the hint key, or a press outside it closes it, not the viewer.
+  // button, the help key, or a press outside it closes it, not the viewer.
   //
   // A row: its icon, its name, the action whose keys it shows, what it
   // does, and, if it has them, whether it applies to the image (`shows`),
@@ -1744,6 +1745,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     {
       icon: "hint",
       name: () => "Hint line",
+      keys: "hint",
       run: () => toggleFooter("hint"),
       shows: () => opts.hint !== "none",
       on: () => !hint.hidden,
@@ -1834,6 +1836,19 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     gestures.filter(Boolean).forEach((g) => {
       ul.appendChild(document.createElement("li")).textContent = g;
     });
+    placeSheet();
+  }
+
+  // Beside the toolbar if the whole list fits there, else over the toolbar
+  // and the caption band too (panzoom-sheet-over). A phone has its own place
+  // for it (panzoom.css).
+  function placeSheet() {
+    if (sheet.hidden) return;
+    sheet.classList.remove("panzoom-sheet-over");
+    sheet.classList.toggle(
+      "panzoom-sheet-over",
+      sheet.scrollHeight > sheet.clientHeight + 1,
+    );
   }
 
   // `touch`: opened by a tap, so it lists the touch gestures.
@@ -2750,7 +2765,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     nameKeys(zoomInBtn, keys()["zoom-in"]);
     nameKeys(resetBtn, keys().reset);
     nameKeys(captionBtn, keys().caption);
-    nameKeys(hintBtn, keys().hint);
+    nameKeys(hintBtn, keys().help);
     shareBtn.addEventListener("click", copyLink);
     fullBtn.addEventListener("click", toggleFull);
     document.addEventListener("fullscreenchange", showFull);
@@ -3036,8 +3051,8 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     else if (action === "rotate-right") turn(1);
     else if (action === "rotate-left") turn(-1);
     else if (action === "flip") turn(0);
-    else if (action === "caption") toggleFooter(action);
-    else if (action === "hint") {
+    else if (action === "caption" || action === "hint") toggleFooter(action);
+    else if (action === "help") {
       if (sheet.hidden) openSheet(false);
       else closeSheet();
     }
@@ -3355,6 +3370,8 @@ outline: none;
 --panzoom-toolbar-hover-bg: rgba(255, 255, 255, 0.2);
 --panzoom-toolbar-tooltip-bg: rgba(0, 0, 0, 0.8);
 
+--panzoom-toolbar-size: 2rem;
+
 --panzoom-toolbar-radius: 4px;
 --panzoom-toolbar-gap: 0.25em;
 --panzoom-toolbar-divider: none;
@@ -3364,6 +3381,10 @@ outline: none;
 
 --panzoom-panel-min-width: min(12rem, 32vw);
 --panzoom-panel-max-width: min(22rem, 32vw);
+}
+
+@media (pointer: coarse) {
+:where(.panzoom-overlay) { --panzoom-toolbar-size: 2.75rem; }
 }
 .panzoom-overlay {
 position: fixed; inset: 0; z-index: 100000; display: none;
@@ -3427,7 +3448,8 @@ position: absolute; z-index: 1; display: flex;
 flex-wrap: wrap; justify-content: flex-end; row-gap: 4px;
 width: max-content; max-width: calc(100% - var(--pz-left) - var(--pz-right) - 20px);
 right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
-border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
+border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg);
+font-size: calc(var(--panzoom-toolbar-size) / 1.25); line-height: 1;
 }
 .panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
 right: auto; left: calc(var(--pz-left) + 10px); justify-content: flex-start;
@@ -3468,10 +3490,11 @@ right: calc(var(--pz-right) + 14px + 2.75rem + 10px);
 position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
 width: 1.25em; height: 1.25em; border: 0; border-radius: var(--panzoom-toolbar-radius);
 background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
-}
 
+font-size: inherit;
+}
 @media (pointer: coarse) {
-.panzoom-toolbar { font-size: 2rem; }
+.panzoom-toolbar { font-size: calc(var(--panzoom-toolbar-size) / 1.375); }
 .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
@@ -3522,11 +3545,18 @@ font-size: 0.8rem; line-height: 1.2;
 
 .panzoom-sheet {
 position: absolute; z-index: 2; box-sizing: border-box; cursor: default;
-right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px + 2.4rem);
-width: 20rem; max-width: calc(100% - 20px); max-height: calc(100% - var(--pz-bottom) - 20px - 2.4rem);
+right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px + var(--panzoom-toolbar-height, 2rem) + 0.4rem);
+width: 20rem; max-width: calc(100% - 20px); max-height: calc(100% - var(--pz-bottom) - 20px - var(--panzoom-toolbar-height, 2rem) - 0.4rem);
 overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
 padding: 0.5rem; border-radius: 8px; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
-background: var(--panzoom-panel-bg); color: var(--panzoom-panel-fg);
+
+background:
+linear-gradient(var(--panzoom-panel-bg) 40%, transparent) top / 100% 2.5rem no-repeat local,
+linear-gradient(transparent, var(--panzoom-panel-bg) 60%) bottom / 100% 2.5rem no-repeat local,
+linear-gradient(color-mix(in srgb, var(--panzoom-panel-fg) 35%, transparent), transparent) top / 100% 0.75rem no-repeat scroll,
+linear-gradient(transparent, color-mix(in srgb, var(--panzoom-panel-fg) 35%, transparent)) bottom / 100% 0.75rem no-repeat scroll,
+var(--panzoom-panel-bg);
+color: var(--panzoom-panel-fg);
 font-size: 0.95rem; line-height: 1.4; text-align: start;
 }
 .panzoom-sheet:focus { outline: none; }
@@ -3535,9 +3565,11 @@ font-size: 0.95rem; line-height: 1.4; text-align: start;
 .panzoom-toolbar-at-bottom .panzoom-sheet,
 .panzoom-toolbar-at-top .panzoom-sheet { left: var(--pz-left); right: var(--pz-right); margin: 0 auto; }
 .panzoom-toolbar-top .panzoom-sheet {
-bottom: auto; top: calc(var(--pz-top) + 10px + 2.4rem);
-max-height: calc(100% - var(--pz-top) - 20px - 2.4rem);
+bottom: auto; top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 0.4rem);
+max-height: calc(100% - var(--pz-top) - 20px - var(--panzoom-toolbar-height, 2rem) - 0.4rem);
 }
+.panzoom-overlay .panzoom-sheet-over { bottom: 10px; max-height: calc(100% - 20px); }
+.panzoom-toolbar-top .panzoom-sheet-over { bottom: auto; top: 10px; }
 .panzoom-sheet-head {
 display: flex; align-items: center; justify-content: space-between;
 padding: 0 0 0.25rem 0.5rem; font-weight: 600;
@@ -3571,7 +3603,7 @@ font-size: 0.85rem; color: var(--panzoom-hint-fg);
 }
 @media (max-width: 600px) {
 .panzoom-overlay .panzoom-sheet {
-left: 0; right: 0; top: auto; bottom: 0; margin: 0; width: auto; max-width: none; max-height: 60%;
+left: 0; right: 0; top: auto; bottom: 0; margin: 0; width: auto; max-width: none; max-height: 85%;
 padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0;
 }
 .panzoom-sheet button { min-height: 2.75rem; }

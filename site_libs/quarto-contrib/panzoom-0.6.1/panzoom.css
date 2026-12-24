@@ -60,6 +60,8 @@ a.panzoom-link:focus-visible { outline: none; }
   /* Behind a hovered or focused button, and behind the tooltips. */
   --panzoom-toolbar-hover-bg: rgba(255, 255, 255, 0.2);
   --panzoom-toolbar-tooltip-bg: rgba(0, 0, 0, 0.8);
+  /* The width and height of a toolbar button; its icon scales with it. */
+  --panzoom-toolbar-size: 2rem;
   /* The corners of the toolbar, its groups, and its buttons (999px for ovals
      and round buttons); and between groups, the space and a divider in it,
      as a border (`1px solid`). */
@@ -74,6 +76,11 @@ a.panzoom-link:focus-visible { outline: none; }
      needs, between these. */
   --panzoom-panel-min-width: min(12rem, 32vw);
   --panzoom-panel-max-width: min(22rem, 32vw);
+}
+/* On a touch screen, 44 px square toolbar buttons (with a 16 px root), the
+   size of the close button, for a fingertip. */
+@media (pointer: coarse) {
+  :where(.panzoom-overlay) { --panzoom-toolbar-size: 2.75rem; }
 }
 .panzoom-overlay {
   position: fixed; inset: 0; z-index: 100000; display: none;
@@ -160,7 +167,8 @@ a.panzoom-link:focus-visible { outline: none; }
   flex-wrap: wrap; justify-content: flex-end; row-gap: 4px;
   width: max-content; max-width: calc(100% - var(--pz-left) - var(--pz-right) - 20px);
   right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
-  border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
+  border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg);
+  font-size: calc(var(--panzoom-toolbar-size) / 1.25); line-height: 1;
 }
 .panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
   right: auto; left: calc(var(--pz-left) + 10px); justify-content: flex-start;
@@ -207,11 +215,12 @@ a.panzoom-link:focus-visible { outline: none; }
   position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
   width: 1.25em; height: 1.25em; border: 0; border-radius: var(--panzoom-toolbar-radius);
   background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
+  /* The toolbar's, not the browser's own 13.33 px for a button, which a page
+     without Bootstrap (such as revealjs slides) keeps. */
+  font-size: inherit;
 }
-/* On a touch screen, 44 px square buttons (with a 16 px root), the size of
-   the close button, for a fingertip. */
 @media (pointer: coarse) {
-  .panzoom-toolbar { font-size: 2rem; }
+  .panzoom-toolbar { font-size: calc(var(--panzoom-toolbar-size) / 1.375); }
   .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
@@ -268,15 +277,25 @@ a.panzoom-link:focus-visible { outline: none; }
   .panzoom-toolbar button:hover::before { visibility: visible; }
 }
 /* The list of all controls (see the sheet in panzoom.js), in the colors of
-   the caption band: by the toolbar, whatever its place, or on a phone along
-   the bottom of the screen. */
+   the caption band: by the toolbar, whatever its place, over it and the
+   caption band where the list is too long for that (panzoom-sheet-over), or
+   on a phone along the bottom of the screen. */
 .panzoom-sheet {
   position: absolute; z-index: 2; box-sizing: border-box; cursor: default;
-  right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px + 2.4rem);
-  width: 20rem; max-width: calc(100% - 20px); max-height: calc(100% - var(--pz-bottom) - 20px - 2.4rem);
+  right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px + var(--panzoom-toolbar-height, 2rem) + 0.4rem);
+  width: 20rem; max-width: calc(100% - 20px); max-height: calc(100% - var(--pz-bottom) - 20px - var(--panzoom-toolbar-height, 2rem) - 0.4rem);
   overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
   padding: 0.5rem; border-radius: 8px; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
-  background: var(--panzoom-panel-bg); color: var(--panzoom-panel-fg);
+  /* A shadow at the top or bottom edge while there is more of the list past
+     it. The first two layers scroll with the list and cover the shadows, the
+     last two, at its ends. */
+  background:
+    linear-gradient(var(--panzoom-panel-bg) 40%, transparent) top / 100% 2.5rem no-repeat local,
+    linear-gradient(transparent, var(--panzoom-panel-bg) 60%) bottom / 100% 2.5rem no-repeat local,
+    linear-gradient(color-mix(in srgb, var(--panzoom-panel-fg) 35%, transparent), transparent) top / 100% 0.75rem no-repeat scroll,
+    linear-gradient(transparent, color-mix(in srgb, var(--panzoom-panel-fg) 35%, transparent)) bottom / 100% 0.75rem no-repeat scroll,
+    var(--panzoom-panel-bg);
+  color: var(--panzoom-panel-fg);
   font-size: 0.95rem; line-height: 1.4; text-align: start;
 }
 .panzoom-sheet:focus { outline: none; }
@@ -285,9 +304,11 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-toolbar-at-bottom .panzoom-sheet,
 .panzoom-toolbar-at-top .panzoom-sheet { left: var(--pz-left); right: var(--pz-right); margin: 0 auto; }
 .panzoom-toolbar-top .panzoom-sheet {
-  bottom: auto; top: calc(var(--pz-top) + 10px + 2.4rem);
-  max-height: calc(100% - var(--pz-top) - 20px - 2.4rem);
+  bottom: auto; top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 0.4rem);
+  max-height: calc(100% - var(--pz-top) - 20px - var(--panzoom-toolbar-height, 2rem) - 0.4rem);
 }
+.panzoom-overlay .panzoom-sheet-over { bottom: 10px; max-height: calc(100% - 20px); }
+.panzoom-toolbar-top .panzoom-sheet-over { bottom: auto; top: 10px; }
 .panzoom-sheet-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 0 0.25rem 0.5rem; font-weight: 600;
@@ -321,7 +342,7 @@ a.panzoom-link:focus-visible { outline: none; }
 }
 @media (max-width: 600px) {
   .panzoom-overlay .panzoom-sheet {
-    left: 0; right: 0; top: auto; bottom: 0; margin: 0; width: auto; max-width: none; max-height: 60%;
+    left: 0; right: 0; top: auto; bottom: 0; margin: 0; width: auto; max-width: none; max-height: 85%;
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0;
   }
   .panzoom-sheet button { min-height: 2.75rem; }

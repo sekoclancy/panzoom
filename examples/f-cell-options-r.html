@@ -86,12 +86,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-08772a2354f4b8dc91155e526cee849b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-35227de66fad95270a705604cb7ab8aa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c97c37925c44befbaa2194362eb02160.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-35227de66fad95270a705604cb7ab8aa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/panzoom-0.6.1/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.6.1/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.6.1/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -332,6 +332,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../controls.html"> 
+<span class="menu-text">Controls</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../reference.html"> 
 <span class="menu-text">Reference</span></a>
@@ -754,7 +758,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="no-hint" class="level2" data-expect-open="panzoom" data-expect-hint="hidden" data-expect-hint-row="none" data-number="3">
 <h2 data-expect-open="panzoom" data-expect-hint="hidden" data-expect-hint-row="none" data-number="3" class="anchored" data-anchor-id="no-hint"><span class="header-section-number">3</span> No hint</h2>
-<p>An R cell with <code>hint: false</code> under the <code>panzoom</code> cell option. It opens in panzoom without the hint line, which the page shows by default, and the list of all controls (the h key) has no “Hint line” row to show it.</p>
+<p>An R cell with <code>hint: false</code> under the <code>panzoom</code> cell option. It opens in panzoom without the hint line, which the page shows by default, and the list of all controls (the ? key) has no “Hint line” row to show it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -799,7 +803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="hint-starts-hidden" class="level2" data-expect-open="panzoom" data-expect-hint="hidden" data-expect-hint-row="shows" data-number="5">
 <h2 data-expect-open="panzoom" data-expect-hint="hidden" data-expect-hint-row="shows" data-number="5" class="anchored" data-anchor-id="hint-starts-hidden"><span class="header-section-number">5</span> Hint starts hidden</h2>
-<p>An R cell with <code>hint: hide</code> under the <code>panzoom</code> cell option. It opens in panzoom without the hint line, and “Hint line” in the list of all controls (the h key) shows it.</p>
+<p>An R cell with <code>hint: hide</code> under the <code>panzoom</code> cell option. It opens in panzoom without the hint line, and the h key shows it, as does “Hint line” in the list of all controls (the ? key).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -1041,7 +1045,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-12-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-12-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-desc-position="right" data-panzoom-group="right-waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-12-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-12-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="right-waves" data-panzoom-desc-position="right" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 1: y = sin(x).</figcaption>
 </figure>
 </div>
@@ -1049,7 +1053,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-12-2.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-12-2.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-desc-position="right" data-panzoom-group="right-waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-12-2.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-12-2.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="right-waves" data-panzoom-desc-position="right" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1057,7 +1061,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-12-3.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-12-3.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-desc-position="right" data-panzoom-group="right-waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-12-3.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-12-3.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="right-waves" data-panzoom-desc-position="right" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 3: y = sin(3x), with six full periods across the plot; the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1081,7 +1085,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-13-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-13-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-desc-position="right" data-panzoom-group="sides" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-13-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-13-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="sides" data-panzoom-desc-position="right" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1101,7 +1105,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-14-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-14-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-desc-position="top" data-panzoom-group="sides" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-14-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-14-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="sides" data-panzoom-desc-position="top" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1268,7 +1272,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-20-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-20-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-toolbar="top-right" data-panzoom-group="toolbars" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-20-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-20-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="toolbars" data-panzoom-toolbar="top-right" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1288,7 +1292,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-21-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-21-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-toolbar="top-left" data-panzoom-group="toolbars" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-21-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-21-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="toolbars" data-panzoom-toolbar="top-left" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1308,7 +1312,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-22-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-22-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-toolbar="top" data-panzoom-group="toolbars" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-22-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-22-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="toolbars" data-panzoom-toolbar="top" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1328,7 +1332,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-23-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-23-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-toolbar="bottom-left" data-panzoom-group="toolbars" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-23-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-23-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="toolbars" data-panzoom-toolbar="bottom-left" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1348,7 +1352,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-24-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-24-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-toolbar="bottom" data-panzoom-group="toolbars" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
+<p><a href="f-cell-options-r_files/figure-html/unnamed-chunk-24-1.png" class="panzoom-link"><img src="f-cell-options-r_files/figure-html/unnamed-chunk-24-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="toolbars" data-panzoom-toolbar="bottom" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="672"></a></p>
 <figcaption>Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -2056,7 +2060,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb28-110"><a href="#cb28-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-111"><a href="#cb28-111" aria-hidden="true" tabindex="-1"></a>An R cell with <span class="in">`hint: false`</span> under the <span class="in">`panzoom`</span> cell option. It opens in</span>
 <span id="cb28-112"><a href="#cb28-112" aria-hidden="true" tabindex="-1"></a>panzoom without the hint line, which the page shows by default, and the list of</span>
-<span id="cb28-113"><a href="#cb28-113" aria-hidden="true" tabindex="-1"></a>all controls (the h key) has no "Hint line" row to show it.</span>
+<span id="cb28-113"><a href="#cb28-113" aria-hidden="true" tabindex="-1"></a>all controls (the ? key) has no "Hint line" row to show it.</span>
 <span id="cb28-114"><a href="#cb28-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-117"><a href="#cb28-117" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb28-118"><a href="#cb28-118" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -2085,8 +2089,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb28-143"><a href="#cb28-143" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hint starts hidden {expect-open="panzoom" expect-hint="hidden" expect-hint-row="shows"}</span></span>
 <span id="cb28-144"><a href="#cb28-144" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-145"><a href="#cb28-145" aria-hidden="true" tabindex="-1"></a>An R cell with <span class="in">`hint: hide`</span> under the <span class="in">`panzoom`</span> cell option. It opens in panzoom</span>
-<span id="cb28-146"><a href="#cb28-146" aria-hidden="true" tabindex="-1"></a>without the hint line, and "Hint line" in the list of all controls (the h key)</span>
-<span id="cb28-147"><a href="#cb28-147" aria-hidden="true" tabindex="-1"></a>shows it.</span>
+<span id="cb28-146"><a href="#cb28-146" aria-hidden="true" tabindex="-1"></a>without the hint line, and the h key shows it, as does "Hint line" in the list</span>
+<span id="cb28-147"><a href="#cb28-147" aria-hidden="true" tabindex="-1"></a>of all controls (the ? key).</span>
 <span id="cb28-148"><a href="#cb28-148" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-151"><a href="#cb28-151" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb28-152"><a href="#cb28-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
