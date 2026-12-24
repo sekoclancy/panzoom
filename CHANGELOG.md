@@ -10,6 +10,9 @@
   shows the hint line again, as before 0.6.0. Under `keys`, `help` is the list
   and `hint` the hint line. A page that set `hint` to change the key of the list
   now sets `help`.
+- The list of all controls covers the toolbar and caption where the window is
+  too short for it, is taller on a phone, and has a shadow at an edge with more
+  of the list past it.
 
 ### Fixed
 

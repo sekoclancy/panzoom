@@ -10,7 +10,8 @@
     keys still work;
   - h hides and shows the hint line, with the list closed or open;
   - it is on the screen for each place of the toolbar, and on a small phone
-    turned either way, and scrolls if it is longer;
+    turned either way, over the toolbar and caption only in a window too short
+    for it, and scrolls if it is longer;
   - axe finds nothing wrong with it, light and dark.
 
   Usage, from tests/:
@@ -303,9 +304,13 @@ const fits = async (p, name) => {
         q.bottom <= innerHeight,
       close: c.top >= q.top && c.right <= q.right,
       end: l.bottom <= q.bottom + 1,
+      over: x.classList.contains("panzoom-sheet-over"),
+      height: Math.round(q.height),
+      scrolls: x.scrollHeight > x.clientHeight + 1,
       clear:
         innerWidth <= 600 ||
         t.hidden ||
+        x.classList.contains("panzoom-sheet-over") ||
         q.bottom <= b.top + 1 ||
         q.top >= b.bottom - 1,
     };
@@ -338,6 +343,23 @@ for (const [w, h] of [
 ]) {
   const p = await go("index.html", { width: w, height: h });
   await fits(p, `on a ${w} by ${h} screen`);
+  await p.close();
+}
+
+// Beside the toolbar in a tall window; in a short one, over it, and as tall as
+// the window allows.
+for (const [w, h, over] of [
+  [1280, 900, false],
+  [1280, 500, true],
+  [1280, 300, true],
+]) {
+  const p = await go("index.html", { width: w, height: h });
+  const r = await fits(p, `on a ${w} by ${h} screen`);
+  check(
+    `place in a ${w} by ${h} window`,
+    r.over === over && r.scrolls === over && (!over || r.height === h - 20),
+    r,
+  );
   await p.close();
 }
 

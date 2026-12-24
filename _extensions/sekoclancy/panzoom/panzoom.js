@@ -1214,6 +1214,19 @@
     gestures.filter(Boolean).forEach((g) => {
       ul.appendChild(document.createElement("li")).textContent = g;
     });
+    placeSheet();
+  }
+
+  // Beside the toolbar if the whole list fits there, else over the toolbar
+  // and the caption band too (panzoom-sheet-over). A phone has its own place
+  // for it (panzoom.css).
+  function placeSheet() {
+    if (sheet.hidden) return;
+    sheet.classList.remove("panzoom-sheet-over");
+    sheet.classList.toggle(
+      "panzoom-sheet-over",
+      sheet.scrollHeight > sheet.clientHeight + 1,
+    );
   }
 
   // `touch`: opened by a tap, so it lists the touch gestures.
