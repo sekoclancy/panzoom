@@ -71,8 +71,9 @@ wave(k = 2, ink = "gray85", paper = "#1E1E1E", col = "#7FB8E6")
 
 ## Dark background, light backdrop {expect-open="panzoom"}
 
-The [dark plot](#sec-dark-background) with a light gray `backdrop` of its own.
-It opens on a light gray backdrop, with the dark plot standing out against it.
+The same [dark plot](#sec-dark-background), with `backdrop` set to light gray.
+The plot keeps its near-black background; only the area around it in the viewer
+is light.
 
 ```{r}
 #| panzoom:

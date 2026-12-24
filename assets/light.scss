@@ -29,7 +29,7 @@ nav.quarto-title-breadcrumbs .breadcrumb li:last-of-type :is(a, code),
 main a > code:not(.sourceCode) { color: #0c5a4b; }
 
 /* Fold summaries use page text to meet the site's 7:1 contrast target. */
-details.code-fold > summary { color: var(--bs-body-color); }
+main details > summary { color: var(--bs-body-color); }
 
 /* Links in captions are underlined, citations too (Quarto's `.citation a`
    takes their underline off): color alone doesn't set them apart from the

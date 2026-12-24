@@ -379,8 +379,8 @@ contour(volcano)
 
 ## Opting out
 
-Inside a `.panzoom` div, every image gets the viewer except one with the
-`.nopanzoom` class, so clicking the image below does nothing.
+Inside a `.panzoom` div, every image gets the viewer except images with
+`.nopanzoom`. Clicking the image below does nothing.
 
 ```show-source
 ::: {.panzoom}

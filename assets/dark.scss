@@ -59,7 +59,7 @@ $navbar-fg: #ffffff;
 }
 
 /* Fold summaries use the same gray (3.4:1); match the page text instead. */
-.quarto-dark details.code-fold > summary {
+.quarto-dark main details > summary {
   color: var(--bs-body-color);
 }
 

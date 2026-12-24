@@ -333,12 +333,17 @@ for (k in 1:2) {
 cat(":::\n")
 ````
 
+<details>
+<summary>Packages that write the tabset markup</summary>
+
 To skip writing the tabset markup by hand, use
 [`render_tabset()`](https://sayuks.github.io/quartabs/man/render_tabset.html) in
 `quartabs`,
 [`quarto_tabset()`](https://quartose.djnavarro.net/reference/quarto_tabset.html)
 in `quartose`, or [`maketabs()`](https://hbiostat.org/rflow/rformat) in
 `qreport`.
+
+</details>
 
 ## Collage across the screen {expect-fit="height"}
 
