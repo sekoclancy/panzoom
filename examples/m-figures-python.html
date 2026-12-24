@@ -105,12 +105,12 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b5e16ba2206ece56ae362b1d821adea3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-08772a2354f4b8dc91155e526cee849b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -714,7 +714,7 @@ window.Quarto = {
 <p>Jupyter figures are shown at their size in inches × 96 px, and written at twice that, so a figure here opens at up to twice its size on the page. Quarto gives each figure that width, so one wider than about 8 inches runs past the column. The collages here are at most 8 inches wide, where the R pages use 25.</p>
 <p>Jupyter leaves the <code>panzoom</code> option out of the code shown on the page. The <strong>Code</strong> button at the top shows the full source.</p>
 <p>The plots are drawn with these helpers:</p>
-<div id="aa6b39a7" class="cell" data-execution_count="2">
+<div id="ec481e54" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>wave()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -736,7 +736,7 @@ window.Quarto = {
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="b67b4268" class="cell" data-execution_count="3">
+<div id="58783f89" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>collage()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -761,7 +761,7 @@ window.Quarto = {
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="be7563b4" class="cell" data-execution_count="4">
+<div id="0f4922d1" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>strip()</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -787,7 +787,7 @@ window.Quarto = {
 <section id="sec-looping-gallery" class="level2" data-expect-open="panzoom" data-number="1">
 <h2 data-expect-open="panzoom" data-number="1" class="anchored" data-anchor-id="sec-looping-gallery"><span class="header-section-number">1</span> Looping gallery</h2>
 <p>One cell with three plots, joined by <code>group: waves</code> under the <code>panzoom</code> cell option. Each opens in panzoom, in a three-image gallery. The YAML header sets <code>loop: true</code> under the <code>panzoom:</code> option, so the gallery wraps around: on wave one, the left arrow key or the previous button goes to wave three, and on wave three, the right arrow key or the next button goes back to wave one.</p>
-<div id="042423b0" class="cell" data-execution_count="5">
+<div id="a6857b1f" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A sine curve, shaded between the curve and y = 0</span></span>
@@ -818,7 +818,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-6-output-2.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-6-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="waves" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-6-output-2.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-6-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -826,7 +826,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-6-output-3.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-6-output-3.png" class="panzoom nolightbox figure-img" data-panzoom-group="waves" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-6-output-3.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-6-output-3.png" class="panzoom nolightbox figure-img" data-panzoom-group="waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -836,27 +836,25 @@ window.Quarto = {
 <section id="text-between-plots-in-a-group" class="level2" data-expect-open="panzoom" data-expect-steps="true" data-number="2">
 <h2 data-expect-open="panzoom" data-expect-steps="true" data-number="2" class="anchored" data-anchor-id="text-between-plots-in-a-group"><span class="header-section-number">2</span> Text between plots in a group</h2>
 <p>One cell with <code>group: printed</code> under the <code>panzoom</code> cell option, printing text between its two plots. Jupyter keeps the outputs in order, so the text sits between the plots on the page, unlike <a href="f-cell-options-r.html#sec-plots-held-to-the-end-of-a-cell"><code>fig-show: hold</code> in knitr</a>. They open in panzoom as a two-image gallery, each with its own caption.</p>
-<div id="ecc4d729" class="cell" data-execution_count="6">
+<div id="47269175" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A sine curve, shaded between the curve and y = 0</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A sine curve, shaded between the curve and y = 0</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - |-</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Wave 1: y = sin(x); the area between the curve and y = 0 is</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded.</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - |-</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Wave 2: y = sin(2x); the area between the curve and y = 0 is</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded.</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Printed between the two plots."</span>)</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - |-</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Wave 1: y = sin(x); the area between the curve and y = 0 is</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded.</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - |-</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Wave 2: y = sin(2x); the area between the curve and y = 0 is</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded.</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Printed between the two plots."</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-7-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-7-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="printed" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-7-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-7-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="printed" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -867,7 +865,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-7-output-3.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-7-output-3.png" class="panzoom nolightbox figure-img" data-panzoom-group="printed" width="610" height="450" alt="Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded."></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-7-output-3.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-7-output-3.png" class="panzoom nolightbox figure-img" data-panzoom-group="printed" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -877,7 +875,7 @@ window.Quarto = {
 <section id="caption-above-the-image" class="level2" data-expect-open="panzoom" data-expect-desc-position="top" data-number="3">
 <h2 data-expect-open="panzoom" data-expect-desc-position="top" data-number="3" class="anchored" data-anchor-id="caption-above-the-image"><span class="header-section-number">3</span> Caption above the image</h2>
 <p>A cell with <code>desc-position: top</code> under the <code>panzoom</code> cell option. It opens in panzoom, with the caption above the image.</p>
-<div id="cc9d0b56" class="cell" data-execution_count="7">
+<div id="4c251d4d" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -889,7 +887,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-8-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-8-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="top" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-8-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-8-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="top" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -899,7 +897,7 @@ window.Quarto = {
 <section id="no-caption" class="level2" data-expect-open="panzoom" data-expect-caption="none" data-number="4">
 <h2 data-expect-open="panzoom" data-expect-caption="none" data-number="4" class="anchored" data-anchor-id="no-caption"><span class="header-section-number">4</span> No caption</h2>
 <p>A cell with <code>caption: false</code> under the <code>panzoom</code> cell option. The figure has a caption on the page, but it opens in panzoom without one.</p>
-<div id="dfb0661f" class="cell" data-execution_count="8">
+<div id="a704ea31" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -911,7 +909,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-9-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-9-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-caption="false" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-9-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-9-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-caption="false" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -933,7 +931,7 @@ window.Quarto = {
 <div id="fig-cited" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A sine curve, shaded between the curve and y = 0">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cited-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-cited-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-cited-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-1" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a>
+<a href="m-figures-python_files/figure-html/fig-cited-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-cited-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-1" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cited-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" data-cites="harris2020">(<a href="#ref-harris2020" role="doc-biblioref">Harris et al. 2020</a>)</span>.
@@ -949,7 +947,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="code-in-a-caption" class="level2" data-expect-open="panzoom" data-number="6">
 <h2 data-expect-open="panzoom" data-number="6" class="anchored" data-anchor-id="code-in-a-caption"><span class="header-section-number">6</span> Code in a caption</h2>
 <p>A cell with code in its caption and description. It opens in panzoom with both shown as code.</p>
-<div id="8e99e3e5" class="cell" data-execution_count="10">
+<div id="133869c8" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -962,7 +960,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-11-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-11-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-2" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-11-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-11-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-2" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 3: <code>y = np.sin(3 * x)</code>; the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -975,7 +973,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="long-description" class="level2" data-expect-open="panzoom" data-expect-scroll="description" data-number="7">
 <h2 data-expect-open="panzoom" data-expect-scroll="description" data-number="7" class="anchored" data-anchor-id="long-description"><span class="header-section-number">7</span> Long description</h2>
 <p>A cell with a description longer than its panel, under the <code>panzoom</code> cell option. It opens in panzoom, and the description panel scrolls. Tab reaches the panel, and the arrow keys, Page Up and Page Down, Home, End, and Space scroll it.</p>
-<div id="d1da334b" class="cell" data-execution_count="11">
+<div id="0ae581f1" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -987,7 +985,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-12-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-12-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-3" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-12-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-12-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc="panzoom-desc-3" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1000,7 +998,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="png-and-pdf" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-number="8">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-number="8" class="anchored" data-anchor-id="png-and-pdf"><span class="header-section-number">8</span> png and pdf</h2>
 <p>A plot written as both a png and a pdf. Jupyter ignores <code>fig-format</code> on a cell, so the cell switches the matplotlib output to png and pdf itself, and back to the default (retina png) after. The page shows the png, which opens in panzoom.</p>
-<div id="cc24c92a" class="cell" data-execution_count="12">
+<div id="c56e51f8" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1014,7 +1012,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-13-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-13-output-1.png" class="panzoom nolightbox img-fluid figure-img" alt="A sine curve, shaded between the curve and y = 0"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-13-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-13-output-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 607 / 450;" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="607"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1024,7 +1022,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="jpeg" class="level2" data-expect-open="panzoom" data-expect-fit="contain" data-number="9">
 <h2 data-expect-open="panzoom" data-expect-fit="contain" data-number="9" class="anchored" data-anchor-id="jpeg"><span class="header-section-number">9</span> jpeg</h2>
 <p>A plot written as a jpeg, set the same way. It opens in panzoom.</p>
-<div id="8162f753" class="cell" data-execution_count="13">
+<div id="33127aa0" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1038,7 +1036,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-14-output-1.jpeg" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-14-output-1.jpeg" class="panzoom nolightbox img-fluid figure-img" alt="A sine curve, shaded between the curve and y = 0"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-14-output-1.jpeg" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-14-output-1.jpeg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 607 / 450;" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="607"></a></p>
 <figcaption>Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1048,7 +1046,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="tall-strip" class="level2" data-expect-fit="width" data-shift-scroll="none" data-alt-scroll="y" data-number="10">
 <h2 data-expect-fit="width" data-shift-scroll="none" data-alt-scroll="y" data-number="10" class="anchored" data-anchor-id="tall-strip"><span class="header-section-number">10</span> Tall strip</h2>
 <p>A 3 × 10 inch strip. It opens at screen width from its top, and Alt+scroll moves up and down. Shift+scroll doesn’t move it.</p>
-<div id="1e1c7aad" class="cell" data-execution_count="14">
+<div id="5068b9ec" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A column of 8 small line plots of random walks</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: A 3 × 10 inch strip of 8 random walks.</span></span>
@@ -1058,7 +1056,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-15-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-15-output-1.png" class="panzoom nolightbox figure-img" alt="A column of 8 small line plots of random walks" width="299" height="971"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-15-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-15-output-1.png" class="panzoom nolightbox figure-img" loading="lazy" alt="A column of 8 small line plots of random walks" width="299" height="971"></a></p>
 <figcaption>A 3 × 10 inch strip of 8 random walks.</figcaption>
 </figure>
 </div>
@@ -1068,7 +1066,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="fit-to-width" class="level2" data-expect-open="panzoom" data-expect-fit="width" data-expect-zoom-out="yes" data-number="11">
 <h2 data-expect-open="panzoom" data-expect-fit="width" data-expect-zoom-out="yes" data-number="11" class="anchored" data-anchor-id="fit-to-width"><span class="header-section-number">11</span> Fit to width</h2>
 <p>An ordinary plot with <code>fit: width</code>. Filling the width makes the plot taller than the screen, so it opens cut off at the top and bottom, and zooming out shows the whole plot.</p>
-<div id="b1156964" class="cell" data-execution_count="15">
+<div id="009e2558" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1080,7 +1078,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-fit="width" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-16-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-16-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-fit="width" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1090,7 +1088,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="fit-to-height-on-a-wide-figure" class="level2" data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="yes" data-number="12">
 <h2 data-expect-open="panzoom" data-expect-fit="height" data-expect-zoom-out="yes" data-number="12" class="anchored" data-anchor-id="fit-to-height-on-a-wide-figure"><span class="header-section-number">12</span> Fit to height on a wide figure</h2>
 <p>An 8 × 3 inch figure with <code>fit: height</code>. It isn’t a strip, since shown whole it is over a quarter of the screen tall, so <code>fit: auto</code> would open it whole. With <code>fit: height</code>, it opens filling the screen height, up to its real size, at the spot you clicked, and zooms out to the whole figure.</p>
-<div id="fc168f4e" class="cell" data-execution_count="16">
+<div id="d0abbe2b" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A row of 3 small line plots of random walks, each in its own color</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: An 8 × 3 inch collage of 3 random walks.</span></span>
@@ -1100,7 +1098,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-17-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-17-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-fit="height" alt="A row of 3 small line plots of random walks, each in its own color" width="779" height="299"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-17-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-17-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-fit="height" loading="lazy" alt="A row of 3 small line plots of random walks, each in its own color" width="779" height="299"></a></p>
 <figcaption>An 8 × 3 inch collage of 3 random walks.</figcaption>
 </figure>
 </div>
@@ -1110,7 +1108,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <section id="gallery-of-two-collages" class="level2" data-expect-fit="height" data-number="13">
 <h2 data-expect-fit="height" data-number="13" class="anchored" data-anchor-id="gallery-of-two-collages"><span class="header-section-number">13</span> Gallery of two collages</h2>
 <p>Two collages in a gallery, 6.4 × 0.8 inches (12 panels) and 8 × 0.8 inches (15 panels), so their panels have the same shape. Each opens at <a href="h-wide-and-tall-r.html#at-screen-height">screen height</a>. The left and right arrow keys always switch between them, the same as the previous and next buttons; Ctrl/Cmd+arrow (or dragging) pans along a collage instead. The viewer keeps the sides of the screen free for the buttons.</p>
-<div id="12a3d8ec" class="cell" data-execution_count="17">
+<div id="344c7272" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A row of 12 small line plots of random walks, each in its own color</span></span>
@@ -1125,7 +1123,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="collages" alt="A row of 12 small line plots of random walks, each in its own color" width="626" height="88"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-18-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-18-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="collages" loading="lazy" alt="A row of 12 small line plots of random walks, each in its own color" width="626" height="88"></a></p>
 <figcaption>A 6.4 × 0.8 inch collage of 12 random walks.</figcaption>
 </figure>
 </div>
@@ -1133,7 +1131,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-18-output-2.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-18-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="collages" alt="A row of 15 small line plots of random walks, each in its own color" width="779" height="88"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-18-output-2.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-18-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="collages" loading="lazy" alt="A row of 15 small line plots of random walks, each in its own color" width="779" height="88"></a></p>
 <figcaption>An 8 × 0.8 inch collage of 15 random walks.</figcaption>
 </figure>
 </div>
@@ -1165,7 +1163,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div id="fig-strip-cols-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A column of 8 small line plots of random walks">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-strip-cols-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-strip-cols-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-strip-cols-output-1.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-strip-cols" alt="A column of 8 small line plots of random walks" width="299" height="971"></a>
+<a href="m-figures-python_files/figure-html/fig-strip-cols-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-strip-cols-output-1.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-strip-cols" alt="A column of 8 small line plots of random walks" width="299" height="971"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-strip-cols-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) First strip
@@ -1177,7 +1175,7 @@ Figure&nbsp;1: Wave 4: y = sin(4x), computed with NumPy <span class="citation" d
 <div id="fig-strip-cols-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A column of 8 small line plots of random walks">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-strip-cols-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-strip-cols-output-2.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-strip-cols-output-2.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-strip-cols" alt="A column of 8 small line plots of random walks" width="299" height="971"></a>
+<a href="m-figures-python_files/figure-html/fig-strip-cols-output-2.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-strip-cols-output-2.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-strip-cols" alt="A column of 8 small line plots of random walks" width="299" height="971"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-strip-cols-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Second strip
@@ -1196,7 +1194,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <section id="gallery-with-the-caption-on-the-right" class="level2" data-expect-open="panzoom" data-expect-desc-position="right" data-expect-steps="true" data-number="15">
 <h2 data-expect-open="panzoom" data-expect-desc-position="right" data-expect-steps="true" data-number="15" class="anchored" data-anchor-id="gallery-with-the-caption-on-the-right"><span class="header-section-number">15</span> Gallery with the caption on the right</h2>
 <p>One cell with three plots, joined by <code>group: right-waves</code> and set to <code>desc-position: right</code> under the <code>panzoom</code> cell option. Each opens in panzoom, in a three-image gallery, with its caption in a panel on the right of the image. The captions differ in length, so the panel changes width from one image to the next, and the image refits beside it.</p>
-<div id="707a4b4f" class="cell" data-execution_count="19">
+<div id="522e6207" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - A sine curve, shaded between the curve and y = 0</span></span>
@@ -1218,7 +1216,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-20-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-20-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="right-waves" data-panzoom-desc-position="right" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-20-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-20-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="right" data-panzoom-group="right-waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 1: y = sin(x).</figcaption>
 </figure>
 </div>
@@ -1226,7 +1224,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-20-output-2.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-20-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-group="right-waves" data-panzoom-desc-position="right" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-20-output-2.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-20-output-2.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="right" data-panzoom-group="right-waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1234,7 +1232,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-20-output-3.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-20-output-3.png" class="panzoom nolightbox figure-img" data-panzoom-group="right-waves" data-panzoom-desc-position="right" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-20-output-3.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-20-output-3.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="right" data-panzoom-group="right-waves" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 3: y = sin(3x), six periods across the plot; the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1244,7 +1242,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <section id="gallery-with-mixed-caption-positions" class="level2" data-expect-open="panzoom" data-expect-desc-position="right; top; bottom" data-expect-steps="true" data-number="16">
 <h2 data-expect-open="panzoom" data-expect-desc-position="right; top; bottom" data-expect-steps="true" data-number="16" class="anchored" data-anchor-id="gallery-with-mixed-caption-positions"><span class="header-section-number">16</span> Gallery with mixed caption positions</h2>
 <p>Three cells joined by <code>group: sides</code> under the <code>panzoom</code> cell option: the first with <code>desc-position: right</code>, the second with <code>desc-position: top</code>, and the third with neither. They open in panzoom as a three-image gallery, with the caption on the right, above, and below in turn; stepping between them moves the caption and refits the image.</p>
-<div id="f7485b74" class="cell" data-execution_count="20">
+<div id="2dd8f8f4" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1256,13 +1254,13 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-21-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-21-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="sides" data-panzoom-desc-position="right" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-21-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-21-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="right" data-panzoom-group="sides" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="5a73af54" class="cell" data-execution_count="21">
+<div id="af4ab018" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1274,13 +1272,13 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-22-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-22-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="sides" data-panzoom-desc-position="top" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-22-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-22-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-desc-position="top" data-panzoom-group="sides" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="9eafe9fe" class="cell" data-execution_count="22">
+<div id="4af2c3bc" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1292,7 +1290,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="m-figures-python_files/figure-html/cell-23-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-23-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="sides" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-23-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-23-output-1.png" class="panzoom nolightbox figure-img" data-panzoom-group="sides" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption>Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1302,7 +1300,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <section id="caption-in-the-margin" class="level2 page-columns page-full" data-expect-open="panzoom" data-expect-desc-position="right" data-number="17">
 <h2 data-expect-open="panzoom" data-expect-desc-position="right" data-number="17" class="anchored" data-anchor-id="caption-in-the-margin"><span class="header-section-number">17</span> Caption in the margin</h2>
 <p>A cell with <code>#| panzoom: true</code> and <code>fig-cap-location: margin</code>. The page shows the caption in the margin, beside the plot. It opens in panzoom with the caption in a panel on the right, the margin side, with no <code>desc-position</code> set.</p>
-<div id="81932ace" class="cell page-columns page-full" data-execution_count="23">
+<div id="bf34ea9c" class="cell page-columns page-full" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" data-cap-location="margin"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: A sine curve, shaded between the curve and y = 0</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: |-</span></span>
@@ -1315,7 +1313,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 <div class="cell-output cell-output-display page-columns page-full">
 <div class="quarto-figure quarto-figure-center page-columns page-full">
 <figure class="figure page-columns page-full">
-<p><a href="m-figures-python_files/figure-html/cell-24-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-24-output-1.png" class="panzoom nolightbox figure-img" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
+<p><a href="m-figures-python_files/figure-html/cell-24-output-1.png" class="panzoom-link"><img src="m-figures-python_files/figure-html/cell-24-output-1.png" class="panzoom nolightbox figure-img" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a></p>
 <figcaption class="margin-caption">Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</figcaption>
 </figure>
 </div>
@@ -1343,7 +1341,7 @@ Figure&nbsp;2: Two 3 × 10 inch strips of 8 random walks, side by side.
 Figure&nbsp;3: Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.
 </figcaption>
 <div aria-describedby="fig-caption-top-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-caption-top-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-caption-top-output-1.png" class="panzoom nolightbox figure-img" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a>
+<a href="m-figures-python_files/figure-html/fig-caption-top-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-caption-top-output-1.png" class="panzoom nolightbox figure-img" loading="lazy" alt="A sine curve, shaded between the curve and y = 0" width="610" height="450"></a>
 </div>
 </figure>
 </div>
@@ -1382,7 +1380,7 @@ Figure&nbsp;3: Wave 4: y = sin(4x); the area between the curve and y = 0 is shad
 <div id="fig-collage-layout-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of 12 small line plots of random walks, each in its own color">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-collage-layout-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-collage-layout-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-layout-output-1.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-collage-layout" alt="A row of 12 small line plots of random walks, each in its own color" width="779" height="88"></a>
+<a href="m-figures-python_files/figure-html/fig-collage-layout-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-layout-output-1.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-collage-layout" alt="A row of 12 small line plots of random walks, each in its own color" width="779" height="88"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-collage-layout-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) First collage
@@ -1394,7 +1392,7 @@ Figure&nbsp;3: Wave 4: y = sin(4x); the area between the curve and y = 0 is shad
 <div id="fig-collage-layout-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of 15 small line plots of random walks, each in its own color">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-collage-layout-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-collage-layout-output-2.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-layout-output-2.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-collage-layout" alt="A row of 15 small line plots of random walks, each in its own color" width="779" height="88"></a>
+<a href="m-figures-python_files/figure-html/fig-collage-layout-output-2.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-layout-output-2.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-collage-layout" alt="A row of 15 small line plots of random walks, each in its own color" width="779" height="88"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-collage-layout-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Second collage
@@ -1408,7 +1406,7 @@ Figure&nbsp;3: Wave 4: y = sin(4x); the area between the curve and y = 0 is shad
 <div id="fig-collage-layout-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of 9 small line plots of random walks, each in its own color">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-collage-layout-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-collage-layout-output-3.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-layout-output-3.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-collage-layout" alt="A row of 9 small line plots of random walks, each in its own color" width="779" height="88"></a>
+<a href="m-figures-python_files/figure-html/fig-collage-layout-output-3.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-layout-output-3.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-collage-layout" alt="A row of 9 small line plots of random walks, each in its own color" width="779" height="88"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-collage-layout-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (c) Third collage
@@ -1458,7 +1456,7 @@ Figure&nbsp;4: Collages of 12, 15, and 9 random walks.
 <div id="fig-collage-gap-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of 12 small line plots of random walks, each in its own color">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-collage-gap-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-collage-gap-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-gap-output-1.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-collage-gap" alt="A row of 12 small line plots of random walks, each in its own color" width="779" height="88"></a>
+<a href="m-figures-python_files/figure-html/fig-collage-gap-output-1.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-gap-output-1.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-collage-gap" alt="A row of 12 small line plots of random walks, each in its own color" width="779" height="88"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-collage-gap-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) First collage
@@ -1473,7 +1471,7 @@ Figure&nbsp;4: Collages of 12, 15, and 9 random walks.
 <div id="fig-collage-gap-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of 15 small line plots of random walks, each in its own color">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-collage-gap-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-collage-gap-output-2.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-gap-output-2.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-collage-gap" alt="A row of 15 small line plots of random walks, each in its own color" width="779" height="88"></a>
+<a href="m-figures-python_files/figure-html/fig-collage-gap-output-2.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-gap-output-2.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-collage-gap" alt="A row of 15 small line plots of random walks, each in its own color" width="779" height="88"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-collage-gap-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Second collage
@@ -1487,7 +1485,7 @@ Figure&nbsp;4: Collages of 12, 15, and 9 random walks.
 <div id="fig-collage-gap-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of 9 small line plots of random walks, each in its own color">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-collage-gap-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="m-figures-python_files/figure-html/fig-collage-gap-output-3.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-gap-output-3.png" class="panzoom nolightbox figure-img" data-ref-parent="fig-collage-gap" alt="A row of 9 small line plots of random walks, each in its own color" width="779" height="88"></a>
+<a href="m-figures-python_files/figure-html/fig-collage-gap-output-3.png" class="panzoom-link" aria-label="Open image"><img src="m-figures-python_files/figure-html/fig-collage-gap-output-3.png" class="panzoom nolightbox figure-img" loading="lazy" data-ref-parent="fig-collage-gap" alt="A row of 9 small line plots of random walks, each in its own color" width="779" height="88"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-collage-gap-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (c) Third collage
@@ -2329,404 +2327,402 @@ Hunter, John D. 2007. <span>“Matplotlib: A 2D Graphics Environment.”</span> 
 <span id="cb28-231"><a href="#cb28-231" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb28-232"><a href="#cb28-232" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
 <span id="cb28-233"><a href="#cb28-233" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: printed</span></span>
-<span id="cb28-234"><a href="#cb28-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb28-235"><a href="#cb28-235" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-236"><a href="#cb28-236" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-237"><a href="#cb28-237" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
-<span id="cb28-238"><a href="#cb28-238" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 1: y = sin(x); the area between the curve and y = 0 is</span></span>
+<span id="cb28-234"><a href="#cb28-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-235"><a href="#cb28-235" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
+<span id="cb28-236"><a href="#cb28-236" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 1: y = sin(x); the area between the curve and y = 0 is</span></span>
+<span id="cb28-237"><a href="#cb28-237" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded."</span></span>
+<span id="cb28-238"><a href="#cb28-238" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 2: y = sin(2x); the area between the curve and y = 0 is</span></span>
 <span id="cb28-239"><a href="#cb28-239" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded."</span></span>
-<span id="cb28-240"><a href="#cb28-240" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 2: y = sin(2x); the area between the curve and y = 0 is</span></span>
-<span id="cb28-241"><a href="#cb28-241" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded."</span></span>
-<span id="cb28-242"><a href="#cb28-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-243"><a href="#cb28-243" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
-<span id="cb28-244"><a href="#cb28-244" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Printed between the two plots."</span>)</span>
-<span id="cb28-245"><a href="#cb28-245" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
-<span id="cb28-246"><a href="#cb28-246" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-240"><a href="#cb28-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-241"><a href="#cb28-241" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
+<span id="cb28-242"><a href="#cb28-242" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Printed between the two plots."</span>)</span>
+<span id="cb28-243"><a href="#cb28-243" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
+<span id="cb28-244"><a href="#cb28-244" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-245"><a href="#cb28-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-246"><a href="#cb28-246" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption above the image {expect-open="panzoom" expect-desc-position="top"}</span></span>
 <span id="cb28-247"><a href="#cb28-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-248"><a href="#cb28-248" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption above the image {expect-open="panzoom" expect-desc-position="top"}</span></span>
-<span id="cb28-249"><a href="#cb28-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-250"><a href="#cb28-250" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`desc-position: top`</span> under the <span class="in">`panzoom`</span> cell option. It opens in</span>
-<span id="cb28-251"><a href="#cb28-251" aria-hidden="true" tabindex="-1"></a>panzoom, with the caption above the image.</span>
-<span id="cb28-252"><a href="#cb28-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-255"><a href="#cb28-255" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-256"><a href="#cb28-256" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-257"><a href="#cb28-257" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: top</span></span>
-<span id="cb28-258"><a href="#cb28-258" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-259"><a href="#cb28-259" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-260"><a href="#cb28-260" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-261"><a href="#cb28-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-262"><a href="#cb28-262" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
-<span id="cb28-263"><a href="#cb28-263" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-248"><a href="#cb28-248" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`desc-position: top`</span> under the <span class="in">`panzoom`</span> cell option. It opens in</span>
+<span id="cb28-249"><a href="#cb28-249" aria-hidden="true" tabindex="-1"></a>panzoom, with the caption above the image.</span>
+<span id="cb28-250"><a href="#cb28-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-253"><a href="#cb28-253" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-254"><a href="#cb28-254" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-255"><a href="#cb28-255" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: top</span></span>
+<span id="cb28-256"><a href="#cb28-256" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-257"><a href="#cb28-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-258"><a href="#cb28-258" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-259"><a href="#cb28-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-260"><a href="#cb28-260" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
+<span id="cb28-261"><a href="#cb28-261" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-262"><a href="#cb28-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-263"><a href="#cb28-263" aria-hidden="true" tabindex="-1"></a><span class="fu">## No caption {expect-open="panzoom" expect-caption="none"}</span></span>
 <span id="cb28-264"><a href="#cb28-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-265"><a href="#cb28-265" aria-hidden="true" tabindex="-1"></a><span class="fu">## No caption {expect-open="panzoom" expect-caption="none"}</span></span>
-<span id="cb28-266"><a href="#cb28-266" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-267"><a href="#cb28-267" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`caption: false`</span> under the <span class="in">`panzoom`</span> cell option. The figure has a</span>
-<span id="cb28-268"><a href="#cb28-268" aria-hidden="true" tabindex="-1"></a>caption on the page, but it opens in panzoom without one.</span>
-<span id="cb28-269"><a href="#cb28-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-272"><a href="#cb28-272" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-273"><a href="#cb28-273" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-274"><a href="#cb28-274" aria-hidden="true" tabindex="-1"></a><span class="co">#|   caption: false</span></span>
-<span id="cb28-275"><a href="#cb28-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-276"><a href="#cb28-276" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-277"><a href="#cb28-277" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-278"><a href="#cb28-278" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-279"><a href="#cb28-279" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
-<span id="cb28-280"><a href="#cb28-280" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-265"><a href="#cb28-265" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`caption: false`</span> under the <span class="in">`panzoom`</span> cell option. The figure has a</span>
+<span id="cb28-266"><a href="#cb28-266" aria-hidden="true" tabindex="-1"></a>caption on the page, but it opens in panzoom without one.</span>
+<span id="cb28-267"><a href="#cb28-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-270"><a href="#cb28-270" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-271"><a href="#cb28-271" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-272"><a href="#cb28-272" aria-hidden="true" tabindex="-1"></a><span class="co">#|   caption: false</span></span>
+<span id="cb28-273"><a href="#cb28-273" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-274"><a href="#cb28-274" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-275"><a href="#cb28-275" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-276"><a href="#cb28-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-277"><a href="#cb28-277" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
+<span id="cb28-278"><a href="#cb28-278" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-279"><a href="#cb28-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-280"><a href="#cb28-280" aria-hidden="true" tabindex="-1"></a><span class="fu">## Citations {expect-references=""}</span></span>
 <span id="cb28-281"><a href="#cb28-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-282"><a href="#cb28-282" aria-hidden="true" tabindex="-1"></a><span class="fu">## Citations {expect-references=""}</span></span>
-<span id="cb28-283"><a href="#cb28-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-284"><a href="#cb28-284" aria-hidden="true" tabindex="-1"></a>A labeled figure with a citation in its caption, and a description with math and</span>
-<span id="cb28-285"><a href="#cb28-285" aria-hidden="true" tabindex="-1"></a>a citation. It opens in panzoom with all of them rendered, and both works are</span>
-<span id="cb28-286"><a href="#cb28-286" aria-hidden="true" tabindex="-1"></a>listed under <span class="co">[</span><span class="ot">References</span><span class="co">](#references)</span>.</span>
-<span id="cb28-287"><a href="#cb28-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-290"><a href="#cb28-290" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-291"><a href="#cb28-291" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-292"><a href="#cb28-292" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: 'A sine wave, $y = \sin(kx)$, drawn with Matplotlib [@hunter2007].'</span></span>
-<span id="cb28-293"><a href="#cb28-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-cited</span></span>
-<span id="cb28-294"><a href="#cb28-294" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-295"><a href="#cb28-295" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Wave 4: y = sin(4x), computed with NumPy [@harris2020]."</span></span>
-<span id="cb28-296"><a href="#cb28-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-297"><a href="#cb28-297" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
-<span id="cb28-298"><a href="#cb28-298" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-282"><a href="#cb28-282" aria-hidden="true" tabindex="-1"></a>A labeled figure with a citation in its caption, and a description with math and</span>
+<span id="cb28-283"><a href="#cb28-283" aria-hidden="true" tabindex="-1"></a>a citation. It opens in panzoom with all of them rendered, and both works are</span>
+<span id="cb28-284"><a href="#cb28-284" aria-hidden="true" tabindex="-1"></a>listed under <span class="co">[</span><span class="ot">References</span><span class="co">](#references)</span>.</span>
+<span id="cb28-285"><a href="#cb28-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-288"><a href="#cb28-288" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-289"><a href="#cb28-289" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-290"><a href="#cb28-290" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: 'A sine wave, $y = \sin(kx)$, drawn with Matplotlib [@hunter2007].'</span></span>
+<span id="cb28-291"><a href="#cb28-291" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-cited</span></span>
+<span id="cb28-292"><a href="#cb28-292" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-293"><a href="#cb28-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Wave 4: y = sin(4x), computed with NumPy [@harris2020]."</span></span>
+<span id="cb28-294"><a href="#cb28-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-295"><a href="#cb28-295" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
+<span id="cb28-296"><a href="#cb28-296" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-297"><a href="#cb28-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-298"><a href="#cb28-298" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code in a caption {expect-open="panzoom"}</span></span>
 <span id="cb28-299"><a href="#cb28-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-300"><a href="#cb28-300" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code in a caption {expect-open="panzoom"}</span></span>
-<span id="cb28-301"><a href="#cb28-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-302"><a href="#cb28-302" aria-hidden="true" tabindex="-1"></a>A cell with code in its caption and description. It opens in panzoom with both</span>
-<span id="cb28-303"><a href="#cb28-303" aria-hidden="true" tabindex="-1"></a>shown as code.</span>
-<span id="cb28-304"><a href="#cb28-304" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-307"><a href="#cb28-307" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-308"><a href="#cb28-308" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-309"><a href="#cb28-309" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: "The plot comes from `wave(3)`."</span></span>
-<span id="cb28-310"><a href="#cb28-310" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-311"><a href="#cb28-311" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-312"><a href="#cb28-312" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 3: `y = np.sin(3 * x)`; the area between the curve and y = 0 is</span></span>
-<span id="cb28-313"><a href="#cb28-313" aria-hidden="true" tabindex="-1"></a><span class="co">#|   shaded.</span></span>
-<span id="cb28-314"><a href="#cb28-314" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-315"><a href="#cb28-315" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
-<span id="cb28-316"><a href="#cb28-316" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-300"><a href="#cb28-300" aria-hidden="true" tabindex="-1"></a>A cell with code in its caption and description. It opens in panzoom with both</span>
+<span id="cb28-301"><a href="#cb28-301" aria-hidden="true" tabindex="-1"></a>shown as code.</span>
+<span id="cb28-302"><a href="#cb28-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-305"><a href="#cb28-305" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-306"><a href="#cb28-306" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-307"><a href="#cb28-307" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: "The plot comes from `wave(3)`."</span></span>
+<span id="cb28-308"><a href="#cb28-308" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-309"><a href="#cb28-309" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-310"><a href="#cb28-310" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 3: `y = np.sin(3 * x)`; the area between the curve and y = 0 is</span></span>
+<span id="cb28-311"><a href="#cb28-311" aria-hidden="true" tabindex="-1"></a><span class="co">#|   shaded.</span></span>
+<span id="cb28-312"><a href="#cb28-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-313"><a href="#cb28-313" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
+<span id="cb28-314"><a href="#cb28-314" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-315"><a href="#cb28-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-316"><a href="#cb28-316" aria-hidden="true" tabindex="-1"></a><span class="fu">## Long description {expect-open="panzoom" expect-scroll="description"}</span></span>
 <span id="cb28-317"><a href="#cb28-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-318"><a href="#cb28-318" aria-hidden="true" tabindex="-1"></a><span class="fu">## Long description {expect-open="panzoom" expect-scroll="description"}</span></span>
-<span id="cb28-319"><a href="#cb28-319" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-320"><a href="#cb28-320" aria-hidden="true" tabindex="-1"></a>A cell with a description longer than its panel, under the <span class="in">`panzoom`</span> cell</span>
-<span id="cb28-321"><a href="#cb28-321" aria-hidden="true" tabindex="-1"></a>option. It opens in panzoom, and the description panel scrolls. Tab reaches the</span>
-<span id="cb28-322"><a href="#cb28-322" aria-hidden="true" tabindex="-1"></a>panel, and the arrow keys, Page Up and Page Down, Home, End, and Space scroll</span>
-<span id="cb28-323"><a href="#cb28-323" aria-hidden="true" tabindex="-1"></a>it.</span>
-<span id="cb28-324"><a href="#cb28-324" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-327"><a href="#cb28-327" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-328"><a href="#cb28-328" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-329"><a href="#cb28-329" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: &gt;-</span></span>
-<span id="cb28-330"><a href="#cb28-330" aria-hidden="true" tabindex="-1"></a><span class="co">#|     This description is long on purpose: it is taller than the space the</span></span>
-<span id="cb28-331"><a href="#cb28-331" aria-hidden="true" tabindex="-1"></a><span class="co">#|     viewer gives a description, so its panel scrolls. With a mouse or</span></span>
-<span id="cb28-332"><a href="#cb28-332" aria-hidden="true" tabindex="-1"></a><span class="co">#|     trackpad, scrolling over the panel scrolls it. From the keyboard, Tab</span></span>
-<span id="cb28-333"><a href="#cb28-333" aria-hidden="true" tabindex="-1"></a><span class="co">#|     moves focus to the panel, and then the arrow keys, Page Up and Page Down,</span></span>
-<span id="cb28-334"><a href="#cb28-334" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Home, End and Space scroll it, as they would scroll a page. The image</span></span>
-<span id="cb28-335"><a href="#cb28-335" aria-hidden="true" tabindex="-1"></a><span class="co">#|     stays where it is meanwhile, and the page behind the viewer doesn't move.</span></span>
-<span id="cb28-336"><a href="#cb28-336" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Tab again moves on to the close button, and Esc still closes the viewer.</span></span>
-<span id="cb28-337"><a href="#cb28-337" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Plots like this one often come with long notes: what was measured, how,</span></span>
-<span id="cb28-338"><a href="#cb28-338" aria-hidden="true" tabindex="-1"></a><span class="co">#|     and over what range; what the axes mean; what to look for and what to</span></span>
-<span id="cb28-339"><a href="#cb28-339" aria-hidden="true" tabindex="-1"></a><span class="co">#|     ignore. Notes like these can run to several paragraphs, and a reader who</span></span>
-<span id="cb28-340"><a href="#cb28-340" aria-hidden="true" tabindex="-1"></a><span class="co">#|     uses the keyboard must be able to read all of them, not just the lines</span></span>
-<span id="cb28-341"><a href="#cb28-341" aria-hidden="true" tabindex="-1"></a><span class="co">#|     that fit. In a short window, or on a phone, the panel is smaller still,</span></span>
-<span id="cb28-342"><a href="#cb28-342" aria-hidden="true" tabindex="-1"></a><span class="co">#|     so even a description of two or three sentences can scroll there. The</span></span>
-<span id="cb28-343"><a href="#cb28-343" aria-hidden="true" tabindex="-1"></a><span class="co">#|     panel is a Tab stop only while it scrolls, so a short description adds no</span></span>
-<span id="cb28-344"><a href="#cb28-344" aria-hidden="true" tabindex="-1"></a><span class="co">#|     extra stop. The rest of this description only adds length, so that it</span></span>
-<span id="cb28-345"><a href="#cb28-345" aria-hidden="true" tabindex="-1"></a><span class="co">#|     scrolls in every window the tests use, including the wide screen, where</span></span>
-<span id="cb28-346"><a href="#cb28-346" aria-hidden="true" tabindex="-1"></a><span class="co">#|     the panel is tallest and its lines are longest. The wave rises from zero</span></span>
-<span id="cb28-347"><a href="#cb28-347" aria-hidden="true" tabindex="-1"></a><span class="co">#|     to one over the first quarter of each period, falls back to zero at the</span></span>
-<span id="cb28-348"><a href="#cb28-348" aria-hidden="true" tabindex="-1"></a><span class="co">#|     half period, reaches minus one at three quarters, and returns to zero at</span></span>
-<span id="cb28-349"><a href="#cb28-349" aria-hidden="true" tabindex="-1"></a><span class="co">#|     the end of the period. The shaded area above the axis equals the shaded</span></span>
-<span id="cb28-350"><a href="#cb28-350" aria-hidden="true" tabindex="-1"></a><span class="co">#|     area below it over each whole period, so the mean of the wave is zero.</span></span>
-<span id="cb28-351"><a href="#cb28-351" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Doubling k halves the period and doubles the number of crossings, and the</span></span>
-<span id="cb28-352"><a href="#cb28-352" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shading follows the curve wherever it goes. The curve is drawn with 400</span></span>
-<span id="cb28-353"><a href="#cb28-353" aria-hidden="true" tabindex="-1"></a><span class="co">#|     points, enough that it looks smooth at any zoom the viewer allows. Its</span></span>
-<span id="cb28-354"><a href="#cb28-354" aria-hidden="true" tabindex="-1"></a><span class="co">#|     color comes from the Dark2 palette, one color per wave, and its shading</span></span>
-<span id="cb28-355"><a href="#cb28-355" aria-hidden="true" tabindex="-1"></a><span class="co">#|     is the same color at a third of the strength, so the curve stays the</span></span>
-<span id="cb28-356"><a href="#cb28-356" aria-hidden="true" tabindex="-1"></a><span class="co">#|     strongest line in the plot. The title names the wave, the x axis runs</span></span>
-<span id="cb28-357"><a href="#cb28-357" aria-hidden="true" tabindex="-1"></a><span class="co">#|     over two whole periods, and the y axis is labeled with the formula the</span></span>
-<span id="cb28-358"><a href="#cb28-358" aria-hidden="true" tabindex="-1"></a><span class="co">#|     curve follows. Each of these choices is made once, in the helper, so</span></span>
-<span id="cb28-359"><a href="#cb28-359" aria-hidden="true" tabindex="-1"></a><span class="co">#|     every wave on this page is drawn the same way and only k changes. Nothing</span></span>
-<span id="cb28-360"><a href="#cb28-360" aria-hidden="true" tabindex="-1"></a><span class="co">#|     in this description is needed for the test except its length: a</span></span>
-<span id="cb28-361"><a href="#cb28-361" aria-hidden="true" tabindex="-1"></a><span class="co">#|     description this long scrolls in any window.</span></span>
-<span id="cb28-362"><a href="#cb28-362" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-363"><a href="#cb28-363" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-364"><a href="#cb28-364" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-365"><a href="#cb28-365" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-366"><a href="#cb28-366" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
-<span id="cb28-367"><a href="#cb28-367" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-318"><a href="#cb28-318" aria-hidden="true" tabindex="-1"></a>A cell with a description longer than its panel, under the <span class="in">`panzoom`</span> cell</span>
+<span id="cb28-319"><a href="#cb28-319" aria-hidden="true" tabindex="-1"></a>option. It opens in panzoom, and the description panel scrolls. Tab reaches the</span>
+<span id="cb28-320"><a href="#cb28-320" aria-hidden="true" tabindex="-1"></a>panel, and the arrow keys, Page Up and Page Down, Home, End, and Space scroll</span>
+<span id="cb28-321"><a href="#cb28-321" aria-hidden="true" tabindex="-1"></a>it.</span>
+<span id="cb28-322"><a href="#cb28-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-325"><a href="#cb28-325" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-326"><a href="#cb28-326" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-327"><a href="#cb28-327" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: &gt;-</span></span>
+<span id="cb28-328"><a href="#cb28-328" aria-hidden="true" tabindex="-1"></a><span class="co">#|     This description is long on purpose: it is taller than the space the</span></span>
+<span id="cb28-329"><a href="#cb28-329" aria-hidden="true" tabindex="-1"></a><span class="co">#|     viewer gives a description, so its panel scrolls. With a mouse or</span></span>
+<span id="cb28-330"><a href="#cb28-330" aria-hidden="true" tabindex="-1"></a><span class="co">#|     trackpad, scrolling over the panel scrolls it. From the keyboard, Tab</span></span>
+<span id="cb28-331"><a href="#cb28-331" aria-hidden="true" tabindex="-1"></a><span class="co">#|     moves focus to the panel, and then the arrow keys, Page Up and Page Down,</span></span>
+<span id="cb28-332"><a href="#cb28-332" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Home, End and Space scroll it, as they would scroll a page. The image</span></span>
+<span id="cb28-333"><a href="#cb28-333" aria-hidden="true" tabindex="-1"></a><span class="co">#|     stays where it is meanwhile, and the page behind the viewer doesn't move.</span></span>
+<span id="cb28-334"><a href="#cb28-334" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Tab again moves on to the close button, and Esc still closes the viewer.</span></span>
+<span id="cb28-335"><a href="#cb28-335" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Plots like this one often come with long notes: what was measured, how,</span></span>
+<span id="cb28-336"><a href="#cb28-336" aria-hidden="true" tabindex="-1"></a><span class="co">#|     and over what range; what the axes mean; what to look for and what to</span></span>
+<span id="cb28-337"><a href="#cb28-337" aria-hidden="true" tabindex="-1"></a><span class="co">#|     ignore. Notes like these can run to several paragraphs, and a reader who</span></span>
+<span id="cb28-338"><a href="#cb28-338" aria-hidden="true" tabindex="-1"></a><span class="co">#|     uses the keyboard must be able to read all of them, not just the lines</span></span>
+<span id="cb28-339"><a href="#cb28-339" aria-hidden="true" tabindex="-1"></a><span class="co">#|     that fit. In a short window, or on a phone, the panel is smaller still,</span></span>
+<span id="cb28-340"><a href="#cb28-340" aria-hidden="true" tabindex="-1"></a><span class="co">#|     so even a description of two or three sentences can scroll there. The</span></span>
+<span id="cb28-341"><a href="#cb28-341" aria-hidden="true" tabindex="-1"></a><span class="co">#|     panel is a Tab stop only while it scrolls, so a short description adds no</span></span>
+<span id="cb28-342"><a href="#cb28-342" aria-hidden="true" tabindex="-1"></a><span class="co">#|     extra stop. The rest of this description only adds length, so that it</span></span>
+<span id="cb28-343"><a href="#cb28-343" aria-hidden="true" tabindex="-1"></a><span class="co">#|     scrolls in every window the tests use, including the wide screen, where</span></span>
+<span id="cb28-344"><a href="#cb28-344" aria-hidden="true" tabindex="-1"></a><span class="co">#|     the panel is tallest and its lines are longest. The wave rises from zero</span></span>
+<span id="cb28-345"><a href="#cb28-345" aria-hidden="true" tabindex="-1"></a><span class="co">#|     to one over the first quarter of each period, falls back to zero at the</span></span>
+<span id="cb28-346"><a href="#cb28-346" aria-hidden="true" tabindex="-1"></a><span class="co">#|     half period, reaches minus one at three quarters, and returns to zero at</span></span>
+<span id="cb28-347"><a href="#cb28-347" aria-hidden="true" tabindex="-1"></a><span class="co">#|     the end of the period. The shaded area above the axis equals the shaded</span></span>
+<span id="cb28-348"><a href="#cb28-348" aria-hidden="true" tabindex="-1"></a><span class="co">#|     area below it over each whole period, so the mean of the wave is zero.</span></span>
+<span id="cb28-349"><a href="#cb28-349" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Doubling k halves the period and doubles the number of crossings, and the</span></span>
+<span id="cb28-350"><a href="#cb28-350" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shading follows the curve wherever it goes. The curve is drawn with 400</span></span>
+<span id="cb28-351"><a href="#cb28-351" aria-hidden="true" tabindex="-1"></a><span class="co">#|     points, enough that it looks smooth at any zoom the viewer allows. Its</span></span>
+<span id="cb28-352"><a href="#cb28-352" aria-hidden="true" tabindex="-1"></a><span class="co">#|     color comes from the Dark2 palette, one color per wave, and its shading</span></span>
+<span id="cb28-353"><a href="#cb28-353" aria-hidden="true" tabindex="-1"></a><span class="co">#|     is the same color at a third of the strength, so the curve stays the</span></span>
+<span id="cb28-354"><a href="#cb28-354" aria-hidden="true" tabindex="-1"></a><span class="co">#|     strongest line in the plot. The title names the wave, the x axis runs</span></span>
+<span id="cb28-355"><a href="#cb28-355" aria-hidden="true" tabindex="-1"></a><span class="co">#|     over two whole periods, and the y axis is labeled with the formula the</span></span>
+<span id="cb28-356"><a href="#cb28-356" aria-hidden="true" tabindex="-1"></a><span class="co">#|     curve follows. Each of these choices is made once, in the helper, so</span></span>
+<span id="cb28-357"><a href="#cb28-357" aria-hidden="true" tabindex="-1"></a><span class="co">#|     every wave on this page is drawn the same way and only k changes. Nothing</span></span>
+<span id="cb28-358"><a href="#cb28-358" aria-hidden="true" tabindex="-1"></a><span class="co">#|     in this description is needed for the test except its length: a</span></span>
+<span id="cb28-359"><a href="#cb28-359" aria-hidden="true" tabindex="-1"></a><span class="co">#|     description this long scrolls in any window.</span></span>
+<span id="cb28-360"><a href="#cb28-360" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-361"><a href="#cb28-361" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-362"><a href="#cb28-362" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-363"><a href="#cb28-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-364"><a href="#cb28-364" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
+<span id="cb28-365"><a href="#cb28-365" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-366"><a href="#cb28-366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-367"><a href="#cb28-367" aria-hidden="true" tabindex="-1"></a><span class="fu">## png and pdf {expect-open="panzoom" expect-fit="contain"}</span></span>
 <span id="cb28-368"><a href="#cb28-368" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-369"><a href="#cb28-369" aria-hidden="true" tabindex="-1"></a><span class="fu">## png and pdf {expect-open="panzoom" expect-fit="contain"}</span></span>
-<span id="cb28-370"><a href="#cb28-370" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-371"><a href="#cb28-371" aria-hidden="true" tabindex="-1"></a>A plot written as both a png and a pdf. Jupyter ignores <span class="in">`fig-format`</span> on a cell,</span>
-<span id="cb28-372"><a href="#cb28-372" aria-hidden="true" tabindex="-1"></a>so the cell switches the matplotlib output to png and pdf itself, and back to</span>
-<span id="cb28-373"><a href="#cb28-373" aria-hidden="true" tabindex="-1"></a>the default (retina png) after. The page shows the png, which opens in panzoom.</span>
-<span id="cb28-374"><a href="#cb28-374" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-377"><a href="#cb28-377" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-378"><a href="#cb28-378" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-379"><a href="#cb28-379" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-380"><a href="#cb28-380" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-381"><a href="#cb28-381" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-382"><a href="#cb28-382" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-383"><a href="#cb28-383" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"png"</span>, <span class="st">"pdf"</span>]</span>
-<span id="cb28-384"><a href="#cb28-384" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
-<span id="cb28-385"><a href="#cb28-385" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"retina"</span>]</span>
-<span id="cb28-386"><a href="#cb28-386" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-369"><a href="#cb28-369" aria-hidden="true" tabindex="-1"></a>A plot written as both a png and a pdf. Jupyter ignores <span class="in">`fig-format`</span> on a cell,</span>
+<span id="cb28-370"><a href="#cb28-370" aria-hidden="true" tabindex="-1"></a>so the cell switches the matplotlib output to png and pdf itself, and back to</span>
+<span id="cb28-371"><a href="#cb28-371" aria-hidden="true" tabindex="-1"></a>the default (retina png) after. The page shows the png, which opens in panzoom.</span>
+<span id="cb28-372"><a href="#cb28-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-375"><a href="#cb28-375" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-376"><a href="#cb28-376" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-377"><a href="#cb28-377" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-378"><a href="#cb28-378" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-379"><a href="#cb28-379" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-380"><a href="#cb28-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-381"><a href="#cb28-381" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"png"</span>, <span class="st">"pdf"</span>]</span>
+<span id="cb28-382"><a href="#cb28-382" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
+<span id="cb28-383"><a href="#cb28-383" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"retina"</span>]</span>
+<span id="cb28-384"><a href="#cb28-384" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-385"><a href="#cb28-385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-386"><a href="#cb28-386" aria-hidden="true" tabindex="-1"></a><span class="fu">## jpeg {expect-open="panzoom" expect-fit="contain"}</span></span>
 <span id="cb28-387"><a href="#cb28-387" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-388"><a href="#cb28-388" aria-hidden="true" tabindex="-1"></a><span class="fu">## jpeg {expect-open="panzoom" expect-fit="contain"}</span></span>
+<span id="cb28-388"><a href="#cb28-388" aria-hidden="true" tabindex="-1"></a>A plot written as a jpeg, set the same way. It opens in panzoom.</span>
 <span id="cb28-389"><a href="#cb28-389" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-390"><a href="#cb28-390" aria-hidden="true" tabindex="-1"></a>A plot written as a jpeg, set the same way. It opens in panzoom.</span>
-<span id="cb28-391"><a href="#cb28-391" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-394"><a href="#cb28-394" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-395"><a href="#cb28-395" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-396"><a href="#cb28-396" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-397"><a href="#cb28-397" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-398"><a href="#cb28-398" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-399"><a href="#cb28-399" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-400"><a href="#cb28-400" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"jpeg"</span>]</span>
-<span id="cb28-401"><a href="#cb28-401" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
-<span id="cb28-402"><a href="#cb28-402" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"retina"</span>]</span>
-<span id="cb28-403"><a href="#cb28-403" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-392"><a href="#cb28-392" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-393"><a href="#cb28-393" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-394"><a href="#cb28-394" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-395"><a href="#cb28-395" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-396"><a href="#cb28-396" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-397"><a href="#cb28-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-398"><a href="#cb28-398" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"jpeg"</span>]</span>
+<span id="cb28-399"><a href="#cb28-399" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
+<span id="cb28-400"><a href="#cb28-400" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>config InlineBackend.figure_formats <span class="op">=</span> [<span class="st">"retina"</span>]</span>
+<span id="cb28-401"><a href="#cb28-401" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-402"><a href="#cb28-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-403"><a href="#cb28-403" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tall strip {expect-fit="width" shift-scroll="none" alt-scroll="y"}</span></span>
 <span id="cb28-404"><a href="#cb28-404" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-405"><a href="#cb28-405" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tall strip {expect-fit="width" shift-scroll="none" alt-scroll="y"}</span></span>
-<span id="cb28-406"><a href="#cb28-406" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-407"><a href="#cb28-407" aria-hidden="true" tabindex="-1"></a>A 3 × 10 inch strip. It opens at screen width from its top, and Alt+scroll moves</span>
-<span id="cb28-408"><a href="#cb28-408" aria-hidden="true" tabindex="-1"></a>up and down. Shift+scroll doesn't move it.</span>
-<span id="cb28-409"><a href="#cb28-409" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-412"><a href="#cb28-412" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-413"><a href="#cb28-413" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-414"><a href="#cb28-414" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A column of 8 small line plots of random walks"</span></span>
-<span id="cb28-415"><a href="#cb28-415" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A 3 × 10 inch strip of 8 random walks."</span></span>
-<span id="cb28-416"><a href="#cb28-416" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-417"><a href="#cb28-417" aria-hidden="true" tabindex="-1"></a>strip(seed<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb28-418"><a href="#cb28-418" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-405"><a href="#cb28-405" aria-hidden="true" tabindex="-1"></a>A 3 × 10 inch strip. It opens at screen width from its top, and Alt+scroll moves</span>
+<span id="cb28-406"><a href="#cb28-406" aria-hidden="true" tabindex="-1"></a>up and down. Shift+scroll doesn't move it.</span>
+<span id="cb28-407"><a href="#cb28-407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-410"><a href="#cb28-410" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-411"><a href="#cb28-411" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-412"><a href="#cb28-412" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A column of 8 small line plots of random walks"</span></span>
+<span id="cb28-413"><a href="#cb28-413" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "A 3 × 10 inch strip of 8 random walks."</span></span>
+<span id="cb28-414"><a href="#cb28-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-415"><a href="#cb28-415" aria-hidden="true" tabindex="-1"></a>strip(seed<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb28-416"><a href="#cb28-416" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-417"><a href="#cb28-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-418"><a href="#cb28-418" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit to width {expect-open="panzoom" expect-fit="width" expect-zoom-out="yes"}</span></span>
 <span id="cb28-419"><a href="#cb28-419" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-420"><a href="#cb28-420" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit to width {expect-open="panzoom" expect-fit="width" expect-zoom-out="yes"}</span></span>
-<span id="cb28-421"><a href="#cb28-421" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-422"><a href="#cb28-422" aria-hidden="true" tabindex="-1"></a>An ordinary plot with <span class="in">`fit: width`</span>. Filling the width makes the plot taller than</span>
-<span id="cb28-423"><a href="#cb28-423" aria-hidden="true" tabindex="-1"></a>the screen, so it opens cut off at the top and bottom, and zooming out shows the</span>
-<span id="cb28-424"><a href="#cb28-424" aria-hidden="true" tabindex="-1"></a>whole plot.</span>
-<span id="cb28-425"><a href="#cb28-425" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-428"><a href="#cb28-428" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-429"><a href="#cb28-429" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-430"><a href="#cb28-430" aria-hidden="true" tabindex="-1"></a><span class="co">#|   fit: width</span></span>
-<span id="cb28-431"><a href="#cb28-431" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-432"><a href="#cb28-432" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-433"><a href="#cb28-433" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-434"><a href="#cb28-434" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-435"><a href="#cb28-435" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
-<span id="cb28-436"><a href="#cb28-436" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-420"><a href="#cb28-420" aria-hidden="true" tabindex="-1"></a>An ordinary plot with <span class="in">`fit: width`</span>. Filling the width makes the plot taller than</span>
+<span id="cb28-421"><a href="#cb28-421" aria-hidden="true" tabindex="-1"></a>the screen, so it opens cut off at the top and bottom, and zooming out shows the</span>
+<span id="cb28-422"><a href="#cb28-422" aria-hidden="true" tabindex="-1"></a>whole plot.</span>
+<span id="cb28-423"><a href="#cb28-423" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-426"><a href="#cb28-426" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-427"><a href="#cb28-427" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-428"><a href="#cb28-428" aria-hidden="true" tabindex="-1"></a><span class="co">#|   fit: width</span></span>
+<span id="cb28-429"><a href="#cb28-429" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-430"><a href="#cb28-430" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-431"><a href="#cb28-431" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-432"><a href="#cb28-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-433"><a href="#cb28-433" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
+<span id="cb28-434"><a href="#cb28-434" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-435"><a href="#cb28-435" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-436"><a href="#cb28-436" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit to height on a wide figure {expect-open="panzoom" expect-fit="height" expect-zoom-out="yes"}</span></span>
 <span id="cb28-437"><a href="#cb28-437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-438"><a href="#cb28-438" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fit to height on a wide figure {expect-open="panzoom" expect-fit="height" expect-zoom-out="yes"}</span></span>
-<span id="cb28-439"><a href="#cb28-439" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-440"><a href="#cb28-440" aria-hidden="true" tabindex="-1"></a>An 8 × 3 inch figure with <span class="in">`fit: height`</span>. It isn't a strip, since shown whole it</span>
-<span id="cb28-441"><a href="#cb28-441" aria-hidden="true" tabindex="-1"></a>is over a quarter of the screen tall, so <span class="in">`fit: auto`</span> would open it whole. With</span>
-<span id="cb28-442"><a href="#cb28-442" aria-hidden="true" tabindex="-1"></a><span class="in">`fit: height`</span>, it opens filling the screen height, up to its real size, at the</span>
-<span id="cb28-443"><a href="#cb28-443" aria-hidden="true" tabindex="-1"></a>spot you clicked, and zooms out to the whole figure.</span>
-<span id="cb28-444"><a href="#cb28-444" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-447"><a href="#cb28-447" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-448"><a href="#cb28-448" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-449"><a href="#cb28-449" aria-hidden="true" tabindex="-1"></a><span class="co">#|   fit: height</span></span>
-<span id="cb28-450"><a href="#cb28-450" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A row of 3 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-451"><a href="#cb28-451" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "An 8 × 3 inch collage of 3 random walks."</span></span>
-<span id="cb28-452"><a href="#cb28-452" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-453"><a href="#cb28-453" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">1</span>, n<span class="op">=</span><span class="dv">3</span>, height<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb28-454"><a href="#cb28-454" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-438"><a href="#cb28-438" aria-hidden="true" tabindex="-1"></a>An 8 × 3 inch figure with <span class="in">`fit: height`</span>. It isn't a strip, since shown whole it</span>
+<span id="cb28-439"><a href="#cb28-439" aria-hidden="true" tabindex="-1"></a>is over a quarter of the screen tall, so <span class="in">`fit: auto`</span> would open it whole. With</span>
+<span id="cb28-440"><a href="#cb28-440" aria-hidden="true" tabindex="-1"></a><span class="in">`fit: height`</span>, it opens filling the screen height, up to its real size, at the</span>
+<span id="cb28-441"><a href="#cb28-441" aria-hidden="true" tabindex="-1"></a>spot you clicked, and zooms out to the whole figure.</span>
+<span id="cb28-442"><a href="#cb28-442" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-445"><a href="#cb28-445" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-446"><a href="#cb28-446" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-447"><a href="#cb28-447" aria-hidden="true" tabindex="-1"></a><span class="co">#|   fit: height</span></span>
+<span id="cb28-448"><a href="#cb28-448" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A row of 3 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-449"><a href="#cb28-449" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "An 8 × 3 inch collage of 3 random walks."</span></span>
+<span id="cb28-450"><a href="#cb28-450" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-451"><a href="#cb28-451" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">1</span>, n<span class="op">=</span><span class="dv">3</span>, height<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb28-452"><a href="#cb28-452" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-453"><a href="#cb28-453" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-454"><a href="#cb28-454" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery of two collages {expect-fit="height"}</span></span>
 <span id="cb28-455"><a href="#cb28-455" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-456"><a href="#cb28-456" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery of two collages {expect-fit="height"}</span></span>
-<span id="cb28-457"><a href="#cb28-457" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-458"><a href="#cb28-458" aria-hidden="true" tabindex="-1"></a>Two collages in a gallery, 6.4 × 0.8 inches (12 panels) and 8 × 0.8 inches (15</span>
-<span id="cb28-459"><a href="#cb28-459" aria-hidden="true" tabindex="-1"></a>panels), so their panels have the same shape. Each opens at [screen</span>
-<span id="cb28-460"><a href="#cb28-460" aria-hidden="true" tabindex="-1"></a>height](h-wide-and-tall-r.html#at-screen-height). The left and right arrow keys</span>
-<span id="cb28-461"><a href="#cb28-461" aria-hidden="true" tabindex="-1"></a>always switch between them, the same as the previous and next buttons;</span>
-<span id="cb28-462"><a href="#cb28-462" aria-hidden="true" tabindex="-1"></a>Ctrl/Cmd+arrow (or dragging) pans along a collage instead. The viewer keeps the</span>
-<span id="cb28-463"><a href="#cb28-463" aria-hidden="true" tabindex="-1"></a>sides of the screen free for the buttons.</span>
-<span id="cb28-464"><a href="#cb28-464" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-467"><a href="#cb28-467" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-468"><a href="#cb28-468" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-469"><a href="#cb28-469" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: collages</span></span>
-<span id="cb28-470"><a href="#cb28-470" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb28-471"><a href="#cb28-471" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 12 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-472"><a href="#cb28-472" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 15 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-473"><a href="#cb28-473" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
-<span id="cb28-474"><a href="#cb28-474" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A 6.4 × 0.8 inch collage of 12 random walks."</span></span>
-<span id="cb28-475"><a href="#cb28-475" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "An 8 × 0.8 inch collage of 15 random walks."</span></span>
-<span id="cb28-476"><a href="#cb28-476" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-477"><a href="#cb28-477" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">2</span>, n<span class="op">=</span><span class="dv">12</span>, width<span class="op">=</span><span class="fl">6.4</span>)</span>
-<span id="cb28-478"><a href="#cb28-478" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">3</span>, n<span class="op">=</span><span class="dv">15</span>)</span>
-<span id="cb28-479"><a href="#cb28-479" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-456"><a href="#cb28-456" aria-hidden="true" tabindex="-1"></a>Two collages in a gallery, 6.4 × 0.8 inches (12 panels) and 8 × 0.8 inches (15</span>
+<span id="cb28-457"><a href="#cb28-457" aria-hidden="true" tabindex="-1"></a>panels), so their panels have the same shape. Each opens at [screen</span>
+<span id="cb28-458"><a href="#cb28-458" aria-hidden="true" tabindex="-1"></a>height](h-wide-and-tall-r.html#at-screen-height). The left and right arrow keys</span>
+<span id="cb28-459"><a href="#cb28-459" aria-hidden="true" tabindex="-1"></a>always switch between them, the same as the previous and next buttons;</span>
+<span id="cb28-460"><a href="#cb28-460" aria-hidden="true" tabindex="-1"></a>Ctrl/Cmd+arrow (or dragging) pans along a collage instead. The viewer keeps the</span>
+<span id="cb28-461"><a href="#cb28-461" aria-hidden="true" tabindex="-1"></a>sides of the screen free for the buttons.</span>
+<span id="cb28-462"><a href="#cb28-462" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-465"><a href="#cb28-465" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-466"><a href="#cb28-466" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-467"><a href="#cb28-467" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: collages</span></span>
+<span id="cb28-468"><a href="#cb28-468" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb28-469"><a href="#cb28-469" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 12 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-470"><a href="#cb28-470" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 15 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-471"><a href="#cb28-471" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
+<span id="cb28-472"><a href="#cb28-472" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A 6.4 × 0.8 inch collage of 12 random walks."</span></span>
+<span id="cb28-473"><a href="#cb28-473" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "An 8 × 0.8 inch collage of 15 random walks."</span></span>
+<span id="cb28-474"><a href="#cb28-474" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-475"><a href="#cb28-475" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">2</span>, n<span class="op">=</span><span class="dv">12</span>, width<span class="op">=</span><span class="fl">6.4</span>)</span>
+<span id="cb28-476"><a href="#cb28-476" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">3</span>, n<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb28-477"><a href="#cb28-477" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-478"><a href="#cb28-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-479"><a href="#cb28-479" aria-hidden="true" tabindex="-1"></a><span class="fu">## Strips side by side {expect-fit="width"}</span></span>
 <span id="cb28-480"><a href="#cb28-480" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-481"><a href="#cb28-481" aria-hidden="true" tabindex="-1"></a><span class="fu">## Strips side by side {expect-fit="width"}</span></span>
-<span id="cb28-482"><a href="#cb28-482" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-483"><a href="#cb28-483" aria-hidden="true" tabindex="-1"></a>Two tall strips side by side as subfigures. Each opens at screen width, and the</span>
-<span id="cb28-484"><a href="#cb28-484" aria-hidden="true" tabindex="-1"></a>two form a gallery.</span>
-<span id="cb28-485"><a href="#cb28-485" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-488"><a href="#cb28-488" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-489"><a href="#cb28-489" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-490"><a href="#cb28-490" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-strip-cols</span></span>
-<span id="cb28-491"><a href="#cb28-491" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
-<span id="cb28-492"><a href="#cb28-492" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb28-493"><a href="#cb28-493" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A column of 8 small line plots of random walks"</span></span>
-<span id="cb28-494"><a href="#cb28-494" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A column of 8 small line plots of random walks"</span></span>
-<span id="cb28-495"><a href="#cb28-495" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Two 3 × 10 inch strips of 8 random walks, side by side."</span></span>
-<span id="cb28-496"><a href="#cb28-496" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap: ["First strip", "Second strip"]</span></span>
-<span id="cb28-497"><a href="#cb28-497" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-498"><a href="#cb28-498" aria-hidden="true" tabindex="-1"></a>strip(seed<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb28-499"><a href="#cb28-499" aria-hidden="true" tabindex="-1"></a>strip(seed<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb28-500"><a href="#cb28-500" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-481"><a href="#cb28-481" aria-hidden="true" tabindex="-1"></a>Two tall strips side by side as subfigures. Each opens at screen width, and the</span>
+<span id="cb28-482"><a href="#cb28-482" aria-hidden="true" tabindex="-1"></a>two form a gallery.</span>
+<span id="cb28-483"><a href="#cb28-483" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-486"><a href="#cb28-486" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-487"><a href="#cb28-487" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-488"><a href="#cb28-488" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-strip-cols</span></span>
+<span id="cb28-489"><a href="#cb28-489" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
+<span id="cb28-490"><a href="#cb28-490" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb28-491"><a href="#cb28-491" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A column of 8 small line plots of random walks"</span></span>
+<span id="cb28-492"><a href="#cb28-492" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A column of 8 small line plots of random walks"</span></span>
+<span id="cb28-493"><a href="#cb28-493" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Two 3 × 10 inch strips of 8 random walks, side by side."</span></span>
+<span id="cb28-494"><a href="#cb28-494" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap: ["First strip", "Second strip"]</span></span>
+<span id="cb28-495"><a href="#cb28-495" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-496"><a href="#cb28-496" aria-hidden="true" tabindex="-1"></a>strip(seed<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb28-497"><a href="#cb28-497" aria-hidden="true" tabindex="-1"></a>strip(seed<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb28-498"><a href="#cb28-498" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-499"><a href="#cb28-499" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-500"><a href="#cb28-500" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery with the caption on the right {expect-open="panzoom" expect-desc-position="right" expect-steps="true"}</span></span>
 <span id="cb28-501"><a href="#cb28-501" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-502"><a href="#cb28-502" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery with the caption on the right {expect-open="panzoom" expect-desc-position="right" expect-steps="true"}</span></span>
-<span id="cb28-503"><a href="#cb28-503" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-504"><a href="#cb28-504" aria-hidden="true" tabindex="-1"></a>One cell with three plots, joined by <span class="in">`group: right-waves`</span> and set to</span>
-<span id="cb28-505"><a href="#cb28-505" aria-hidden="true" tabindex="-1"></a><span class="in">`desc-position: right`</span> under the <span class="in">`panzoom`</span> cell option. Each opens in panzoom,</span>
-<span id="cb28-506"><a href="#cb28-506" aria-hidden="true" tabindex="-1"></a>in a three-image gallery, with its caption in a panel on the right of the image.</span>
-<span id="cb28-507"><a href="#cb28-507" aria-hidden="true" tabindex="-1"></a>The captions differ in length, so the panel changes width from one image to the</span>
-<span id="cb28-508"><a href="#cb28-508" aria-hidden="true" tabindex="-1"></a>next, and the image refits beside it.</span>
-<span id="cb28-509"><a href="#cb28-509" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-512"><a href="#cb28-512" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-513"><a href="#cb28-513" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-514"><a href="#cb28-514" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: right-waves</span></span>
-<span id="cb28-515"><a href="#cb28-515" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: right</span></span>
-<span id="cb28-516"><a href="#cb28-516" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb28-502"><a href="#cb28-502" aria-hidden="true" tabindex="-1"></a>One cell with three plots, joined by <span class="in">`group: right-waves`</span> and set to</span>
+<span id="cb28-503"><a href="#cb28-503" aria-hidden="true" tabindex="-1"></a><span class="in">`desc-position: right`</span> under the <span class="in">`panzoom`</span> cell option. Each opens in panzoom,</span>
+<span id="cb28-504"><a href="#cb28-504" aria-hidden="true" tabindex="-1"></a>in a three-image gallery, with its caption in a panel on the right of the image.</span>
+<span id="cb28-505"><a href="#cb28-505" aria-hidden="true" tabindex="-1"></a>The captions differ in length, so the panel changes width from one image to the</span>
+<span id="cb28-506"><a href="#cb28-506" aria-hidden="true" tabindex="-1"></a>next, and the image refits beside it.</span>
+<span id="cb28-507"><a href="#cb28-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-510"><a href="#cb28-510" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-511"><a href="#cb28-511" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-512"><a href="#cb28-512" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: right-waves</span></span>
+<span id="cb28-513"><a href="#cb28-513" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: right</span></span>
+<span id="cb28-514"><a href="#cb28-514" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb28-515"><a href="#cb28-515" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-516"><a href="#cb28-516" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
 <span id="cb28-517"><a href="#cb28-517" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-518"><a href="#cb28-518" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-519"><a href="#cb28-519" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-520"><a href="#cb28-520" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
-<span id="cb28-521"><a href="#cb28-521" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 1: y = sin(x)."</span></span>
-<span id="cb28-522"><a href="#cb28-522" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 2: y = sin(2x); the area between the curve and y = 0 is</span></span>
-<span id="cb28-523"><a href="#cb28-523" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded."</span></span>
-<span id="cb28-524"><a href="#cb28-524" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 3: y = sin(3x), six periods across the plot; the area between the</span></span>
-<span id="cb28-525"><a href="#cb28-525" aria-hidden="true" tabindex="-1"></a><span class="co">#|     curve and y = 0 is shaded."</span></span>
-<span id="cb28-526"><a href="#cb28-526" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-527"><a href="#cb28-527" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
-<span id="cb28-528"><a href="#cb28-528" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
-<span id="cb28-529"><a href="#cb28-529" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
-<span id="cb28-530"><a href="#cb28-530" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-518"><a href="#cb28-518" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
+<span id="cb28-519"><a href="#cb28-519" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 1: y = sin(x)."</span></span>
+<span id="cb28-520"><a href="#cb28-520" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 2: y = sin(2x); the area between the curve and y = 0 is</span></span>
+<span id="cb28-521"><a href="#cb28-521" aria-hidden="true" tabindex="-1"></a><span class="co">#|     shaded."</span></span>
+<span id="cb28-522"><a href="#cb28-522" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Wave 3: y = sin(3x), six periods across the plot; the area between the</span></span>
+<span id="cb28-523"><a href="#cb28-523" aria-hidden="true" tabindex="-1"></a><span class="co">#|     curve and y = 0 is shaded."</span></span>
+<span id="cb28-524"><a href="#cb28-524" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-525"><a href="#cb28-525" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">1</span>)</span>
+<span id="cb28-526"><a href="#cb28-526" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
+<span id="cb28-527"><a href="#cb28-527" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">3</span>)</span>
+<span id="cb28-528"><a href="#cb28-528" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-529"><a href="#cb28-529" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-530"><a href="#cb28-530" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery with mixed caption positions {expect-open="panzoom" expect-desc-position="right; top; bottom" expect-steps="true"}</span></span>
 <span id="cb28-531"><a href="#cb28-531" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-532"><a href="#cb28-532" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery with mixed caption positions {expect-open="panzoom" expect-desc-position="right; top; bottom" expect-steps="true"}</span></span>
-<span id="cb28-533"><a href="#cb28-533" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-534"><a href="#cb28-534" aria-hidden="true" tabindex="-1"></a>Three cells joined by <span class="in">`group: sides`</span> under the <span class="in">`panzoom`</span> cell option: the first</span>
-<span id="cb28-535"><a href="#cb28-535" aria-hidden="true" tabindex="-1"></a>with <span class="in">`desc-position: right`</span>, the second with <span class="in">`desc-position: top`</span>, and the third</span>
-<span id="cb28-536"><a href="#cb28-536" aria-hidden="true" tabindex="-1"></a>with neither. They open in panzoom as a three-image gallery, with the caption on</span>
-<span id="cb28-537"><a href="#cb28-537" aria-hidden="true" tabindex="-1"></a>the right, above, and below in turn; stepping between them moves the caption and</span>
-<span id="cb28-538"><a href="#cb28-538" aria-hidden="true" tabindex="-1"></a>refits the image.</span>
-<span id="cb28-539"><a href="#cb28-539" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-542"><a href="#cb28-542" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-543"><a href="#cb28-543" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-544"><a href="#cb28-544" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: sides</span></span>
-<span id="cb28-545"><a href="#cb28-545" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: right</span></span>
-<span id="cb28-546"><a href="#cb28-546" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-547"><a href="#cb28-547" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-548"><a href="#cb28-548" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-549"><a href="#cb28-549" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-550"><a href="#cb28-550" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
-<span id="cb28-551"><a href="#cb28-551" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb28-552"><a href="#cb28-552" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-555"><a href="#cb28-555" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-556"><a href="#cb28-556" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-557"><a href="#cb28-557" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: sides</span></span>
-<span id="cb28-558"><a href="#cb28-558" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: top</span></span>
-<span id="cb28-559"><a href="#cb28-559" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-560"><a href="#cb28-560" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-561"><a href="#cb28-561" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-562"><a href="#cb28-562" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-563"><a href="#cb28-563" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">5</span>)</span>
-<span id="cb28-564"><a href="#cb28-564" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb28-565"><a href="#cb28-565" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-568"><a href="#cb28-568" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-569"><a href="#cb28-569" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb28-570"><a href="#cb28-570" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: sides</span></span>
-<span id="cb28-571"><a href="#cb28-571" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-572"><a href="#cb28-572" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-573"><a href="#cb28-573" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-574"><a href="#cb28-574" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-575"><a href="#cb28-575" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">6</span>)</span>
-<span id="cb28-576"><a href="#cb28-576" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-532"><a href="#cb28-532" aria-hidden="true" tabindex="-1"></a>Three cells joined by <span class="in">`group: sides`</span> under the <span class="in">`panzoom`</span> cell option: the first</span>
+<span id="cb28-533"><a href="#cb28-533" aria-hidden="true" tabindex="-1"></a>with <span class="in">`desc-position: right`</span>, the second with <span class="in">`desc-position: top`</span>, and the third</span>
+<span id="cb28-534"><a href="#cb28-534" aria-hidden="true" tabindex="-1"></a>with neither. They open in panzoom as a three-image gallery, with the caption on</span>
+<span id="cb28-535"><a href="#cb28-535" aria-hidden="true" tabindex="-1"></a>the right, above, and below in turn; stepping between them moves the caption and</span>
+<span id="cb28-536"><a href="#cb28-536" aria-hidden="true" tabindex="-1"></a>refits the image.</span>
+<span id="cb28-537"><a href="#cb28-537" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-540"><a href="#cb28-540" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-541"><a href="#cb28-541" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-542"><a href="#cb28-542" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: sides</span></span>
+<span id="cb28-543"><a href="#cb28-543" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: right</span></span>
+<span id="cb28-544"><a href="#cb28-544" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-545"><a href="#cb28-545" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-546"><a href="#cb28-546" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-547"><a href="#cb28-547" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-548"><a href="#cb28-548" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
+<span id="cb28-549"><a href="#cb28-549" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-550"><a href="#cb28-550" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-553"><a href="#cb28-553" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-554"><a href="#cb28-554" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-555"><a href="#cb28-555" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: sides</span></span>
+<span id="cb28-556"><a href="#cb28-556" aria-hidden="true" tabindex="-1"></a><span class="co">#|   desc-position: top</span></span>
+<span id="cb28-557"><a href="#cb28-557" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-558"><a href="#cb28-558" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-559"><a href="#cb28-559" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-560"><a href="#cb28-560" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-561"><a href="#cb28-561" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">5</span>)</span>
+<span id="cb28-562"><a href="#cb28-562" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-563"><a href="#cb28-563" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-566"><a href="#cb28-566" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-567"><a href="#cb28-567" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb28-568"><a href="#cb28-568" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: sides</span></span>
+<span id="cb28-569"><a href="#cb28-569" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-570"><a href="#cb28-570" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-571"><a href="#cb28-571" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-572"><a href="#cb28-572" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-573"><a href="#cb28-573" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">6</span>)</span>
+<span id="cb28-574"><a href="#cb28-574" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-575"><a href="#cb28-575" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-576"><a href="#cb28-576" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption in the margin {expect-open="panzoom" expect-desc-position="right"}</span></span>
 <span id="cb28-577"><a href="#cb28-577" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-578"><a href="#cb28-578" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption in the margin {expect-open="panzoom" expect-desc-position="right"}</span></span>
-<span id="cb28-579"><a href="#cb28-579" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-580"><a href="#cb28-580" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`fig-cap-location: margin`</span>. The page shows</span>
-<span id="cb28-581"><a href="#cb28-581" aria-hidden="true" tabindex="-1"></a>the caption in the margin, beside the plot. It opens in panzoom with the caption</span>
-<span id="cb28-582"><a href="#cb28-582" aria-hidden="true" tabindex="-1"></a>in a panel on the right, the margin side, with no <span class="in">`desc-position`</span> set.</span>
-<span id="cb28-583"><a href="#cb28-583" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-586"><a href="#cb28-586" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-587"><a href="#cb28-587" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-588"><a href="#cb28-588" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-589"><a href="#cb28-589" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-590"><a href="#cb28-590" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-591"><a href="#cb28-591" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap-location: margin</span></span>
-<span id="cb28-592"><a href="#cb28-592" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-593"><a href="#cb28-593" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
-<span id="cb28-594"><a href="#cb28-594" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-578"><a href="#cb28-578" aria-hidden="true" tabindex="-1"></a>A cell with <span class="in">`#| panzoom: true`</span> and <span class="in">`fig-cap-location: margin`</span>. The page shows</span>
+<span id="cb28-579"><a href="#cb28-579" aria-hidden="true" tabindex="-1"></a>the caption in the margin, beside the plot. It opens in panzoom with the caption</span>
+<span id="cb28-580"><a href="#cb28-580" aria-hidden="true" tabindex="-1"></a>in a panel on the right, the margin side, with no <span class="in">`desc-position`</span> set.</span>
+<span id="cb28-581"><a href="#cb28-581" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-584"><a href="#cb28-584" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-585"><a href="#cb28-585" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-586"><a href="#cb28-586" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-587"><a href="#cb28-587" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-588"><a href="#cb28-588" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 2: y = sin(2x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-589"><a href="#cb28-589" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap-location: margin</span></span>
+<span id="cb28-590"><a href="#cb28-590" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-591"><a href="#cb28-591" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">2</span>)</span>
+<span id="cb28-592"><a href="#cb28-592" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-593"><a href="#cb28-593" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-594"><a href="#cb28-594" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption above the figure {expect-open="panzoom" expect-desc-position="top"}</span></span>
 <span id="cb28-595"><a href="#cb28-595" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-596"><a href="#cb28-596" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caption above the figure {expect-open="panzoom" expect-desc-position="top"}</span></span>
-<span id="cb28-597"><a href="#cb28-597" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-598"><a href="#cb28-598" aria-hidden="true" tabindex="-1"></a>A cell with a figure label, <span class="in">`#| panzoom: true`</span>, and <span class="in">`fig-cap-location: top`</span>. The</span>
-<span id="cb28-599"><a href="#cb28-599" aria-hidden="true" tabindex="-1"></a>page shows the caption above the plot: Quarto moves a caption to the top only</span>
-<span id="cb28-600"><a href="#cb28-600" aria-hidden="true" tabindex="-1"></a>for a labeled figure. It opens in panzoom with the caption above the image, with</span>
-<span id="cb28-601"><a href="#cb28-601" aria-hidden="true" tabindex="-1"></a>no <span class="in">`desc-position`</span> set.</span>
-<span id="cb28-602"><a href="#cb28-602" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-605"><a href="#cb28-605" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-606"><a href="#cb28-606" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-607"><a href="#cb28-607" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-caption-top</span></span>
-<span id="cb28-608"><a href="#cb28-608" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
-<span id="cb28-609"><a href="#cb28-609" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb28-610"><a href="#cb28-610" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</span></span>
-<span id="cb28-611"><a href="#cb28-611" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap-location: top</span></span>
-<span id="cb28-612"><a href="#cb28-612" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-613"><a href="#cb28-613" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
-<span id="cb28-614"><a href="#cb28-614" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-596"><a href="#cb28-596" aria-hidden="true" tabindex="-1"></a>A cell with a figure label, <span class="in">`#| panzoom: true`</span>, and <span class="in">`fig-cap-location: top`</span>. The</span>
+<span id="cb28-597"><a href="#cb28-597" aria-hidden="true" tabindex="-1"></a>page shows the caption above the plot: Quarto moves a caption to the top only</span>
+<span id="cb28-598"><a href="#cb28-598" aria-hidden="true" tabindex="-1"></a>for a labeled figure. It opens in panzoom with the caption above the image, with</span>
+<span id="cb28-599"><a href="#cb28-599" aria-hidden="true" tabindex="-1"></a>no <span class="in">`desc-position`</span> set.</span>
+<span id="cb28-600"><a href="#cb28-600" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-603"><a href="#cb28-603" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-604"><a href="#cb28-604" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-605"><a href="#cb28-605" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-caption-top</span></span>
+<span id="cb28-606"><a href="#cb28-606" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A sine curve, shaded between the curve and y = 0"</span></span>
+<span id="cb28-607"><a href="#cb28-607" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb28-608"><a href="#cb28-608" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Wave 4: y = sin(4x); the area between the curve and y = 0 is shaded.</span></span>
+<span id="cb28-609"><a href="#cb28-609" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap-location: top</span></span>
+<span id="cb28-610"><a href="#cb28-610" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-611"><a href="#cb28-611" aria-hidden="true" tabindex="-1"></a>wave(<span class="dv">4</span>)</span>
+<span id="cb28-612"><a href="#cb28-612" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-613"><a href="#cb28-613" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-614"><a href="#cb28-614" aria-hidden="true" tabindex="-1"></a><span class="fu">## Collages in a custom layout {expect-fit="height" expect-steps="true"}</span></span>
 <span id="cb28-615"><a href="#cb28-615" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-616"><a href="#cb28-616" aria-hidden="true" tabindex="-1"></a><span class="fu">## Collages in a custom layout {expect-fit="height" expect-steps="true"}</span></span>
-<span id="cb28-617"><a href="#cb28-617" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-618"><a href="#cb28-618" aria-hidden="true" tabindex="-1"></a>Three collages as subfigures with <span class="in">`layout: [[1, 1], [1]]`</span>: two side by side, and</span>
-<span id="cb28-619"><a href="#cb28-619" aria-hidden="true" tabindex="-1"></a>one across the row below. Each opens at screen height, and the three form a</span>
-<span id="cb28-620"><a href="#cb28-620" aria-hidden="true" tabindex="-1"></a>gallery in reading order.</span>
-<span id="cb28-621"><a href="#cb28-621" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-624"><a href="#cb28-624" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-625"><a href="#cb28-625" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-626"><a href="#cb28-626" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-collage-layout</span></span>
-<span id="cb28-627"><a href="#cb28-627" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout: [[1, 1], [1]]</span></span>
-<span id="cb28-628"><a href="#cb28-628" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb28-629"><a href="#cb28-629" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 12 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-630"><a href="#cb28-630" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 15 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-631"><a href="#cb28-631" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 9 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-632"><a href="#cb28-632" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Collages of 12, 15, and 9 random walks."</span></span>
-<span id="cb28-633"><a href="#cb28-633" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap:</span></span>
-<span id="cb28-634"><a href="#cb28-634" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "First collage"</span></span>
-<span id="cb28-635"><a href="#cb28-635" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Second collage"</span></span>
-<span id="cb28-636"><a href="#cb28-636" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Third collage"</span></span>
-<span id="cb28-637"><a href="#cb28-637" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-638"><a href="#cb28-638" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">4</span>, n<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb28-639"><a href="#cb28-639" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">5</span>, n<span class="op">=</span><span class="dv">15</span>)</span>
-<span id="cb28-640"><a href="#cb28-640" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">6</span>, n<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb28-641"><a href="#cb28-641" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-616"><a href="#cb28-616" aria-hidden="true" tabindex="-1"></a>Three collages as subfigures with <span class="in">`layout: [[1, 1], [1]]`</span>: two side by side, and</span>
+<span id="cb28-617"><a href="#cb28-617" aria-hidden="true" tabindex="-1"></a>one across the row below. Each opens at screen height, and the three form a</span>
+<span id="cb28-618"><a href="#cb28-618" aria-hidden="true" tabindex="-1"></a>gallery in reading order.</span>
+<span id="cb28-619"><a href="#cb28-619" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-622"><a href="#cb28-622" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-623"><a href="#cb28-623" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-624"><a href="#cb28-624" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-collage-layout</span></span>
+<span id="cb28-625"><a href="#cb28-625" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout: [[1, 1], [1]]</span></span>
+<span id="cb28-626"><a href="#cb28-626" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb28-627"><a href="#cb28-627" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 12 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-628"><a href="#cb28-628" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 15 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-629"><a href="#cb28-629" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 9 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-630"><a href="#cb28-630" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Collages of 12, 15, and 9 random walks."</span></span>
+<span id="cb28-631"><a href="#cb28-631" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap:</span></span>
+<span id="cb28-632"><a href="#cb28-632" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "First collage"</span></span>
+<span id="cb28-633"><a href="#cb28-633" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Second collage"</span></span>
+<span id="cb28-634"><a href="#cb28-634" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Third collage"</span></span>
+<span id="cb28-635"><a href="#cb28-635" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-636"><a href="#cb28-636" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">4</span>, n<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb28-637"><a href="#cb28-637" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">5</span>, n<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb28-638"><a href="#cb28-638" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">6</span>, n<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb28-639"><a href="#cb28-639" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-640"><a href="#cb28-640" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-641"><a href="#cb28-641" aria-hidden="true" tabindex="-1"></a><span class="fu">## Collages in a layout with a gap {expect-fit="height" expect-steps="true"}</span></span>
 <span id="cb28-642"><a href="#cb28-642" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-643"><a href="#cb28-643" aria-hidden="true" tabindex="-1"></a><span class="fu">## Collages in a layout with a gap {expect-fit="height" expect-steps="true"}</span></span>
-<span id="cb28-644"><a href="#cb28-644" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-645"><a href="#cb28-645" aria-hidden="true" tabindex="-1"></a>Three collages as subfigures with <span class="in">`layout: [[45, -10, 45], [100]]`</span>: two at 45%</span>
-<span id="cb28-646"><a href="#cb28-646" aria-hidden="true" tabindex="-1"></a>of the width with an empty 10% between them, and one across the row below. The</span>
-<span id="cb28-647"><a href="#cb28-647" aria-hidden="true" tabindex="-1"></a>gap is an empty cell, not an image, so the three still form a gallery in reading</span>
-<span id="cb28-648"><a href="#cb28-648" aria-hidden="true" tabindex="-1"></a>order.</span>
-<span id="cb28-649"><a href="#cb28-649" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-652"><a href="#cb28-652" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb28-653"><a href="#cb28-653" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb28-654"><a href="#cb28-654" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-collage-gap</span></span>
-<span id="cb28-655"><a href="#cb28-655" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout: [[45, -10, 45], [100]]</span></span>
-<span id="cb28-656"><a href="#cb28-656" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb28-657"><a href="#cb28-657" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 12 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-658"><a href="#cb28-658" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 15 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-659"><a href="#cb28-659" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 9 small line plots of random walks, each in its own color"</span></span>
-<span id="cb28-660"><a href="#cb28-660" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Collages of 12, 15, and 9 random walks."</span></span>
-<span id="cb28-661"><a href="#cb28-661" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap:</span></span>
-<span id="cb28-662"><a href="#cb28-662" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "First collage"</span></span>
-<span id="cb28-663"><a href="#cb28-663" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Second collage"</span></span>
-<span id="cb28-664"><a href="#cb28-664" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Third collage"</span></span>
-<span id="cb28-665"><a href="#cb28-665" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-666"><a href="#cb28-666" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">7</span>, n<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb28-667"><a href="#cb28-667" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">8</span>, n<span class="op">=</span><span class="dv">15</span>)</span>
-<span id="cb28-668"><a href="#cb28-668" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">9</span>, n<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb28-669"><a href="#cb28-669" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb28-670"><a href="#cb28-670" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-671"><a href="#cb28-671" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb28-643"><a href="#cb28-643" aria-hidden="true" tabindex="-1"></a>Three collages as subfigures with <span class="in">`layout: [[45, -10, 45], [100]]`</span>: two at 45%</span>
+<span id="cb28-644"><a href="#cb28-644" aria-hidden="true" tabindex="-1"></a>of the width with an empty 10% between them, and one across the row below. The</span>
+<span id="cb28-645"><a href="#cb28-645" aria-hidden="true" tabindex="-1"></a>gap is an empty cell, not an image, so the three still form a gallery in reading</span>
+<span id="cb28-646"><a href="#cb28-646" aria-hidden="true" tabindex="-1"></a>order.</span>
+<span id="cb28-647"><a href="#cb28-647" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-650"><a href="#cb28-650" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb28-651"><a href="#cb28-651" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb28-652"><a href="#cb28-652" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-collage-gap</span></span>
+<span id="cb28-653"><a href="#cb28-653" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout: [[45, -10, 45], [100]]</span></span>
+<span id="cb28-654"><a href="#cb28-654" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb28-655"><a href="#cb28-655" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 12 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-656"><a href="#cb28-656" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 15 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-657"><a href="#cb28-657" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A row of 9 small line plots of random walks, each in its own color"</span></span>
+<span id="cb28-658"><a href="#cb28-658" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Collages of 12, 15, and 9 random walks."</span></span>
+<span id="cb28-659"><a href="#cb28-659" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap:</span></span>
+<span id="cb28-660"><a href="#cb28-660" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "First collage"</span></span>
+<span id="cb28-661"><a href="#cb28-661" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Second collage"</span></span>
+<span id="cb28-662"><a href="#cb28-662" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Third collage"</span></span>
+<span id="cb28-663"><a href="#cb28-663" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-664"><a href="#cb28-664" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">7</span>, n<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb28-665"><a href="#cb28-665" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">8</span>, n<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb28-666"><a href="#cb28-666" aria-hidden="true" tabindex="-1"></a>collage(seed<span class="op">=</span><span class="dv">9</span>, n<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb28-667"><a href="#cb28-667" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb28-668"><a href="#cb28-668" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-669"><a href="#cb28-669" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

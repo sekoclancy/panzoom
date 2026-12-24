@@ -84,12 +84,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b5e16ba2206ece56ae362b1d821adea3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/panzoom-0.5.0/panzoom.min.js"></script>
-<script src="site_libs/quarto-contrib/panzoom-0.5.0/panzoom.js"></script>
-<link href="site_libs/quarto-contrib/panzoom-0.5.0/panzoom.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-08772a2354f4b8dc91155e526cee849b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/panzoom-0.6.0/panzoom.min.js"></script>
+<script src="site_libs/quarto-contrib/panzoom-0.6.0/panzoom.js"></script>
+<link href="site_libs/quarto-contrib/panzoom-0.6.0/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -650,6 +650,7 @@ window.Quarto = {
     <li><a href="#javascript" id="toc-javascript" class="nav-link" data-scroll-target="#javascript">JavaScript</a></li>
     <li><a href="#untouched-figure" id="toc-untouched-figure" class="nav-link" data-scroll-target="#untouched-figure">Untouched figure</a></li>
     <li><a href="#opting-out" id="toc-opting-out" class="nav-link" data-scroll-target="#opting-out">Opting out</a></li>
+    <li><a href="#license" id="toc-license" class="nav-link" data-scroll-target="#license">License</a></li>
     </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
@@ -690,22 +691,22 @@ Warning
 <p>This extension is experimental and not guaranteed to work. Its behavior may change without notice.</p>
 </div>
 </div>
-<p>A <a href="https://quarto.org">Quarto</a> extension that opens figures in a full-screen viewer, built on <a href="https://github.com/timmywil/panzoom">Panzoom</a> and inspired by the built-in Quarto <a href="https://quarto.org/docs/output-formats/html-lightbox-figures.html">lightbox</a>. It works with markdown images and with R (knitr) and Python (Jupyter) code cells.</p>
+<p>A <a href="https://quarto.org">Quarto</a> extension that opens figures in a full-screen viewer, built on <a href="https://github.com/timmywil/panzoom">Panzoom</a> and inspired by the built-in Quarto <a href="https://quarto.org/docs/output-formats/html-lightbox-figures.html">lightbox</a>. Rotating, flipping, the floating toolbar, and smooth zooming follow <a href="https://openseadragon.github.io">OpenSeadragon</a>. It works with markdown images and with R (knitr) and Python (Jupyter) code cells.</p>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
 <p>You can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add sekoclancy/panzoom</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This will install the extension under the <code>_extensions</code> subdirectory. If you’re using version control, you will want to check in this directory.</p>
-<p>This website was rendered with Quarto 1.11.9 and panzoom 0.5.0.</p>
+<p>This website was rendered with Quarto 1.11.9 and panzoom 0.6.0.</p>
 </section>
 <section id="demo" class="level2">
 <h2 class="anchored" data-anchor-id="demo">Demo</h2>
 <div class="light-content">
-<video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.png" muted="" loop="" playsinline="" controls="" preload="metadata" style="width: 100%; height: auto;" aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
+<video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.png" muted="" loop="" playsinline="" controls="" preload="metadata" style="width: 100%; height: auto;" aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, turning the image from the list of all controls, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
 </video>
 </div>
 <div class="dark-content">
-<video class="demo-video" src="images/demo-dark.mp4" poster="images/demo-dark-poster.png" muted="" loop="" playsinline="" controls="" preload="metadata" style="width: 100%; height: auto;" aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
+<video class="demo-video" src="images/demo-dark.mp4" poster="images/demo-dark-poster.png" muted="" loop="" playsinline="" controls="" preload="metadata" style="width: 100%; height: auto;" aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, turning the image from the list of all controls, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys.">
 </video>
 </div>
 <script>
@@ -734,6 +735,7 @@ Warning
 <section id="controls" class="level2">
 <h2 class="anchored" data-anchor-id="controls">Controls</h2>
 <p>Click a figure to open it, or reach it with Tab and press Enter.</p>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -769,24 +771,42 @@ Warning
 <td>0</td>
 </tr>
 <tr class="even">
+<td>Rotate or flip</td>
+<td>“Rotate right”, “Rotate left”, or “Flip” in the list of all controls</td>
+<td>the same</td>
+<td>r, R (Shift+r), and f</td>
+</tr>
+<tr class="odd">
 <td>Change image in a gallery</td>
 <td>the previous and next buttons, or a drag sideways on the image</td>
 <td>the previous and next buttons, or a swipe sideways</td>
 <td>left and right arrow</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Hide or show captions and descriptions</td>
 <td>the caption button</td>
 <td>the caption button</td>
 <td>c</td>
 </tr>
-<tr class="even">
-<td>Hide or show hints</td>
-<td>the hint button</td>
-<td>the hint button</td>
+<tr class="odd">
+<td>List all controls</td>
+<td>the ? button</td>
+<td>the ? button</td>
 <td>h</td>
 </tr>
+<tr class="even">
+<td>Copy a link that opens this image</td>
+<td>the copy link button</td>
+<td>the copy link button</td>
+<td>none</td>
+</tr>
 <tr class="odd">
+<td>Go full screen, or leave it</td>
+<td>the full screen button</td>
+<td>the full screen button (not on an iPhone)</td>
+<td>Esc leaves it</td>
+</tr>
+<tr class="even">
 <td>Close</td>
 <td>the × button, a click on the background, a drag up or down on the image, or the browser Back button</td>
 <td>the × button, a tap on the background, a swipe up or down, or the browser Back button</td>
@@ -794,7 +814,10 @@ Warning
 </tr>
 </tbody>
 </table>
+</div>
+<p>The ? button and the h key open a list of all controls, with their keys. Each control in it works with a click or a tap, and “Hint line” there hides or shows the line under the image. Esc closes the list first, then the viewer.</p>
 <p>On a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never changes the image or closes the viewer. A two-finger double tap (smart zoom on a Mac) is not a double-click and leaves the view as it is.</p>
+<p>A copied link opens the page with the image in the viewer, and previous and next work as usual. It names the image by the id of its figure (such as <code>fig-map</code>), else by its gallery and place, else by its number among the images of the page. Give a figure an id to keep its links working when images are added or moved.</p>
 <p>In the viewer, Tab moves between the buttons, links, and any caption or description too long to fit, which the arrow keys then scroll. Closing returns focus to the image.</p>
 </section>
 <section id="code-cell" class="level2">
@@ -842,10 +865,10 @@ Warning
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">filled.contour</span>(volcano, <span class="at">color.palette =</span> terrain.colors)</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-volcano" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Filled contour map of Maunga Whau's heights in terrain colors, with a color key">
+<div id="fig-volcano" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Filled contour map of Maunga Whau's heights in terrain colors, with a color key" style="aspect-ratio: auto 1344 / 960;">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-volcano-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-volcano-1.png" class="panzoom-link" aria-label="Open image"><img src="index_files/figure-html/fig-volcano-1.png" class="panzoom nolightbox img-fluid figure-img" alt="Filled contour map of Maunga Whau's heights in terrain colors, with a color key" width="672"></a>
+<a href="index_files/figure-html/fig-volcano-1.png" class="panzoom-link" aria-label="Open image"><img src="index_files/figure-html/fig-volcano-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" loading="lazy" alt="Filled contour map of Maunga Whau's heights in terrain colors, with a color key" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-volcano-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contours, from green on the low ground to white at the 195 m summit. The key gives heights in meters.
@@ -857,7 +880,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 </section>
 <section id="cell-options" class="level2">
 <h2 class="anchored" data-anchor-id="cell-options">Cell options</h2>
-<p>Options under <code>#| panzoom:</code> override the document’s settings for one cell. This figure zooms in up to 10 screen pixels per image pixel (instead of the 6 set under the <code>panzoom:</code> option in the YAML header) and removes the hint line and button.</p>
+<p>Options under <code>#| panzoom:</code> override the document’s settings for one cell. This figure zooms in up to 10 screen pixels per image pixel (instead of the 6 set under the <code>panzoom:</code> option in the YAML header) and removes the hint line.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
@@ -874,7 +897,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-max-zoom="10" data-panzoom-hint="false" alt="Heat map of Maunga Whau's heights in terrain colors, with contour lines" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-max-zoom="10" data-panzoom-hint="false" loading="lazy" alt="Heat map of Maunga Whau's heights in terrain colors, with contour lines" width="672"></a></p>
 <figcaption>Maunga Whau’s heights as a heat map, with contour lines.</figcaption>
 </figure>
 </div>
@@ -883,7 +906,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 </section>
 <section id="keys" class="level2">
 <h2 class="anchored" data-anchor-id="keys">Keys</h2>
-<p>The <code>keys</code> option in the YAML header changes the keys for zooming, resetting, hiding the caption or the hint line, and closing. Actions left out keep their defaults:</p>
+<p>The <code>keys</code> option in the YAML header changes the keys for zooming, resetting, hiding the caption, listing all controls, and closing. Actions left out keep their defaults:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">keys</span><span class="kw">:</span></span>
@@ -900,7 +923,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/volcano.png" class="panzoom-link"><img src="images/volcano.png" class="panzoom nolightbox img-fluid figure-img" alt="Perspective plot of Maunga Whau's heights, shaded green"></a></p>
+<p><a href="images/volcano.png" class="panzoom-link"><img src="images/volcano.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1600 / 1100;" loading="lazy" alt="Perspective plot of Maunga Whau's heights, shaded green" width="1600"></a></p>
 <figcaption>Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.</figcaption>
 </figure>
 </div>
@@ -930,7 +953,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-3-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="panzoom nolightbox img-fluid figure-img" alt="Heat map of Maunga Whau's heights in terrain colors, from green to white" width="768"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-3-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1536 / 1056;" loading="lazy" alt="Heat map of Maunga Whau's heights in terrain colors, from green to white" width="768"></a></p>
 <figcaption>Maunga Whau’s heights as a heat map, from green (low) to white (high).</figcaption>
 </figure>
 </div>
@@ -939,7 +962,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/volcano.png" class="panzoom-link"><img src="images/volcano.png" class="panzoom nolightbox img-fluid figure-img" alt="Perspective plot of Maunga Whau's heights, shaded green"></a></p>
+<p><a href="images/volcano.png" class="panzoom-link"><img src="images/volcano.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1600 / 1100;" loading="lazy" alt="Perspective plot of Maunga Whau's heights, shaded green" width="1600"></a></p>
 <figcaption>Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.</figcaption>
 </figure>
 </div>
@@ -977,7 +1000,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-4-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-group="volcano-views" alt="Heat map of Maunga Whau's heights in Viridis colors, from dark blue to yellow" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-4-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="volcano-views" loading="lazy" alt="Heat map of Maunga Whau's heights in Viridis colors, from dark blue to yellow" width="672"></a></p>
 <figcaption>Maunga Whau (Mount Eden) in Auckland, as heights on a 10 m by 10 m grid, from 94 m (dark blue) to 195 m (yellow). The crater is the darker hollow inside the yellow rim.</figcaption>
 </figure>
 </div>
@@ -985,7 +1008,7 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-4-2.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-4-2.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-group="volcano-views" alt="Perspective plot of Maunga Whau's heights, shaded green" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-4-2.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-4-2.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-group="volcano-views" loading="lazy" alt="Perspective plot of Maunga Whau's heights, shaded green" width="672"></a></p>
 <figcaption>Maunga Whau (Mount Eden) in Auckland, as a shaded surface of its heights on a 10 m by 10 m grid, viewed from above at an angle. The crater rim and the slope down to the surrounding ground read as relief.</figcaption>
 </figure>
 </div>
@@ -1012,10 +1035,10 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 <div aria-describedby="fig-volcano-sub-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-volcano-sub" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-volcano-sub-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Contour lines of Maunga Whau's heights">
+<div id="fig-volcano-sub-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Contour lines of Maunga Whau's heights" style="aspect-ratio: auto 1344 / 960;">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-volcano-sub-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-volcano-sub-1.png" class="panzoom-link" aria-label="Open image"><img src="index_files/figure-html/fig-volcano-sub-1.png" class="panzoom nolightbox img-fluid figure-img" data-ref-parent="fig-volcano-sub" alt="Contour lines of Maunga Whau's heights" width="672"></a>
+<a href="index_files/figure-html/fig-volcano-sub-1.png" class="panzoom-link" aria-label="Open image"><img src="index_files/figure-html/fig-volcano-sub-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" loading="lazy" data-ref-parent="fig-volcano-sub" alt="Contour lines of Maunga Whau's heights" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-volcano-sub-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Contour lines every 10 m.
@@ -1024,10 +1047,10 @@ Figure&nbsp;1: Heights of Maunga Whau (Mount Eden) in Auckland as filled contour
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-volcano-sub" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-volcano-sub-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Heat map of Maunga Whau's heights, in yellow, orange, and red">
+<div id="fig-volcano-sub-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Heat map of Maunga Whau's heights, in yellow, orange, and red" style="aspect-ratio: auto 1344 / 960;">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-volcano-sub-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-volcano-sub-2.png" class="panzoom-link" aria-label="Open image"><img src="index_files/figure-html/fig-volcano-sub-2.png" class="panzoom nolightbox img-fluid figure-img" data-ref-parent="fig-volcano-sub" alt="Heat map of Maunga Whau's heights, in yellow, orange, and red" width="672"></a>
+<a href="index_files/figure-html/fig-volcano-sub-2.png" class="panzoom-link" aria-label="Open image"><img src="index_files/figure-html/fig-volcano-sub-2.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" loading="lazy" data-ref-parent="fig-volcano-sub" alt="Heat map of Maunga Whau's heights, in yellow, orange, and red" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-volcano-sub-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) A heat map, from pale yellow (low) to dark red (high).
@@ -1075,7 +1098,7 @@ Figure&nbsp;2: Maunga Whau’s heights, drawn two ways.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-5-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-fit="height" alt="Eight line plots of random walks side by side; the sixth, titled Click here, is highlighted in yellow and pink" width="1536"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-5-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 3072 / 384;" data-panzoom-fit="height" loading="lazy" alt="Eight line plots of random walks side by side; the sixth, titled Click here, is highlighted in yellow and pink" width="1536"></a></p>
 <figcaption>Eight simulated random walks of 200 steps each, with the sixth highlighted.</figcaption>
 </figure>
 </div>
@@ -1110,7 +1133,7 @@ Figure&nbsp;2: Maunga Whau’s heights, drawn two ways.
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-6-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-desc="panzoom-desc-1" alt="The bell curve of the standard normal density, with the area between -1 and 1 shaded grey" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-6-1.png" class="panzoom-link"><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-desc="panzoom-desc-1" loading="lazy" alt="The bell curve of the standard normal density, with the area between -1 and 1 shaded grey" width="672"></a></p>
 <figcaption>The standard normal density, <span class="math inline">\(\varphi(x)\)</span>.</figcaption>
 </figure>
 </div>
@@ -1214,6 +1237,10 @@ Open the contour map
 </div>
 </div>
 </div>
+</section>
+<section id="license" class="level2">
+<h2 class="anchored" data-anchor-id="license">License</h2>
+<p><a href="https://github.com/sekoclancy/panzoom/blob/main/LICENSE">MIT</a>. 2026</p>
 
 
 <!-- -->
@@ -1825,406 +1852,424 @@ Open the contour map
 <span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>viewer, built on <span class="co">[</span><span class="ot">Panzoom</span><span class="co">](https://github.com/timmywil/panzoom)</span> and inspired by</span>
 <span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>the built-in Quarto</span>
 <span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">lightbox</span><span class="co">](https://quarto.org/docs/output-formats/html-lightbox-figures.html)</span>.</span>
-<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>It works with markdown images and with R (knitr) and Python (Jupyter) code</span>
-<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>cells.</span>
-<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Installation</span></span>
-<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a>You can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):</span>
-<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
-<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add sekoclancy/panzoom</span>
-<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>This will install the extension under the <span class="in">`_extensions`</span> subdirectory. If you're</span>
-<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a>using version control, you will want to check in this directory.</span>
-<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>This website was rendered with Quarto {{&lt; version &gt;}} and panzoom</span>
-<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>{{&lt; panzoom-version &gt;}}.</span>
-<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## Demo</span></span>
-<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>::: {.light-content}</span>
-<span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.png"</span></span>
-<span id="cb18-52"><a href="#cb18-52" aria-hidden="true" tabindex="-1"></a><span class="in">  muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"</span></span>
-<span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a><span class="in">  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys."&gt;</span></span>
-<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/video&gt;</span></span>
-<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a>::: {.dark-content}</span>
-<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;video class="demo-video" src="images/demo-dark.mp4" poster="images/demo-dark-poster.png"</span></span>
-<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a><span class="in">  muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"</span></span>
-<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a><span class="in">  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys."&gt;</span></span>
-<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/video&gt;</span></span>
-<span id="cb18-64"><a href="#cb18-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;script&gt;</span></span>
-<span id="cb18-69"><a href="#cb18-69" aria-hidden="true" tabindex="-1"></a><span class="in">  // Each video plays while at least half of it is on screen, unless the</span></span>
-<span id="cb18-70"><a href="#cb18-70" aria-hidden="true" tabindex="-1"></a><span class="in">  // reader paused it or asks for reduced motion. The one for the other</span></span>
-<span id="cb18-71"><a href="#cb18-71" aria-hidden="true" tabindex="-1"></a><span class="in">  // color mode is hidden, so it never counts as on screen.</span></span>
-<span id="cb18-72"><a href="#cb18-72" aria-hidden="true" tabindex="-1"></a><span class="in">  (function () {</span></span>
-<span id="cb18-73"><a href="#cb18-73" aria-hidden="true" tabindex="-1"></a><span class="in">    if (!("IntersectionObserver" in window)) return;</span></span>
-<span id="cb18-74"><a href="#cb18-74" aria-hidden="true" tabindex="-1"></a><span class="in">    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;</span></span>
-<span id="cb18-75"><a href="#cb18-75" aria-hidden="true" tabindex="-1"></a><span class="in">    document.querySelectorAll(".demo-video").forEach(function (video) {</span></span>
-<span id="cb18-76"><a href="#cb18-76" aria-hidden="true" tabindex="-1"></a><span class="in">      var paused = false, ours = false;</span></span>
-<span id="cb18-77"><a href="#cb18-77" aria-hidden="true" tabindex="-1"></a><span class="in">      video.addEventListener("pause", function () { if (!ours) paused = true; ours = false; });</span></span>
-<span id="cb18-78"><a href="#cb18-78" aria-hidden="true" tabindex="-1"></a><span class="in">      video.addEventListener("play", function () { paused = false; });</span></span>
-<span id="cb18-79"><a href="#cb18-79" aria-hidden="true" tabindex="-1"></a><span class="in">      new IntersectionObserver(function (entries) {</span></span>
-<span id="cb18-80"><a href="#cb18-80" aria-hidden="true" tabindex="-1"></a><span class="in">        if (entries[0].isIntersecting) {</span></span>
-<span id="cb18-81"><a href="#cb18-81" aria-hidden="true" tabindex="-1"></a><span class="in">          if (!paused) video.play().catch(function () {});</span></span>
-<span id="cb18-82"><a href="#cb18-82" aria-hidden="true" tabindex="-1"></a><span class="in">        } else if (!video.paused) {</span></span>
-<span id="cb18-83"><a href="#cb18-83" aria-hidden="true" tabindex="-1"></a><span class="in">          ours = true;</span></span>
-<span id="cb18-84"><a href="#cb18-84" aria-hidden="true" tabindex="-1"></a><span class="in">          video.pause();</span></span>
-<span id="cb18-85"><a href="#cb18-85" aria-hidden="true" tabindex="-1"></a><span class="in">        }</span></span>
-<span id="cb18-86"><a href="#cb18-86" aria-hidden="true" tabindex="-1"></a><span class="in">      }, { threshold: 0.5 }).observe(video);</span></span>
-<span id="cb18-87"><a href="#cb18-87" aria-hidden="true" tabindex="-1"></a><span class="in">    });</span></span>
-<span id="cb18-88"><a href="#cb18-88" aria-hidden="true" tabindex="-1"></a><span class="in">  })();</span></span>
-<span id="cb18-89"><a href="#cb18-89" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/script&gt;</span></span>
-<span id="cb18-90"><a href="#cb18-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-91"><a href="#cb18-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-92"><a href="#cb18-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Controls</span></span>
-<span id="cb18-93"><a href="#cb18-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-94"><a href="#cb18-94" aria-hidden="true" tabindex="-1"></a>Click a figure to open it, or reach it with Tab and press Enter.</span>
-<span id="cb18-95"><a href="#cb18-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-96"><a href="#cb18-96" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Action                                 <span class="pp">|</span> Mouse or trackpad                                                                                   <span class="pp">|</span> Touch screen                                                                          <span class="pp">|</span> Keyboard                       <span class="pp">|</span></span>
-<span id="cb18-97"><a href="#cb18-97" aria-hidden="true" tabindex="-1"></a>  <span class="pp">| --------------------------------------</span> <span class="pp">| ---------------------------------------------------------------------------------------------------</span> <span class="pp">| -------------------------------------------------------------------------------------</span> <span class="pp">| ------------------------------</span> <span class="pp">|</span></span>
-<span id="cb18-98"><a href="#cb18-98" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Zoom                                   <span class="pp">|</span> scroll or pinch, toward the pointer, double-click, or the − and + buttons                           <span class="pp">|</span> pinch, double-tap, or the − and + buttons                                             <span class="pp">|</span> + or =, and -                  <span class="pp">|</span></span>
-<span id="cb18-99"><a href="#cb18-99" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Pan                                    <span class="pp">|</span> drag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)                         <span class="pp">|</span> drag                                                                                  <span class="pp">|</span> Ctrl+arrow keys (Cmd on a Mac) <span class="pp">|</span></span>
-<span id="cb18-100"><a href="#cb18-100" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Go back to the opening view            <span class="pp">|</span> double-click, once zoomed or panned, or the reset button                                            <span class="pp">|</span> double-tap, once zoomed or panned, or the reset button                                <span class="pp">|</span> 0                              <span class="pp">|</span></span>
-<span id="cb18-101"><a href="#cb18-101" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Change image in a gallery              <span class="pp">|</span> the previous and next buttons, or a drag sideways on the image                                      <span class="pp">|</span> the previous and next buttons, or a swipe sideways                                    <span class="pp">|</span> left and right arrow           <span class="pp">|</span></span>
-<span id="cb18-102"><a href="#cb18-102" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Hide or show captions and descriptions <span class="pp">|</span> the caption button                                                                                  <span class="pp">|</span> the caption button                                                                    <span class="pp">|</span> c                              <span class="pp">|</span></span>
-<span id="cb18-103"><a href="#cb18-103" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Hide or show hints                     <span class="pp">|</span> the hint button                                                                                     <span class="pp">|</span> the hint button                                                                       <span class="pp">|</span> h                              <span class="pp">|</span></span>
-<span id="cb18-104"><a href="#cb18-104" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Close                                  <span class="pp">|</span> the × button, a click on the background, a drag up or down on the image, or the browser Back button <span class="pp">|</span> the × button, a tap on the background, a swipe up or down, or the browser Back button <span class="pp">|</span> Esc                            <span class="pp">|</span></span>
-<span id="cb18-105"><a href="#cb18-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-106"><a href="#cb18-106" aria-hidden="true" tabindex="-1"></a>On a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never</span>
-<span id="cb18-107"><a href="#cb18-107" aria-hidden="true" tabindex="-1"></a>changes the image or closes the viewer. A two-finger double tap (smart zoom on a</span>
-<span id="cb18-108"><a href="#cb18-108" aria-hidden="true" tabindex="-1"></a>Mac) is not a double-click and leaves the view as it is.</span>
-<span id="cb18-109"><a href="#cb18-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-110"><a href="#cb18-110" aria-hidden="true" tabindex="-1"></a>In the viewer, Tab moves between the buttons, links, and any caption or</span>
-<span id="cb18-111"><a href="#cb18-111" aria-hidden="true" tabindex="-1"></a>description too long to fit, which the arrow keys then scroll. Closing returns</span>
-<span id="cb18-112"><a href="#cb18-112" aria-hidden="true" tabindex="-1"></a>focus to the image.</span>
-<span id="cb18-113"><a href="#cb18-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-114"><a href="#cb18-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code cell</span></span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>Rotating, flipping, the floating toolbar, and smooth zooming follow</span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">OpenSeadragon</span><span class="co">](https://openseadragon.github.io)</span>. It works with markdown images</span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a>and with R (knitr) and Python (Jupyter) code cells.</span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## Installation</span></span>
+<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a>You can install this extension using the Quarto CLI (Quarto &gt;=1.8.27):</span>
+<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add sekoclancy/panzoom</span>
+<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a>This will install the extension under the <span class="in">`_extensions`</span> subdirectory. If you're</span>
+<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a>using version control, you will want to check in this directory.</span>
+<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>This website was rendered with Quarto {{&lt; version &gt;}} and panzoom</span>
+<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a>{{&lt; panzoom-version &gt;}}.</span>
+<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a><span class="fu">## Demo</span></span>
+<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a>::: {.light-content}</span>
+<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb18-52"><a href="#cb18-52" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;video class="demo-video" src="images/demo.mp4" poster="images/demo-poster.png"</span></span>
+<span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a><span class="in">  muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"</span></span>
+<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a><span class="in">  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, turning the image from the list of all controls, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys."&gt;</span></span>
+<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/video&gt;</span></span>
+<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>::: {.dark-content}</span>
+<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;video class="demo-video" src="images/demo-dark.mp4" poster="images/demo-dark-poster.png"</span></span>
+<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a><span class="in">  muted loop playsinline controls preload="metadata" style="width: 100%; height: auto;"</span></span>
+<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a><span class="in">  aria-label="Opening a gallery image, zooming with the wheel, dragging, resetting with a double-click, turning the image from the list of all controls, stepping to the next image, and panning a wide figure with Ctrl/Cmd+arrow keys."&gt;</span></span>
+<span id="cb18-64"><a href="#cb18-64" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/video&gt;</span></span>
+<span id="cb18-65"><a href="#cb18-65" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-66"><a href="#cb18-66" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb18-67"><a href="#cb18-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-68"><a href="#cb18-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb18-69"><a href="#cb18-69" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;script&gt;</span></span>
+<span id="cb18-70"><a href="#cb18-70" aria-hidden="true" tabindex="-1"></a><span class="in">  // Each video plays while at least half of it is on screen, unless the</span></span>
+<span id="cb18-71"><a href="#cb18-71" aria-hidden="true" tabindex="-1"></a><span class="in">  // reader paused it or asks for reduced motion. The one for the other</span></span>
+<span id="cb18-72"><a href="#cb18-72" aria-hidden="true" tabindex="-1"></a><span class="in">  // color mode is hidden, so it never counts as on screen.</span></span>
+<span id="cb18-73"><a href="#cb18-73" aria-hidden="true" tabindex="-1"></a><span class="in">  (function () {</span></span>
+<span id="cb18-74"><a href="#cb18-74" aria-hidden="true" tabindex="-1"></a><span class="in">    if (!("IntersectionObserver" in window)) return;</span></span>
+<span id="cb18-75"><a href="#cb18-75" aria-hidden="true" tabindex="-1"></a><span class="in">    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;</span></span>
+<span id="cb18-76"><a href="#cb18-76" aria-hidden="true" tabindex="-1"></a><span class="in">    document.querySelectorAll(".demo-video").forEach(function (video) {</span></span>
+<span id="cb18-77"><a href="#cb18-77" aria-hidden="true" tabindex="-1"></a><span class="in">      var paused = false, ours = false;</span></span>
+<span id="cb18-78"><a href="#cb18-78" aria-hidden="true" tabindex="-1"></a><span class="in">      video.addEventListener("pause", function () { if (!ours) paused = true; ours = false; });</span></span>
+<span id="cb18-79"><a href="#cb18-79" aria-hidden="true" tabindex="-1"></a><span class="in">      video.addEventListener("play", function () { paused = false; });</span></span>
+<span id="cb18-80"><a href="#cb18-80" aria-hidden="true" tabindex="-1"></a><span class="in">      new IntersectionObserver(function (entries) {</span></span>
+<span id="cb18-81"><a href="#cb18-81" aria-hidden="true" tabindex="-1"></a><span class="in">        if (entries[0].isIntersecting) {</span></span>
+<span id="cb18-82"><a href="#cb18-82" aria-hidden="true" tabindex="-1"></a><span class="in">          if (!paused) video.play().catch(function () {});</span></span>
+<span id="cb18-83"><a href="#cb18-83" aria-hidden="true" tabindex="-1"></a><span class="in">        } else if (!video.paused) {</span></span>
+<span id="cb18-84"><a href="#cb18-84" aria-hidden="true" tabindex="-1"></a><span class="in">          ours = true;</span></span>
+<span id="cb18-85"><a href="#cb18-85" aria-hidden="true" tabindex="-1"></a><span class="in">          video.pause();</span></span>
+<span id="cb18-86"><a href="#cb18-86" aria-hidden="true" tabindex="-1"></a><span class="in">        }</span></span>
+<span id="cb18-87"><a href="#cb18-87" aria-hidden="true" tabindex="-1"></a><span class="in">      }, { threshold: 0.5 }).observe(video);</span></span>
+<span id="cb18-88"><a href="#cb18-88" aria-hidden="true" tabindex="-1"></a><span class="in">    });</span></span>
+<span id="cb18-89"><a href="#cb18-89" aria-hidden="true" tabindex="-1"></a><span class="in">  })();</span></span>
+<span id="cb18-90"><a href="#cb18-90" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/script&gt;</span></span>
+<span id="cb18-91"><a href="#cb18-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-92"><a href="#cb18-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-93"><a href="#cb18-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Controls</span></span>
+<span id="cb18-94"><a href="#cb18-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-95"><a href="#cb18-95" aria-hidden="true" tabindex="-1"></a>Click a figure to open it, or reach it with Tab and press Enter.</span>
+<span id="cb18-96"><a href="#cb18-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-97"><a href="#cb18-97" aria-hidden="true" tabindex="-1"></a>::: {.table-responsive}</span>
+<span id="cb18-98"><a href="#cb18-98" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Action                                 <span class="pp">|</span> Mouse or trackpad                                                                                   <span class="pp">|</span> Touch screen                                                                          <span class="pp">|</span> Keyboard                       <span class="pp">|</span></span>
+<span id="cb18-99"><a href="#cb18-99" aria-hidden="true" tabindex="-1"></a>  <span class="pp">| --------------------------------------</span> <span class="pp">| ---------------------------------------------------------------------------------------------------</span> <span class="pp">| -------------------------------------------------------------------------------------</span> <span class="pp">| ------------------------------</span> <span class="pp">|</span></span>
+<span id="cb18-100"><a href="#cb18-100" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Zoom                                   <span class="pp">|</span> scroll or pinch, toward the pointer, double-click, or the − and + buttons                           <span class="pp">|</span> pinch, double-tap, or the − and + buttons                                             <span class="pp">|</span> + or =, and -                  <span class="pp">|</span></span>
+<span id="cb18-101"><a href="#cb18-101" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Pan                                    <span class="pp">|</span> drag, Shift+scroll (sideways), or Alt+scroll (up and down; Option on a Mac)                         <span class="pp">|</span> drag                                                                                  <span class="pp">|</span> Ctrl+arrow keys (Cmd on a Mac) <span class="pp">|</span></span>
+<span id="cb18-102"><a href="#cb18-102" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Go back to the opening view            <span class="pp">|</span> double-click, once zoomed or panned, or the reset button                                            <span class="pp">|</span> double-tap, once zoomed or panned, or the reset button                                <span class="pp">|</span> 0                              <span class="pp">|</span></span>
+<span id="cb18-103"><a href="#cb18-103" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Rotate or flip                         <span class="pp">|</span> "Rotate right", "Rotate left", or "Flip" in the list of all controls                                <span class="pp">|</span> the same                                                                              <span class="pp">|</span> r, R (Shift+r), and f          <span class="pp">|</span></span>
+<span id="cb18-104"><a href="#cb18-104" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Change image in a gallery              <span class="pp">|</span> the previous and next buttons, or a drag sideways on the image                                      <span class="pp">|</span> the previous and next buttons, or a swipe sideways                                    <span class="pp">|</span> left and right arrow           <span class="pp">|</span></span>
+<span id="cb18-105"><a href="#cb18-105" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Hide or show captions and descriptions <span class="pp">|</span> the caption button                                                                                  <span class="pp">|</span> the caption button                                                                    <span class="pp">|</span> c                              <span class="pp">|</span></span>
+<span id="cb18-106"><a href="#cb18-106" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> List all controls                      <span class="pp">|</span> the ? button                                                                                        <span class="pp">|</span> the ? button                                                                          <span class="pp">|</span> h                              <span class="pp">|</span></span>
+<span id="cb18-107"><a href="#cb18-107" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Copy a link that opens this image      <span class="pp">|</span> the copy link button                                                                                <span class="pp">|</span> the copy link button                                                                  <span class="pp">|</span> none                           <span class="pp">|</span></span>
+<span id="cb18-108"><a href="#cb18-108" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Go full screen, or leave it            <span class="pp">|</span> the full screen button                                                                              <span class="pp">|</span> the full screen button (not on an iPhone)                                             <span class="pp">|</span> Esc leaves it                  <span class="pp">|</span></span>
+<span id="cb18-109"><a href="#cb18-109" aria-hidden="true" tabindex="-1"></a>  <span class="pp">|</span> Close                                  <span class="pp">|</span> the × button, a click on the background, a drag up or down on the image, or the browser Back button <span class="pp">|</span> the × button, a tap on the background, a swipe up or down, or the browser Back button <span class="pp">|</span> Esc                            <span class="pp">|</span></span>
+<span id="cb18-110"><a href="#cb18-110" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb18-111"><a href="#cb18-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-112"><a href="#cb18-112" aria-hidden="true" tabindex="-1"></a>The ? button and the h key open a list of all controls, with their keys. Each</span>
+<span id="cb18-113"><a href="#cb18-113" aria-hidden="true" tabindex="-1"></a>control in it works with a click or a tap, and "Hint line" there hides or shows</span>
+<span id="cb18-114"><a href="#cb18-114" aria-hidden="true" tabindex="-1"></a>the line under the image. Esc closes the list first, then the viewer.</span>
 <span id="cb18-115"><a href="#cb18-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-116"><a href="#cb18-116" aria-hidden="true" tabindex="-1"></a>Give a code cell the <span class="in">`#| panzoom: true`</span> option, and clicking its plot opens it</span>
-<span id="cb18-117"><a href="#cb18-117" aria-hidden="true" tabindex="-1"></a>in the viewer:</span>
-<span id="cb18-118"><a href="#cb18-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-121"><a href="#cb18-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-122"><a href="#cb18-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb18-123"><a href="#cb18-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 12</span></span>
-<span id="cb18-124"><a href="#cb18-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
-<span id="cb18-125"><a href="#cb18-125" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
-<span id="cb18-126"><a href="#cb18-126" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heat map of the Maunga Whau volcano's heights, from dark blue low ground to</span></span>
-<span id="cb18-127"><a href="#cb18-127" aria-hidden="true" tabindex="-1"></a><span class="co">#|   a yellow peak</span></span>
-<span id="cb18-128"><a href="#cb18-128" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb18-129"><a href="#cb18-129" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heights of Maunga Whau (Mount Eden) in Auckland, from dark blue (low) to</span></span>
-<span id="cb18-130"><a href="#cb18-130" aria-hidden="true" tabindex="-1"></a><span class="co">#|   yellow (high).</span></span>
-<span id="cb18-131"><a href="#cb18-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-132"><a href="#cb18-132" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"Viridis"</span>))</span>
-<span id="cb18-133"><a href="#cb18-133" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-134"><a href="#cb18-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-135"><a href="#cb18-135" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cross-referenced figure</span></span>
-<span id="cb18-136"><a href="#cb18-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-137"><a href="#cb18-137" aria-hidden="true" tabindex="-1"></a>A figure with a label (<span class="in">`#| label: fig-volcano`</span>) keeps its number and its</span>
-<span id="cb18-138"><a href="#cb18-138" aria-hidden="true" tabindex="-1"></a>cross-references: @fig-volcano links here, and the viewer shows the caption as</span>
-<span id="cb18-139"><a href="#cb18-139" aria-hidden="true" tabindex="-1"></a>"Figure 1: ...".</span>
-<span id="cb18-140"><a href="#cb18-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-143"><a href="#cb18-143" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-144"><a href="#cb18-144" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb18-145"><a href="#cb18-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-volcano</span></span>
-<span id="cb18-146"><a href="#cb18-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
-<span id="cb18-147"><a href="#cb18-147" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Filled contour map of Maunga Whau's heights in terrain colors, with a color</span></span>
-<span id="cb18-148"><a href="#cb18-148" aria-hidden="true" tabindex="-1"></a><span class="co">#|   key</span></span>
-<span id="cb18-149"><a href="#cb18-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb18-150"><a href="#cb18-150" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heights of Maunga Whau (Mount Eden) in Auckland as filled contours, from</span></span>
-<span id="cb18-151"><a href="#cb18-151" aria-hidden="true" tabindex="-1"></a><span class="co">#|   green on the low ground to white at the 195 m summit. The key gives heights</span></span>
-<span id="cb18-152"><a href="#cb18-152" aria-hidden="true" tabindex="-1"></a><span class="co">#|   in meters.</span></span>
-<span id="cb18-153"><a href="#cb18-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-154"><a href="#cb18-154" aria-hidden="true" tabindex="-1"></a><span class="fu">filled.contour</span>(volcano, <span class="at">color.palette =</span> terrain.colors)</span>
-<span id="cb18-155"><a href="#cb18-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-156"><a href="#cb18-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-157"><a href="#cb18-157" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cell options</span></span>
-<span id="cb18-158"><a href="#cb18-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-159"><a href="#cb18-159" aria-hidden="true" tabindex="-1"></a>Options under <span class="in">`#| panzoom:`</span> override the document's settings for one cell. This</span>
-<span id="cb18-160"><a href="#cb18-160" aria-hidden="true" tabindex="-1"></a>figure zooms in up to 10 screen pixels per image pixel (instead of the 6 set</span>
-<span id="cb18-161"><a href="#cb18-161" aria-hidden="true" tabindex="-1"></a>under the <span class="in">`panzoom:`</span> option in the YAML header) and removes the hint line and</span>
-<span id="cb18-162"><a href="#cb18-162" aria-hidden="true" tabindex="-1"></a>button.</span>
-<span id="cb18-163"><a href="#cb18-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-166"><a href="#cb18-166" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-167"><a href="#cb18-167" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb18-168"><a href="#cb18-168" aria-hidden="true" tabindex="-1"></a><span class="co">#|   max-zoom: 10</span></span>
-<span id="cb18-169"><a href="#cb18-169" aria-hidden="true" tabindex="-1"></a><span class="co">#|   hint: false</span></span>
-<span id="cb18-170"><a href="#cb18-170" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
-<span id="cb18-171"><a href="#cb18-171" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heat map of Maunga Whau's heights in terrain colors, with contour lines</span></span>
-<span id="cb18-172"><a href="#cb18-172" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb18-173"><a href="#cb18-173" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Maunga Whau's heights as a heat map, with contour lines.</span></span>
-<span id="cb18-174"><a href="#cb18-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-175"><a href="#cb18-175" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"Terrain 2"</span>))</span>
-<span id="cb18-176"><a href="#cb18-176" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb18-177"><a href="#cb18-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-178"><a href="#cb18-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-179"><a href="#cb18-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Keys</span></span>
-<span id="cb18-180"><a href="#cb18-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-181"><a href="#cb18-181" aria-hidden="true" tabindex="-1"></a>The <span class="in">`keys`</span> option in the YAML header changes the keys for zooming, resetting,</span>
-<span id="cb18-182"><a href="#cb18-182" aria-hidden="true" tabindex="-1"></a>hiding the caption or the hint line, and closing. Actions left out keep their</span>
-<span id="cb18-183"><a href="#cb18-183" aria-hidden="true" tabindex="-1"></a>defaults:</span>
-<span id="cb18-184"><a href="#cb18-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-185"><a href="#cb18-185" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
-<span id="cb18-186"><a href="#cb18-186" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb18-187"><a href="#cb18-187" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
-<span id="cb18-188"><a href="#cb18-188" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">keys</span><span class="kw">:</span></span>
-<span id="cb18-189"><a href="#cb18-189" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> k</span><span class="co">          # one key</span></span>
-<span id="cb18-190"><a href="#cb18-190" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">         # no key</span></span>
-<span id="cb18-191"><a href="#cb18-191" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">close</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">Escape</span><span class="kw">,</span><span class="at"> q</span><span class="kw">]</span><span class="co">  # several keys</span></span>
-<span id="cb18-192"><a href="#cb18-192" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb18-193"><a href="#cb18-193" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-116"><a href="#cb18-116" aria-hidden="true" tabindex="-1"></a>On a trackpad, a two-finger scroll zooms, as a mouse wheel does, so it never</span>
+<span id="cb18-117"><a href="#cb18-117" aria-hidden="true" tabindex="-1"></a>changes the image or closes the viewer. A two-finger double tap (smart zoom on a</span>
+<span id="cb18-118"><a href="#cb18-118" aria-hidden="true" tabindex="-1"></a>Mac) is not a double-click and leaves the view as it is.</span>
+<span id="cb18-119"><a href="#cb18-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-120"><a href="#cb18-120" aria-hidden="true" tabindex="-1"></a>A copied link opens the page with the image in the viewer, and previous and next</span>
+<span id="cb18-121"><a href="#cb18-121" aria-hidden="true" tabindex="-1"></a>work as usual. It names the image by the id of its figure (such as <span class="in">`fig-map`</span>),</span>
+<span id="cb18-122"><a href="#cb18-122" aria-hidden="true" tabindex="-1"></a>else by its gallery and place, else by its number among the images of the page.</span>
+<span id="cb18-123"><a href="#cb18-123" aria-hidden="true" tabindex="-1"></a>Give a figure an id to keep its links working when images are added or moved.</span>
+<span id="cb18-124"><a href="#cb18-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-125"><a href="#cb18-125" aria-hidden="true" tabindex="-1"></a>In the viewer, Tab moves between the buttons, links, and any caption or</span>
+<span id="cb18-126"><a href="#cb18-126" aria-hidden="true" tabindex="-1"></a>description too long to fit, which the arrow keys then scroll. Closing returns</span>
+<span id="cb18-127"><a href="#cb18-127" aria-hidden="true" tabindex="-1"></a>focus to the image.</span>
+<span id="cb18-128"><a href="#cb18-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-129"><a href="#cb18-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code cell</span></span>
+<span id="cb18-130"><a href="#cb18-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-131"><a href="#cb18-131" aria-hidden="true" tabindex="-1"></a>Give a code cell the <span class="in">`#| panzoom: true`</span> option, and clicking its plot opens it</span>
+<span id="cb18-132"><a href="#cb18-132" aria-hidden="true" tabindex="-1"></a>in the viewer:</span>
+<span id="cb18-133"><a href="#cb18-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-136"><a href="#cb18-136" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-137"><a href="#cb18-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb18-138"><a href="#cb18-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 12</span></span>
+<span id="cb18-139"><a href="#cb18-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb18-140"><a href="#cb18-140" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
+<span id="cb18-141"><a href="#cb18-141" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heat map of the Maunga Whau volcano's heights, from dark blue low ground to</span></span>
+<span id="cb18-142"><a href="#cb18-142" aria-hidden="true" tabindex="-1"></a><span class="co">#|   a yellow peak</span></span>
+<span id="cb18-143"><a href="#cb18-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb18-144"><a href="#cb18-144" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heights of Maunga Whau (Mount Eden) in Auckland, from dark blue (low) to</span></span>
+<span id="cb18-145"><a href="#cb18-145" aria-hidden="true" tabindex="-1"></a><span class="co">#|   yellow (high).</span></span>
+<span id="cb18-146"><a href="#cb18-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-147"><a href="#cb18-147" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"Viridis"</span>))</span>
+<span id="cb18-148"><a href="#cb18-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-149"><a href="#cb18-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-150"><a href="#cb18-150" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cross-referenced figure</span></span>
+<span id="cb18-151"><a href="#cb18-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-152"><a href="#cb18-152" aria-hidden="true" tabindex="-1"></a>A figure with a label (<span class="in">`#| label: fig-volcano`</span>) keeps its number and its</span>
+<span id="cb18-153"><a href="#cb18-153" aria-hidden="true" tabindex="-1"></a>cross-references: @fig-volcano links here, and the viewer shows the caption as</span>
+<span id="cb18-154"><a href="#cb18-154" aria-hidden="true" tabindex="-1"></a>"Figure 1: ...".</span>
+<span id="cb18-155"><a href="#cb18-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-158"><a href="#cb18-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-159"><a href="#cb18-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb18-160"><a href="#cb18-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-volcano</span></span>
+<span id="cb18-161"><a href="#cb18-161" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
+<span id="cb18-162"><a href="#cb18-162" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Filled contour map of Maunga Whau's heights in terrain colors, with a color</span></span>
+<span id="cb18-163"><a href="#cb18-163" aria-hidden="true" tabindex="-1"></a><span class="co">#|   key</span></span>
+<span id="cb18-164"><a href="#cb18-164" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb18-165"><a href="#cb18-165" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heights of Maunga Whau (Mount Eden) in Auckland as filled contours, from</span></span>
+<span id="cb18-166"><a href="#cb18-166" aria-hidden="true" tabindex="-1"></a><span class="co">#|   green on the low ground to white at the 195 m summit. The key gives heights</span></span>
+<span id="cb18-167"><a href="#cb18-167" aria-hidden="true" tabindex="-1"></a><span class="co">#|   in meters.</span></span>
+<span id="cb18-168"><a href="#cb18-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-169"><a href="#cb18-169" aria-hidden="true" tabindex="-1"></a><span class="fu">filled.contour</span>(volcano, <span class="at">color.palette =</span> terrain.colors)</span>
+<span id="cb18-170"><a href="#cb18-170" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-171"><a href="#cb18-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-172"><a href="#cb18-172" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cell options</span></span>
+<span id="cb18-173"><a href="#cb18-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-174"><a href="#cb18-174" aria-hidden="true" tabindex="-1"></a>Options under <span class="in">`#| panzoom:`</span> override the document's settings for one cell. This</span>
+<span id="cb18-175"><a href="#cb18-175" aria-hidden="true" tabindex="-1"></a>figure zooms in up to 10 screen pixels per image pixel (instead of the 6 set</span>
+<span id="cb18-176"><a href="#cb18-176" aria-hidden="true" tabindex="-1"></a>under the <span class="in">`panzoom:`</span> option in the YAML header) and removes the hint line.</span>
+<span id="cb18-177"><a href="#cb18-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-180"><a href="#cb18-180" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-181"><a href="#cb18-181" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb18-182"><a href="#cb18-182" aria-hidden="true" tabindex="-1"></a><span class="co">#|   max-zoom: 10</span></span>
+<span id="cb18-183"><a href="#cb18-183" aria-hidden="true" tabindex="-1"></a><span class="co">#|   hint: false</span></span>
+<span id="cb18-184"><a href="#cb18-184" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
+<span id="cb18-185"><a href="#cb18-185" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heat map of Maunga Whau's heights in terrain colors, with contour lines</span></span>
+<span id="cb18-186"><a href="#cb18-186" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb18-187"><a href="#cb18-187" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Maunga Whau's heights as a heat map, with contour lines.</span></span>
+<span id="cb18-188"><a href="#cb18-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-189"><a href="#cb18-189" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"Terrain 2"</span>))</span>
+<span id="cb18-190"><a href="#cb18-190" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb18-191"><a href="#cb18-191" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-192"><a href="#cb18-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-193"><a href="#cb18-193" aria-hidden="true" tabindex="-1"></a><span class="fu">## Keys</span></span>
 <span id="cb18-194"><a href="#cb18-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-195"><a href="#cb18-195" aria-hidden="true" tabindex="-1"></a><span class="fu">## Markdown image</span></span>
-<span id="cb18-196"><a href="#cb18-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-197"><a href="#cb18-197" aria-hidden="true" tabindex="-1"></a>Give a markdown image the <span class="in">`.panzoom`</span> class. The text in brackets is the caption,</span>
-<span id="cb18-198"><a href="#cb18-198" aria-hidden="true" tabindex="-1"></a>and <span class="in">`fig-alt`</span> is the alt text:</span>
-<span id="cb18-199"><a href="#cb18-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-200"><a href="#cb18-200" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
-<span id="cb18-201"><a href="#cb18-201" aria-hidden="true" tabindex="-1"></a><span class="ex">![Maunga</span> Whau <span class="er">(</span><span class="ex">Mount</span> Eden<span class="kw">)</span> <span class="er">in</span> <span class="ex">Auckland,</span> as a shaded 3D surface.]<span class="er">(</span><span class="ex">images/volcano.png</span><span class="kw">)</span><span class="ex">{.panzoom</span> fig-alt=<span class="st">"Perspective plot of Maunga Whau's heights, shaded green"</span>}</span>
-<span id="cb18-202"><a href="#cb18-202" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-203"><a href="#cb18-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-204"><a href="#cb18-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## Div</span></span>
-<span id="cb18-205"><a href="#cb18-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-206"><a href="#cb18-206" aria-hidden="true" tabindex="-1"></a>Wrap any block in a <span class="in">`.panzoom`</span> div to select every image in it, code cell output</span>
-<span id="cb18-207"><a href="#cb18-207" aria-hidden="true" tabindex="-1"></a>included:</span>
+<span id="cb18-195"><a href="#cb18-195" aria-hidden="true" tabindex="-1"></a>The <span class="in">`keys`</span> option in the YAML header changes the keys for zooming, resetting,</span>
+<span id="cb18-196"><a href="#cb18-196" aria-hidden="true" tabindex="-1"></a>hiding the caption, listing all controls, and closing. Actions left out keep</span>
+<span id="cb18-197"><a href="#cb18-197" aria-hidden="true" tabindex="-1"></a>their defaults:</span>
+<span id="cb18-198"><a href="#cb18-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-199"><a href="#cb18-199" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
+<span id="cb18-200"><a href="#cb18-200" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb18-201"><a href="#cb18-201" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
+<span id="cb18-202"><a href="#cb18-202" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">keys</span><span class="kw">:</span></span>
+<span id="cb18-203"><a href="#cb18-203" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> k</span><span class="co">          # one key</span></span>
+<span id="cb18-204"><a href="#cb18-204" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">         # no key</span></span>
+<span id="cb18-205"><a href="#cb18-205" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">close</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">Escape</span><span class="kw">,</span><span class="at"> q</span><span class="kw">]</span><span class="co">  # several keys</span></span>
+<span id="cb18-206"><a href="#cb18-206" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb18-207"><a href="#cb18-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb18-208"><a href="#cb18-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-209"><a href="#cb18-209" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
-<span id="cb18-210"><a href="#cb18-210" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom layout-ncol="2"}</span></span>
-<span id="cb18-211"><a href="#cb18-211" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-212"><a href="#cb18-212" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-width: 8</span></span>
-<span id="cb18-213"><a href="#cb18-213" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-height: 5.5</span></span>
-<span id="cb18-214"><a href="#cb18-214" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: &gt;-</span></span>
-<span id="cb18-215"><a href="#cb18-215" aria-hidden="true" tabindex="-1"></a><span class="in">#|   Heat map of Maunga Whau's heights in terrain colors, from green to white</span></span>
-<span id="cb18-216"><a href="#cb18-216" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: &gt;-</span></span>
-<span id="cb18-217"><a href="#cb18-217" aria-hidden="true" tabindex="-1"></a><span class="in">#|   Maunga Whau's heights as a heat map, from green (low) to white (high).</span></span>
-<span id="cb18-218"><a href="#cb18-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-219"><a href="#cb18-219" aria-hidden="true" tabindex="-1"></a><span class="in">image(z = volcano, col = terrain.colors(100))</span></span>
-<span id="cb18-220"><a href="#cb18-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-221"><a href="#cb18-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-222"><a href="#cb18-222" aria-hidden="true" tabindex="-1"></a><span class="in">![Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.](images/volcano.png){fig-alt="Perspective plot of Maunga Whau's heights, shaded green"}</span></span>
-<span id="cb18-223"><a href="#cb18-223" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
-<span id="cb18-224"><a href="#cb18-224" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
-<span id="cb18-225"><a href="#cb18-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-226"><a href="#cb18-226" aria-hidden="true" tabindex="-1"></a>::: {.panzoom layout-ncol="2"}</span>
-<span id="cb18-229"><a href="#cb18-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-230"><a href="#cb18-230" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb18-231"><a href="#cb18-231" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
-<span id="cb18-232"><a href="#cb18-232" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb18-233"><a href="#cb18-233" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
-<span id="cb18-234"><a href="#cb18-234" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heat map of Maunga Whau's heights in terrain colors, from green to white</span></span>
-<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb18-236"><a href="#cb18-236" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Maunga Whau's heights as a heat map, from green (low) to white (high).</span></span>
-<span id="cb18-237"><a href="#cb18-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-238"><a href="#cb18-238" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">terrain.colors</span>(<span class="dv">100</span>))</span>
-<span id="cb18-239"><a href="#cb18-239" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-240"><a href="#cb18-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-241"><a href="#cb18-241" aria-hidden="true" tabindex="-1"></a><span class="al">![Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.](images/volcano.png)</span>{fig-alt="Perspective plot of Maunga Whau's heights, shaded green"}</span>
-<span id="cb18-242"><a href="#cb18-242" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb18-243"><a href="#cb18-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-244"><a href="#cb18-244" aria-hidden="true" tabindex="-1"></a><span class="fu">## Captions and galleries</span></span>
-<span id="cb18-245"><a href="#cb18-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-246"><a href="#cb18-246" aria-hidden="true" tabindex="-1"></a>The viewer shows the figure's caption. Plots with the same <span class="in">`group`</span> form a</span>
-<span id="cb18-247"><a href="#cb18-247" aria-hidden="true" tabindex="-1"></a>gallery. Subfigures of one figure are a gallery automatically.</span>
-<span id="cb18-248"><a href="#cb18-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-251"><a href="#cb18-251" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-252"><a href="#cb18-252" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb18-253"><a href="#cb18-253" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: volcano-views</span></span>
-<span id="cb18-254"><a href="#cb18-254" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
-<span id="cb18-255"><a href="#cb18-255" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb18-256"><a href="#cb18-256" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - &gt;-</span></span>
-<span id="cb18-257"><a href="#cb18-257" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Heat map of Maunga Whau's heights in Viridis colors, from dark blue to</span></span>
-<span id="cb18-258"><a href="#cb18-258" aria-hidden="true" tabindex="-1"></a><span class="co">#|     yellow</span></span>
-<span id="cb18-259"><a href="#cb18-259" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Perspective plot of Maunga Whau's heights, shaded green"</span></span>
-<span id="cb18-260"><a href="#cb18-260" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
-<span id="cb18-261"><a href="#cb18-261" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - &gt;-</span></span>
-<span id="cb18-262"><a href="#cb18-262" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Maunga Whau (Mount Eden) in Auckland, as heights on a 10 m by 10 m grid,</span></span>
-<span id="cb18-263"><a href="#cb18-263" aria-hidden="true" tabindex="-1"></a><span class="co">#|     from 94 m (dark blue) to 195 m (yellow). The crater is the darker hollow</span></span>
-<span id="cb18-264"><a href="#cb18-264" aria-hidden="true" tabindex="-1"></a><span class="co">#|     inside the yellow rim.</span></span>
-<span id="cb18-265"><a href="#cb18-265" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - &gt;-</span></span>
-<span id="cb18-266"><a href="#cb18-266" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Maunga Whau (Mount Eden) in Auckland, as a shaded surface of its heights</span></span>
-<span id="cb18-267"><a href="#cb18-267" aria-hidden="true" tabindex="-1"></a><span class="co">#|     on a 10 m by 10 m grid, viewed from above at an angle. The crater rim and</span></span>
-<span id="cb18-268"><a href="#cb18-268" aria-hidden="true" tabindex="-1"></a><span class="co">#|     the slope down to the surrounding ground read as relief.</span></span>
-<span id="cb18-269"><a href="#cb18-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-270"><a href="#cb18-270" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"Viridis"</span>))</span>
-<span id="cb18-271"><a href="#cb18-271" aria-hidden="true" tabindex="-1"></a><span class="fu">persp</span>(volcano, <span class="at">theta =</span> <span class="dv">135</span>, <span class="at">phi =</span> <span class="dv">30</span>, <span class="at">col =</span> <span class="st">"green3"</span>, <span class="at">shade =</span> <span class="fl">0.5</span>, <span class="at">border =</span> <span class="cn">NA</span>)</span>
-<span id="cb18-272"><a href="#cb18-272" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-273"><a href="#cb18-273" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-276"><a href="#cb18-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-277"><a href="#cb18-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb18-278"><a href="#cb18-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-volcano-sub</span></span>
-<span id="cb18-279"><a href="#cb18-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
-<span id="cb18-280"><a href="#cb18-280" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
-<span id="cb18-281"><a href="#cb18-281" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Contour lines of Maunga Whau's heights"</span></span>
-<span id="cb18-282"><a href="#cb18-282" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Heat map of Maunga Whau's heights, in yellow, orange, and red"</span></span>
-<span id="cb18-283"><a href="#cb18-283" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Maunga Whau's heights, drawn two ways."</span></span>
-<span id="cb18-284"><a href="#cb18-284" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap:</span></span>
-<span id="cb18-285"><a href="#cb18-285" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Contour lines every 10 m."</span></span>
-<span id="cb18-286"><a href="#cb18-286" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A heat map, from pale yellow (low) to dark red (high)."</span></span>
+<span id="cb18-209"><a href="#cb18-209" aria-hidden="true" tabindex="-1"></a><span class="fu">## Markdown image</span></span>
+<span id="cb18-210"><a href="#cb18-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-211"><a href="#cb18-211" aria-hidden="true" tabindex="-1"></a>Give a markdown image the <span class="in">`.panzoom`</span> class. The text in brackets is the caption,</span>
+<span id="cb18-212"><a href="#cb18-212" aria-hidden="true" tabindex="-1"></a>and <span class="in">`fig-alt`</span> is the alt text:</span>
+<span id="cb18-213"><a href="#cb18-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-214"><a href="#cb18-214" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
+<span id="cb18-215"><a href="#cb18-215" aria-hidden="true" tabindex="-1"></a><span class="ex">![Maunga</span> Whau <span class="er">(</span><span class="ex">Mount</span> Eden<span class="kw">)</span> <span class="er">in</span> <span class="ex">Auckland,</span> as a shaded 3D surface.]<span class="er">(</span><span class="ex">images/volcano.png</span><span class="kw">)</span><span class="ex">{.panzoom</span> fig-alt=<span class="st">"Perspective plot of Maunga Whau's heights, shaded green"</span>}</span>
+<span id="cb18-216"><a href="#cb18-216" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-217"><a href="#cb18-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-218"><a href="#cb18-218" aria-hidden="true" tabindex="-1"></a><span class="fu">## Div</span></span>
+<span id="cb18-219"><a href="#cb18-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-220"><a href="#cb18-220" aria-hidden="true" tabindex="-1"></a>Wrap any block in a <span class="in">`.panzoom`</span> div to select every image in it, code cell output</span>
+<span id="cb18-221"><a href="#cb18-221" aria-hidden="true" tabindex="-1"></a>included:</span>
+<span id="cb18-222"><a href="#cb18-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-223"><a href="#cb18-223" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
+<span id="cb18-224"><a href="#cb18-224" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom layout-ncol="2"}</span></span>
+<span id="cb18-225"><a href="#cb18-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-226"><a href="#cb18-226" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-width: 8</span></span>
+<span id="cb18-227"><a href="#cb18-227" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-height: 5.5</span></span>
+<span id="cb18-228"><a href="#cb18-228" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: &gt;-</span></span>
+<span id="cb18-229"><a href="#cb18-229" aria-hidden="true" tabindex="-1"></a><span class="in">#|   Heat map of Maunga Whau's heights in terrain colors, from green to white</span></span>
+<span id="cb18-230"><a href="#cb18-230" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: &gt;-</span></span>
+<span id="cb18-231"><a href="#cb18-231" aria-hidden="true" tabindex="-1"></a><span class="in">#|   Maunga Whau's heights as a heat map, from green (low) to white (high).</span></span>
+<span id="cb18-232"><a href="#cb18-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-233"><a href="#cb18-233" aria-hidden="true" tabindex="-1"></a><span class="in">image(z = volcano, col = terrain.colors(100))</span></span>
+<span id="cb18-234"><a href="#cb18-234" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-236"><a href="#cb18-236" aria-hidden="true" tabindex="-1"></a><span class="in">![Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.](images/volcano.png){fig-alt="Perspective plot of Maunga Whau's heights, shaded green"}</span></span>
+<span id="cb18-237"><a href="#cb18-237" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
+<span id="cb18-238"><a href="#cb18-238" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb18-239"><a href="#cb18-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-240"><a href="#cb18-240" aria-hidden="true" tabindex="-1"></a>::: {.panzoom layout-ncol="2"}</span>
+<span id="cb18-243"><a href="#cb18-243" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-244"><a href="#cb18-244" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb18-245"><a href="#cb18-245" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb18-246"><a href="#cb18-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb18-247"><a href="#cb18-247" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
+<span id="cb18-248"><a href="#cb18-248" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Heat map of Maunga Whau's heights in terrain colors, from green to white</span></span>
+<span id="cb18-249"><a href="#cb18-249" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb18-250"><a href="#cb18-250" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Maunga Whau's heights as a heat map, from green (low) to white (high).</span></span>
+<span id="cb18-251"><a href="#cb18-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-252"><a href="#cb18-252" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">terrain.colors</span>(<span class="dv">100</span>))</span>
+<span id="cb18-253"><a href="#cb18-253" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-254"><a href="#cb18-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-255"><a href="#cb18-255" aria-hidden="true" tabindex="-1"></a><span class="al">![Maunga Whau (Mount Eden) in Auckland, as a shaded 3D surface.](images/volcano.png)</span>{fig-alt="Perspective plot of Maunga Whau's heights, shaded green"}</span>
+<span id="cb18-256"><a href="#cb18-256" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb18-257"><a href="#cb18-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-258"><a href="#cb18-258" aria-hidden="true" tabindex="-1"></a><span class="fu">## Captions and galleries</span></span>
+<span id="cb18-259"><a href="#cb18-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-260"><a href="#cb18-260" aria-hidden="true" tabindex="-1"></a>The viewer shows the figure's caption. Plots with the same <span class="in">`group`</span> form a</span>
+<span id="cb18-261"><a href="#cb18-261" aria-hidden="true" tabindex="-1"></a>gallery. Subfigures of one figure are a gallery automatically.</span>
+<span id="cb18-262"><a href="#cb18-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-265"><a href="#cb18-265" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-266"><a href="#cb18-266" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb18-267"><a href="#cb18-267" aria-hidden="true" tabindex="-1"></a><span class="co">#|   group: volcano-views</span></span>
+<span id="cb18-268"><a href="#cb18-268" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
+<span id="cb18-269"><a href="#cb18-269" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb18-270"><a href="#cb18-270" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - &gt;-</span></span>
+<span id="cb18-271"><a href="#cb18-271" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Heat map of Maunga Whau's heights in Viridis colors, from dark blue to</span></span>
+<span id="cb18-272"><a href="#cb18-272" aria-hidden="true" tabindex="-1"></a><span class="co">#|     yellow</span></span>
+<span id="cb18-273"><a href="#cb18-273" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Perspective plot of Maunga Whau's heights, shaded green"</span></span>
+<span id="cb18-274"><a href="#cb18-274" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap:</span></span>
+<span id="cb18-275"><a href="#cb18-275" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - &gt;-</span></span>
+<span id="cb18-276"><a href="#cb18-276" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Maunga Whau (Mount Eden) in Auckland, as heights on a 10 m by 10 m grid,</span></span>
+<span id="cb18-277"><a href="#cb18-277" aria-hidden="true" tabindex="-1"></a><span class="co">#|     from 94 m (dark blue) to 195 m (yellow). The crater is the darker hollow</span></span>
+<span id="cb18-278"><a href="#cb18-278" aria-hidden="true" tabindex="-1"></a><span class="co">#|     inside the yellow rim.</span></span>
+<span id="cb18-279"><a href="#cb18-279" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - &gt;-</span></span>
+<span id="cb18-280"><a href="#cb18-280" aria-hidden="true" tabindex="-1"></a><span class="co">#|     Maunga Whau (Mount Eden) in Auckland, as a shaded surface of its heights</span></span>
+<span id="cb18-281"><a href="#cb18-281" aria-hidden="true" tabindex="-1"></a><span class="co">#|     on a 10 m by 10 m grid, viewed from above at an angle. The crater rim and</span></span>
+<span id="cb18-282"><a href="#cb18-282" aria-hidden="true" tabindex="-1"></a><span class="co">#|     the slope down to the surrounding ground read as relief.</span></span>
+<span id="cb18-283"><a href="#cb18-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-284"><a href="#cb18-284" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano, <span class="at">col =</span> <span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"Viridis"</span>))</span>
+<span id="cb18-285"><a href="#cb18-285" aria-hidden="true" tabindex="-1"></a><span class="fu">persp</span>(volcano, <span class="at">theta =</span> <span class="dv">135</span>, <span class="at">phi =</span> <span class="dv">30</span>, <span class="at">col =</span> <span class="st">"green3"</span>, <span class="at">shade =</span> <span class="fl">0.5</span>, <span class="at">border =</span> <span class="cn">NA</span>)</span>
+<span id="cb18-286"><a href="#cb18-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb18-287"><a href="#cb18-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-288"><a href="#cb18-288" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano)</span>
-<span id="cb18-289"><a href="#cb18-289" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano)</span>
-<span id="cb18-290"><a href="#cb18-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-291"><a href="#cb18-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-292"><a href="#cb18-292" aria-hidden="true" tabindex="-1"></a><span class="fu">## Wide figure {expect-fit="height"}</span></span>
-<span id="cb18-293"><a href="#cb18-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-294"><a href="#cb18-294" aria-hidden="true" tabindex="-1"></a>A figure many times wider than tall would be too thin to read if it opened</span>
-<span id="cb18-295"><a href="#cb18-295" aria-hidden="true" tabindex="-1"></a>whole, so it opens at screen height, up to its real size, at the spot you</span>
-<span id="cb18-296"><a href="#cb18-296" aria-hidden="true" tabindex="-1"></a>clicked. panzoom does this on its own for very wide figures; here, <span class="in">`fit: height`</span></span>
-<span id="cb18-297"><a href="#cb18-297" aria-hidden="true" tabindex="-1"></a>is set so this figure always opens that way, whatever the window's shape. Click</span>
-<span id="cb18-298"><a href="#cb18-298" aria-hidden="true" tabindex="-1"></a>the highlighted panel, and the viewer opens right on it.</span>
-<span id="cb18-299"><a href="#cb18-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-302"><a href="#cb18-302" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-303"><a href="#cb18-303" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb18-304"><a href="#cb18-304" aria-hidden="true" tabindex="-1"></a><span class="co">#|   fit: height</span></span>
-<span id="cb18-305"><a href="#cb18-305" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 16</span></span>
-<span id="cb18-306"><a href="#cb18-306" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 2</span></span>
-<span id="cb18-307"><a href="#cb18-307" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
-<span id="cb18-308"><a href="#cb18-308" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Eight line plots of random walks side by side; the sixth, titled Click</span></span>
-<span id="cb18-309"><a href="#cb18-309" aria-hidden="true" tabindex="-1"></a><span class="co">#|   here, is highlighted in yellow and pink</span></span>
-<span id="cb18-310"><a href="#cb18-310" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
-<span id="cb18-311"><a href="#cb18-311" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Eight simulated random walks of 200 steps each, with the sixth highlighted.</span></span>
-<span id="cb18-312"><a href="#cb18-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-313"><a href="#cb18-313" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb18-314"><a href="#cb18-314" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">8</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">cex.main =</span> <span class="fl">1.3</span>)</span>
-<span id="cb18-315"><a href="#cb18-315" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) {</span>
-<span id="cb18-316"><a href="#cb18-316" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">rnorm</span>(<span class="dv">200</span>))</span>
-<span id="cb18-317"><a href="#cb18-317" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (i <span class="sc">==</span> <span class="dv">6</span>) {</span>
-<span id="cb18-318"><a href="#cb18-318" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(y, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">main =</span> <span class="st">"Click here"</span>, <span class="at">col.main =</span> <span class="st">"#c2185b"</span>)</span>
-<span id="cb18-319"><a href="#cb18-319" aria-hidden="true" tabindex="-1"></a>    usr <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="st">"usr"</span>)</span>
-<span id="cb18-320"><a href="#cb18-320" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rect</span>(usr[<span class="dv">1</span>], usr[<span class="dv">3</span>], usr[<span class="dv">2</span>], usr[<span class="dv">4</span>], <span class="at">col =</span> <span class="st">"#fff3b0"</span>, <span class="at">border =</span> <span class="cn">NA</span>)</span>
-<span id="cb18-321"><a href="#cb18-321" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines</span>(y, <span class="at">col =</span> <span class="st">"#c2185b"</span>, <span class="at">lwd =</span> <span class="dv">3</span>)</span>
-<span id="cb18-322"><a href="#cb18-322" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb18-323"><a href="#cb18-323" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(y, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Panel"</span>, i))</span>
-<span id="cb18-324"><a href="#cb18-324" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb18-325"><a href="#cb18-325" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb18-326"><a href="#cb18-326" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-327"><a href="#cb18-327" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-328"><a href="#cb18-328" aria-hidden="true" tabindex="-1"></a><span class="fu">## Math and code in captions</span></span>
-<span id="cb18-329"><a href="#cb18-329" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-330"><a href="#cb18-330" aria-hidden="true" tabindex="-1"></a>Captions and descriptions keep their math and inline code, typeset as on the</span>
-<span id="cb18-331"><a href="#cb18-331" aria-hidden="true" tabindex="-1"></a>page, along with citations, cross-references, and links.</span>
-<span id="cb18-332"><a href="#cb18-332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-335"><a href="#cb18-335" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-336"><a href="#cb18-336" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb18-337"><a href="#cb18-337" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: &gt;-</span></span>
-<span id="cb18-338"><a href="#cb18-338" aria-hidden="true" tabindex="-1"></a><span class="co">#|     $\varphi(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$, drawn with `dnorm(x)`.</span></span>
-<span id="cb18-339"><a href="#cb18-339" aria-hidden="true" tabindex="-1"></a><span class="co">#|     The shaded area is $P(|X| &lt; 1) \approx 0.683$.</span></span>
-<span id="cb18-340"><a href="#cb18-340" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
-<span id="cb18-341"><a href="#cb18-341" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The bell curve of the standard normal density, with the area between -1 and</span></span>
-<span id="cb18-342"><a href="#cb18-342" aria-hidden="true" tabindex="-1"></a><span class="co">#|   1 shaded grey</span></span>
-<span id="cb18-343"><a href="#cb18-343" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The standard normal density, $\\varphi(x)$."</span></span>
-<span id="cb18-344"><a href="#cb18-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-345"><a href="#cb18-345" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
-<span id="cb18-346"><a href="#cb18-346" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="fu">dnorm</span>(x), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">"x"</span>, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
-<span id="cb18-347"><a href="#cb18-347" aria-hidden="true" tabindex="-1"></a>inner <span class="ot">&lt;-</span> <span class="fu">abs</span>(x) <span class="sc">&lt;</span> <span class="dv">1</span></span>
-<span id="cb18-348"><a href="#cb18-348" aria-hidden="true" tabindex="-1"></a><span class="fu">polygon</span>(</span>
-<span id="cb18-349"><a href="#cb18-349" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, x[inner], <span class="dv">1</span>),</span>
-<span id="cb18-350"><a href="#cb18-350" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">dnorm</span>(x[inner]), <span class="dv">0</span>),</span>
-<span id="cb18-351"><a href="#cb18-351" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="st">"grey85"</span>,</span>
-<span id="cb18-352"><a href="#cb18-352" aria-hidden="true" tabindex="-1"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
-<span id="cb18-353"><a href="#cb18-353" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-354"><a href="#cb18-354" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x, <span class="fu">dnorm</span>(x), <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb18-355"><a href="#cb18-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-356"><a href="#cb18-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-357"><a href="#cb18-357" aria-hidden="true" tabindex="-1"></a><span class="fu">## JavaScript</span></span>
+<span id="cb18-290"><a href="#cb18-290" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-291"><a href="#cb18-291" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb18-292"><a href="#cb18-292" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-volcano-sub</span></span>
+<span id="cb18-293"><a href="#cb18-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| layout-ncol: 2</span></span>
+<span id="cb18-294"><a href="#cb18-294" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt:</span></span>
+<span id="cb18-295"><a href="#cb18-295" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Contour lines of Maunga Whau's heights"</span></span>
+<span id="cb18-296"><a href="#cb18-296" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Heat map of Maunga Whau's heights, in yellow, orange, and red"</span></span>
+<span id="cb18-297"><a href="#cb18-297" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Maunga Whau's heights, drawn two ways."</span></span>
+<span id="cb18-298"><a href="#cb18-298" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-subcap:</span></span>
+<span id="cb18-299"><a href="#cb18-299" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "Contour lines every 10 m."</span></span>
+<span id="cb18-300"><a href="#cb18-300" aria-hidden="true" tabindex="-1"></a><span class="co">#|   - "A heat map, from pale yellow (low) to dark red (high)."</span></span>
+<span id="cb18-301"><a href="#cb18-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-302"><a href="#cb18-302" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano)</span>
+<span id="cb18-303"><a href="#cb18-303" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="at">z =</span> volcano)</span>
+<span id="cb18-304"><a href="#cb18-304" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-305"><a href="#cb18-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-306"><a href="#cb18-306" aria-hidden="true" tabindex="-1"></a><span class="fu">## Wide figure {expect-fit="height"}</span></span>
+<span id="cb18-307"><a href="#cb18-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-308"><a href="#cb18-308" aria-hidden="true" tabindex="-1"></a>A figure many times wider than tall would be too thin to read if it opened</span>
+<span id="cb18-309"><a href="#cb18-309" aria-hidden="true" tabindex="-1"></a>whole, so it opens at screen height, up to its real size, at the spot you</span>
+<span id="cb18-310"><a href="#cb18-310" aria-hidden="true" tabindex="-1"></a>clicked. panzoom does this on its own for very wide figures; here, <span class="in">`fit: height`</span></span>
+<span id="cb18-311"><a href="#cb18-311" aria-hidden="true" tabindex="-1"></a>is set so this figure always opens that way, whatever the window's shape. Click</span>
+<span id="cb18-312"><a href="#cb18-312" aria-hidden="true" tabindex="-1"></a>the highlighted panel, and the viewer opens right on it.</span>
+<span id="cb18-313"><a href="#cb18-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-316"><a href="#cb18-316" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-317"><a href="#cb18-317" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb18-318"><a href="#cb18-318" aria-hidden="true" tabindex="-1"></a><span class="co">#|   fit: height</span></span>
+<span id="cb18-319"><a href="#cb18-319" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 16</span></span>
+<span id="cb18-320"><a href="#cb18-320" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 2</span></span>
+<span id="cb18-321"><a href="#cb18-321" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
+<span id="cb18-322"><a href="#cb18-322" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Eight line plots of random walks side by side; the sixth, titled Click</span></span>
+<span id="cb18-323"><a href="#cb18-323" aria-hidden="true" tabindex="-1"></a><span class="co">#|   here, is highlighted in yellow and pink</span></span>
+<span id="cb18-324"><a href="#cb18-324" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &gt;-</span></span>
+<span id="cb18-325"><a href="#cb18-325" aria-hidden="true" tabindex="-1"></a><span class="co">#|   Eight simulated random walks of 200 steps each, with the sixth highlighted.</span></span>
+<span id="cb18-326"><a href="#cb18-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-327"><a href="#cb18-327" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb18-328"><a href="#cb18-328" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">8</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">cex.main =</span> <span class="fl">1.3</span>)</span>
+<span id="cb18-329"><a href="#cb18-329" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) {</span>
+<span id="cb18-330"><a href="#cb18-330" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">rnorm</span>(<span class="dv">200</span>))</span>
+<span id="cb18-331"><a href="#cb18-331" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (i <span class="sc">==</span> <span class="dv">6</span>) {</span>
+<span id="cb18-332"><a href="#cb18-332" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(y, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">main =</span> <span class="st">"Click here"</span>, <span class="at">col.main =</span> <span class="st">"#c2185b"</span>)</span>
+<span id="cb18-333"><a href="#cb18-333" aria-hidden="true" tabindex="-1"></a>    usr <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="st">"usr"</span>)</span>
+<span id="cb18-334"><a href="#cb18-334" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rect</span>(usr[<span class="dv">1</span>], usr[<span class="dv">3</span>], usr[<span class="dv">2</span>], usr[<span class="dv">4</span>], <span class="at">col =</span> <span class="st">"#fff3b0"</span>, <span class="at">border =</span> <span class="cn">NA</span>)</span>
+<span id="cb18-335"><a href="#cb18-335" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines</span>(y, <span class="at">col =</span> <span class="st">"#c2185b"</span>, <span class="at">lwd =</span> <span class="dv">3</span>)</span>
+<span id="cb18-336"><a href="#cb18-336" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb18-337"><a href="#cb18-337" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(y, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Panel"</span>, i))</span>
+<span id="cb18-338"><a href="#cb18-338" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb18-339"><a href="#cb18-339" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-340"><a href="#cb18-340" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-341"><a href="#cb18-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-342"><a href="#cb18-342" aria-hidden="true" tabindex="-1"></a><span class="fu">## Math and code in captions</span></span>
+<span id="cb18-343"><a href="#cb18-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-344"><a href="#cb18-344" aria-hidden="true" tabindex="-1"></a>Captions and descriptions keep their math and inline code, typeset as on the</span>
+<span id="cb18-345"><a href="#cb18-345" aria-hidden="true" tabindex="-1"></a>page, along with citations, cross-references, and links.</span>
+<span id="cb18-346"><a href="#cb18-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-349"><a href="#cb18-349" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-350"><a href="#cb18-350" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb18-351"><a href="#cb18-351" aria-hidden="true" tabindex="-1"></a><span class="co">#|   description: &gt;-</span></span>
+<span id="cb18-352"><a href="#cb18-352" aria-hidden="true" tabindex="-1"></a><span class="co">#|     $\varphi(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$, drawn with `dnorm(x)`.</span></span>
+<span id="cb18-353"><a href="#cb18-353" aria-hidden="true" tabindex="-1"></a><span class="co">#|     The shaded area is $P(|X| &lt; 1) \approx 0.683$.</span></span>
+<span id="cb18-354"><a href="#cb18-354" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: &gt;-</span></span>
+<span id="cb18-355"><a href="#cb18-355" aria-hidden="true" tabindex="-1"></a><span class="co">#|   The bell curve of the standard normal density, with the area between -1 and</span></span>
+<span id="cb18-356"><a href="#cb18-356" aria-hidden="true" tabindex="-1"></a><span class="co">#|   1 shaded grey</span></span>
+<span id="cb18-357"><a href="#cb18-357" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The standard normal density, $\\varphi(x)$."</span></span>
 <span id="cb18-358"><a href="#cb18-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-359"><a href="#cb18-359" aria-hidden="true" tabindex="-1"></a><span class="in">`window.QuartoPanzoom`</span> opens and closes the viewer from a script. The button</span>
-<span id="cb18-360"><a href="#cb18-360" aria-hidden="true" tabindex="-1"></a>below opens the <span class="co">[</span><span class="ot">contour map</span><span class="co">](#fig-volcano)</span> above. Its script sits in a raw HTML</span>
-<span id="cb18-361"><a href="#cb18-361" aria-hidden="true" tabindex="-1"></a>block, which works on R, Python, and plain markdown pages alike:</span>
-<span id="cb18-362"><a href="#cb18-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-363"><a href="#cb18-363" aria-hidden="true" tabindex="-1"></a><span class="in">````show-source</span></span>
-<span id="cb18-364"><a href="#cb18-364" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>button <span class="va">id</span><span class="op">=</span><span class="st">"open-volcano"</span> <span class="va">type</span><span class="op">=</span><span class="st">"button"</span> <span class="va">class</span><span class="op">=</span><span class="st">"btn btn-outline-secondary mb-3"</span><span class="op">&gt;</span>Open <span class="ex">the</span> contour map<span class="op">&lt;</span>/button<span class="op">&gt;</span></span>
-<span id="cb18-365"><a href="#cb18-365" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-366"><a href="#cb18-366" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">{=html}</span></span>
-<span id="cb18-367"><a href="#cb18-367" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>script<span class="op">&gt;</span></span>
-<span id="cb18-368"><a href="#cb18-368" aria-hidden="true" tabindex="-1"></a>  <span class="ex">document.getElementById</span><span class="er">(</span><span class="st">"open-volcano"</span><span class="kw">)</span><span class="ex">.addEventListener</span><span class="er">(</span><span class="st">"click"</span><span class="ex">,</span> <span class="er">(</span><span class="ex">e</span><span class="kw">)</span> <span class="ex">=</span><span class="op">&gt;</span> {</span>
-<span id="cb18-369"><a href="#cb18-369" aria-hidden="true" tabindex="-1"></a>    <span class="ex">QuartoPanzoom.open</span><span class="er">(</span><span class="ex">document.querySelector</span><span class="er">(</span><span class="st">"#fig-volcano img"</span><span class="kw">)</span><span class="ex">,</span> {</span>
-<span id="cb18-370"><a href="#cb18-370" aria-hidden="true" tabindex="-1"></a>      <span class="ex">opener:</span> e.currentTarget, // focus returns here on close</span>
-<span id="cb18-371"><a href="#cb18-371" aria-hidden="true" tabindex="-1"></a>      <span class="fu">onClose: ()</span> <span class="ex">=</span><span class="op">&gt;</span> console.log<span class="er">(</span><span class="st">"closed"</span><span class="kw">)</span><span class="ex">,</span></span>
-<span id="cb18-372"><a href="#cb18-372" aria-hidden="true" tabindex="-1"></a>    <span class="er">}</span><span class="kw">);</span></span>
-<span id="cb18-373"><a href="#cb18-373" aria-hidden="true" tabindex="-1"></a>  <span class="er">}</span><span class="kw">);</span></span>
-<span id="cb18-374"><a href="#cb18-374" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>/script<span class="op">&gt;</span></span>
-<span id="cb18-375"><a href="#cb18-375" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
-<span id="cb18-376"><a href="#cb18-376" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
-<span id="cb18-377"><a href="#cb18-377" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-378"><a href="#cb18-378" aria-hidden="true" tabindex="-1"></a><span class="in">`QuartoPanzoom.close()`</span> closes the viewer. <span class="in">`open()`</span> takes any <span class="in">`&lt;img&gt;`</span>, marked or</span>
-<span id="cb18-379"><a href="#cb18-379" aria-hidden="true" tabindex="-1"></a>not. For images a script adds after the page loads, <span class="in">`observe()`</span> makes marked</span>
-<span id="cb18-380"><a href="#cb18-380" aria-hidden="true" tabindex="-1"></a>ones reachable with Tab and marks the ones <span class="in">`match`</span> selects:</span>
-<span id="cb18-381"><a href="#cb18-381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-382"><a href="#cb18-382" aria-hidden="true" tabindex="-1"></a><span class="in">```js</span></span>
-<span id="cb18-383"><a href="#cb18-383" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> watch <span class="op">=</span> QuartoPanzoom<span class="op">.</span><span class="fu">observe</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#results"</span>)<span class="op">,</span> {</span>
-<span id="cb18-384"><a href="#cb18-384" aria-hidden="true" tabindex="-1"></a>  <span class="dt">match</span><span class="op">:</span> <span class="st">"img.plot"</span><span class="op">,</span> <span class="co">// a selector, or a function of the image</span></span>
-<span id="cb18-385"><a href="#cb18-385" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
-<span id="cb18-386"><a href="#cb18-386" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-387"><a href="#cb18-387" aria-hidden="true" tabindex="-1"></a>watch<span class="op">.</span><span class="fu">scan</span>()<span class="op">;</span> <span class="co">// look again now</span></span>
-<span id="cb18-388"><a href="#cb18-388" aria-hidden="true" tabindex="-1"></a>watch<span class="op">.</span><span class="fu">disconnect</span>()<span class="op">;</span> <span class="co">// stop watching</span></span>
-<span id="cb18-389"><a href="#cb18-389" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-390"><a href="#cb18-390" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-391"><a href="#cb18-391" aria-hidden="true" tabindex="-1"></a>The viewer sends a <span class="in">`panzoomopen`</span> event when it opens and a <span class="in">`panzoomclose`</span> event</span>
-<span id="cb18-392"><a href="#cb18-392" aria-hidden="true" tabindex="-1"></a>when it closes. Both bubble up from the image the viewer opened from, which</span>
-<span id="cb18-393"><a href="#cb18-393" aria-hidden="true" tabindex="-1"></a><span class="in">`event.detail.image`</span> also holds. Stepping through a gallery sends neither.</span>
-<span id="cb18-394"><a href="#cb18-394" aria-hidden="true" tabindex="-1"></a>Listen on the document, or on any element around the images, to pause something</span>
-<span id="cb18-395"><a href="#cb18-395" aria-hidden="true" tabindex="-1"></a>the viewer covers while it is open:</span>
-<span id="cb18-396"><a href="#cb18-396" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-397"><a href="#cb18-397" aria-hidden="true" tabindex="-1"></a><span class="in">```js</span></span>
-<span id="cb18-398"><a href="#cb18-398" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"panzoomopen"</span><span class="op">,</span> (e) <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(e<span class="op">.</span><span class="at">detail</span><span class="op">.</span><span class="at">image</span>))<span class="op">;</span></span>
-<span id="cb18-399"><a href="#cb18-399" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-359"><a href="#cb18-359" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb18-360"><a href="#cb18-360" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="fu">dnorm</span>(x), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">"x"</span>, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
+<span id="cb18-361"><a href="#cb18-361" aria-hidden="true" tabindex="-1"></a>inner <span class="ot">&lt;-</span> <span class="fu">abs</span>(x) <span class="sc">&lt;</span> <span class="dv">1</span></span>
+<span id="cb18-362"><a href="#cb18-362" aria-hidden="true" tabindex="-1"></a><span class="fu">polygon</span>(</span>
+<span id="cb18-363"><a href="#cb18-363" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, x[inner], <span class="dv">1</span>),</span>
+<span id="cb18-364"><a href="#cb18-364" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">dnorm</span>(x[inner]), <span class="dv">0</span>),</span>
+<span id="cb18-365"><a href="#cb18-365" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="st">"grey85"</span>,</span>
+<span id="cb18-366"><a href="#cb18-366" aria-hidden="true" tabindex="-1"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
+<span id="cb18-367"><a href="#cb18-367" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-368"><a href="#cb18-368" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x, <span class="fu">dnorm</span>(x), <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb18-369"><a href="#cb18-369" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-370"><a href="#cb18-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-371"><a href="#cb18-371" aria-hidden="true" tabindex="-1"></a><span class="fu">## JavaScript</span></span>
+<span id="cb18-372"><a href="#cb18-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-373"><a href="#cb18-373" aria-hidden="true" tabindex="-1"></a><span class="in">`window.QuartoPanzoom`</span> opens and closes the viewer from a script. The button</span>
+<span id="cb18-374"><a href="#cb18-374" aria-hidden="true" tabindex="-1"></a>below opens the <span class="co">[</span><span class="ot">contour map</span><span class="co">](#fig-volcano)</span> above. Its script sits in a raw HTML</span>
+<span id="cb18-375"><a href="#cb18-375" aria-hidden="true" tabindex="-1"></a>block, which works on R, Python, and plain markdown pages alike:</span>
+<span id="cb18-376"><a href="#cb18-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-377"><a href="#cb18-377" aria-hidden="true" tabindex="-1"></a><span class="in">````show-source</span></span>
+<span id="cb18-378"><a href="#cb18-378" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>button <span class="va">id</span><span class="op">=</span><span class="st">"open-volcano"</span> <span class="va">type</span><span class="op">=</span><span class="st">"button"</span> <span class="va">class</span><span class="op">=</span><span class="st">"btn btn-outline-secondary mb-3"</span><span class="op">&gt;</span>Open <span class="ex">the</span> contour map<span class="op">&lt;</span>/button<span class="op">&gt;</span></span>
+<span id="cb18-379"><a href="#cb18-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-380"><a href="#cb18-380" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">{=html}</span></span>
+<span id="cb18-381"><a href="#cb18-381" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>script<span class="op">&gt;</span></span>
+<span id="cb18-382"><a href="#cb18-382" aria-hidden="true" tabindex="-1"></a>  <span class="ex">document.getElementById</span><span class="er">(</span><span class="st">"open-volcano"</span><span class="kw">)</span><span class="ex">.addEventListener</span><span class="er">(</span><span class="st">"click"</span><span class="ex">,</span> <span class="er">(</span><span class="ex">e</span><span class="kw">)</span> <span class="ex">=</span><span class="op">&gt;</span> {</span>
+<span id="cb18-383"><a href="#cb18-383" aria-hidden="true" tabindex="-1"></a>    <span class="ex">QuartoPanzoom.open</span><span class="er">(</span><span class="ex">document.querySelector</span><span class="er">(</span><span class="st">"#fig-volcano img"</span><span class="kw">)</span><span class="ex">,</span> {</span>
+<span id="cb18-384"><a href="#cb18-384" aria-hidden="true" tabindex="-1"></a>      <span class="ex">opener:</span> e.currentTarget, // focus returns here on close</span>
+<span id="cb18-385"><a href="#cb18-385" aria-hidden="true" tabindex="-1"></a>      <span class="fu">onClose: ()</span> <span class="ex">=</span><span class="op">&gt;</span> console.log<span class="er">(</span><span class="st">"closed"</span><span class="kw">)</span><span class="ex">,</span></span>
+<span id="cb18-386"><a href="#cb18-386" aria-hidden="true" tabindex="-1"></a>    <span class="er">}</span><span class="kw">);</span></span>
+<span id="cb18-387"><a href="#cb18-387" aria-hidden="true" tabindex="-1"></a>  <span class="er">}</span><span class="kw">);</span></span>
+<span id="cb18-388"><a href="#cb18-388" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>/script<span class="op">&gt;</span></span>
+<span id="cb18-389"><a href="#cb18-389" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
+<span id="cb18-390"><a href="#cb18-390" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb18-391"><a href="#cb18-391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-392"><a href="#cb18-392" aria-hidden="true" tabindex="-1"></a><span class="in">`QuartoPanzoom.close()`</span> closes the viewer. <span class="in">`open()`</span> takes any <span class="in">`&lt;img&gt;`</span>, marked or</span>
+<span id="cb18-393"><a href="#cb18-393" aria-hidden="true" tabindex="-1"></a>not. For images a script adds after the page loads, <span class="in">`observe()`</span> makes marked</span>
+<span id="cb18-394"><a href="#cb18-394" aria-hidden="true" tabindex="-1"></a>ones reachable with Tab and marks the ones <span class="in">`match`</span> selects:</span>
+<span id="cb18-395"><a href="#cb18-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-396"><a href="#cb18-396" aria-hidden="true" tabindex="-1"></a><span class="in">```js</span></span>
+<span id="cb18-397"><a href="#cb18-397" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> watch <span class="op">=</span> QuartoPanzoom<span class="op">.</span><span class="fu">observe</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#results"</span>)<span class="op">,</span> {</span>
+<span id="cb18-398"><a href="#cb18-398" aria-hidden="true" tabindex="-1"></a>  <span class="dt">match</span><span class="op">:</span> <span class="st">"img.plot"</span><span class="op">,</span> <span class="co">// a selector, or a function of the image</span></span>
+<span id="cb18-399"><a href="#cb18-399" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
 <span id="cb18-400"><a href="#cb18-400" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-401"><a href="#cb18-401" aria-hidden="true" tabindex="-1"></a><span class="fu">## Untouched figure</span></span>
-<span id="cb18-402"><a href="#cb18-402" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-403"><a href="#cb18-403" aria-hidden="true" tabindex="-1"></a>Without the <span class="in">`#| panzoom:`</span> option, a figure is left as it is, and clicking it</span>
-<span id="cb18-404"><a href="#cb18-404" aria-hidden="true" tabindex="-1"></a>does nothing.</span>
-<span id="cb18-405"><a href="#cb18-405" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-408"><a href="#cb18-408" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-409"><a href="#cb18-409" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Contour lines of Maunga Whau's heights"</span></span>
+<span id="cb18-401"><a href="#cb18-401" aria-hidden="true" tabindex="-1"></a>watch<span class="op">.</span><span class="fu">scan</span>()<span class="op">;</span> <span class="co">// look again now</span></span>
+<span id="cb18-402"><a href="#cb18-402" aria-hidden="true" tabindex="-1"></a>watch<span class="op">.</span><span class="fu">disconnect</span>()<span class="op">;</span> <span class="co">// stop watching</span></span>
+<span id="cb18-403"><a href="#cb18-403" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-404"><a href="#cb18-404" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-405"><a href="#cb18-405" aria-hidden="true" tabindex="-1"></a>The viewer sends a <span class="in">`panzoomopen`</span> event when it opens and a <span class="in">`panzoomclose`</span> event</span>
+<span id="cb18-406"><a href="#cb18-406" aria-hidden="true" tabindex="-1"></a>when it closes. Both bubble up from the image the viewer opened from, which</span>
+<span id="cb18-407"><a href="#cb18-407" aria-hidden="true" tabindex="-1"></a><span class="in">`event.detail.image`</span> also holds. Stepping through a gallery sends neither.</span>
+<span id="cb18-408"><a href="#cb18-408" aria-hidden="true" tabindex="-1"></a>Listen on the document, or on any element around the images, to pause something</span>
+<span id="cb18-409"><a href="#cb18-409" aria-hidden="true" tabindex="-1"></a>the viewer covers while it is open:</span>
 <span id="cb18-410"><a href="#cb18-410" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-411"><a href="#cb18-411" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano)</span>
-<span id="cb18-412"><a href="#cb18-412" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-413"><a href="#cb18-413" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-414"><a href="#cb18-414" aria-hidden="true" tabindex="-1"></a><span class="fu">## Opting out</span></span>
-<span id="cb18-415"><a href="#cb18-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-416"><a href="#cb18-416" aria-hidden="true" tabindex="-1"></a>Inside a <span class="in">`.panzoom`</span> div, every image gets the viewer except one with the</span>
-<span id="cb18-417"><a href="#cb18-417" aria-hidden="true" tabindex="-1"></a><span class="in">`.nopanzoom`</span> class, so clicking the image below does nothing.</span>
-<span id="cb18-418"><a href="#cb18-418" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-419"><a href="#cb18-419" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
-<span id="cb18-420"><a href="#cb18-420" aria-hidden="true" tabindex="-1"></a><span class="ex">:::</span> {.panzoom}</span>
-<span id="cb18-421"><a href="#cb18-421" aria-hidden="true" tabindex="-1"></a><span class="ex">![Maunga</span> Whau <span class="er">(</span><span class="ex">Mount</span> Eden<span class="kw">)</span> <span class="er">in</span> <span class="ex">Auckland,</span> as a shaded 3D surface.]<span class="er">(</span><span class="ex">images/volcano.png</span><span class="kw">)</span><span class="ex">{.nopanzoom</span> width=40% fig-alt=<span class="st">"Perspective plot of Maunga Whau's heights, shaded green"</span>}</span>
-<span id="cb18-422"><a href="#cb18-422" aria-hidden="true" tabindex="-1"></a><span class="ex">:::</span></span>
-<span id="cb18-423"><a href="#cb18-423" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-411"><a href="#cb18-411" aria-hidden="true" tabindex="-1"></a><span class="in">```js</span></span>
+<span id="cb18-412"><a href="#cb18-412" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"panzoomopen"</span><span class="op">,</span> (e) <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(e<span class="op">.</span><span class="at">detail</span><span class="op">.</span><span class="at">image</span>))<span class="op">;</span></span>
+<span id="cb18-413"><a href="#cb18-413" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-414"><a href="#cb18-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-415"><a href="#cb18-415" aria-hidden="true" tabindex="-1"></a><span class="fu">## Untouched figure</span></span>
+<span id="cb18-416"><a href="#cb18-416" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-417"><a href="#cb18-417" aria-hidden="true" tabindex="-1"></a>Without the <span class="in">`#| panzoom:`</span> option, a figure is left as it is, and clicking it</span>
+<span id="cb18-418"><a href="#cb18-418" aria-hidden="true" tabindex="-1"></a>does nothing.</span>
+<span id="cb18-419"><a href="#cb18-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-422"><a href="#cb18-422" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-423"><a href="#cb18-423" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Contour lines of Maunga Whau's heights"</span></span>
 <span id="cb18-424"><a href="#cb18-424" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-425"><a href="#cb18-425" aria-hidden="true" tabindex="-1"></a>For a whole code cell, use <span class="in">`#| panzoom: false`</span>. Clicking the plot below does</span>
-<span id="cb18-426"><a href="#cb18-426" aria-hidden="true" tabindex="-1"></a>nothing either:</span>
+<span id="cb18-425"><a href="#cb18-425" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano)</span>
+<span id="cb18-426"><a href="#cb18-426" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb18-427"><a href="#cb18-427" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-428"><a href="#cb18-428" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
-<span id="cb18-429"><a href="#cb18-429" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom}</span></span>
-<span id="cb18-430"><a href="#cb18-430" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-431"><a href="#cb18-431" aria-hidden="true" tabindex="-1"></a><span class="in">#| panzoom: false</span></span>
-<span id="cb18-432"><a href="#cb18-432" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Contour lines of Maunga Whau's heights"</span></span>
-<span id="cb18-433"><a href="#cb18-433" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-434"><a href="#cb18-434" aria-hidden="true" tabindex="-1"></a><span class="in">contour(volcano)</span></span>
-<span id="cb18-435"><a href="#cb18-435" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-436"><a href="#cb18-436" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
-<span id="cb18-437"><a href="#cb18-437" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb18-428"><a href="#cb18-428" aria-hidden="true" tabindex="-1"></a><span class="fu">## Opting out</span></span>
+<span id="cb18-429"><a href="#cb18-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-430"><a href="#cb18-430" aria-hidden="true" tabindex="-1"></a>Inside a <span class="in">`.panzoom`</span> div, every image gets the viewer except one with the</span>
+<span id="cb18-431"><a href="#cb18-431" aria-hidden="true" tabindex="-1"></a><span class="in">`.nopanzoom`</span> class, so clicking the image below does nothing.</span>
+<span id="cb18-432"><a href="#cb18-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-433"><a href="#cb18-433" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
+<span id="cb18-434"><a href="#cb18-434" aria-hidden="true" tabindex="-1"></a><span class="ex">:::</span> {.panzoom}</span>
+<span id="cb18-435"><a href="#cb18-435" aria-hidden="true" tabindex="-1"></a><span class="ex">![Maunga</span> Whau <span class="er">(</span><span class="ex">Mount</span> Eden<span class="kw">)</span> <span class="er">in</span> <span class="ex">Auckland,</span> as a shaded 3D surface.]<span class="er">(</span><span class="ex">images/volcano.png</span><span class="kw">)</span><span class="ex">{.nopanzoom</span> width=40% fig-alt=<span class="st">"Perspective plot of Maunga Whau's heights, shaded green"</span>}</span>
+<span id="cb18-436"><a href="#cb18-436" aria-hidden="true" tabindex="-1"></a><span class="ex">:::</span></span>
+<span id="cb18-437"><a href="#cb18-437" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb18-438"><a href="#cb18-438" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-439"><a href="#cb18-439" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
-<span id="cb18-442"><a href="#cb18-442" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb18-443"><a href="#cb18-443" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: false</span></span>
-<span id="cb18-444"><a href="#cb18-444" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb18-445"><a href="#cb18-445" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Contour lines of Maunga Whau's heights"</span></span>
-<span id="cb18-446"><a href="#cb18-446" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-447"><a href="#cb18-447" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano)</span>
-<span id="cb18-448"><a href="#cb18-448" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb18-449"><a href="#cb18-449" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb18-439"><a href="#cb18-439" aria-hidden="true" tabindex="-1"></a>For a whole code cell, use <span class="in">`#| panzoom: false`</span>. Clicking the plot below does</span>
+<span id="cb18-440"><a href="#cb18-440" aria-hidden="true" tabindex="-1"></a>nothing either:</span>
+<span id="cb18-441"><a href="#cb18-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-442"><a href="#cb18-442" aria-hidden="true" tabindex="-1"></a><span class="in">````source</span></span>
+<span id="cb18-443"><a href="#cb18-443" aria-hidden="true" tabindex="-1"></a><span class="in">::: {.panzoom}</span></span>
+<span id="cb18-444"><a href="#cb18-444" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-445"><a href="#cb18-445" aria-hidden="true" tabindex="-1"></a><span class="in">#| panzoom: false</span></span>
+<span id="cb18-446"><a href="#cb18-446" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-alt: "Contour lines of Maunga Whau's heights"</span></span>
+<span id="cb18-447"><a href="#cb18-447" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-448"><a href="#cb18-448" aria-hidden="true" tabindex="-1"></a><span class="in">contour(volcano)</span></span>
+<span id="cb18-449"><a href="#cb18-449" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-450"><a href="#cb18-450" aria-hidden="true" tabindex="-1"></a><span class="in">:::</span></span>
+<span id="cb18-451"><a href="#cb18-451" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb18-452"><a href="#cb18-452" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-453"><a href="#cb18-453" aria-hidden="true" tabindex="-1"></a>::: {.panzoom}</span>
+<span id="cb18-456"><a href="#cb18-456" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb18-457"><a href="#cb18-457" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: false</span></span>
+<span id="cb18-458"><a href="#cb18-458" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb18-459"><a href="#cb18-459" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Contour lines of Maunga Whau's heights"</span></span>
+<span id="cb18-460"><a href="#cb18-460" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-461"><a href="#cb18-461" aria-hidden="true" tabindex="-1"></a><span class="fu">contour</span>(volcano)</span>
+<span id="cb18-462"><a href="#cb18-462" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb18-463"><a href="#cb18-463" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb18-464"><a href="#cb18-464" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-465"><a href="#cb18-465" aria-hidden="true" tabindex="-1"></a><span class="fu">## License</span></span>
+<span id="cb18-466"><a href="#cb18-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-467"><a href="#cb18-467" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">MIT</span><span class="co">](https://github.com/sekoclancy/panzoom/blob/main/LICENSE)</span>. 2026</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

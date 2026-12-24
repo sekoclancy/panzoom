@@ -636,7 +636,8 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   gestures in a viewer opened by a tap.
 
   Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
-  caption band, as c) and hint (hides or shows the hint line, as h).
+  caption band, as c), hint (hides or shows the hint line, as h), and full
+  screen (see toggleFull()).
 
   Captions: the viewer shows the image's figure caption, taken from the
   rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
@@ -711,6 +712,12 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     SWIPE_CLOSE_TOUCH = 0.3;
   const DOUBLETAP_MS = 350; // max gap between two taps counted as a double-tap
   const DOUBLETAP_PX = 60; // max distance between them, a finger being imprecise
+  const ZOOM_MS = 200; // a zoom step or reset glides this long (glide())
+  const TURN_MS = 250; // a quarter turn or a flip
+  const BACK_MS = 350; // a double-click back to the opening view, a longer way
+  // A wheel turn of at least this many px is a mouse wheel's notch, which
+  // glides. A trackpad sends smaller ones, which follow the fingers.
+  const NOTCH = 80;
   const DOUBLE_ZOOM = 2; // zoom of a double-click or double-tap (doubleZoom())
   const THIN = 0.25; // fit: auto fills the screen below this fraction of it
   const STRIP = 3; // ...but only for images at least this many times wider than tall (or vice versa)
@@ -742,8 +749,20 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h10M7 15.5h6",
     // A question mark.
     hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
+    // Four corners, pointing out, and pointing in to leave full screen.
+    full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+    // Two links of a chain.
+    share:
+      "M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1",
+    // An arrow round a circle, clockwise and counterclockwise, with a dot in
+    // the middle to tell it from reset.
+    "rotate-right": "M20 12a8 8 0 1 1-2.34-5.66L20 9M20 4.5V9h-4.5M12 12v.01",
+    "rotate-left": "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5M12 12v.01",
+    // Two triangles, mirrored across a line.
+    flip: "M12 4v16M8.5 7v10H3zM15.5 7v10H21z",
+    "full-exit": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
   };
-  // Where the toolbar (zoom, reset, caption, hint) goes: in a corner of the
+  // Where the toolbar (zoom, reset, caption, hint, full screen) goes: in a corner of the
   // image space (bottom right by default), centered below or above it, or
   // nowhere.
   const TOOLBARS = [
@@ -755,8 +774,27 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     "top",
     "none",
   ];
-  // The space between the toolbar and the edge of the image area, px.
-  const TOOLBAR_GAP = 10;
+  // What `toolbar-buttons` can name, in the toolbar's order, and the buttons
+  // each stands for (classes). The hint button always stays: it opens the
+  // list of all controls, which has the ones left out.
+  const TOOLS = {
+    zoom: ["panzoom-zoom-out", "panzoom-zoom-in"],
+    reset: ["panzoom-reset"],
+    rotate: ["panzoom-rotate-left", "panzoom-rotate-right"],
+    flip: ["panzoom-flip"],
+    caption: ["panzoom-caption-toggle"],
+    help: ["panzoom-hint-toggle"],
+    link: ["panzoom-share"],
+    "full-screen": ["panzoom-full"],
+  };
+  const DEFAULT_TOOLS = [
+    "zoom",
+    "reset",
+    "caption",
+    "help",
+    "link",
+    "full-screen",
+  ];
   const icon = (name) =>
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" ' +
     'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" ' +
@@ -782,7 +820,13 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     reset: ["0"],
     "zoom-in": ["+", "="],
     "zoom-out": ["-"],
+    "rotate-right": ["r"],
+    "rotate-left": ["R"],
+    flip: ["f"],
   };
+  // Actions added after `keys:` was: their default keys give way to a page
+  // that already uses the key for something else (as in panzoom.lua).
+  const YIELDS = ["rotate-right", "rotate-left", "flip"];
 
   // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
@@ -794,10 +838,14 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     zoomOutBtn,
     resetBtn,
     zoomInBtn,
+    flipBtn,
     captionBtn,
     hintBtn,
+    fullBtn,
+    shareBtn,
     counter,
     status,
+    spoken,
     footer,
     caption,
     desc,
@@ -838,6 +886,22 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // The kind of pointer last pressed: a click doesn't say whether it came
   // from a tap in every browser.
   let lastPointer = "";
+  // The list of all controls (see openSheet()), what had the focus when it
+  // opened, and whether a tap opened it.
+  let sheet = null,
+    sheetFrom = null,
+    sheetTouch = false;
+  // The zoom being drawn (see glide()): where the image starts from, until
+  // the next paint(), and its animation.
+  let glideFrom = null,
+    glideMs = 0,
+    gliding = null,
+    glideStart = null;
+  // The view paint() last drew: the image's place on screen, its scale and
+  // how it is turned.
+  let drawn = null;
+  // The page's address when the viewer opened (see show()).
+  let pageAddress = null;
   let bouncing = false,
     bounceTimer = null;
   // A held scroll or key sends a run of pans (see panPx()): whether this
@@ -904,6 +968,10 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // listener). It adds no history entry then: Firefox leaves full screen
   // when a framed page changes its history.
   let inFullscreen = false;
+  // Leaving the full screen the viewer's own button asked for has started
+  // but not landed (it is asynchronous): a viewer opened meanwhile was not
+  // opened in full screen.
+  let leavingFull = false;
   // The pages this one is framed in, as far up as the same origin allows,
   // each with the frame that holds the page below it. A page around this
   // one may put that frame in full screen (a Full screen button on it), and
@@ -923,6 +991,85 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
         return !!full && full.contains(f.frame);
       })
     );
+  }
+  // In full screen by the viewer's own button.
+  function ownFull() {
+    return (
+      !inFullscreen && document.fullscreenElement === document.documentElement
+    );
+  }
+  // The full screen button. It asks for the whole page, not the viewer, so
+  // the backdrop still shows the page through it. Escape then leaves full
+  // screen first, and closes the viewer when pressed again: most browsers
+  // keep that first Escape to themselves, and onKey() does the same with one
+  // that reaches the page.
+  function toggleFull() {
+    if (ownFull()) return leaveFull();
+    document.documentElement.requestFullscreen().then(
+      () => {
+        // Closed before the browser got there.
+        if (!overlay.classList.contains("open")) leaveFull();
+      },
+      () => {},
+    );
+  }
+  // Going in and out of full screen can move the page behind the viewer;
+  // `pos` puts it back to that scroll position.
+  function leaveFull(pos) {
+    leavingFull = true;
+    document
+      .exitFullscreen()
+      .catch(() => {})
+      .then(() => {
+        leavingFull = false;
+        if (pos && !overlay.classList.contains("open"))
+          window.scrollTo(pos.x, pos.y);
+      });
+  }
+  // The button shows only where the page can go full screen (not on an
+  // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
+  // in full screen, which closes when full screen ends.
+  // Hides a group with no button to show, and its divider: each one but the
+  // first shown has one before it.
+  function showGroups() {
+    let first = true;
+    for (const g of toolbar.querySelectorAll(".panzoom-toolbar-group")) {
+      g.hidden = ![...g.children].some(
+        (b) => !b.hidden && !b.classList.contains("panzoom-left-out"),
+      );
+      const sep = g.previousElementSibling;
+      if (sep) sep.hidden = g.hidden || first;
+      if (!g.hidden) first = false;
+    }
+    // The gallery counter goes below a toolbar at the top left.
+    overlay.style.setProperty(
+      "--panzoom-toolbar-height",
+      `${toolbar.offsetHeight}px`,
+    );
+  }
+  // Leaves out the buttons `toolbar-buttons` doesn't name.
+  function pickTools() {
+    const picked = window.PANZOOM_OPTIONS?.toolbarButtons || DEFAULT_TOOLS;
+    for (const [name, buttons] of Object.entries(TOOLS))
+      for (const cls of buttons)
+        toolbar
+          .querySelector(`.${cls}`)
+          .classList.toggle(
+            "panzoom-left-out",
+            name !== "help" && !picked.includes(name),
+          );
+  }
+  function showFull() {
+    const full = ownFull();
+    fullBtn.hidden = inFullscreen || !document.fullscreenEnabled;
+    showGroups();
+    fullBtn.setAttribute(
+      "aria-label",
+      full ? "Exit full screen" : "Full screen",
+    );
+    fullBtn.innerHTML = icon(full ? "full-exit" : "full");
+    nameKeys(fullBtn, full ? ["Escape"] : []);
+    fillSheet();
   }
   // The page's scroll position right as the viewer opened. The viewer's
   // pushState keeps the page's URL, including any #anchor, so stepping back
@@ -944,6 +1091,18 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // The opening view fit() set ({ s, x, y }), to tell whether the reader
   // has zoomed or panned since.
   let opening = null;
+  // How the reader turned the image: `angle` in degrees clockwise, before
+  // `mirror` (-1 when flipped left to right on the screen). Another image,
+  // or closing, puts it back.
+  let turned = { angle: 0, mirror: 1 };
+  // The image's size on its own axes (w, h), and as it lies on the screen,
+  // unscaled (across, down): swapped when it is on its side.
+  function dims() {
+    const w = img.naturalWidth,
+      h = img.naturalHeight,
+      onSide = turned.angle % 180 !== 0;
+    return { w: w, h: h, across: onSide ? h : w, down: onSide ? w : h };
+  }
   // The `onClose` of a viewer opened with QuartoPanzoom.open(), called once
   // when it closes.
   let onClose = null;
@@ -1008,6 +1167,11 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     Object.keys(KEYS).forEach((a) => {
       bindings[a] = o[a] === false ? [] : Array.isArray(o[a]) ? o[a] : KEYS[a];
     });
+    YIELDS.filter((a) => !Array.isArray(o[a])).forEach((a) => {
+      bindings[a] = bindings[a].filter(
+        (k) => !Object.values(o).some((l) => Array.isArray(l) && l.includes(k)),
+      );
+    });
     return bindings;
   }
 
@@ -1018,48 +1182,53 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     return null;
   }
 
-  // The hint line's parts, naming the keys bound: the caption key only when
-  // the image has a caption or description, to hide it or, once hidden, to
-  // show it. "captions"/"hints", not "the caption"/"the hint": both keys
-  // stay in effect for as long as the page is open (see hideCaption),
-  // not just this image. Opened from the keyboard, the hint names the keys
-  // for zooming, panning, and resetting in place of the mouse. Opened by a
-  // tap, or shown by a tap on the hint button, it names the touch gestures
-  // and no keys.
-  function hintParts(captioned) {
-    if (touchHint) {
-      return [
-        "pinch to zoom",
-        "drag to pan",
-        "double-tap to zoom",
-        "swipe up or down to close",
-      ];
+  // A key as the hint line and the tooltips show it.
+  const keyName = (k) =>
+    k === "Escape" ? "Esc" : /^[A-Z]$/.test(k) ? `Shift+${k}` : k;
+
+  // Names a toolbar button's first key in its tooltip (panzoom.css), and all
+  // its keys for screen readers, apart from the button's name. The attribute
+  // separates keys with spaces and spells out the plus sign.
+  function nameKeys(button, list) {
+    if (list.length) {
+      button.dataset.key = ` (${keyName(list[0])})`;
+      button.setAttribute(
+        "aria-keyshortcuts",
+        list.map((k) => (k === "+" ? "Plus" : keyName(k))).join(" "),
+      );
+    } else {
+      delete button.dataset.key;
+      button.removeAttribute("aria-keyshortcuts");
     }
-    const named = (a) =>
-      keys()
-        [a].map((k) => (k === "Escape" ? "Esc" : k))
-        .join(" or ");
-    const cap = captioned ? named("caption") : "",
-      hin = named("hint"),
+  }
+
+  const panKey = () =>
+    /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+      ? "Cmd"
+      : "Ctrl";
+
+  // The hint line's parts: how to zoom, pan, and close, and the key that
+  // lists the rest (see the sheet, below). Opened from the keyboard, the
+  // line names the keys for zooming and panning in place of the mouse;
+  // opened by a tap, the touch gestures and no keys.
+  function hintParts() {
+    if (touchHint)
+      return ["pinch to zoom", "drag to pan", "swipe up or down to close"];
+    const named = (a) => keys()[a].map(keyName).join(" or ");
+    const all = keys().hint[0],
       shut = named("close");
-    let parts = ["scroll to zoom", "drag to pan", "double-click to zoom"];
+    let parts = ["scroll to zoom", "drag to pan"];
     if (!byPointer) {
       const zin = keys()["zoom-in"][0],
-        zout = keys()["zoom-out"][0],
-        reset = named("reset");
-      const mac = /Mac|iPhone|iPad/.test(
-        navigator.platform || navigator.userAgent,
-      );
+        zout = keys()["zoom-out"][0];
       parts = [];
       // With one zoom key switched off, the other says which way it zooms.
       if (zin && zout) parts.push(`${zin} and ${zout} to zoom`);
       else if (zin) parts.push(`${zin} to zoom in`);
       else if (zout) parts.push(`${zout} to zoom out`);
-      parts.push(`${mac ? "Cmd" : "Ctrl"}+arrows to pan`);
-      if (reset) parts.push(`${reset} to reset`);
+      parts.push(`${panKey()}+arrows to pan`);
     }
-    if (cap) parts.push(`${cap} to ${hideCaption ? "show" : "hide"} captions`);
-    if (hin) parts.push(`${hin} to hide hints`);
+    if (all) parts.push(`${keyName(all)} for all controls`);
     if (shut) parts.push(`${shut} to close`);
     return parts;
   }
@@ -1180,6 +1349,126 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     return all.includes(el) ? all : [el];
   }
 
+  // Links that open an image: `#panzoom=` and the id of the image or of the
+  // figure it is alone in, else its gallery and `&slide=` its place there,
+  // else its number among the marked images of the page.
+  const isSlides = () => !!document.querySelector(".reveal > .slides");
+  const marked = (root) =>
+    Array.prototype.filter.call(
+      root.querySelectorAll(SELECTOR),
+      (x) => opens(x) && !otherRendering(x),
+    );
+
+  // The image a link's parameters name, or null.
+  function linked(params) {
+    const name = params.get("panzoom"),
+      slide = params.get("slide");
+    if (!name) return null;
+    if (slide) {
+      return (
+        marked(document).filter((x) => groupOf(x) === name)[slide - 1] || null
+      );
+    }
+    const at = document.getElementById(name);
+    if (at) {
+      if (at.matches(SELECTOR)) return opens(at) ? at : null;
+      const inside = marked(at);
+      return inside.length === 1 ? inside[0] : null;
+    }
+    return /^\d+$/.test(name) ? marked(document)[name - 1] || null : null;
+  }
+
+  // The link to `el`, or null if none leads back to it (an image a script
+  // opened, not marked) or the page has no address (a frame's `srcdoc`).
+  // Slides keep the slide in the hash, so there the link is in the query.
+  function linkTo(el) {
+    if (!/^(https?|file):$/.test(location.protocol)) return null;
+    const tries = [];
+    // Not the id of a section or a tab, where a second image may come later.
+    const FIGURES = "figure, .quarto-float, .quarto-figure, .cell";
+    for (let at = el; at; at = at.parentElement?.closest(FIGURES))
+      if (at.id) tries.push({ panzoom: at.id });
+    const g = groupOf(el);
+    if (g) tries.push({ panzoom: g, slide: galleryOf(el).indexOf(el) + 1 });
+    tries.push({ panzoom: marked(document).indexOf(el) + 1 });
+    const found = tries.find((t) => linked(new URLSearchParams(t)) === el);
+    if (!found) return null;
+    const url = new URL(location.href);
+    if (isSlides()) {
+      for (const k in found) url.searchParams.set(k, found[k]);
+    } else url.hash = new URLSearchParams(found);
+    return url.href;
+  }
+
+  // Not every page may change its address (a sandboxed frame).
+  function setAddress(state, url) {
+    try {
+      history.replaceState(state, "", url || undefined);
+    } catch {
+      // The viewer works without it.
+    }
+  }
+
+  // Copies the link to the image shown, and says so for a moment.
+  async function copyLink() {
+    const url = linkTo(gallery[index]);
+    if (!url) return;
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      copied = copyOld(url);
+    }
+    if (!isOpen()) return;
+    // No way to copy: show the link, to copy by hand.
+    if (!copied) {
+      window.prompt("Copy this link:", url);
+      return;
+    }
+    const was = status.textContent,
+      said = "Link copied";
+    status.textContent = said;
+    setTimeout(() => {
+      if (status.textContent === said)
+        status.textContent = was === said ? "" : was;
+    }, 1500);
+  }
+
+  // Copying on a page without https, which has no `navigator.clipboard`.
+  function copyOld(text) {
+    const box = document.createElement("textarea"),
+      focused = document.activeElement;
+    box.value = text;
+    box.style.cssText = "position:fixed;opacity:0";
+    overlay.appendChild(box);
+    box.select();
+    const ok = document.execCommand("copy");
+    box.remove();
+    focused?.focus({ preventScroll: true });
+    return ok;
+  }
+
+  // Opens the image the page's address links to, if any. The link comes off
+  // the address first, so closing the viewer leaves the plain page.
+  function openLinked() {
+    const url = new URL(location.href),
+      inHash = new URLSearchParams(url.hash.slice(1)),
+      params = inHash.has("panzoom") ? inHash : url.searchParams;
+    if (!params.has("panzoom")) return;
+    const el = linked(params);
+    if (params === inHash) url.hash = "";
+    else {
+      url.searchParams.delete("panzoom");
+      url.searchParams.delete("slide");
+    }
+    setAddress(null, url.href);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    if (matchMedia("(hover: none)").matches) lastPointer = "touch";
+    open(el, null, true);
+    returnFocus = el.closest("a.panzoom-link") || el;
+  }
+
   // Which way to open the image (see the header): "contain", "height" or
   // "width". `s` is the whole-image scale, (vw, vh) the space for it.
   function fitMode(w, h, vw, vh, s) {
@@ -1199,14 +1488,17 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // the image center and its translate is in unscaled px, so putting the
   // center at screen point (cx, cy) takes a pan of ((cx - w/2) / s,
   // (cy - h/2) / s).
-  function fit() {
+  // `keep` keeps the Panzoom there is: a new one goes to its opening view
+  // once more a moment later, which would undo what turn() does next.
+  function fit(keep) {
     stopBounce();
     held = { x: null, y: null };
     const a = area(),
       vw = a.w,
       vh = a.h;
-    const w = img.naturalWidth,
-      h = img.naturalHeight;
+    const d = dims(),
+      w = d.across,
+      h = d.down;
     if (!w || !h) return;
     // Screen points below are in the overlay; the space starts at (a.x, a.y).
     // No opening view enlarges an image past its real size (1 image px per
@@ -1222,16 +1514,15 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       (0.95 * vh) / h,
       1,
     );
-    // A strip is too thin to read by the screen height without the
-    // toolbar, so the toolbar doesn't change which way an image opens.
-    const mode = fitMode(w, h, vw, vh + toolbarStrip(), whole);
+    const mode = fitMode(w, h, vw, vh, whole);
     let s = whole,
       cx = a.x + vw / 2,
       cy = a.y + vh / 2;
     // A strip starts at its left end (or top), or, if it was clicked on the
     // page, with the clicked spot in the middle of the screen (as far as
     // its ends allow).
-    const at = clicked && clicked.el === gallery[index] ? clicked : null;
+    const at =
+      clicked && clicked.el === gallery[index] && isUpright() ? clicked : null;
     if (mode === "height") {
       s = Math.min((vh - 2 * margin) / h, 1);
       if (w * s > vw)
@@ -1245,25 +1536,41 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     img.dataset.fit = mode;
     // Clear `pz` first: Panzoom fires change events while it starts up, and
     // contain() must not act on the old, destroyed instance.
-    if (pz) {
+    if (pz && !keep) {
       pz.destroy();
       pz = null;
     }
-    pz = Panzoom(img, {
+    const o = {
       canvas: true, // drag anywhere on the overlay, not just the image
       cursor: "grab",
       setTransform: paint,
       startScale: s,
       // The opening view is also where reset (0, see doubleZoom()) returns.
-      startX: containAxis((cx - w / 2) / s, s, w, vw, null, a.x, marginX),
-      startY: containAxis((cy - h / 2) / s, s, h, vh, null, a.y, margin),
+      startX: containAxis(
+        (cx - d.w / 2) / s,
+        s,
+        d.w,
+        w,
+        vw,
+        null,
+        a.x,
+        marginX,
+      ),
+      startY: containAxis((cy - d.h / 2) / s, s, d.h, h, vh, null, a.y, margin),
       minScale: Math.min(whole, s),
       maxScale: Math.max(opts.maxZoom, s),
-    });
+    };
+    if (pz) {
+      pz.setOptions(o);
+      pz.zoom(s, { animate: false, force: true });
+    } else pz = Panzoom(img, o);
     // Panzoom applies startX/startY on a timer after it starts; apply them
     // now, so the image doesn't show at (0, 0) for a frame and an
     // immediate zoom or pan starts from the opening view.
-    pz.pan((cx - w / 2) / s, (cy - h / 2) / s, { animate: false, force: true });
+    pz.pan((cx - d.w / 2) / s, (cy - d.h / 2) / s, {
+      animate: false,
+      force: true,
+    });
     const p = pz.getPan();
     opening = { s: pz.getScale(), x: p.x, y: p.y };
     updateToolbar();
@@ -1276,11 +1583,13 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   function atOpening() {
     if (!pz || !opening) return false;
     const p = pz.getPan(),
-      a = area();
+      a = area(),
+      d = dims();
     const ox = containAxis(
         opening.x,
         opening.s,
-        img.naturalWidth,
+        d.w,
+        d.across,
         a.w,
         null,
         a.x,
@@ -1289,7 +1598,8 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       oy = containAxis(
         opening.y,
         opening.s,
-        img.naturalHeight,
+        d.h,
+        d.down,
         a.h,
         null,
         a.y,
@@ -1311,17 +1621,14 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     caption.hidden = hideCaption || !caption.innerHTML;
     desc.hidden = hideCaption || !desc.innerHTML.trim();
     hint.hidden = opts.hint === "none" || (opts.hint === "hide") !== flipHint;
-    fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts(captioned));
+    fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts());
     hint.querySelector(".panzoom-hint-gallery .panzoom-hint-part").textContent =
       touchHint
         ? "swipe sideways for other images"
         : "\u2190 \u2192 for other images";
     captionBtn.hidden = !captioned;
+    showGroups();
     captionBtn.setAttribute("aria-pressed", String(!hideCaption));
-    hintBtn.hidden = opts.hint === "none";
-    hintBtn.setAttribute("aria-expanded", String(!hint.hidden));
-    toolbar.querySelector(".panzoom-toolbar-sep-end").hidden =
-      captionBtn.hidden && hintBtn.hidden;
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
     overlay.style.setProperty(
@@ -1333,6 +1640,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       `${footer.offsetWidth}px`,
     );
     markScrollable();
+    fillSheet();
   }
 
   // Puts the caption band where the image's desc-position says (a class on
@@ -1358,48 +1666,211 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     );
   }
 
-  // c and h ("caption" and "hint"), and the caption and hint buttons: hide
-  // or show the caption or the hint. The image gets the room the band gave
-  // up (or gives it back): an untouched view fits afresh, and a zoomed or
-  // panned one keeps its place, held within the new space. `touch`, from
-  // the hint button only: whether a tap pressed it (see touchHint).
-  function toggleFooter(which, touch) {
+  // The caption key and button, and the sheet's rows: hide or show the
+  // caption or the hint line. The image gets the room the band gave up (or
+  // gives it back): an untouched view fits afresh, and a zoomed or panned
+  // one keeps its place, held within the new space.
+  function toggleFooter(which) {
     if (which === "caption") hideCaption = !hideCaption;
     else if (opts.hint === "none") return;
-    else {
-      flipHint = !flipHint;
-      if (touch !== undefined) touchHint = touch;
-    }
+    else flipHint = !flipHint;
     const refit = atOpening();
     showFooter();
     if (refit) fit();
     else contain();
   }
 
-  // The space the image is shown in: the overlay less the caption band and
-  // the toolbar strip, starting at (x, y) in the overlay. The opening view
-  // fits in it, so the toolbar never covers an image that isn't zoomed.
+  // The sheet: a list of every control, with its keys, and of the gestures.
+  // The hint button and key open it, over the image, by the toolbar (on a
+  // phone, from the bottom of the screen). Each row does what it says and
+  // leaves the sheet open; the viewer's keys keep working. Esc, its close
+  // button, the hint key, or a press outside it closes it, not the viewer.
+  //
+  // A row: its icon, its name, the action whose keys it shows, what it
+  // does, and, if it has them, whether it applies to the image (`shows`),
+  // can do anything now (`works`), and is on (`on`).
+  const ROWS = [
+    {
+      icon: "zoom-in",
+      name: () => "Zoom in",
+      keys: "zoom-in",
+      run: () => zoomMiddle(1.25),
+      works: () => !!pz && pz.getScale() < pz.getOptions().maxScale - 1e-9,
+    },
+    {
+      icon: "zoom-out",
+      name: () => "Zoom out",
+      keys: "zoom-out",
+      run: () => zoomMiddle(0.8),
+      works: () => !!pz && pz.getScale() > pz.getOptions().minScale + 1e-9,
+    },
+    {
+      icon: "reset",
+      name: () => "Reset zoom",
+      keys: "reset",
+      run: () => glide(resetView),
+      works: () => !atOpening(),
+    },
+    {
+      icon: "rotate-right",
+      name: () => "Rotate right",
+      keys: "rotate-right",
+      run: () => turn(1),
+      works: () => !!pz,
+    },
+    {
+      icon: "rotate-left",
+      name: () => "Rotate left",
+      keys: "rotate-left",
+      run: () => turn(-1),
+      works: () => !!pz,
+    },
+    {
+      icon: "flip",
+      name: () => "Flip",
+      keys: "flip",
+      run: () => turn(0),
+      works: () => !!pz,
+      on: () => turned.mirror < 0,
+    },
+    {
+      icon: "caption",
+      name: () => "Captions",
+      keys: "caption",
+      run: () => toggleFooter("caption"),
+      shows: () => !captionBtn.hidden,
+      on: () => !hideCaption,
+    },
+    {
+      icon: "hint",
+      name: () => "Hint line",
+      run: () => toggleFooter("hint"),
+      shows: () => opts.hint !== "none",
+      on: () => !hint.hidden,
+    },
+    {
+      icon: "share",
+      name: () => "Copy link",
+      run: copyLink,
+      shows: () => !shareBtn.hidden,
+    },
+    {
+      icon: "full",
+      name: () => fullBtn.getAttribute("aria-label"),
+      run: toggleFull,
+      shows: () => !fullBtn.hidden,
+    },
+  ];
+
+  function buildSheet() {
+    const list = sheet.querySelector(".panzoom-sheet-rows");
+    ROWS.forEach((row) => {
+      const b = document.createElement("button");
+      b.innerHTML =
+        icon(row.icon) +
+        '<span class="panzoom-sheet-name"></span>' +
+        '<span class="panzoom-sheet-state"></span><kbd></kbd>';
+      const bound = row.keys ? keys()[row.keys] : [];
+      b.querySelector("kbd").textContent = bound.map(keyName).join(" or ");
+      b.querySelector("kbd").hidden = !bound.length;
+      nameKeys(b, bound);
+      b.addEventListener("click", () => {
+        if (b.getAttribute("aria-disabled") !== "true") row.run();
+        fillSheet();
+      });
+      row.button = b;
+      list.appendChild(b);
+    });
+    sheet
+      .querySelector(".panzoom-sheet-close")
+      .addEventListener("click", () => closeSheet());
+    // A press outside the sheet closes it and does nothing else. The rest
+    // of the viewer is inert meanwhile, so the press lands on the overlay.
+    overlay.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (sheet.hidden || sheet.contains(e.target)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeSheet();
+      },
+      true,
+    );
+  }
+
+  // The state of each row, and the gestures. `aria-disabled`, not
+  // `disabled`, which would lose the focus of a row pressed until it stops.
+  function fillSheet() {
+    if (sheet.hidden) return;
+    ROWS.forEach((row) => {
+      const b = row.button;
+      b.hidden = !!row.shows && !row.shows();
+      b.querySelector(".panzoom-sheet-name").textContent = row.name();
+      b.setAttribute("aria-disabled", String(!!row.works && !row.works()));
+      if (!row.on) return;
+      const on = row.on();
+      b.setAttribute("aria-pressed", String(on));
+      b.querySelector(".panzoom-sheet-state").textContent = on ? "on" : "off";
+    });
+    sheet.classList.toggle("panzoom-sheet-touch", sheetTouch);
+    const many = gallery.length > 1;
+    const gestures = sheetTouch
+      ? [
+          "Pinch to zoom",
+          "Drag to pan",
+          "Double-tap to zoom in, or back out",
+          many && "Swipe sideways for other images",
+          "Swipe up or down to close",
+        ]
+      : [
+          "Scroll or pinch to zoom at the pointer",
+          `Drag, or ${panKey()}+arrows, to pan`,
+          "Double-click to zoom in, or back out",
+          many && "\u2190 \u2192 for other images",
+          `${["Click the background", ...keys().close.map(keyName)].join(" or ")} to close`,
+        ];
+    const ul = sheet.querySelector(".panzoom-sheet-gestures");
+    ul.textContent = "";
+    gestures.filter(Boolean).forEach((g) => {
+      ul.appendChild(document.createElement("li")).textContent = g;
+    });
+  }
+
+  // `touch`: opened by a tap, so it lists the touch gestures.
+  function openSheet(touch) {
+    sheetTouch = touch;
+    sheetFrom = document.activeElement;
+    sheet.hidden = false;
+    fillSheet();
+    // The messages stay live, for screen readers.
+    for (const el of overlay.children)
+      if (el !== sheet && el !== status && el !== spoken) el.inert = true;
+    hintBtn.setAttribute("aria-expanded", "true");
+    sheet.scrollTop = 0;
+    sheet.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    for (const el of overlay.children) el.inert = false;
+    hintBtn.setAttribute("aria-expanded", "false");
+    const back = overlay.contains(sheetFrom) ? sheetFrom : overlay;
+    back.focus({ preventScroll: true });
+    sheetFrom = null;
+  }
+
+  // The space the image is shown in: the overlay less the caption band,
+  // starting at (x, y) in the overlay. The toolbar takes none of it: it
+  // floats over the image where they meet, and fades out (see wake()).
   function area() {
     const w = overlay.clientWidth,
       h = overlay.clientHeight;
-    let a;
     if (side === "left" || side === "right") {
       const bw = footer.offsetWidth;
-      a = { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
-    } else {
-      const bh = footer.offsetHeight;
-      a = { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
+      return { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
     }
-    const strip = toolbarStrip();
-    if (opts.toolbar.startsWith("top")) a.y += strip;
-    a.h -= strip;
-    return a;
-  }
-
-  // The height the toolbar takes from the image space: the toolbar and its
-  // gap, or 0 with no toolbar.
-  function toolbarStrip() {
-    return toolbar && !toolbar.hidden ? toolbar.offsetHeight + TOOLBAR_GAP : 0;
+    const bh = footer.offsetHeight;
+    return { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
   }
 
   // Greys out the toolbar buttons that would do nothing: zoom out at the
@@ -1413,9 +1884,12 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     zoomOutBtn.disabled = s <= o.minScale + 1e-9;
     zoomInBtn.disabled = s >= o.maxScale - 1e-9;
     resetBtn.disabled = atOpening();
+    flipBtn.setAttribute("aria-pressed", String(turned.mirror < 0));
     const focused = document.activeElement;
     if (focused?.disabled && toolbar.contains(focused)) {
-      const other = [zoomInBtn, resetBtn, zoomOutBtn].find((b) => !b.disabled);
+      const other = [zoomInBtn, resetBtn, zoomOutBtn].find(
+        (b) => !b.disabled && b.offsetParent,
+      );
       (other || overlay).focus();
     }
   }
@@ -1426,9 +1900,10 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // rather than swipe.
   function overflow() {
     const a = area(),
+      d = dims(),
       s = pz ? pz.getScale() : 0;
-    const x = img.naturalWidth * s > a.w - 2 * marginX + 1;
-    const y = img.naturalHeight * s > a.h - 2 * margin + 1;
+    const x = d.across * s > a.w - 2 * marginX + 1;
+    const y = d.down * s > a.h - 2 * margin + 1;
     return { x: x, y: y, any: x || y };
   }
 
@@ -1439,11 +1914,12 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // ends at the image's ends. At the size where it just fits, both ways
   // give the one centered place, so a zoom across that size doesn't make
   // the image jump. `t` is Panzoom's pan along the axis (unscaled px, see
-  // fit()), `n` the image size and `avail` the space, both along the axis,
+  // fit()), `n` the image's own size, `m` its size as it lies on the
+  // screen (see dims()) and `avail` the space, both along the axis,
   // and `off` where the space starts on screen (the caption band above or
   // to the left); `mg` the margin along the axis (see fit()).
-  function containAxis(t, s, n, avail, hold, off, mg) {
-    const size = n * s;
+  function containAxis(t, s, n, m, avail, hold, off, mg) {
+    const size = m * s;
     off = off || 0;
     if (size <= avail - 2 * mg) {
       let h = hold === null || hold === undefined ? avail / 2 : hold - off;
@@ -1457,10 +1933,11 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
 
   // The contained pan for (x, y) at scale s.
   function contained(x, y, s) {
-    const a = area();
+    const a = area(),
+      d = dims();
     return {
-      x: containAxis(x, s, img.naturalWidth, a.w, held.x, a.x, marginX),
-      y: containAxis(y, s, img.naturalHeight, a.h, held.y, a.y, margin),
+      x: containAxis(x, s, d.w, d.across, a.w, held.x, a.x, marginX),
+      y: containAxis(y, s, d.h, d.down, a.h, held.y, a.y, margin),
     };
   }
 
@@ -1499,8 +1976,22 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // in an animation frame, so the image is only ever drawn where it shows.
   function paint(el, v) {
     const p = shown(v.x, v.y, v.scale);
-    el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
+    el.style.transform =
+      `scale(${v.scale}) translate(${p.x}px, ${p.y}px)` +
+      (isUpright()
+        ? ""
+        : ` scaleX(${turned.mirror}) rotate(${turned.angle}deg)`);
+    drawn = {
+      x: p.x * v.scale,
+      y: p.y * v.scale,
+      s: v.scale,
+      angle: turned.angle,
+      mirror: turned.mirror,
+    };
+    if (glideFrom) startGlide(el);
+    else if (gliding) gliding.effect.setKeyframes(glideFrames());
     updateToolbar();
+    fillSheet();
   }
 
   // Runs after every Panzoom change and moves Panzoom's own pan inside too,
@@ -1519,11 +2010,64 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   }
 
   // Whether a bounce or spring-back is running. The overlay carries the
-  // `panzoom-moving` class meanwhile, for CSS or scripts (the browser tests
+  // `panzoom-moving` class meanwhile, and during a glide (startGlide()), for CSS or scripts (the browser tests
   // wait for it to go).
   function setBouncing(on) {
     bouncing = on;
     if (overlay) overlay.classList.toggle("panzoom-moving", on);
+  }
+
+  // Runs `change` (a zoom step, reset or turn) so the image glides to its
+  // new view. Panzoom is at the new view at once, so steps in quick
+  // succession add up; only the drawing lags, and a new step glides on from
+  // where it is. The scale and the place on screen move at the same rate,
+  // which keeps the fixed point of the zoom still. Panzoom's own animation
+  // doesn't (see resetView()).
+  function glide(change, ms = ZOOM_MS) {
+    const from = pz && !reducedMotion() ? glideFrom || viewNow() : null;
+    change();
+    glideFrom = from;
+    glideMs = ms;
+  }
+  // The view on screen now: the last one drawn, or part of the way there.
+  function viewNow() {
+    const t = gliding?.effect.getComputedTiming().progress;
+    if (!drawn || t === null || t === undefined) return drawn;
+    const v = {};
+    Object.keys(drawn).forEach((k) => {
+      v[k] = glideStart[k] + (drawn[k] - glideStart[k]) * t;
+    });
+    return v;
+  }
+  // The two ends of a glide, written alike so that the browser changes each
+  // number by itself: a turn turns the short way, and a flip folds over.
+  const glideFrames = () => ({
+    transform: [glideStart, drawn].map(
+      (v) =>
+        `translate(${v.x}px, ${v.y}px) scale(${v.s}) ` +
+        `scaleX(${v.mirror}) rotate(${v.angle}deg)`,
+    ),
+  });
+  // From paint(), with the new view drawn.
+  function startGlide(el) {
+    glideStart = glideFrom;
+    glideFrom = null;
+    const a = el.animate(glideFrames(), {
+      duration: glideMs,
+      easing: glideMs > ZOOM_MS ? "ease-in-out" : "ease-out",
+    });
+    gliding = a;
+    overlay.classList.add("panzoom-moving");
+    a.onfinish = () => {
+      if (gliding === a) stopGlide();
+    };
+  }
+  function stopGlide() {
+    glideFrom = null;
+    if (!gliding) return;
+    gliding.cancel();
+    gliding = null;
+    overlay.classList.toggle("panzoom-moving", bouncing);
   }
 
   // Animated pan to (x, y), then `then`. Only a pan at a fixed scale is
@@ -1543,9 +2087,10 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     }, ms);
   }
 
-  // Ends a bounce or spring-back early (a new pan, zoom, drag or image),
+  // Ends a glide, bounce or spring-back early (a new pan, zoom, drag or image),
   // leaving the image where it belongs.
   function stopBounce() {
+    stopGlide();
     if (bounceTimer) clearTimeout(bounceTimer);
     bounceTimer = null;
     if (!bouncing) return;
@@ -1592,8 +2137,9 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       a = area();
     const s = Math.min(o.maxScale, Math.max(o.minScale, s0 * factor));
     const box = overlay.getBoundingClientRect();
-    const w = img.naturalWidth,
-      h = img.naturalHeight;
+    const d = dims(),
+      w = d.w,
+      h = d.h;
     const fx = px - box.left,
       fy = py - box.top,
       f = s / s0;
@@ -1605,11 +2151,11 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     const toward = (at, mid) => mid + (at - mid) * k;
     held = {
       x:
-        whole || w * s > a.w
+        whole || d.across * s > a.w
           ? null
           : toward(fx - (fx - (w / 2 + s0 * p.x)) * f, a.x + a.w / 2),
       y:
-        whole || h * s > a.h
+        whole || d.down * s > a.h
           ? null
           : toward(fy - (fy - (h / 2 + s0 * p.y)) * f, a.y + a.h / 2),
     };
@@ -1623,6 +2169,68 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // transitions scale and (unscaled) translate separately, and when the
   // opening scale is tiny (a whole collage) the translate is huge, so the
   // image flies far off-screen mid-animation and snaps back.
+  // Tells screen readers what a turn did; on the screen it shows by itself.
+  function say(text) {
+    spoken.textContent = "";
+    setTimeout(() => {
+      spoken.textContent = text;
+    }, 50);
+  }
+  const zoomMiddle = (factor) => {
+    const a = area(),
+      box = overlay.getBoundingClientRect();
+    glide(() =>
+      zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2),
+    );
+  };
+  const isUpright = () => turned.angle % 360 === 0 && turned.mirror === 1;
+  // Turns the image a quarter clockwise (1) or counterclockwise (-1), or
+  // flips it left to right, as seen on the screen. At the opening view it
+  // opens again the new way round; zoomed or panned, the zoom stays, and so
+  // does the spot in the middle of the screen, as far as the ends allow.
+  function turn(quarters) {
+    if (!pz) return;
+    const change = () => {
+      stopBounce();
+      const was = atOpening(),
+        s = pz.getScale(),
+        p = pz.getPan(),
+        a = area(),
+        d = dims(),
+        mx = a.x + a.w / 2,
+        my = a.y + a.h / 2,
+        // From the middle of the space to the middle of the image.
+        dx = d.w / 2 + s * p.x - mx,
+        dy = d.h / 2 + s * p.y - my;
+      turned = quarters
+        ? {
+            // Under a flip, clockwise on the screen is the other way.
+            angle: turned.angle + 90 * quarters * turned.mirror,
+            mirror: turned.mirror,
+          }
+        : { angle: turned.angle, mirror: -turned.mirror };
+      fit(true);
+      if (was) return;
+      const o = pz.getOptions(),
+        z = Math.min(o.maxScale, Math.max(o.minScale, s)),
+        cx = quarters ? -dy * quarters : -dx,
+        cy = quarters ? dx * quarters : dy;
+      pz.zoom(z, { animate: false, force: true });
+      pz.pan(
+        (mx + (cx * z) / s - d.w / 2) / z,
+        (my + (cy * z) / s - d.h / 2) / z,
+        { animate: false, force: true },
+      );
+    };
+    glide(change, TURN_MS);
+    say(
+      quarters
+        ? `Rotated ${quarters > 0 ? "right" : "left"}`
+        : turned.mirror < 0
+          ? "Flipped"
+          : "Flipped back",
+    );
+  }
   function resetView() {
     stopBounce();
     held = { x: null, y: null };
@@ -1634,8 +2242,8 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // phone. Once zoomed or panned, back to the opening view. A touch screen
   // can then zoom without a pinch (WCAG 2.5.1).
   function doubleZoom(px, py) {
-    if (atOpening()) zoomAt(DOUBLE_ZOOM, px, py);
-    else resetView();
+    if (atOpening()) glide(() => zoomAt(DOUBLE_ZOOM, px, py));
+    else glide(resetView, BACK_MS);
   }
 
   // Pan the view by (dx, dy) screen px: the image moves the other way.
@@ -1715,24 +2323,36 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       pz = null;
     }
     img.style.transform = "";
+    turned = { angle: 0, mirror: 1 };
+    drawn = null;
     delete img.dataset.fit;
     img.alt = el.alt || "";
     img.style.backgroundColor = backdropOf(el);
-    load(el.currentSrc || el.src);
-    // Vector images stay sharp when zoomed only if the browser may redraw
-    // them at the new scale (see panzoom.css).
-    img.classList.toggle(
-      "panzoom-vector",
-      /\.svg([?#]|$)/i.test(img.src) || /^data:image\/svg/i.test(img.src),
-    );
+    const inline = el.currentSrc || el.src;
+    load(fullSizeOf(el) || inline, inline);
+    const link = linkTo(el);
+    shareBtn.hidden = !link;
+    showGroups();
+    // The address follows the image, on the viewer's own history entry, so
+    // closing brings back the page's. Slides keep theirs (see linkTo()).
+    if (inHistory && !isSlides()) setAddress({ panzoom: true }, link);
+  }
+
+  // The larger file to open for an image with `full-size`. The link around
+  // the image has its path as quarto resolved it. An image added by a script
+  // may have no link, only the attribute.
+  function fullSizeOf(el) {
+    const file = el.dataset.panzoomFullSize;
+    return file && (el.closest("a.panzoom-link[href]")?.href || file);
   }
 
   // Loads `src` into the viewer and fits it once it has loaded. Each load
   // gets a number, and only the latest one's events count: a slow image
   // that finishes after the viewer closed, or after another image was
   // shown, does nothing. While loading, the image is hidden, and after a
-  // moment "Loading image" shows; if it fails, a message says so.
-  function load(src) {
+  // moment "Loading image" shows. If it fails, `fallback` (the image on the
+  // page) loads in its place, and if that fails too, a message says so.
+  function load(src, fallback) {
     const id = ++loadId;
     clearTimeout(loadTimer);
     overlay.classList.remove("panzoom-error");
@@ -1745,9 +2365,17 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       if (id === loadId) loaded();
     };
     img.onerror = () => {
-      if (id === loadId) failed();
+      if (id !== loadId) return;
+      if (src !== fallback) load(fallback, fallback);
+      else failed();
     };
     img.src = src;
+    // Vector images stay sharp when zoomed only if the browser may redraw
+    // them at the new scale (see panzoom.css).
+    img.classList.toggle(
+      "panzoom-vector",
+      /\.svg([?#]|$)/i.test(img.src) || /^data:image\/svg/i.test(img.src),
+    );
     if (img.complete && img.naturalWidth) loaded();
   }
 
@@ -1816,9 +2444,11 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
         inerted.push({ el: el, was: el.inert });
         el.inert = true;
       });
-      inFullscreen = isFullscreen();
+      inFullscreen = isFullscreen() && !leavingFull;
+      showFull();
     }
     if (!inHistory && !stepping && !inFullscreen) {
+      pageAddress = location.href;
       history.pushState({ panzoom: true }, "");
       inHistory = true;
     }
@@ -1854,10 +2484,15 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
 
   // `fromHistory`: Back closed the viewer, so its history entry is gone.
   function close(fromHistory) {
+    // Following a link in the caption scrolls the page itself.
+    if (ownFull()) leaveFull(leaving ? null : openScroll);
     if (inHistory) {
       inHistory = false;
       if (fromHistory !== true) {
         stepping = true;
+        // The page's address first: a step back that changes the hash has
+        // Quarto scroll the page by the height of its navbar.
+        if (!isSlides()) setAddress(history.state, pageAddress);
         history.back();
       }
       // Either way, the browser just put back the scroll position of the
@@ -1867,11 +2502,22 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       // `leaving` case below).
       if (openScroll) {
         const pos = openScroll;
-        setTimeout(() => {
-          window.scrollTo(pos.x, pos.y);
-        }, 0);
+        const back = () => {
+          setTimeout(() => {
+            window.scrollTo(pos.x, pos.y);
+          }, 0);
+        };
+        back();
+        // Back changed the hash: once more, after Quarto's scroll.
+        if (fromHistory === true && !isSlides()) {
+          window.addEventListener("hashchange", back, { once: true });
+          setTimeout(() => {
+            window.removeEventListener("hashchange", back);
+          }, 300);
+        }
       }
     }
+    closeSheet();
     stopBounce();
     if (pz) {
       pz.destroy();
@@ -1883,6 +2529,8 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     img.onload = img.onerror = null;
     img.removeAttribute("src");
     img.style.transform = "";
+    turned = { angle: 0, mirror: 1 };
+    drawn = null;
     delete img.dataset.fit;
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
     wake();
@@ -1931,7 +2579,9 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   // and a caption or description panel that scrolls (see markScrollable()).
   function focusables() {
     return Array.prototype.filter.call(
-      overlay.querySelectorAll("button, a[href], .panzoom-scrollable"),
+      (sheet.hidden ? overlay : sheet).querySelectorAll(
+        "button, a[href], .panzoom-scrollable",
+      ),
       (x) => !x.disabled && x.offsetParent !== null,
     );
   }
@@ -1992,16 +2642,26 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       '<img alt="" draggable="false">' +
       '<div class="panzoom-counter panzoom-exclude" aria-live="polite"></div>' +
       '<div class="panzoom-status panzoom-exclude" role="status"></div>' +
+      '<div class="panzoom-spoken" role="status"></div>' +
       `<button class="panzoom-close panzoom-exclude" aria-label="Close">${icon("close")}</button>` +
       `<button class="panzoom-prev panzoom-exclude" aria-label="Previous image">${icon("prev")}</button>` +
       `<button class="panzoom-next panzoom-exclude" aria-label="Next image">${icon("next")}</button>` +
       // After previous and next, so Tab reaches the controls top to bottom.
       '<div class="panzoom-toolbar panzoom-exclude" role="group" aria-label="Controls">' +
+      // In groups, which a stylesheet can give a background, with dividers.
+      '<span class="panzoom-toolbar-group">' +
       tool("zoom-out", "Zoom out", "panzoom-zoom-out") +
       tool("zoom-in", "Zoom in", "panzoom-zoom-in") +
-      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
       tool("reset", "Reset zoom", "panzoom-reset") +
-      '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-end" aria-hidden="true"></span>' +
+      "</span>" +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-group">' +
+      tool("rotate-left", "Rotate left", "panzoom-rotate-left") +
+      tool("rotate-right", "Rotate right", "panzoom-rotate-right") +
+      tool("flip", "Flip", "panzoom-flip", 'aria-pressed="false"') +
+      "</span>" +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-group">' +
       tool(
         "caption",
         "Caption",
@@ -2010,10 +2670,16 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       ) +
       tool(
         "hint",
-        "Hints",
+        "All controls",
         "panzoom-hint-toggle",
-        'aria-expanded="true" aria-controls="panzoom-hint"',
+        'aria-expanded="false" aria-controls="panzoom-sheet" aria-haspopup="dialog"',
       ) +
+      "</span>" +
+      '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
+      '<span class="panzoom-toolbar-group">' +
+      tool("share", "Copy link", "panzoom-share") +
+      tool("full", "Full screen", "panzoom-full") +
+      "</span>" +
       "</div>" +
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
@@ -2021,7 +2687,12 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       '<div class="panzoom-hint" id="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
       '<span class="panzoom-hint-part"></span></span></div>' +
-      "</div>";
+      "</div>" +
+      '<div class="panzoom-sheet panzoom-exclude" id="panzoom-sheet" role="dialog" aria-modal="true" aria-label="All controls" tabindex="-1" hidden>' +
+      '<div class="panzoom-sheet-head"><span>All controls</span>' +
+      `<button class="panzoom-sheet-close" aria-label="Close the list">${icon("close")}</button></div>` +
+      '<div class="panzoom-sheet-rows"></div>' +
+      '<ul class="panzoom-sheet-gestures"></ul></div>';
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
     closeBtn = overlay.querySelector(".panzoom-close");
@@ -2031,14 +2702,20 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     zoomOutBtn = overlay.querySelector(".panzoom-zoom-out");
     resetBtn = overlay.querySelector(".panzoom-reset");
     zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
+    flipBtn = overlay.querySelector(".panzoom-flip");
     captionBtn = overlay.querySelector(".panzoom-caption-toggle");
     hintBtn = overlay.querySelector(".panzoom-hint-toggle");
+    fullBtn = overlay.querySelector(".panzoom-full");
+    shareBtn = overlay.querySelector(".panzoom-share");
     counter = overlay.querySelector(".panzoom-counter");
     status = overlay.querySelector(".panzoom-status");
+    spoken = overlay.querySelector(".panzoom-spoken");
     footer = overlay.querySelector(".panzoom-panel");
     caption = overlay.querySelector(".panzoom-caption");
     desc = overlay.querySelector(".panzoom-description");
     hint = overlay.querySelector(".panzoom-hint");
+    sheet = overlay.querySelector(".panzoom-sheet");
+    buildSheet();
     closeBtn.addEventListener("click", () => {
       close();
     });
@@ -2051,19 +2728,32 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     });
     // The toolbar zooms around the middle of the image area, by the steps
     // of the + and - keys.
-    const zoomMiddle = (factor) => {
-      const a = area(),
-        box = overlay.getBoundingClientRect();
-      zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2);
-    };
     zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
-    resetBtn.addEventListener("click", resetView);
+    resetBtn.addEventListener("click", () => glide(resetView));
     captionBtn.addEventListener("click", () => toggleFooter("caption"));
     // A click from the keyboard (Enter or Space) has no detail count.
     hintBtn.addEventListener("click", (e) =>
-      toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
+      openSheet(e.detail > 0 && lastPointer === "touch"),
     );
+    for (const [name, way] of [
+      ["rotate-left", -1],
+      ["rotate-right", 1],
+      ["flip", 0],
+    ]) {
+      const b = overlay.querySelector(`.panzoom-${name}`);
+      b.addEventListener("click", () => turn(way));
+      nameKeys(b, keys()[name]);
+    }
+    pickTools();
+    nameKeys(zoomOutBtn, keys()["zoom-out"]);
+    nameKeys(zoomInBtn, keys()["zoom-in"]);
+    nameKeys(resetBtn, keys().reset);
+    nameKeys(captionBtn, keys().caption);
+    nameKeys(hintBtn, keys().hint);
+    shareBtn.addEventListener("click", copyLink);
+    fullBtn.addEventListener("click", toggleFull);
+    document.addEventListener("fullscreenchange", showFull);
     // Any input in the viewer brings the toolbar back (see wake()). A press
     // that finds it faded is noted first, so its click only brings it back.
     for (const type of ["pointermove", "pointerdown", "wheel", "keydown"])
@@ -2115,7 +2805,7 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     overlay.addEventListener(
       "wheel",
       (e) => {
-        if (footer.contains(e.target)) return;
+        if (footer.contains(e.target) || sheet.contains(e.target)) return;
         e.preventDefault();
         if (e.ctrlKey && gesture) return;
         const unit = e.deltaMode === 1 ? 16 : 1;
@@ -2137,11 +2827,14 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
         lastWheel = -Infinity;
         const dy = e.deltaY * unit;
         // ctrlKey = trackpad pinch (small deltas), so it gets a higher gain
-        zoomAt(
-          Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)),
-          e.clientX,
-          e.clientY,
-        );
+        const zoom = () =>
+          zoomAt(
+            Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)),
+            e.clientX,
+            e.clientY,
+          );
+        if (!e.ctrlKey && Math.abs(dy) >= NOTCH) glide(zoom);
+        else zoom();
       },
       { passive: false },
     );
@@ -2310,7 +3003,16 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
         i = list.indexOf(active),
         n = list.length;
       if (n) list[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
-    } else if (action === "close") close();
+    } else if (!sheet.hidden && (action === "close" || e.key === "Escape"))
+      closeSheet();
+    else if (!sheet.hidden && !pan && /^Arrow(Up|Down)$/.test(e.key)) {
+      // Up and Down move along the sheet's rows.
+      const rows = ROWS.map((r) => r.button).filter((b) => !b.hidden),
+        n = rows.length,
+        i = rows.indexOf(active);
+      rows[(i + (e.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + n) % n].focus();
+    } else if (e.key === "Escape" && ownFull()) leaveFull();
+    else if (action === "close") close();
     // A focused caption or description panel takes the scrolling keys.
     else if (
       active.classList.contains("panzoom-scrollable") &&
@@ -2328,10 +3030,17 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
     else if (pan && e.key === "ArrowDown") panBy(0, 0.1, e.repeat);
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
-    else if (action === "reset") resetView();
-    else if (action === "zoom-in") zoomAt(1.25, cx, cy);
-    else if (action === "zoom-out") zoomAt(0.8, cx, cy);
-    else if (action === "caption" || action === "hint") toggleFooter(action);
+    else if (action === "reset") glide(resetView);
+    else if (action === "zoom-in") glide(() => zoomAt(1.25, cx, cy));
+    else if (action === "zoom-out") glide(() => zoomAt(0.8, cx, cy));
+    else if (action === "rotate-right") turn(1);
+    else if (action === "rotate-left") turn(-1);
+    else if (action === "flip") turn(0);
+    else if (action === "caption") toggleFooter(action);
+    else if (action === "hint") {
+      if (sheet.hidden) openSheet(false);
+      else closeSheet();
+    }
   }
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onKey, true);
@@ -2359,8 +3068,11 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
       stepping = false;
       // Opened again before the step back landed: add its entry now.
       if (overlay.classList.contains("open") && !inFullscreen) {
+        pageAddress = location.href;
         history.pushState({ panzoom: true }, "");
         inHistory = true;
+        const link = linkTo(gallery[index]);
+        if (!isSlides()) setAddress({ panzoom: true }, link);
         return;
       }
     }
@@ -2487,8 +3199,26 @@ let R={animate:!1,canvas:!1,cursor:"move",disablePan:!1,disableZoom:!1,disableXA
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       makeFocusable();
+      openAtLoad();
     });
-  } else makeFocusable();
+  } else {
+    makeFocusable();
+    openAtLoad();
+  }
+
+  // Slides open it once they are ready: the first slide change would close
+  // the viewer.
+  function openAtLoad() {
+    const deck = isSlides() && window.Reveal;
+    if (deck && !deck.isReady?.())
+      deck.on("ready", () => setTimeout(openLinked, 0));
+    else openLinked();
+  }
+  // A link followed on the page it leads to. An entry of the viewer's own is
+  // the popstate listener's.
+  window.addEventListener("hashchange", () => {
+    if (!history.state?.panzoom) openLinked();
+  });
 
   function isOpen() {
     return !!overlay && overlay.classList.contains("open");
@@ -2617,9 +3347,17 @@ outline: none;
 --panzoom-status-bg: var(--panzoom-button-bg);
 --panzoom-status-fg: var(--panzoom-button-fg);
 
+--panzoom-toolbar-group-bg: rgba(0, 0, 0, 0.7);
 --panzoom-toolbar-bg: transparent;
 --panzoom-toolbar-fg: var(--panzoom-button-fg);
---panzoom-toolbar-outline: rgba(0, 0, 0, 0.8);
+--panzoom-toolbar-outline: transparent;
+
+--panzoom-toolbar-hover-bg: rgba(255, 255, 255, 0.2);
+--panzoom-toolbar-tooltip-bg: rgba(0, 0, 0, 0.8);
+
+--panzoom-toolbar-radius: 4px;
+--panzoom-toolbar-gap: 0.25em;
+--panzoom-toolbar-divider: none;
 
 --panzoom-toolbar-fade-delay: 3s;
 --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
@@ -2685,22 +3423,39 @@ outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
 .panzoom-desc-right { --pz-right: var(--panzoom-band-width, 0px); }
 .panzoom-toolbar {
 position: absolute; z-index: 1; display: flex;
+
+flex-wrap: wrap; justify-content: flex-end; row-gap: 4px;
+width: max-content; max-width: calc(100% - var(--pz-left) - var(--pz-right) - 20px);
 right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
-border-radius: 4px; background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
+border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
 }
 .panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
-right: auto; left: calc(var(--pz-left) + 10px);
+right: auto; left: calc(var(--pz-left) + 10px); justify-content: flex-start;
 }
 .panzoom-toolbar-at-bottom .panzoom-toolbar, .panzoom-toolbar-at-top .panzoom-toolbar {
 right: auto; left: calc(var(--pz-left) + (100% - var(--pz-left) - var(--pz-right)) / 2);
-transform: translateX(-50%);
+transform: translateX(-50%); justify-content: center;
 }
-.panzoom-toolbar-top .panzoom-toolbar { bottom: auto; top: calc(var(--pz-top) + 10px); }
+.panzoom-toolbar-top .panzoom-toolbar {
+bottom: auto; top: calc(var(--pz-top) + 10px);
 
-.panzoom-toolbar-at-top-right .panzoom-toolbar { right: calc(var(--pz-right) + 14px + 2.75rem + 10px); }
+max-width: calc(100% - var(--pz-left) - var(--pz-right) - 2.75rem - 34px);
+}
+.panzoom-toolbar-at-top .panzoom-toolbar { max-width: calc(100% - var(--pz-left) - var(--pz-right) - 5.5rem - 48px); }
 
-.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2rem + 8px); }
+.panzoom-toolbar-at-top-right .panzoom-toolbar {
+right: calc(var(--pz-right) + 14px + 2.75rem + 10px);
+}
 
+.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 8px); }
+@media (max-width: 600px) {
+.panzoom-toolbar-top .panzoom-counter { top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 8px); }
+}
+
+
+@media (forced-colors: active) {
+.panzoom-toolbar { forced-color-adjust: none; }
+}
 .panzoom-toolbar { transition: opacity 0.3s; }
 .panzoom-toolbar-faded .panzoom-toolbar:not(:has(:focus-visible)) { opacity: 0; }
 @media (hover: hover) {
@@ -2711,29 +3466,36 @@ transform: translateX(-50%);
 }
 .panzoom-toolbar button {
 position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
-width: 1.25em; height: 1.25em; border: 0; border-radius: 4px;
+width: 1.25em; height: 1.25em; border: 0; border-radius: var(--panzoom-toolbar-radius);
 background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
 }
 
 @media (pointer: coarse) {
 .panzoom-toolbar { font-size: 2rem; }
 .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
-.panzoom-toolbar-at-top-left .panzoom-counter { top: calc(var(--pz-top) + 10px + 2.75rem + 8px); }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }
 
 .panzoom-toolbar svg,
+.panzoom-toolbar-sep::before,
 .panzoom-toolbar button::after {
 filter: drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
 drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
 drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
 }
 
-.panzoom-toolbar-sep { width: 0.25em; }
+.panzoom-toolbar-group {
+display: flex; border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-group-bg);
+}
+.panzoom-toolbar .panzoom-left-out { display: none; }
+.panzoom-toolbar-sep {
+display: grid; place-items: center; width: var(--panzoom-toolbar-gap); color: var(--panzoom-toolbar-fg);
+}
+.panzoom-toolbar-sep::before { content: ""; height: 0.75em; border-left: var(--panzoom-toolbar-divider); }
 
-.panzoom-toolbar button:focus-visible { background: var(--panzoom-button-bg); }
+.panzoom-toolbar button:focus-visible { background: var(--panzoom-toolbar-hover-bg); }
 @media (hover: hover) {
-.panzoom-toolbar button:hover:not(:disabled) { background: var(--panzoom-button-bg); }
+.panzoom-toolbar button:hover:not(:disabled) { background: var(--panzoom-toolbar-hover-bg); }
 }
 .panzoom-toolbar button:disabled { opacity: 0.3; cursor: default; }
 .panzoom-toolbar button:focus-visible {
@@ -2741,10 +3503,10 @@ outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
 }
 
 .panzoom-toolbar button::before {
-content: attr(aria-label); position: absolute; left: 50%; bottom: calc(100% + 8px);
+content: attr(aria-label) attr(data-key); position: absolute; left: 50%; bottom: calc(100% + 8px);
 transform: translateX(-50%); visibility: hidden; pointer-events: none;
 padding: 0.3rem 0.5rem; border-radius: 4px; white-space: nowrap;
-background: var(--panzoom-button-bg); color: var(--panzoom-toolbar-fg);
+background: var(--panzoom-toolbar-tooltip-bg); color: var(--panzoom-toolbar-fg);
 font-size: 0.8rem; line-height: 1.2;
 }
 .panzoom-toolbar-top .panzoom-toolbar button::before { bottom: auto; top: calc(100% + 8px); }
@@ -2756,6 +3518,63 @@ font-size: 0.8rem; line-height: 1.2;
 .panzoom-toolbar button:focus-visible::before { visibility: visible; }
 @media (hover: hover) {
 .panzoom-toolbar button:hover::before { visibility: visible; }
+}
+
+.panzoom-sheet {
+position: absolute; z-index: 2; box-sizing: border-box; cursor: default;
+right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px + 2.4rem);
+width: 20rem; max-width: calc(100% - 20px); max-height: calc(100% - var(--pz-bottom) - 20px - 2.4rem);
+overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+padding: 0.5rem; border-radius: 8px; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+background: var(--panzoom-panel-bg); color: var(--panzoom-panel-fg);
+font-size: 0.95rem; line-height: 1.4; text-align: start;
+}
+.panzoom-sheet:focus { outline: none; }
+.panzoom-toolbar-at-bottom-left .panzoom-sheet,
+.panzoom-toolbar-at-top-left .panzoom-sheet { right: auto; left: calc(var(--pz-left) + 10px); }
+.panzoom-toolbar-at-bottom .panzoom-sheet,
+.panzoom-toolbar-at-top .panzoom-sheet { left: var(--pz-left); right: var(--pz-right); margin: 0 auto; }
+.panzoom-toolbar-top .panzoom-sheet {
+bottom: auto; top: calc(var(--pz-top) + 10px + 2.4rem);
+max-height: calc(100% - var(--pz-top) - 20px - 2.4rem);
+}
+.panzoom-sheet-head {
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 0 0.25rem 0.5rem; font-weight: 600;
+}
+.panzoom-sheet button {
+display: flex; align-items: center; gap: 0.75rem; box-sizing: border-box;
+min-height: 2.25rem; padding: 0.25rem 0.5rem; border: 0; border-radius: 4px;
+background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.panzoom-sheet-rows button { width: 100%; }
+.panzoom-sheet svg { flex: none; width: 1.25em; height: 1.25em; }
+.panzoom-sheet-name { flex: 1; }
+.panzoom-sheet-state { font-size: 0.85em; color: var(--panzoom-hint-fg); }
+.panzoom-sheet kbd {
+min-width: 1.5em; box-sizing: border-box; padding: 0.1em 0.4em; border: 1px solid currentColor; border-radius: 4px;
+background: none; color: inherit; font: inherit; font-size: 0.85em; text-align: center;
+}
+
+.panzoom-sheet-touch kbd { display: none; }
+.panzoom-sheet button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (hover: hover) {
+.panzoom-sheet button:hover:not([aria-disabled="true"]) {
+background: color-mix(in srgb, var(--panzoom-panel-fg) 12%, transparent);
+}
+}
+.panzoom-sheet [aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.panzoom-sheet-gestures {
+margin: 0.4rem 0 0; padding: 0.5rem 0.5rem 0.1rem; list-style: none;
+border-top: 1px solid color-mix(in srgb, var(--panzoom-panel-fg) 25%, transparent);
+font-size: 0.85rem; color: var(--panzoom-hint-fg);
+}
+@media (max-width: 600px) {
+.panzoom-overlay .panzoom-sheet {
+left: 0; right: 0; top: auto; bottom: 0; margin: 0; width: auto; max-width: none; max-height: 60%;
+padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0;
+}
+.panzoom-sheet button { min-height: 2.75rem; }
 }
 
 .panzoom-toolbar [aria-pressed="true"]::after,
@@ -2772,6 +3591,11 @@ border-radius: 4px; padding: 0.4em 0.8em;
 background: var(--panzoom-status-bg); color: var(--panzoom-status-fg); font-size: 1rem;
 }
 .panzoom-status:empty { display: none; }
+
+.panzoom-spoken {
+position: absolute; width: 1px; height: 1px; overflow: hidden;
+clip-path: inset(50%); white-space: nowrap;
+}
 .panzoom-counter {
 position: absolute; top: 14px; left: 16px; z-index: 1;
 border-radius: 4px; padding: 0.15em 0.5em;

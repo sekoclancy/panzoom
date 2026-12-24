@@ -86,12 +86,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b5e16ba2206ece56ae362b1d821adea3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.min.js"></script>
-<script src="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.js"></script>
-<link href="../site_libs/quarto-contrib/panzoom-0.5.0/panzoom.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-08772a2354f4b8dc91155e526cee849b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.min.js"></script>
+<script src="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.js"></script>
+<link href="../site_libs/quarto-contrib/panzoom-0.6.0/panzoom.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -634,6 +634,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <li><a href="#margin-image" id="toc-margin-image" class="nav-link" data-scroll-target="#margin-image"><span class="header-section-number">6</span> Margin image</a></li>
     <li><a href="#class-from-a-file" id="toc-class-from-a-file" class="nav-link" data-scroll-target="#class-from-a-file"><span class="header-section-number">7</span> Class from a file</a></li>
     <li><a href="#toolbar-that-doesnt-fade" id="toc-toolbar-that-doesnt-fade" class="nav-link" data-scroll-target="#toolbar-that-doesnt-fade"><span class="header-section-number">8</span> Toolbar that doesn’t fade</a></li>
+    <li><a href="#toolbar-colors" id="toc-toolbar-colors" class="nav-link" data-scroll-target="#toolbar-colors"><span class="header-section-number">9</span> Toolbar colors</a></li>
+    <li><a href="#toolbar-shapes-and-dividers" id="toc-toolbar-shapes-and-dividers" class="nav-link" data-scroll-target="#toolbar-shapes-and-dividers"><span class="header-section-number">10</span> Toolbar shapes and dividers</a></li>
     </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sekoclancy/panzoom/blob/main/examples/o-css-r.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
@@ -700,8 +702,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="in">.still-viewer {</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-fade-delay: none;</span></span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/style&gt;</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="in">.green-toolbar {</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-group-bg: #12382f;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-fg: #d8f5ea;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-hover-bg: #1b5345;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-tooltip-bg: #1b5345;</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="in">.oval-toolbar {</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-radius: 999px;</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-group-bg: #1c1c1c;</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-hover-bg: #444;</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="in">.divided-toolbar {</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-divider: 1px solid;</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="in">  --panzoom-toolbar-gap: 0.5em;</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/style&gt;</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <style>
@@ -732,6 +749,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 .still-viewer {
   --panzoom-toolbar-fade-delay: none;
+}
+.green-toolbar {
+  --panzoom-toolbar-group-bg: #12382f;
+  --panzoom-toolbar-fg: #d8f5ea;
+  --panzoom-toolbar-hover-bg: #1b5345;
+  --panzoom-toolbar-tooltip-bg: #1b5345;
+}
+.oval-toolbar {
+  --panzoom-toolbar-radius: 999px;
+  --panzoom-toolbar-group-bg: #1c1c1c;
+  --panzoom-toolbar-hover-bg: #444;
+}
+.divided-toolbar {
+  --panzoom-toolbar-divider: 1px solid;
+  --panzoom-toolbar-gap: 0.5em;
 }
 </style>
 <p>The same rules can also go in a stylesheet file, or straight into the HTML header, each set in the YAML header:</p>
@@ -772,7 +804,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-3.jpg" class="panzoom-link"><img src="../images/mv-3.jpg" class="panzoom nolightbox img-fluid figure-img" data-panzoom-css-class="sea-viewer" alt="A shingled gingerbread cottage with pink and green trim, behind a garden path"></a></p>
+<p><a href="../images/mv-3.jpg" class="panzoom-link"><img src="../images/mv-3.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1600;" data-panzoom-css-class="sea-viewer" loading="lazy" alt="A shingled gingerbread cottage with pink and green trim, behind a garden path" width="2400"></a></p>
 <figcaption>A gingerbread cottage in Oak Bluffs, Martha’s Vineyard (<a href="https://unsplash.com/photos/HQEtvlNzUyA">photo</a>).</figcaption>
 </figure>
 </div>
@@ -791,7 +823,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="o-css-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom-link"><img src="o-css-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom nolightbox img-fluid figure-img" alt="Scatter plot of vapor pressure rising steeply with temperature" width="672"></a></p>
+<p><a href="o-css-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom-link"><img src="o-css-r_files/figure-html/unnamed-chunk-1-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" loading="lazy" alt="Scatter plot of vapor pressure rising steeply with temperature" width="672"></a></p>
 <figcaption>Vapor pressure of mercury against temperature.</figcaption>
 </figure>
 </div>
@@ -813,7 +845,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="o-css-r_files/figure-html/unnamed-chunk-2-1.png" class="panzoom-link"><img src="o-css-r_files/figure-html/unnamed-chunk-2-1.png" class="panzoom nolightbox img-fluid figure-img" data-panzoom-css-class="sea-viewer" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
+<p><a href="o-css-r_files/figure-html/unnamed-chunk-2-1.png" class="panzoom-link"><img src="o-css-r_files/figure-html/unnamed-chunk-2-1.png" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 1344 / 960;" data-panzoom-css-class="sea-viewer" loading="lazy" alt="Scatter plot of stopping distance against speed for 50 cars" width="672"></a></p>
 <figcaption>Stopping distance against speed for 50 cars.</figcaption>
 </figure>
 </div>
@@ -832,19 +864,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-0.jpg" class="panzoom-link"><img src="../images/mv-0.jpg" class="panzoom nolightbox img-fluid figure-img" data-group="mixed" data-panzoom-css-class="sea-viewer" alt="Sunset over a sandy beach, with a tall rock stack against the sun"></a></p>
+<p><a href="../images/mv-0.jpg" class="panzoom-link"><img src="../images/mv-0.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1364;" data-group="mixed" data-panzoom-css-class="sea-viewer" loading="lazy" alt="Sunset over a sandy beach, with a tall rock stack against the sun" width="2400"></a></p>
 <figcaption>Sunset at Chilmark Beach, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-1.jpg" class="panzoom-link"><img src="../images/mv-1.jpg" class="panzoom nolightbox img-fluid figure-img" data-group="mixed" alt="Waves breaking below grassy clay cliffs at Aquinnah"></a></p>
+<p><a href="../images/mv-1.jpg" class="panzoom-link"><img src="../images/mv-1.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1600;" data-group="mixed" loading="lazy" alt="Waves breaking below grassy clay cliffs at Aquinnah" width="2400"></a></p>
 <figcaption>Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-4.jpg" class="panzoom-link"><img src="../images/mv-4.jpg" class="panzoom nolightbox img-fluid figure-img" data-group="mixed" data-panzoom-css-class="sea-viewer" alt="A sailboat with a flag-striped sail off a sandy beach"></a></p>
+<p><a href="../images/mv-4.jpg" class="panzoom-link"><img src="../images/mv-4.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2160 / 3840;" data-group="mixed" data-panzoom-css-class="sea-viewer" loading="lazy" alt="A sailboat with a flag-striped sail off a sandy beach" width="2160"></a></p>
 <figcaption>A sailboat off Edgartown, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
@@ -858,7 +890,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="no-row-height column-margin column-container"><div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-3.jpg" class="panzoom-link"><img src="../images/mv-3.jpg" class="panzoom nolightbox img-fluid figure-img" alt="A shingled gingerbread cottage with pink and green trim, behind a garden path"></a></p>
+<p><a href="../images/mv-3.jpg" class="panzoom-link"><img src="../images/mv-3.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1600;" loading="lazy" alt="A shingled gingerbread cottage with pink and green trim, behind a garden path" width="2400"></a></p>
 <figcaption>A gingerbread cottage in Oak Bluffs, Martha’s Vineyard.</figcaption>
 </figure>
 </div></div></section>
@@ -889,7 +921,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-4.jpg" class="panzoom-link"><img src="../images/mv-4.jpg" class="panzoom nolightbox img-fluid figure-img" data-panzoom-css-class="amber-viewer" alt="A sailboat with a flag-striped sail off a sandy beach"></a></p>
+<p><a href="../images/mv-4.jpg" class="panzoom-link"><img src="../images/mv-4.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2160 / 3840;" data-panzoom-css-class="amber-viewer" loading="lazy" alt="A sailboat with a flag-striped sail off a sandy beach" width="2160"></a></p>
 <figcaption>A sailboat off Edgartown, Martha’s Vineyard (<a href="https://unsplash.com/photos/IiLiz7XpQpI">photo</a>).</figcaption>
 </figure>
 </div>
@@ -906,8 +938,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/mv-1.jpg" class="panzoom-link"><img src="../images/mv-1.jpg" class="panzoom nolightbox img-fluid figure-img" data-panzoom-css-class="still-viewer" alt="Waves breaking below grassy clay cliffs at Aquinnah"></a></p>
+<p><a href="../images/mv-1.jpg" class="panzoom-link"><img src="../images/mv-1.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1600;" data-panzoom-css-class="still-viewer" loading="lazy" alt="Waves breaking below grassy clay cliffs at Aquinnah" width="2400"></a></p>
 <figcaption>Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.</figcaption>
+</figure>
+</div>
+</section>
+<section id="toolbar-colors" class="level2" data-expect-open="panzoom" data-expect-class="green-toolbar" data-expect-toolbar-colors="rgb(18, 56, 47) | rgb(27, 83, 69) | rgb(216, 245, 234)" data-number="9">
+<h2 data-expect-open="panzoom" data-expect-class="green-toolbar" data-expect-toolbar-colors="rgb(18, 56, 47) | rgb(27, 83, 69) | rgb(216, 245, 234)" data-number="9" class="anchored" data-anchor-id="toolbar-colors"><span class="header-section-number">9</span> Toolbar colors</h2>
+<p>A markdown image with <code>.panzoom</code> and <code>css-class="green-toolbar"</code>. It opens with a dark green toolbar and pale green icons, set by this rule in the style rules above. A button turns a lighter green while the mouse is over it or it has keyboard focus, and so does its tooltip. The rest of the viewer stays plum, from the YAML header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.green-toolbar</span> {</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-group-bg</span><span class="ch">:</span> <span class="cn">#12382f</span><span class="op">;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-fg</span><span class="ch">:</span> <span class="cn">#d8f5ea</span><span class="op">;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-hover-bg</span><span class="ch">:</span> <span class="cn">#1b5345</span><span class="op">;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-tooltip-bg</span><span class="ch">:</span> <span class="cn">#1b5345</span><span class="op">;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>By default each group of buttons has a dark see-through background. For bare icons, set <code>--panzoom-toolbar-group-bg</code> to <code>transparent</code>, and <code>--panzoom-toolbar-outline</code> to a dark color such as <code>rgba(0, 0, 0, 0.8)</code>, which keeps the icons visible on most images.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg)</span>{.panzoom css-class="green-toolbar" fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/mv-0.jpg" class="panzoom-link"><img src="../images/mv-0.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1364;" data-panzoom-css-class="green-toolbar" loading="lazy" alt="Sunset over a sandy beach, with a tall rock stack against the sun" width="2400"></a></p>
+<figcaption>Sunset at Chilmark Beach, Martha’s Vineyard.</figcaption>
+</figure>
+</div>
+</section>
+<section id="toolbar-shapes-and-dividers" class="level2" data-expect-open="panzoom" data-expect-steps="true" data-expect-class="oval-toolbar; divided-toolbar" data-number="10">
+<h2 data-expect-open="panzoom" data-expect-steps="true" data-expect-class="oval-toolbar; divided-toolbar" data-number="10" class="anchored" data-anchor-id="toolbar-shapes-and-dividers"><span class="header-section-number">10</span> Toolbar shapes and dividers</h2>
+<p>A gallery of two images, each with a <code>css-class</code> of its own. The buttons of the toolbar are in three groups: zoom and reset, caption and all controls, and copy link and full screen. The first image opens with a dark oval behind each group, and the second with a thin line between the groups, set by these rules in the style rules above:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.oval-toolbar</span> {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-radius</span><span class="ch">:</span> <span class="dv">999</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-group-bg</span><span class="ch">:</span> <span class="cn">#1c1c1c</span><span class="op">;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-hover-bg</span><span class="ch">:</span> <span class="cn">#444</span><span class="op">;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">.divided-toolbar</span> {</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-divider</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span> <span class="dv">solid</span><span class="op">;</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-gap</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">em</span><span class="op">;</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A smaller radius, such as <code>8px</code>, makes rounded boxes. For one shape around all the buttons, set <code>--panzoom-toolbar-bg</code>, and <code>--panzoom-toolbar-group-bg</code> to <code>transparent</code>. The divider takes any CSS border, such as <code>2px dotted</code> or <code>1px solid gold</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg)</span>{.panzoom group="shapes" css-class="oval-toolbar" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="al">![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg)</span>{.panzoom group="shapes" css-class="divided-toolbar" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/mv-1.jpg" class="panzoom-link"><img src="../images/mv-1.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2400 / 1600;" data-group="shapes" data-panzoom-css-class="oval-toolbar" loading="lazy" alt="Waves breaking below grassy clay cliffs at Aquinnah" width="2400"></a></p>
+<figcaption>Waves breaking below the clay cliffs at Aquinnah, Martha’s Vineyard.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/mv-4.jpg" class="panzoom-link"><img src="../images/mv-4.jpg" class="panzoom nolightbox img-fluid figure-img" style="aspect-ratio: auto 2160 / 3840;" data-group="shapes" data-panzoom-css-class="divided-toolbar" loading="lazy" alt="A sailboat with a flag-striped sail off a sandy beach" width="2160"></a></p>
+<figcaption>A sailboat off Edgartown, Martha’s Vineyard.</figcaption>
 </figure>
 </div>
 
@@ -1504,240 +1587,312 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Styling with CSS (R)"</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">    include-in-header: ../assets/amber-viewer.html</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">  - path: ../_filters/show-source.lua</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co">    at: pre-ast</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co">  - panzoom</span></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="an">panzoom:</span></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="co">  css-class: plum-viewer</span></span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>The viewer styled with CSS. <span class="in">`css-class`</span>, in the YAML header, adds a class to the</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>viewer, and the rules below use it to set the viewer colors (plum, with pink</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>links), draw a line along the top of the caption band, and make the caption</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>larger and italic.</span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">css-class</span><span class="kw">:</span><span class="at"> plum-viewer</span></span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>The rules apply only to a viewer with that class, so other pages keep the</span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>default viewer even if they load the same rules. [One</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>image](#sec-class-for-one-image) or <span class="co">[</span><span class="ot">one code cell</span><span class="co">](#sec-class-for-one-cell)</span> can</span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>add a class of its own, which applies while that image is open.</span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>The rules are in a raw HTML block on this page:</span>
-<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a><span class="in">````show-source</span></span>
-<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Style rules"</span></span>
-<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">{=html}</span></span>
-<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>style<span class="op">&gt;</span></span>
-<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a><span class="ex">.plum-viewer</span> {</span>
-<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-backdrop:</span> rgba<span class="er">(</span><span class="ex">60,</span> 20, 70, 0.9<span class="kw">);</span></span>
-<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-bg:</span> <span class="co">#2d1236;</span></span>
-<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-fg:</span> <span class="co">#f3e8f7;</span></span>
-<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-link:</span> <span class="co">#ffb3d9;</span></span>
-<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a><span class="ex">.plum-viewer</span> .panzoom-panel {</span>
-<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a>  <span class="ex">border-top:</span> 4px solid <span class="co">#d58cf0;</span></span>
-<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a><span class="ex">.plum-viewer</span> .panzoom-caption {</span>
-<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a>  <span class="ex">font-size:</span> 1.15rem<span class="kw">;</span></span>
-<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>  <span class="ex">font-style:</span> italic<span class="kw">;</span></span>
-<span id="cb16-51"><a href="#cb16-51" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-52"><a href="#cb16-52" aria-hidden="true" tabindex="-1"></a><span class="ex">.sea-viewer</span> {</span>
-<span id="cb16-53"><a href="#cb16-53" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-backdrop:</span> rgba<span class="er">(</span><span class="ex">10,</span> 50, 60, 0.9<span class="kw">);</span></span>
-<span id="cb16-54"><a href="#cb16-54" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-bg:</span> <span class="co">#0f3640;</span></span>
-<span id="cb16-55"><a href="#cb16-55" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-fg:</span> <span class="co">#e0f4f7;</span></span>
-<span id="cb16-56"><a href="#cb16-56" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-link:</span> <span class="co">#7fe0d0;</span></span>
-<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a><span class="ex">.sea-viewer</span> .panzoom-panel {</span>
-<span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a>  <span class="ex">border-top-color:</span> <span class="co">#4fc3c9;</span></span>
-<span id="cb16-60"><a href="#cb16-60" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a><span class="ex">.sea-viewer</span> .panzoom-caption {</span>
-<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a>  <span class="ex">font-style:</span> normal<span class="kw">;</span></span>
-<span id="cb16-63"><a href="#cb16-63" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a><span class="ex">.still-viewer</span> {</span>
-<span id="cb16-65"><a href="#cb16-65" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-fade-delay:</span> none<span class="kw">;</span></span>
-<span id="cb16-66"><a href="#cb16-66" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>/style<span class="op">&gt;</span></span>
-<span id="cb16-68"><a href="#cb16-68" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
-<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
-<span id="cb16-70"><a href="#cb16-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-71"><a href="#cb16-71" aria-hidden="true" tabindex="-1"></a>The same rules can also go in a stylesheet file, or straight into the HTML</span>
-<span id="cb16-72"><a href="#cb16-72" aria-hidden="true" tabindex="-1"></a>header, each set in the YAML header:</span>
-<span id="cb16-73"><a href="#cb16-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-74"><a href="#cb16-74" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
-<span id="cb16-75"><a href="#cb16-75" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-76"><a href="#cb16-76" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb16-77"><a href="#cb16-77" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb16-78"><a href="#cb16-78" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">css</span><span class="kw">:</span><span class="at"> viewer.css</span><span class="co">   # a file holding the rules above</span></span>
-<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-80"><a href="#cb16-80" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-81"><a href="#cb16-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-82"><a href="#cb16-82" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
-<span id="cb16-83"><a href="#cb16-83" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-84"><a href="#cb16-84" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb16-85"><a href="#cb16-85" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb16-86"><a href="#cb16-86" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-in-header</span><span class="kw">:</span></span>
-<span id="cb16-87"><a href="#cb16-87" aria-hidden="true" tabindex="-1"></a><span class="fu">      text</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="cb16-88"><a href="#cb16-88" aria-hidden="true" tabindex="-1"></a>        &lt;style&gt;</span>
-<span id="cb16-89"><a href="#cb16-89" aria-hidden="true" tabindex="-1"></a>        .plum-viewer { --panzoom-backdrop: rgba(60, 20, 70, 0.9); }</span>
-<span id="cb16-90"><a href="#cb16-90" aria-hidden="true" tabindex="-1"></a>        &lt;/style&gt;</span>
-<span id="cb16-91"><a href="#cb16-91" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-92"><a href="#cb16-92" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-93"><a href="#cb16-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-94"><a href="#cb16-94" aria-hidden="true" tabindex="-1"></a>The <span class="in">`.scss`</span> file of a theme works too. Rules on parts of the viewer start with</span>
-<span id="cb16-95"><a href="#cb16-95" aria-hidden="true" tabindex="-1"></a>its class, as above, so they win over the defaults. The parts are</span>
-<span id="cb16-96"><a href="#cb16-96" aria-hidden="true" tabindex="-1"></a><span class="in">`.panzoom-panel`</span> (the band or side panel around the caption, description, and</span>
-<span id="cb16-97"><a href="#cb16-97" aria-hidden="true" tabindex="-1"></a>hint), <span class="in">`.panzoom-caption`</span>, <span class="in">`.panzoom-description`</span>, <span class="in">`.panzoom-hint`</span>,</span>
-<span id="cb16-98"><a href="#cb16-98" aria-hidden="true" tabindex="-1"></a><span class="in">`.panzoom-close`</span>, <span class="in">`.panzoom-prev`</span>, <span class="in">`.panzoom-next`</span>, and <span class="in">`.panzoom-counter`</span>.</span>
-<span id="cb16-99"><a href="#cb16-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-100"><a href="#cb16-100" aria-hidden="true" tabindex="-1"></a>For a whole site, put <span class="in">`css-class`</span> (or any option) under <span class="in">`format: html:`</span> in</span>
-<span id="cb16-101"><a href="#cb16-101" aria-hidden="true" tabindex="-1"></a><span class="in">`_quarto.yml`</span>. A top-level <span class="in">`panzoom:`</span> there is replaced, not merged, by the</span>
-<span id="cb16-102"><a href="#cb16-102" aria-hidden="true" tabindex="-1"></a><span class="in">`panzoom:`</span> options on a page.</span>
-<span id="cb16-103"><a href="#cb16-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-104"><a href="#cb16-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Markdown image {expect-open="panzoom" expect-class="plum-viewer" expect-overlay="rgba(60, 20, 70, 0.9)" expect-band="rgb(45, 18, 54)"}</span></span>
-<span id="cb16-105"><a href="#cb16-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-106"><a href="#cb16-106" aria-hidden="true" tabindex="-1"></a>A markdown image with <span class="in">`.panzoom`</span>. It opens with the plum viewer from the rules</span>
-<span id="cb16-107"><a href="#cb16-107" aria-hidden="true" tabindex="-1"></a>above, with a line along the top of the caption band and a larger, italic</span>
-<span id="cb16-108"><a href="#cb16-108" aria-hidden="true" tabindex="-1"></a>caption, and the link in its caption is pink.</span>
-<span id="cb16-109"><a href="#cb16-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-110"><a href="#cb16-110" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
-<span id="cb16-111"><a href="#cb16-111" aria-hidden="true" tabindex="-1"></a><span class="ex">![Edgartown</span> Lighthouse, Martha<span class="st">'s Vineyard ([photo](https://unsplash.com/photos/f59MyOfLpi8)).](../images/mv-2.jpg){.panzoom fig-alt="A white lighthouse against a blue sky"}</span></span>
-<span id="cb16-112"><a href="#cb16-112" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
-<span id="cb16-113"><a href="#cb16-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-114"><a href="#cb16-114" aria-hidden="true" tabindex="-1"></a><span class="st">## Class for one image {#sec-class-for-one-image expect-open="panzoom" expect-class="sea-viewer" expect-overlay="rgba(10, 50, 60, 0.9)" expect-band="rgb(15, 54, 64)"}</span></span>
-<span id="cb16-115"><a href="#cb16-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-116"><a href="#cb16-116" aria-hidden="true" tabindex="-1"></a><span class="st">A markdown image with `.panzoom` and a class of its own,</span></span>
-<span id="cb16-117"><a href="#cb16-117" aria-hidden="true" tabindex="-1"></a><span class="st">`css-class="sea-viewer"`. It opens with the dark teal `.sea-viewer` rules, a</span></span>
-<span id="cb16-118"><a href="#cb16-118" aria-hidden="true" tabindex="-1"></a><span class="st">teal line along the top of the caption band, and an upright caption, and the</span></span>
-<span id="cb16-119"><a href="#cb16-119" aria-hidden="true" tabindex="-1"></a><span class="st">link in its caption is teal. The `plum-viewer` class set under the `panzoom:`</span></span>
-<span id="cb16-120"><a href="#cb16-120" aria-hidden="true" tabindex="-1"></a><span class="st">option in the YAML header stays on the viewer too, so the `.sea-viewer` rules</span></span>
-<span id="cb16-121"><a href="#cb16-121" aria-hidden="true" tabindex="-1"></a><span class="st">come after the `.plum-viewer` ones to win over them.</span></span>
-<span id="cb16-122"><a href="#cb16-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-123"><a href="#cb16-123" aria-hidden="true" tabindex="-1"></a><span class="st">```show-source</span></span>
-<span id="cb16-124"><a href="#cb16-124" aria-hidden="true" tabindex="-1"></a><span class="st">![A gingerbread cottage in Oak Bluffs, Martha'</span>s Vineyard <span class="er">(</span><span class="ex">[photo]</span><span class="er">(</span><span class="ex">https://unsplash.com/photos/HQEtvlNzUyA</span><span class="kw">))</span><span class="ex">.]</span><span class="er">(</span><span class="ex">../images/mv-3.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> css-class=<span class="st">"sea-viewer"</span> fig-alt=<span class="st">"A shingled gingerbread cottage with pink and green trim, behind a garden path"</span>}</span>
-<span id="cb16-125"><a href="#cb16-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-126"><a href="#cb16-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-127"><a href="#cb16-127" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code cell {expect-open="panzoom" expect-class="plum-viewer" expect-overlay="rgba(60, 20, 70, 0.9)" expect-band="rgb(45, 18, 54)"}</span></span>
-<span id="cb16-128"><a href="#cb16-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-129"><a href="#cb16-129" aria-hidden="true" tabindex="-1"></a>An R cell with <span class="in">`#| panzoom: true`</span>. It opens with the plum viewer set under the</span>
-<span id="cb16-130"><a href="#cb16-130" aria-hidden="true" tabindex="-1"></a><span class="in">`panzoom:`</span> option in the YAML header.</span>
-<span id="cb16-131"><a href="#cb16-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-134"><a href="#cb16-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb16-135"><a href="#cb16-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
-<span id="cb16-136"><a href="#cb16-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Scatter plot of vapor pressure rising steeply with temperature"</span></span>
-<span id="cb16-137"><a href="#cb16-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Vapor pressure of mercury against temperature."</span></span>
-<span id="cb16-138"><a href="#cb16-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-139"><a href="#cb16-139" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pressure, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>)</span>
-<span id="cb16-140"><a href="#cb16-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-141"><a href="#cb16-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-142"><a href="#cb16-142" aria-hidden="true" tabindex="-1"></a><span class="fu">## Class for one cell {#sec-class-for-one-cell expect-open="panzoom" expect-class="sea-viewer" expect-overlay="rgba(10, 50, 60, 0.9)" expect-band="rgb(15, 54, 64)"}</span></span>
-<span id="cb16-143"><a href="#cb16-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-144"><a href="#cb16-144" aria-hidden="true" tabindex="-1"></a>An R cell with <span class="in">`css-class: sea-viewer`</span> under the <span class="in">`panzoom`</span> cell option. It opens</span>
-<span id="cb16-145"><a href="#cb16-145" aria-hidden="true" tabindex="-1"></a>with the teal viewer.</span>
-<span id="cb16-146"><a href="#cb16-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-149"><a href="#cb16-149" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb16-150"><a href="#cb16-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
-<span id="cb16-151"><a href="#cb16-151" aria-hidden="true" tabindex="-1"></a><span class="co">#|   css-class: sea-viewer</span></span>
-<span id="cb16-152"><a href="#cb16-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Scatter plot of stopping distance against speed for 50 cars"</span></span>
-<span id="cb16-153"><a href="#cb16-153" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Stopping distance against speed for 50 cars."</span></span>
-<span id="cb16-154"><a href="#cb16-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-155"><a href="#cb16-155" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars, <span class="at">pch =</span> <span class="dv">19</span>)</span>
-<span id="cb16-156"><a href="#cb16-156" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-157"><a href="#cb16-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-158"><a href="#cb16-158" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery with mixed classes {expect-open="panzoom" expect-steps="true" expect-class="sea-viewer; plum-viewer; sea-viewer" expect-no-class="; sea-viewer;" expect-overlay="rgba(10, 50, 60, 0.9); rgba(60, 20, 70, 0.9); rgba(10, 50, 60, 0.9)"}</span></span>
-<span id="cb16-159"><a href="#cb16-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-160"><a href="#cb16-160" aria-hidden="true" tabindex="-1"></a>A gallery of three images, the first and last with <span class="in">`css-class="sea-viewer"`</span>. The</span>
-<span id="cb16-161"><a href="#cb16-161" aria-hidden="true" tabindex="-1"></a>viewer has the class of an image only while that image is open, so the first and</span>
-<span id="cb16-162"><a href="#cb16-162" aria-hidden="true" tabindex="-1"></a>last show the teal viewer and the middle one the plum viewer, whichever way it</span>
-<span id="cb16-163"><a href="#cb16-163" aria-hidden="true" tabindex="-1"></a>is reached.</span>
-<span id="cb16-164"><a href="#cb16-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-165"><a href="#cb16-165" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
-<span id="cb16-166"><a href="#cb16-166" aria-hidden="true" tabindex="-1"></a><span class="ex">![Sunset</span> at Chilmark Beach, Martha<span class="st">'s Vineyard.](../images/mv-0.jpg){.panzoom group="mixed" css-class="sea-viewer" fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}</span></span>
-<span id="cb16-167"><a href="#cb16-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-168"><a href="#cb16-168" aria-hidden="true" tabindex="-1"></a><span class="st">![Waves breaking below the clay cliffs at Aquinnah, Martha'</span>s Vineyard.]<span class="er">(</span><span class="ex">../images/mv-1.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> group=<span class="st">"mixed"</span> fig-alt=<span class="st">"Waves breaking below grassy clay cliffs at Aquinnah"</span>}</span>
-<span id="cb16-169"><a href="#cb16-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-170"><a href="#cb16-170" aria-hidden="true" tabindex="-1"></a><span class="ex">![A</span> sailboat off Edgartown, Martha<span class="st">'s Vineyard.](../images/mv-4.jpg){.panzoom group="mixed" css-class="sea-viewer" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}</span></span>
-<span id="cb16-171"><a href="#cb16-171" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
-<span id="cb16-172"><a href="#cb16-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-173"><a href="#cb16-173" aria-hidden="true" tabindex="-1"></a><span class="st">## Margin image {expect-open="panzoom" expect-class="plum-viewer" expect-overlay="rgba(60, 20, 70, 0.9)" expect-band="rgb(45, 18, 54)"}</span></span>
-<span id="cb16-174"><a href="#cb16-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-175"><a href="#cb16-175" aria-hidden="true" tabindex="-1"></a><span class="st">A markdown image with `.panzoom` in the margin. It opens with the plum viewer</span></span>
-<span id="cb16-176"><a href="#cb16-176" aria-hidden="true" tabindex="-1"></a><span class="st">set under the `panzoom:` option in the YAML header.</span></span>
-<span id="cb16-177"><a href="#cb16-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-178"><a href="#cb16-178" aria-hidden="true" tabindex="-1"></a><span class="st">```show-source</span></span>
-<span id="cb16-179"><a href="#cb16-179" aria-hidden="true" tabindex="-1"></a><span class="st">![A gingerbread cottage in Oak Bluffs, Martha'</span>s Vineyard.]<span class="er">(</span><span class="ex">../images/mv-3.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> .column-margin fig-alt=<span class="st">"A shingled gingerbread cottage with pink and green trim, behind a garden path"</span>}</span>
-<span id="cb16-180"><a href="#cb16-180" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-181"><a href="#cb16-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-182"><a href="#cb16-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Class from a file {expect-open="panzoom" expect-class="amber-viewer" expect-overlay="rgba(40, 25, 5, 0.92)" expect-band="rgb(58, 37, 8)"}</span></span>
-<span id="cb16-183"><a href="#cb16-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-184"><a href="#cb16-184" aria-hidden="true" tabindex="-1"></a>A markdown image with <span class="in">`.panzoom`</span> and <span class="in">`css-class="amber-viewer"`</span>. The rules for</span>
-<span id="cb16-185"><a href="#cb16-185" aria-hidden="true" tabindex="-1"></a>that class are in a file, <span class="in">`assets/amber-viewer.html`</span> in the panzoom repository,</span>
-<span id="cb16-186"><a href="#cb16-186" aria-hidden="true" tabindex="-1"></a>which the YAML header includes. It opens with an amber viewer, an amber line</span>
-<span id="cb16-187"><a href="#cb16-187" aria-hidden="true" tabindex="-1"></a>along the top of the caption band, and an upright caption, and the link in its</span>
-<span id="cb16-188"><a href="#cb16-188" aria-hidden="true" tabindex="-1"></a>caption is gold.</span>
-<span id="cb16-189"><a href="#cb16-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-190"><a href="#cb16-190" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
-<span id="cb16-191"><a href="#cb16-191" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-192"><a href="#cb16-192" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb16-193"><a href="#cb16-193" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb16-194"><a href="#cb16-194" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-in-header</span><span class="kw">:</span><span class="at"> ../assets/amber-viewer.html</span></span>
-<span id="cb16-195"><a href="#cb16-195" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb16-196"><a href="#cb16-196" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-197"><a href="#cb16-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-198"><a href="#cb16-198" aria-hidden="true" tabindex="-1"></a>The file holds a <span class="in">`&lt;style&gt;`</span> block. Included in the header, its rules come before</span>
-<span id="cb16-199"><a href="#cb16-199" aria-hidden="true" tabindex="-1"></a>the ones on the page, so each starts with <span class="in">`.panzoom-overlay`</span> too, to win over</span>
-<span id="cb16-200"><a href="#cb16-200" aria-hidden="true" tabindex="-1"></a>the <span class="in">`.plum-viewer`</span> rules above:</span>
-<span id="cb16-201"><a href="#cb16-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-202"><a href="#cb16-202" aria-hidden="true" tabindex="-1"></a><span class="in">```css</span></span>
-<span id="cb16-203"><a href="#cb16-203" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>overlay<span class="op">.</span><span class="fu">amber</span><span class="op">-</span>viewer <span class="op">{</span></span>
-<span id="cb16-204"><a href="#cb16-204" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>backdrop<span class="op">:</span> <span class="fu">rgba</span><span class="op">(</span><span class="dv">40</span><span class="op">,</span> <span class="dv">25</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="fl">0.92</span><span class="op">);</span></span>
-<span id="cb16-205"><a href="#cb16-205" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>panel<span class="op">-</span>bg<span class="op">:</span> #<span class="dv">3</span>a2508<span class="op">;</span></span>
-<span id="cb16-206"><a href="#cb16-206" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>panel<span class="op">-</span>fg<span class="op">:</span> #fdf0d8<span class="op">;</span></span>
-<span id="cb16-207"><a href="#cb16-207" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>link<span class="op">:</span> #ffc966<span class="op">;</span></span>
-<span id="cb16-208"><a href="#cb16-208" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb16-209"><a href="#cb16-209" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>overlay<span class="op">.</span><span class="fu">amber</span><span class="op">-</span>viewer <span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>panel <span class="op">{</span></span>
-<span id="cb16-210"><a href="#cb16-210" aria-hidden="true" tabindex="-1"></a>  border<span class="op">-</span>top<span class="op">:</span> <span class="dv">4</span>px solid #e0a030<span class="op">;</span></span>
-<span id="cb16-211"><a href="#cb16-211" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb16-212"><a href="#cb16-212" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>overlay<span class="op">.</span><span class="fu">amber</span><span class="op">-</span>viewer <span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>caption <span class="op">{</span></span>
-<span id="cb16-213"><a href="#cb16-213" aria-hidden="true" tabindex="-1"></a>  font<span class="op">-</span>style<span class="op">:</span> normal<span class="op">;</span></span>
-<span id="cb16-214"><a href="#cb16-214" aria-hidden="true" tabindex="-1"></a>  letter<span class="op">-</span>spacing<span class="op">:</span> <span class="fl">0.02</span>em<span class="op">;</span></span>
-<span id="cb16-215"><a href="#cb16-215" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb16-216"><a href="#cb16-216" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-217"><a href="#cb16-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-218"><a href="#cb16-218" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
-<span id="cb16-219"><a href="#cb16-219" aria-hidden="true" tabindex="-1"></a><span class="ex">![A</span> sailboat off Edgartown, Martha<span class="st">'s Vineyard ([photo](https://unsplash.com/photos/IiLiz7XpQpI)).](../images/mv-4.jpg){.panzoom css-class="amber-viewer" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}</span></span>
-<span id="cb16-220"><a href="#cb16-220" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
-<span id="cb16-221"><a href="#cb16-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-222"><a href="#cb16-222" aria-hidden="true" tabindex="-1"></a><span class="st">## Toolbar that doesn'</span>t fade {expect-open=<span class="st">"panzoom"</span> expect-class=<span class="st">"still-viewer"</span> expect-fade=<span class="st">"none"</span>}</span>
-<span id="cb16-223"><a href="#cb16-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-224"><a href="#cb16-224" aria-hidden="true" tabindex="-1"></a><span class="ex">A</span> markdown image with <span class="kw">`</span><span class="ex">.panzoom</span><span class="kw">`</span> and <span class="kw">`</span><span class="ex">css-class=</span><span class="st">"still-viewer"</span><span class="kw">`</span>. Its toolbar</span>
-<span id="cb16-225"><a href="#cb16-225" aria-hidden="true" tabindex="-1"></a><span class="ex">stays</span> in view instead of fading out after 3 seconds with no input, set by this</span>
-<span id="cb16-226"><a href="#cb16-226" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> in the style rules above:</span>
-<span id="cb16-227"><a href="#cb16-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-228"><a href="#cb16-228" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">css</span></span>
-<span id="cb16-229"><a href="#cb16-229" aria-hidden="true" tabindex="-1"></a><span class="ex">.still-viewer</span> {</span>
-<span id="cb16-230"><a href="#cb16-230" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-fade-delay:</span> none<span class="kw">;</span></span>
-<span id="cb16-231"><a href="#cb16-231" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb16-232"><a href="#cb16-232" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
-<span id="cb16-233"><a href="#cb16-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-234"><a href="#cb16-234" aria-hidden="true" tabindex="-1"></a><span class="ex">A</span> time such as <span class="kw">`</span><span class="ex">8s</span><span class="kw">`</span> in place of <span class="kw">`</span><span class="ex">none</span><span class="kw">`</span> sets a longer or shorter delay.</span>
-<span id="cb16-235"><a href="#cb16-235" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-236"><a href="#cb16-236" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">show-source</span></span>
-<span id="cb16-237"><a href="#cb16-237" aria-hidden="true" tabindex="-1"></a><span class="ex">![Waves</span> breaking below the clay cliffs at Aquinnah, Martha<span class="st">'s Vineyard.](../images/mv-1.jpg){.panzoom css-class="still-viewer" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}</span></span>
-<span id="cb16-238"><a href="#cb16-238" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Styling with CSS (R)"</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co">    include-in-header: ../assets/amber-viewer.html</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">  - path: ../_filters/show-source.lua</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co">    at: pre-ast</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co">  - panzoom</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="an">panzoom:</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co">  css-class: plum-viewer</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>The viewer styled with CSS. <span class="in">`css-class`</span>, in the YAML header, adds a class to the</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>viewer, and the rules below use it to set the viewer colors (plum, with pink</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>links), draw a line along the top of the caption band, and make the caption</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>larger and italic.</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">css-class</span><span class="kw">:</span><span class="at"> plum-viewer</span></span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>The rules apply only to a viewer with that class, so other pages keep the</span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>default viewer even if they load the same rules. [One</span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>image](#sec-class-for-one-image) or <span class="co">[</span><span class="ot">one code cell</span><span class="co">](#sec-class-for-one-cell)</span> can</span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>add a class of its own, which applies while that image is open.</span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>The rules are in a raw HTML block on this page:</span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a><span class="in">````show-source</span></span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Style rules"</span></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">{=html}</span></span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>style<span class="op">&gt;</span></span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a><span class="ex">.plum-viewer</span> {</span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-backdrop:</span> rgba<span class="er">(</span><span class="ex">60,</span> 20, 70, 0.9<span class="kw">);</span></span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-bg:</span> <span class="co">#2d1236;</span></span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-fg:</span> <span class="co">#f3e8f7;</span></span>
+<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-link:</span> <span class="co">#ffb3d9;</span></span>
+<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a><span class="ex">.plum-viewer</span> .panzoom-panel {</span>
+<span id="cb20-46"><a href="#cb20-46" aria-hidden="true" tabindex="-1"></a>  <span class="ex">border-top:</span> 4px solid <span class="co">#d58cf0;</span></span>
+<span id="cb20-47"><a href="#cb20-47" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-48"><a href="#cb20-48" aria-hidden="true" tabindex="-1"></a><span class="ex">.plum-viewer</span> .panzoom-caption {</span>
+<span id="cb20-49"><a href="#cb20-49" aria-hidden="true" tabindex="-1"></a>  <span class="ex">font-size:</span> 1.15rem<span class="kw">;</span></span>
+<span id="cb20-50"><a href="#cb20-50" aria-hidden="true" tabindex="-1"></a>  <span class="ex">font-style:</span> italic<span class="kw">;</span></span>
+<span id="cb20-51"><a href="#cb20-51" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a><span class="ex">.sea-viewer</span> {</span>
+<span id="cb20-53"><a href="#cb20-53" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-backdrop:</span> rgba<span class="er">(</span><span class="ex">10,</span> 50, 60, 0.9<span class="kw">);</span></span>
+<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-bg:</span> <span class="co">#0f3640;</span></span>
+<span id="cb20-55"><a href="#cb20-55" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-panel-fg:</span> <span class="co">#e0f4f7;</span></span>
+<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-link:</span> <span class="co">#7fe0d0;</span></span>
+<span id="cb20-57"><a href="#cb20-57" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a><span class="ex">.sea-viewer</span> .panzoom-panel {</span>
+<span id="cb20-59"><a href="#cb20-59" aria-hidden="true" tabindex="-1"></a>  <span class="ex">border-top-color:</span> <span class="co">#4fc3c9;</span></span>
+<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-61"><a href="#cb20-61" aria-hidden="true" tabindex="-1"></a><span class="ex">.sea-viewer</span> .panzoom-caption {</span>
+<span id="cb20-62"><a href="#cb20-62" aria-hidden="true" tabindex="-1"></a>  <span class="ex">font-style:</span> normal<span class="kw">;</span></span>
+<span id="cb20-63"><a href="#cb20-63" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-64"><a href="#cb20-64" aria-hidden="true" tabindex="-1"></a><span class="ex">.still-viewer</span> {</span>
+<span id="cb20-65"><a href="#cb20-65" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-fade-delay:</span> none<span class="kw">;</span></span>
+<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a><span class="ex">.green-toolbar</span> {</span>
+<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-group-bg:</span> <span class="co">#12382f;</span></span>
+<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-fg:</span> <span class="co">#d8f5ea;</span></span>
+<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-hover-bg:</span> <span class="co">#1b5345;</span></span>
+<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-tooltip-bg:</span> <span class="co">#1b5345;</span></span>
+<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a><span class="ex">.oval-toolbar</span> {</span>
+<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-radius:</span> 999px<span class="kw">;</span></span>
+<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-group-bg:</span> <span class="co">#1c1c1c;</span></span>
+<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-hover-bg:</span> <span class="co">#444;</span></span>
+<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a><span class="ex">.divided-toolbar</span> {</span>
+<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-divider:</span> 1px solid<span class="kw">;</span></span>
+<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-gap:</span> 0.5em<span class="kw">;</span></span>
+<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>/style<span class="op">&gt;</span></span>
+<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
+<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-86"><a href="#cb20-86" aria-hidden="true" tabindex="-1"></a>The same rules can also go in a stylesheet file, or straight into the HTML</span>
+<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a>header, each set in the YAML header:</span>
+<span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
+<span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb20-92"><a href="#cb20-92" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">css</span><span class="kw">:</span><span class="at"> viewer.css</span><span class="co">   # a file holding the rules above</span></span>
+<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
+<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-in-header</span><span class="kw">:</span></span>
+<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a><span class="fu">      text</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb20-103"><a href="#cb20-103" aria-hidden="true" tabindex="-1"></a>        &lt;style&gt;</span>
+<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a>        .plum-viewer { --panzoom-backdrop: rgba(60, 20, 70, 0.9); }</span>
+<span id="cb20-105"><a href="#cb20-105" aria-hidden="true" tabindex="-1"></a>        &lt;/style&gt;</span>
+<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-108"><a href="#cb20-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a>The <span class="in">`.scss`</span> file of a theme works too. Rules on parts of the viewer start with</span>
+<span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a>its class, as above, so they win over the defaults. The parts are</span>
+<span id="cb20-111"><a href="#cb20-111" aria-hidden="true" tabindex="-1"></a><span class="in">`.panzoom-panel`</span> (the band or side panel around the caption, description, and</span>
+<span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a>hint), <span class="in">`.panzoom-caption`</span>, <span class="in">`.panzoom-description`</span>, <span class="in">`.panzoom-hint`</span>,</span>
+<span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a><span class="in">`.panzoom-close`</span>, <span class="in">`.panzoom-prev`</span>, <span class="in">`.panzoom-next`</span>, and <span class="in">`.panzoom-counter`</span>.</span>
+<span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a>For a whole site, put <span class="in">`css-class`</span> (or any option) under <span class="in">`format: html:`</span> in</span>
+<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a><span class="in">`_quarto.yml`</span>. A top-level <span class="in">`panzoom:`</span> there is replaced, not merged, by the</span>
+<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a><span class="in">`panzoom:`</span> options on a page.</span>
+<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-119"><a href="#cb20-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Markdown image {expect-open="panzoom" expect-class="plum-viewer" expect-overlay="rgba(60, 20, 70, 0.9)" expect-band="rgb(45, 18, 54)"}</span></span>
+<span id="cb20-120"><a href="#cb20-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-121"><a href="#cb20-121" aria-hidden="true" tabindex="-1"></a>A markdown image with <span class="in">`.panzoom`</span>. It opens with the plum viewer from the rules</span>
+<span id="cb20-122"><a href="#cb20-122" aria-hidden="true" tabindex="-1"></a>above, with a line along the top of the caption band and a larger, italic</span>
+<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a>caption, and the link in its caption is pink.</span>
+<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
+<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a><span class="ex">![Edgartown</span> Lighthouse, Martha<span class="st">'s Vineyard ([photo](https://unsplash.com/photos/f59MyOfLpi8)).](../images/mv-2.jpg){.panzoom fig-alt="A white lighthouse against a blue sky"}</span></span>
+<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
+<span id="cb20-128"><a href="#cb20-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-129"><a href="#cb20-129" aria-hidden="true" tabindex="-1"></a><span class="st">## Class for one image {#sec-class-for-one-image expect-open="panzoom" expect-class="sea-viewer" expect-overlay="rgba(10, 50, 60, 0.9)" expect-band="rgb(15, 54, 64)"}</span></span>
+<span id="cb20-130"><a href="#cb20-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-131"><a href="#cb20-131" aria-hidden="true" tabindex="-1"></a><span class="st">A markdown image with `.panzoom` and a class of its own,</span></span>
+<span id="cb20-132"><a href="#cb20-132" aria-hidden="true" tabindex="-1"></a><span class="st">`css-class="sea-viewer"`. It opens with the dark teal `.sea-viewer` rules, a</span></span>
+<span id="cb20-133"><a href="#cb20-133" aria-hidden="true" tabindex="-1"></a><span class="st">teal line along the top of the caption band, and an upright caption, and the</span></span>
+<span id="cb20-134"><a href="#cb20-134" aria-hidden="true" tabindex="-1"></a><span class="st">link in its caption is teal. The `plum-viewer` class set under the `panzoom:`</span></span>
+<span id="cb20-135"><a href="#cb20-135" aria-hidden="true" tabindex="-1"></a><span class="st">option in the YAML header stays on the viewer too, so the `.sea-viewer` rules</span></span>
+<span id="cb20-136"><a href="#cb20-136" aria-hidden="true" tabindex="-1"></a><span class="st">come after the `.plum-viewer` ones to win over them.</span></span>
+<span id="cb20-137"><a href="#cb20-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-138"><a href="#cb20-138" aria-hidden="true" tabindex="-1"></a><span class="st">```show-source</span></span>
+<span id="cb20-139"><a href="#cb20-139" aria-hidden="true" tabindex="-1"></a><span class="st">![A gingerbread cottage in Oak Bluffs, Martha'</span>s Vineyard <span class="er">(</span><span class="ex">[photo]</span><span class="er">(</span><span class="ex">https://unsplash.com/photos/HQEtvlNzUyA</span><span class="kw">))</span><span class="ex">.]</span><span class="er">(</span><span class="ex">../images/mv-3.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> css-class=<span class="st">"sea-viewer"</span> fig-alt=<span class="st">"A shingled gingerbread cottage with pink and green trim, behind a garden path"</span>}</span>
+<span id="cb20-140"><a href="#cb20-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-141"><a href="#cb20-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-142"><a href="#cb20-142" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code cell {expect-open="panzoom" expect-class="plum-viewer" expect-overlay="rgba(60, 20, 70, 0.9)" expect-band="rgb(45, 18, 54)"}</span></span>
+<span id="cb20-143"><a href="#cb20-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-144"><a href="#cb20-144" aria-hidden="true" tabindex="-1"></a>An R cell with <span class="in">`#| panzoom: true`</span>. It opens with the plum viewer set under the</span>
+<span id="cb20-145"><a href="#cb20-145" aria-hidden="true" tabindex="-1"></a><span class="in">`panzoom:`</span> option in the YAML header.</span>
+<span id="cb20-146"><a href="#cb20-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-149"><a href="#cb20-149" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-150"><a href="#cb20-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom: true</span></span>
+<span id="cb20-151"><a href="#cb20-151" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Scatter plot of vapor pressure rising steeply with temperature"</span></span>
+<span id="cb20-152"><a href="#cb20-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Vapor pressure of mercury against temperature."</span></span>
+<span id="cb20-153"><a href="#cb20-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-154"><a href="#cb20-154" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pressure, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>)</span>
+<span id="cb20-155"><a href="#cb20-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-156"><a href="#cb20-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-157"><a href="#cb20-157" aria-hidden="true" tabindex="-1"></a><span class="fu">## Class for one cell {#sec-class-for-one-cell expect-open="panzoom" expect-class="sea-viewer" expect-overlay="rgba(10, 50, 60, 0.9)" expect-band="rgb(15, 54, 64)"}</span></span>
+<span id="cb20-158"><a href="#cb20-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-159"><a href="#cb20-159" aria-hidden="true" tabindex="-1"></a>An R cell with <span class="in">`css-class: sea-viewer`</span> under the <span class="in">`panzoom`</span> cell option. It opens</span>
+<span id="cb20-160"><a href="#cb20-160" aria-hidden="true" tabindex="-1"></a>with the teal viewer.</span>
+<span id="cb20-161"><a href="#cb20-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-164"><a href="#cb20-164" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-165"><a href="#cb20-165" aria-hidden="true" tabindex="-1"></a><span class="co">#| panzoom:</span></span>
+<span id="cb20-166"><a href="#cb20-166" aria-hidden="true" tabindex="-1"></a><span class="co">#|   css-class: sea-viewer</span></span>
+<span id="cb20-167"><a href="#cb20-167" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Scatter plot of stopping distance against speed for 50 cars"</span></span>
+<span id="cb20-168"><a href="#cb20-168" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Stopping distance against speed for 50 cars."</span></span>
+<span id="cb20-169"><a href="#cb20-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-170"><a href="#cb20-170" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars, <span class="at">pch =</span> <span class="dv">19</span>)</span>
+<span id="cb20-171"><a href="#cb20-171" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-172"><a href="#cb20-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-173"><a href="#cb20-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gallery with mixed classes {expect-open="panzoom" expect-steps="true" expect-class="sea-viewer; plum-viewer; sea-viewer" expect-no-class="; sea-viewer;" expect-overlay="rgba(10, 50, 60, 0.9); rgba(60, 20, 70, 0.9); rgba(10, 50, 60, 0.9)"}</span></span>
+<span id="cb20-174"><a href="#cb20-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-175"><a href="#cb20-175" aria-hidden="true" tabindex="-1"></a>A gallery of three images, the first and last with <span class="in">`css-class="sea-viewer"`</span>. The</span>
+<span id="cb20-176"><a href="#cb20-176" aria-hidden="true" tabindex="-1"></a>viewer has the class of an image only while that image is open, so the first and</span>
+<span id="cb20-177"><a href="#cb20-177" aria-hidden="true" tabindex="-1"></a>last show the teal viewer and the middle one the plum viewer, whichever way it</span>
+<span id="cb20-178"><a href="#cb20-178" aria-hidden="true" tabindex="-1"></a>is reached.</span>
+<span id="cb20-179"><a href="#cb20-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-180"><a href="#cb20-180" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
+<span id="cb20-181"><a href="#cb20-181" aria-hidden="true" tabindex="-1"></a><span class="ex">![Sunset</span> at Chilmark Beach, Martha<span class="st">'s Vineyard.](../images/mv-0.jpg){.panzoom group="mixed" css-class="sea-viewer" fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}</span></span>
+<span id="cb20-182"><a href="#cb20-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-183"><a href="#cb20-183" aria-hidden="true" tabindex="-1"></a><span class="st">![Waves breaking below the clay cliffs at Aquinnah, Martha'</span>s Vineyard.]<span class="er">(</span><span class="ex">../images/mv-1.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> group=<span class="st">"mixed"</span> fig-alt=<span class="st">"Waves breaking below grassy clay cliffs at Aquinnah"</span>}</span>
+<span id="cb20-184"><a href="#cb20-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-185"><a href="#cb20-185" aria-hidden="true" tabindex="-1"></a><span class="ex">![A</span> sailboat off Edgartown, Martha<span class="st">'s Vineyard.](../images/mv-4.jpg){.panzoom group="mixed" css-class="sea-viewer" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}</span></span>
+<span id="cb20-186"><a href="#cb20-186" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
+<span id="cb20-187"><a href="#cb20-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-188"><a href="#cb20-188" aria-hidden="true" tabindex="-1"></a><span class="st">## Margin image {expect-open="panzoom" expect-class="plum-viewer" expect-overlay="rgba(60, 20, 70, 0.9)" expect-band="rgb(45, 18, 54)"}</span></span>
+<span id="cb20-189"><a href="#cb20-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-190"><a href="#cb20-190" aria-hidden="true" tabindex="-1"></a><span class="st">A markdown image with `.panzoom` in the margin. It opens with the plum viewer</span></span>
+<span id="cb20-191"><a href="#cb20-191" aria-hidden="true" tabindex="-1"></a><span class="st">set under the `panzoom:` option in the YAML header.</span></span>
+<span id="cb20-192"><a href="#cb20-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-193"><a href="#cb20-193" aria-hidden="true" tabindex="-1"></a><span class="st">```show-source</span></span>
+<span id="cb20-194"><a href="#cb20-194" aria-hidden="true" tabindex="-1"></a><span class="st">![A gingerbread cottage in Oak Bluffs, Martha'</span>s Vineyard.]<span class="er">(</span><span class="ex">../images/mv-3.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> .column-margin fig-alt=<span class="st">"A shingled gingerbread cottage with pink and green trim, behind a garden path"</span>}</span>
+<span id="cb20-195"><a href="#cb20-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-196"><a href="#cb20-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-197"><a href="#cb20-197" aria-hidden="true" tabindex="-1"></a><span class="fu">## Class from a file {expect-open="panzoom" expect-class="amber-viewer" expect-overlay="rgba(40, 25, 5, 0.92)" expect-band="rgb(58, 37, 8)"}</span></span>
+<span id="cb20-198"><a href="#cb20-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-199"><a href="#cb20-199" aria-hidden="true" tabindex="-1"></a>A markdown image with <span class="in">`.panzoom`</span> and <span class="in">`css-class="amber-viewer"`</span>. The rules for</span>
+<span id="cb20-200"><a href="#cb20-200" aria-hidden="true" tabindex="-1"></a>that class are in a file, <span class="in">`assets/amber-viewer.html`</span> in the panzoom repository,</span>
+<span id="cb20-201"><a href="#cb20-201" aria-hidden="true" tabindex="-1"></a>which the YAML header includes. It opens with an amber viewer, an amber line</span>
+<span id="cb20-202"><a href="#cb20-202" aria-hidden="true" tabindex="-1"></a>along the top of the caption band, and an upright caption, and the link in its</span>
+<span id="cb20-203"><a href="#cb20-203" aria-hidden="true" tabindex="-1"></a>caption is gold.</span>
+<span id="cb20-204"><a href="#cb20-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-205"><a href="#cb20-205" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
+<span id="cb20-206"><a href="#cb20-206" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-207"><a href="#cb20-207" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb20-208"><a href="#cb20-208" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb20-209"><a href="#cb20-209" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-in-header</span><span class="kw">:</span><span class="at"> ../assets/amber-viewer.html</span></span>
+<span id="cb20-210"><a href="#cb20-210" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb20-211"><a href="#cb20-211" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-212"><a href="#cb20-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-213"><a href="#cb20-213" aria-hidden="true" tabindex="-1"></a>The file holds a <span class="in">`&lt;style&gt;`</span> block. Included in the header, its rules come before</span>
+<span id="cb20-214"><a href="#cb20-214" aria-hidden="true" tabindex="-1"></a>the ones on the page, so each starts with <span class="in">`.panzoom-overlay`</span> too, to win over</span>
+<span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a>the <span class="in">`.plum-viewer`</span> rules above:</span>
+<span id="cb20-216"><a href="#cb20-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-217"><a href="#cb20-217" aria-hidden="true" tabindex="-1"></a><span class="in">```css</span></span>
+<span id="cb20-218"><a href="#cb20-218" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>overlay<span class="op">.</span><span class="fu">amber</span><span class="op">-</span>viewer <span class="op">{</span></span>
+<span id="cb20-219"><a href="#cb20-219" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>backdrop<span class="op">:</span> <span class="fu">rgba</span><span class="op">(</span><span class="dv">40</span><span class="op">,</span> <span class="dv">25</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="fl">0.92</span><span class="op">);</span></span>
+<span id="cb20-220"><a href="#cb20-220" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>panel<span class="op">-</span>bg<span class="op">:</span> #<span class="dv">3</span>a2508<span class="op">;</span></span>
+<span id="cb20-221"><a href="#cb20-221" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>panel<span class="op">-</span>fg<span class="op">:</span> #fdf0d8<span class="op">;</span></span>
+<span id="cb20-222"><a href="#cb20-222" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>panzoom<span class="op">-</span>link<span class="op">:</span> #ffc966<span class="op">;</span></span>
+<span id="cb20-223"><a href="#cb20-223" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb20-224"><a href="#cb20-224" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>overlay<span class="op">.</span><span class="fu">amber</span><span class="op">-</span>viewer <span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>panel <span class="op">{</span></span>
+<span id="cb20-225"><a href="#cb20-225" aria-hidden="true" tabindex="-1"></a>  border<span class="op">-</span>top<span class="op">:</span> <span class="dv">4</span>px solid #e0a030<span class="op">;</span></span>
+<span id="cb20-226"><a href="#cb20-226" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb20-227"><a href="#cb20-227" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>overlay<span class="op">.</span><span class="fu">amber</span><span class="op">-</span>viewer <span class="op">.</span><span class="fu">panzoom</span><span class="op">-</span>caption <span class="op">{</span></span>
+<span id="cb20-228"><a href="#cb20-228" aria-hidden="true" tabindex="-1"></a>  font<span class="op">-</span>style<span class="op">:</span> normal<span class="op">;</span></span>
+<span id="cb20-229"><a href="#cb20-229" aria-hidden="true" tabindex="-1"></a>  letter<span class="op">-</span>spacing<span class="op">:</span> <span class="fl">0.02</span>em<span class="op">;</span></span>
+<span id="cb20-230"><a href="#cb20-230" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb20-231"><a href="#cb20-231" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-232"><a href="#cb20-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-233"><a href="#cb20-233" aria-hidden="true" tabindex="-1"></a><span class="in">```show-source</span></span>
+<span id="cb20-234"><a href="#cb20-234" aria-hidden="true" tabindex="-1"></a><span class="ex">![A</span> sailboat off Edgartown, Martha<span class="st">'s Vineyard ([photo](https://unsplash.com/photos/IiLiz7XpQpI)).](../images/mv-4.jpg){.panzoom css-class="amber-viewer" fig-alt="A sailboat with a flag-striped sail off a sandy beach"}</span></span>
+<span id="cb20-235"><a href="#cb20-235" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
+<span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a><span class="st">## Toolbar that doesn'</span>t fade {expect-open=<span class="st">"panzoom"</span> expect-class=<span class="st">"still-viewer"</span> expect-fade=<span class="st">"none"</span>}</span>
+<span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a><span class="ex">A</span> markdown image with <span class="kw">`</span><span class="ex">.panzoom</span><span class="kw">`</span> and <span class="kw">`</span><span class="ex">css-class=</span><span class="st">"still-viewer"</span><span class="kw">`</span>. Its toolbar</span>
+<span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a><span class="ex">stays</span> in view instead of fading out after 3 seconds with no input, set by this</span>
+<span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a><span class="ex">rule</span> in the style rules above:</span>
+<span id="cb20-242"><a href="#cb20-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-243"><a href="#cb20-243" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">css</span></span>
+<span id="cb20-244"><a href="#cb20-244" aria-hidden="true" tabindex="-1"></a><span class="ex">.still-viewer</span> {</span>
+<span id="cb20-245"><a href="#cb20-245" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-fade-delay:</span> none<span class="kw">;</span></span>
+<span id="cb20-246"><a href="#cb20-246" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-247"><a href="#cb20-247" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
+<span id="cb20-248"><a href="#cb20-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-249"><a href="#cb20-249" aria-hidden="true" tabindex="-1"></a><span class="ex">A</span> time such as <span class="kw">`</span><span class="ex">8s</span><span class="kw">`</span> in place of <span class="kw">`</span><span class="ex">none</span><span class="kw">`</span> sets a longer or shorter delay.</span>
+<span id="cb20-250"><a href="#cb20-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-251"><a href="#cb20-251" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">show-source</span></span>
+<span id="cb20-252"><a href="#cb20-252" aria-hidden="true" tabindex="-1"></a><span class="ex">![Waves</span> breaking below the clay cliffs at Aquinnah, Martha<span class="st">'s Vineyard.](../images/mv-1.jpg){.panzoom css-class="still-viewer" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}</span></span>
+<span id="cb20-253"><a href="#cb20-253" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
+<span id="cb20-254"><a href="#cb20-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-255"><a href="#cb20-255" aria-hidden="true" tabindex="-1"></a><span class="st">## Toolbar colors {expect-open="panzoom" expect-class="green-toolbar" expect-toolbar-colors="rgb(18, 56, 47) | rgb(27, 83, 69) | rgb(216, 245, 234)"}</span></span>
+<span id="cb20-256"><a href="#cb20-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-257"><a href="#cb20-257" aria-hidden="true" tabindex="-1"></a><span class="st">A markdown image with `.panzoom` and `css-class="green-toolbar"`. It opens with</span></span>
+<span id="cb20-258"><a href="#cb20-258" aria-hidden="true" tabindex="-1"></a><span class="st">a dark green toolbar and pale green icons, set by this rule in the style rules</span></span>
+<span id="cb20-259"><a href="#cb20-259" aria-hidden="true" tabindex="-1"></a><span class="st">above. A button turns a lighter green while the mouse is over it or it has</span></span>
+<span id="cb20-260"><a href="#cb20-260" aria-hidden="true" tabindex="-1"></a><span class="st">keyboard focus, and so does its tooltip. The rest of the viewer stays plum, from</span></span>
+<span id="cb20-261"><a href="#cb20-261" aria-hidden="true" tabindex="-1"></a><span class="st">the YAML header:</span></span>
+<span id="cb20-262"><a href="#cb20-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-263"><a href="#cb20-263" aria-hidden="true" tabindex="-1"></a><span class="st">```css</span></span>
+<span id="cb20-264"><a href="#cb20-264" aria-hidden="true" tabindex="-1"></a><span class="st">.green-toolbar {</span></span>
+<span id="cb20-265"><a href="#cb20-265" aria-hidden="true" tabindex="-1"></a><span class="st">  --panzoom-toolbar-group-bg: #12382f;</span></span>
+<span id="cb20-266"><a href="#cb20-266" aria-hidden="true" tabindex="-1"></a><span class="st">  --panzoom-toolbar-fg: #d8f5ea;</span></span>
+<span id="cb20-267"><a href="#cb20-267" aria-hidden="true" tabindex="-1"></a><span class="st">  --panzoom-toolbar-hover-bg: #1b5345;</span></span>
+<span id="cb20-268"><a href="#cb20-268" aria-hidden="true" tabindex="-1"></a><span class="st">  --panzoom-toolbar-tooltip-bg: #1b5345;</span></span>
+<span id="cb20-269"><a href="#cb20-269" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span>
+<span id="cb20-270"><a href="#cb20-270" aria-hidden="true" tabindex="-1"></a><span class="st">```</span></span>
+<span id="cb20-271"><a href="#cb20-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-272"><a href="#cb20-272" aria-hidden="true" tabindex="-1"></a><span class="st">By default each group of buttons has a dark see-through background. For bare</span></span>
+<span id="cb20-273"><a href="#cb20-273" aria-hidden="true" tabindex="-1"></a><span class="st">icons, set `--panzoom-toolbar-group-bg` to `transparent`, and</span></span>
+<span id="cb20-274"><a href="#cb20-274" aria-hidden="true" tabindex="-1"></a><span class="st">`--panzoom-toolbar-outline` to a dark color such as `rgba(0, 0, 0, 0.8)`, which</span></span>
+<span id="cb20-275"><a href="#cb20-275" aria-hidden="true" tabindex="-1"></a><span class="st">keeps the icons visible on most images.</span></span>
+<span id="cb20-276"><a href="#cb20-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-277"><a href="#cb20-277" aria-hidden="true" tabindex="-1"></a><span class="st">```show-source</span></span>
+<span id="cb20-278"><a href="#cb20-278" aria-hidden="true" tabindex="-1"></a><span class="st">![Sunset at Chilmark Beach, Martha'</span>s Vineyard.]<span class="er">(</span><span class="ex">../images/mv-0.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> css-class=<span class="st">"green-toolbar"</span> fig-alt=<span class="st">"Sunset over a sandy beach, with a tall rock stack against the sun"</span>}</span>
+<span id="cb20-279"><a href="#cb20-279" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
+<span id="cb20-280"><a href="#cb20-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-281"><a href="#cb20-281" aria-hidden="true" tabindex="-1"></a><span class="co">## Toolbar shapes and dividers {expect-open="panzoom" expect-steps="true" expect-class="oval-toolbar; divided-toolbar"}</span></span>
+<span id="cb20-282"><a href="#cb20-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-283"><a href="#cb20-283" aria-hidden="true" tabindex="-1"></a><span class="ex">A</span> gallery of two images, each with a <span class="kw">`</span><span class="ex">css-class</span><span class="kw">`</span> of its own. The buttons of the</span>
+<span id="cb20-284"><a href="#cb20-284" aria-hidden="true" tabindex="-1"></a><span class="ex">toolbar</span> are in three groups: zoom and reset, caption and all controls, and copy</span>
+<span id="cb20-285"><a href="#cb20-285" aria-hidden="true" tabindex="-1"></a><span class="fu">link</span> and full screen. The first image opens with a dark oval behind each group,</span>
+<span id="cb20-286"><a href="#cb20-286" aria-hidden="true" tabindex="-1"></a><span class="ex">and</span> the second with a thin line between the groups, set by these rules in the</span>
+<span id="cb20-287"><a href="#cb20-287" aria-hidden="true" tabindex="-1"></a><span class="ex">style</span> rules above:</span>
+<span id="cb20-288"><a href="#cb20-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-289"><a href="#cb20-289" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">css</span></span>
+<span id="cb20-290"><a href="#cb20-290" aria-hidden="true" tabindex="-1"></a><span class="ex">.oval-toolbar</span> {</span>
+<span id="cb20-291"><a href="#cb20-291" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-radius:</span> 999px<span class="kw">;</span></span>
+<span id="cb20-292"><a href="#cb20-292" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-group-bg:</span> <span class="co">#1c1c1c;</span></span>
+<span id="cb20-293"><a href="#cb20-293" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-hover-bg:</span> <span class="co">#444;</span></span>
+<span id="cb20-294"><a href="#cb20-294" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-295"><a href="#cb20-295" aria-hidden="true" tabindex="-1"></a><span class="ex">.divided-toolbar</span> {</span>
+<span id="cb20-296"><a href="#cb20-296" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-divider:</span> 1px solid<span class="kw">;</span></span>
+<span id="cb20-297"><a href="#cb20-297" aria-hidden="true" tabindex="-1"></a>  <span class="ex">--panzoom-toolbar-gap:</span> 0.5em<span class="kw">;</span></span>
+<span id="cb20-298"><a href="#cb20-298" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb20-299"><a href="#cb20-299" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
+<span id="cb20-300"><a href="#cb20-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-301"><a href="#cb20-301" aria-hidden="true" tabindex="-1"></a><span class="ex">A</span> smaller radius, such as <span class="kw">`</span><span class="ex">8px</span><span class="kw">`</span>, makes rounded boxes. For one shape around all</span>
+<span id="cb20-302"><a href="#cb20-302" aria-hidden="true" tabindex="-1"></a><span class="ex">the</span> buttons, set <span class="kw">`</span><span class="ex">--panzoom-toolbar-bg</span><span class="kw">`</span>, and <span class="kw">`</span><span class="ex">--panzoom-toolbar-group-bg</span><span class="kw">`</span> to</span>
+<span id="cb20-303"><a href="#cb20-303" aria-hidden="true" tabindex="-1"></a><span class="kw">`</span><span class="ex">transparent</span><span class="kw">`</span>. The divider takes any CSS border, such as <span class="kw">`</span><span class="ex">2px</span> dotted<span class="kw">`</span> or</span>
+<span id="cb20-304"><a href="#cb20-304" aria-hidden="true" tabindex="-1"></a><span class="kw">`</span><span class="ex">1px</span> solid gold<span class="kw">`</span>.</span>
+<span id="cb20-305"><a href="#cb20-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-306"><a href="#cb20-306" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span><span class="ex">show-source</span></span>
+<span id="cb20-307"><a href="#cb20-307" aria-hidden="true" tabindex="-1"></a><span class="ex">![Waves</span> breaking below the clay cliffs at Aquinnah, Martha<span class="st">'s Vineyard.](../images/mv-1.jpg){.panzoom group="shapes" css-class="oval-toolbar" fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}</span></span>
+<span id="cb20-308"><a href="#cb20-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-309"><a href="#cb20-309" aria-hidden="true" tabindex="-1"></a><span class="st">![A sailboat off Edgartown, Martha'</span>s Vineyard.]<span class="er">(</span><span class="ex">../images/mv-4.jpg</span><span class="kw">)</span><span class="ex">{.panzoom</span> group=<span class="st">"shapes"</span> css-class=<span class="st">"divided-toolbar"</span> fig-alt=<span class="st">"A sailboat with a flag-striped sail off a sandy beach"</span>}</span>
+<span id="cb20-310"><a href="#cb20-310" aria-hidden="true" tabindex="-1"></a><span class="kw">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

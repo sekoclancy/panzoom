@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7018cc8867401cb480acf35f2ed2882d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b5e16ba2206ece56ae362b1d821adea3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-631c4fba69a792fef423b0ca634bc8d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-08772a2354f4b8dc91155e526cee849b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f6474497c563609da66a9398932f25d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -408,7 +408,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul></li>
     <li><a href="#keyboard-options" id="toc-keyboard-options" class="nav-link" data-scroll-target="#keyboard-options">Keyboard options</a></li>
     <li><a href="#color-options" id="toc-color-options" class="nav-link" data-scroll-target="#color-options">Color options</a></li>
+    <li><a href="#toolbar-buttons" id="toc-toolbar-buttons" class="nav-link" data-scroll-target="#toolbar-buttons">Toolbar buttons</a></li>
+    <li><a href="#toolbar-styles" id="toc-toolbar-styles" class="nav-link" data-scroll-target="#toolbar-styles">Toolbar styles</a></li>
     <li><a href="#css-variables" id="toc-css-variables" class="nav-link" data-scroll-target="#css-variables">CSS variables</a></li>
+    <li><a href="#image-loading" id="toc-image-loading" class="nav-link" data-scroll-target="#image-loading">Image loading</a></li>
     <li><a href="#self-contained-documents" id="toc-self-contained-documents" class="nav-link" data-scroll-target="#self-contained-documents">Self-contained documents</a></li>
     <li><a href="#version-shortcode" id="toc-version-shortcode" class="nav-link" data-scroll-target="#version-shortcode">Version shortcode</a></li>
     </ul>
@@ -455,23 +458,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">fit</span><span class="kw">:</span><span class="at"> auto</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">  # desc-position: bottom    # default: fig-cap-location of the figure</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">toolbar</span><span class="kw">:</span><span class="at"> bottom-right</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">  # css-class: my-viewer     # default: none</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">backdrop</span><span class="kw">:</span><span class="at"> rgba(0, 0, 0, 0.7)</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-background: white  # default: page background</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-color: black       # default: page text color</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">  # link-color: blue         # default: page link color</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">keys</span><span class="kw">:</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> c</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> h</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">close</span><span class="kw">:</span><span class="at"> Escape</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">reset</span><span class="kw">:</span><span class="at"> </span><span class="st">"0"</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">zoom-in</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"+"</span><span class="kw">,</span><span class="at"> </span><span class="st">"="</span><span class="kw">]</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">zoom-out</span><span class="kw">:</span><span class="at"> </span><span class="st">"-"</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">toolbar-buttons</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">zoom</span><span class="kw">,</span><span class="at"> reset</span><span class="kw">,</span><span class="at"> caption</span><span class="kw">,</span><span class="at"> help</span><span class="kw">,</span><span class="at"> link</span><span class="kw">,</span><span class="at"> full-screen</span><span class="kw">]</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">  # css-class: my-viewer     # default: none</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">backdrop</span><span class="kw">:</span><span class="at"> rgba(0, 0, 0, 0.7)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-background: white  # default: page background</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-color: black       # default: page text color</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">  # link-color: blue         # default: page link color</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">keys</span><span class="kw">:</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> c</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> h</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">close</span><span class="kw">:</span><span class="at"> Escape</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">reset</span><span class="kw">:</span><span class="at"> </span><span class="st">"0"</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">zoom-in</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"+"</span><span class="kw">,</span><span class="at"> </span><span class="st">"="</span><span class="kw">]</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">zoom-out</span><span class="kw">:</span><span class="at"> </span><span class="st">"-"</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rotate-right</span><span class="kw">:</span><span class="at"> r</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rotate-left</span><span class="kw">:</span><span class="at"> R</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">flip</span><span class="kw">:</span><span class="at"> f</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The sections below explain each option. A map under <code>panzoom:</code> selects only the images marked for panzoom. Add <code>match: auto</code> to the map, or write <code>panzoom: true</code> with no options, to select every figure.</p>
 </section>
 <section id="selecting-images" class="level2">
 <h2 class="anchored" data-anchor-id="selecting-images">Selecting images</h2>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -510,11 +518,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+</div>
 <p>See <a href="./examples/d-selecting-r.html">selecting images</a> and <a href="./examples/p-divs-r.html">divs</a> for examples.</p>
 </section>
 <section id="viewer-options" class="level2">
 <h2 class="anchored" data-anchor-id="viewer-options">Viewer options</h2>
 <p>“Document” means the document’s <code>panzoom:</code> map; “cell/image” means a cell’s <code>#| panzoom:</code> map or an attribute on a markdown image.</p>
+<div class="table-responsive">
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -541,7 +551,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>hint</code></td>
 <td><code>true</code></td>
 <td>Document, cell/image</td>
-<td><code>true</code> or <code>show</code> shows the controls hint; <code>hide</code> starts hidden but allows toggling; <code>false</code> removes it and the hint button. Opened by a tap, the hint names the touch gestures.</td>
+<td><code>true</code> or <code>show</code> shows the hint line; <code>hide</code> starts with it hidden, and the list of all controls can show it; <code>false</code> removes it. The list stays, on the ? button and the <code>h</code> key. Opened by a tap, the hint names the touch gestures.</td>
 </tr>
 <tr class="even">
 <td><code>caption</code></td>
@@ -571,36 +581,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>toolbar</code></td>
 <td><code>bottom-right</code></td>
 <td>Document, cell/image</td>
-<td>Place the toolbar (zoom out, zoom in, reset, caption, and hint buttons) at <code>bottom-right</code>, <code>bottom-left</code>, <code>bottom</code>, <code>top-right</code>, <code>top-left</code>, or <code>top</code> of the image, or remove it with <code>none</code>.</td>
+<td>Place the toolbar at <code>bottom-right</code>, <code>bottom-left</code>, <code>bottom</code>, <code>top-right</code>, <code>top-left</code>, or <code>top</code> of the image, or remove it with <code>none</code>. See <a href="#toolbar-styles">toolbar styles</a> for its look.</td>
 </tr>
 <tr class="odd">
+<td><code>toolbar-buttons</code></td>
+<td><code>[zoom, reset, caption, help, link, full-screen]</code></td>
+<td>Document</td>
+<td>The buttons in the toolbar. See <a href="#toolbar-buttons">toolbar buttons</a>.</td>
+</tr>
+<tr class="even">
 <td><code>css-class</code></td>
 <td>None</td>
 <td>Document, cell/image</td>
 <td>Add a class to the viewer for custom CSS.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>keys</code></td>
 <td>See <a href="#keyboard-options">Keyboard options</a></td>
 <td>Document</td>
 <td>Change keys for viewer actions.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>group</code></td>
 <td>Automatic for subfigures</td>
 <td>Cell/image</td>
 <td>Give images the same group name to form a gallery. Also supported on <code>.panzoom</code> divs.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>description</code></td>
 <td>None</td>
 <td>Cell/image</td>
 <td>Markdown text below the caption. A cell can use a list with one description per plot, in order.</td>
 </tr>
+<tr class="even">
+<td><code>full-size</code></td>
+<td>None</td>
+<td>Image</td>
+<td>Path or URL of a larger file to open in place of the image on the page. If it fails to load, the image on the page opens.</td>
+</tr>
 </tbody>
 </table>
+</div>
 <p>With <code>fit: auto</code>, most images open whole. Very wide images open at screen height, and very tall images at screen width, each at the clicked spot (from the keyboard, at the left end or top). No image opens larger than its real size. Choose <code>contain</code> to always open the whole image, or <code>height</code> or <code>width</code> to force the corresponding fit. Reset (0, or a double-click once zoomed or panned) returns to this opening view, and zooming out always reaches the whole image.</p>
 <p>See <a href="./examples/f-cell-options-r.html">cell options</a>, <a href="./examples/g-captions-r.html">captions and descriptions</a>, and <a href="./examples/h-wide-and-tall-r.html">wide and tall figures</a>.</p>
+<p>A self-contained page (<code>embed-resources: true</code>) does not include the <code>full-size</code> file. The image on the page opens instead, unless the file is a URL or sits next to the page.</p>
 <section id="document-example" class="level3">
 <h3 class="anchored" data-anchor-id="document-example">Document example</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
@@ -628,13 +652,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pressure, <span class="at">log =</span> <span class="st">"y"</span>)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="al">![A beach.](beach.jpg)</span>{.panzoom fit="contain" desc-position="left" description="An afternoon by the sea."}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="al">![A beach.](beach.jpg)</span>{.panzoom fit="contain" desc-position="left" description="An afternoon by the sea."}</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="al">![A beach.](beach-small.jpg)</span>{.panzoom full-size="beach.jpg"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Unknown options and invalid values stop the render with a validation error.</p>
 </section>
 </section>
 <section id="keyboard-options" class="level2">
 <h2 class="anchored" data-anchor-id="keyboard-options">Keyboard options</h2>
 <p>Set <code>keys</code> in the document’s <code>panzoom:</code> map. Each action accepts one key, a list of keys, or <code>false</code> to disable its binding. Omitted actions keep their defaults.</p>
+<div class="table-responsive">
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -652,7 +679,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>hint</code></td>
 <td><code>h</code></td>
-<td>Hide or show the hint.</td>
+<td>Open or close the list of all controls.</td>
 </tr>
 <tr class="odd">
 <td><code>close</code></td>
@@ -674,19 +701,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>"-"</code></td>
 <td>Zoom out.</td>
 </tr>
+<tr class="odd">
+<td><code>rotate-right</code></td>
+<td><code>r</code></td>
+<td>Turn the image a quarter clockwise.</td>
+</tr>
+<tr class="even">
+<td><code>rotate-left</code></td>
+<td><code>R</code></td>
+<td>Turn the image a quarter counterclockwise.</td>
+</tr>
+<tr class="odd">
+<td><code>flip</code></td>
+<td><code>f</code></td>
+<td>Flip the image left to right, or back.</td>
+</tr>
 </tbody>
 </table>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">keys</span><span class="kw">:</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> k</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">close</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">Escape</span><span class="kw">,</span><span class="at"> q</span><span class="kw">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A key is one character, or <code>Escape</code>, <code>Backspace</code>, <code>Delete</code>, or <code>Insert</code>. Each key can serve only one action. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen.</p>
-<p><code>hint: false</code> directly under <code>keys:</code> switches off the <code>h</code> key only, and the hint line and button stay. To remove them, set <code>hint: false</code> directly under <code>panzoom:</code>.</p>
+<p>A key is one character, or <code>Escape</code>, <code>Backspace</code>, <code>Delete</code>, or <code>Insert</code>. Each key can serve only one action, but a key you give to another action takes the place of a default <code>r</code>, <code>R</code>, or <code>f</code>. Turning or flipping lasts until the viewer closes or shows another image. Tab, Enter, Space, arrow keys, Page Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery images; Ctrl/Cmd+arrow pans when the image is larger than the screen.</p>
+<p><code>hint: false</code> directly under <code>keys:</code> switches off the <code>h</code> key only, and the ? button still opens the list. To remove the hint line, set <code>hint: false</code> directly under <code>panzoom:</code>.</p>
 </section>
 <section id="color-options" class="level2">
 <h2 class="anchored" data-anchor-id="color-options">Color options</h2>
 <p>These options work at document, cell, and image scope. Colors accept CSS values, a <code>_brand.yml</code> palette name, or a brand role such as <code>primary</code>. Quote hex colors in YAML. <code>panel-colour</code> and <code>link-colour</code> are aliases.</p>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -729,16 +773,172 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">backdrop</span><span class="kw">:</span><span class="at"> rgba(0, 0, 0, 0.9)</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">panel-background</span><span class="kw">:</span><span class="at"> </span><span class="st">"#222"</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">panel-color</span><span class="kw">:</span><span class="at"> white</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">link-color</span><span class="kw">:</span><span class="at"> lightblue</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>See <a href="./examples/n-color-options-r.html">color options</a> for examples, <a href="./examples/o-css-r.html">styling with CSS</a> for the classes of the viewer, and <a href="#css-variables">CSS variables</a> for the rest.</p>
+<p>See <a href="./examples/n-color-options-r.html">color options</a> for examples, <a href="./examples/o-css-r.html">styling with CSS</a> for the classes of the viewer, <a href="#toolbar-styles">toolbar styles</a> for the toolbar, and <a href="#css-variables">CSS variables</a> for the rest.</p>
+</section>
+<section id="toolbar-buttons" class="level2">
+<h2 class="anchored" data-anchor-id="toolbar-buttons">Toolbar buttons</h2>
+<p><code>toolbar-buttons</code> in the document’s <code>panzoom:</code> map lists the buttons in the toolbar:</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Buttons</th>
+<th>By default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>zoom</code></td>
+<td>Zoom out, zoom in</td>
+<td>shown</td>
+</tr>
+<tr class="even">
+<td><code>reset</code></td>
+<td>Reset zoom</td>
+<td>shown</td>
+</tr>
+<tr class="odd">
+<td><code>rotate</code></td>
+<td>Rotate left, rotate right</td>
+<td>left out</td>
+</tr>
+<tr class="even">
+<td><code>flip</code></td>
+<td>Flip</td>
+<td>left out</td>
+</tr>
+<tr class="odd">
+<td><code>caption</code></td>
+<td>Caption, on an image with a caption or description</td>
+<td>shown</td>
+</tr>
+<tr class="even">
+<td><code>help</code></td>
+<td>The ? button, for the list of all controls</td>
+<td>always shown</td>
+</tr>
+<tr class="odd">
+<td><code>link</code></td>
+<td>Copy link, on an image that has a link</td>
+<td>shown</td>
+</tr>
+<tr class="even">
+<td><code>full-screen</code></td>
+<td>Full screen, where the browser allows it</td>
+<td>shown</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">toolbar-buttons</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">zoom</span><span class="kw">,</span><span class="at"> reset</span><span class="kw">,</span><span class="at"> rotate</span><span class="kw">,</span><span class="at"> help</span><span class="kw">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The buttons keep the order of the table. Controls left out stay in the list of all controls, and their keys still work. The ? button opens that list, so it is shown even if <code>help</code> is left out, with a warning when the page renders. To remove the whole toolbar, set <code>toolbar: none</code>. See <a href="./examples/h-wide-and-tall-r.html">wide and tall figures</a> for an example.</p>
+</section>
+<section id="toolbar-styles" class="level2">
+<h2 class="anchored" data-anchor-id="toolbar-styles">Toolbar styles</h2>
+<p>The toolbar shows its buttons in groups. By default there are three: zoom and reset, caption and all controls, and copy link and full screen. It floats over the image, each group on a dark see-through background. These CSS variables change its colors, its shape, and the dividers between its groups:</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>CSS variables</th>
+<th>Element</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--panzoom-toolbar-bg</code></td>
+<td>Background behind the whole toolbar</td>
+<td><code>transparent</code></td>
+</tr>
+<tr class="even">
+<td><code>--panzoom-toolbar-fg</code></td>
+<td>Icons, tooltip text, focus ring</td>
+<td><code>var(--panzoom-button-fg)</code></td>
+</tr>
+<tr class="odd">
+<td><code>--panzoom-toolbar-hover-bg</code></td>
+<td>Hovered or focused toolbar button</td>
+<td><code>rgba(255, 255, 255, 0.2)</code></td>
+</tr>
+<tr class="even">
+<td><code>--panzoom-toolbar-tooltip-bg</code></td>
+<td>Tooltips</td>
+<td><code>rgba(0, 0, 0, 0.8)</code></td>
+</tr>
+<tr class="odd">
+<td><code>--panzoom-toolbar-outline</code></td>
+<td>Thin outline around each toolbar icon</td>
+<td><code>transparent</code> (such as <code>rgba(0, 0, 0, 0.8)</code>)</td>
+</tr>
+<tr class="even">
+<td><code>--panzoom-toolbar-radius</code></td>
+<td>Corners of the toolbar, its groups, and its buttons</td>
+<td><code>4px</code> (<code>999px</code> for ovals)</td>
+</tr>
+<tr class="odd">
+<td><code>--panzoom-toolbar-group-bg</code></td>
+<td>Background of each group of toolbar buttons</td>
+<td><code>rgba(0, 0, 0, 0.7)</code></td>
+</tr>
+<tr class="even">
+<td><code>--panzoom-toolbar-gap</code></td>
+<td>Space between the groups</td>
+<td><code>0.25em</code></td>
+</tr>
+<tr class="odd">
+<td><code>--panzoom-toolbar-divider</code></td>
+<td>Divider between the groups, as a CSS border</td>
+<td><code>none</code> (such as <code>1px solid</code>)</td>
+</tr>
+<tr class="even">
+<td><code>--panzoom-toolbar-fade-delay</code></td>
+<td>Toolbar fade-out after no input</td>
+<td><code>3s</code> (<code>none</code> keeps it)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Set them on <code>.panzoom-overlay</code> in a stylesheet, or on a <code>css-class</code> class for some documents or images only. This rule puts a dark oval behind each group:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.panzoom-overlay</span> {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-radius</span><span class="ch">:</span> <span class="dv">999</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-group-bg</span><span class="ch">:</span> <span class="cn">#1c1c1c</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-hover-bg</span><span class="ch">:</span> <span class="cn">#444</span><span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This one shows bare icons, each with a thin dark outline:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.panzoom-overlay</span> {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-group-bg</span><span class="ch">:</span> <span class="dv">transparent</span><span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-outline</span><span class="ch">:</span> <span class="fu">rgba(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0.8</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>And this one puts a line between the groups:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.panzoom-overlay</span> {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-divider</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span> <span class="dv">solid</span><span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--panzoom-toolbar-gap</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">em</span><span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See <a href="./examples/o-css-r.html#toolbar-colors">toolbar colors</a> and <a href="./examples/o-css-r.html#toolbar-shapes-and-dividers">toolbar shapes and dividers</a> for examples.</p>
 </section>
 <section id="css-variables" class="level2">
 <h2 class="anchored" data-anchor-id="css-variables">CSS variables</h2>
-<p>These variables have no option. Set them on <code>.panzoom-overlay</code> in a stylesheet, or on a <code>css-class</code> class for some documents only.</p>
+<p>The rest of the viewer has these variables, with no option. Set them on <code>.panzoom-overlay</code> in a stylesheet, or on a <code>css-class</code> class for some documents only.</p>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -755,7 +955,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>--panzoom-button-bg</code>, <code>--panzoom-button-fg</code></td>
-<td>Shared default for the five pairs below</td>
+<td>Shared default for the four pairs below, and for the toolbar</td>
 <td><code>rgba(0, 0, 0, 0.6)</code>, <code>#eee</code></td>
 </tr>
 <tr class="even">
@@ -769,65 +969,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>var(--panzoom-button-bg)</code>, <code>var(--panzoom-button-fg)</code></td>
 </tr>
 <tr class="even">
-<td><code>--panzoom-toolbar-bg</code>, <code>--panzoom-toolbar-fg</code></td>
-<td>Toolbar background, icons, focus ring</td>
-<td><code>transparent</code>, <code>var(--panzoom-button-fg)</code></td>
-</tr>
-<tr class="odd">
-<td><code>--panzoom-toolbar-outline</code></td>
-<td>Thin outline around each toolbar icon</td>
-<td><code>rgba(0, 0, 0, 0.8)</code> (<code>transparent</code> for none)</td>
-</tr>
-<tr class="even">
-<td><code>--panzoom-toolbar-fade-delay</code></td>
-<td>Toolbar fade-out after no input</td>
-<td><code>3s</code> (<code>none</code> keeps it)</td>
-</tr>
-<tr class="odd">
 <td><code>--panzoom-counter-bg</code>, <code>--panzoom-counter-fg</code></td>
 <td>Counter background and text</td>
 <td><code>var(--panzoom-button-bg)</code>, <code>var(--panzoom-button-fg)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>--panzoom-status-bg</code>, <code>--panzoom-status-fg</code></td>
 <td>Status (“Loading image”, errors) background and text</td>
 <td><code>var(--panzoom-button-bg)</code>, <code>var(--panzoom-button-fg)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>--panzoom-hint-fg</code></td>
 <td>Hint line text</td>
 <td>80% <code>--panzoom-panel-fg</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>--panzoom-panel-min-width</code></td>
 <td>Side panel (<code>desc-position</code> <code>left</code> or <code>right</code>)</td>
 <td><code>min(12rem, 32vw)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>--panzoom-panel-max-width</code></td>
 <td>Side panel, which is as wide as its text needs</td>
 <td><code>min(22rem, 32vw)</code></td>
 </tr>
 </tbody>
 </table>
+</div>
+</section>
+<section id="image-loading" class="level2">
+<h2 class="anchored" data-anchor-id="image-loading">Image loading</h2>
+<p>An image that opens in the viewer loads as the reader gets near it, so a page with many plots opens faster. The page keeps its place until then. These load with the page: the first such image, SVG and WebP images, images from other websites, and a markdown image with <code>loading="eager"</code>. Slides, dashboards, and self-contained documents are left as they are.</p>
 </section>
 <section id="self-contained-documents" class="level2">
 <h2 class="anchored" data-anchor-id="self-contained-documents">Self-contained documents</h2>
 <p>panzoom works in a self-contained document with no internet access:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> panzoom</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> panzoom</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Math in captions and descriptions needs an internet connection by default. MathJax, the Quarto default, loads its fonts from the internet even with <code>self-contained-math: true</code> set. For math that works fully offline, use <code>html-math-method: mathml</code>, or <code>katex</code> with <code>self-contained-math: true</code>.</p>
 </section>
 <section id="version-shortcode" class="level2">
 <h2 class="anchored" data-anchor-id="version-shortcode">Version shortcode</h2>
 <p>This shortcode prints the version of panzoom installed in the project:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>This site uses panzoom {{&lt; panzoom-version &gt;}}.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>This site uses panzoom {{&lt; panzoom-version &gt;}}.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This site uses panzoom 0.5.0.</p>
+<p>This site uses panzoom 0.6.0.</p>
 
 
 </section>
