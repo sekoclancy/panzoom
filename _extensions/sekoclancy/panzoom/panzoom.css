@@ -60,6 +60,8 @@ a.panzoom-link:focus-visible { outline: none; }
   /* Behind a hovered or focused button, and behind the tooltips. */
   --panzoom-toolbar-hover-bg: rgba(255, 255, 255, 0.2);
   --panzoom-toolbar-tooltip-bg: rgba(0, 0, 0, 0.8);
+  /* The width and height of a toolbar button; its icon scales with it. */
+  --panzoom-toolbar-size: 2rem;
   /* The corners of the toolbar, its groups, and its buttons (999px for ovals
      and round buttons); and between groups, the space and a divider in it,
      as a border (`1px solid`). */
@@ -74,6 +76,11 @@ a.panzoom-link:focus-visible { outline: none; }
      needs, between these. */
   --panzoom-panel-min-width: min(12rem, 32vw);
   --panzoom-panel-max-width: min(22rem, 32vw);
+}
+/* On a touch screen, 44 px square toolbar buttons (with a 16 px root), the
+   size of the close button, for a fingertip. */
+@media (pointer: coarse) {
+  :where(.panzoom-overlay) { --panzoom-toolbar-size: 2.75rem; }
 }
 .panzoom-overlay {
   position: fixed; inset: 0; z-index: 100000; display: none;
@@ -160,7 +167,8 @@ a.panzoom-link:focus-visible { outline: none; }
   flex-wrap: wrap; justify-content: flex-end; row-gap: 4px;
   width: max-content; max-width: calc(100% - var(--pz-left) - var(--pz-right) - 20px);
   right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px);
-  border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg); font-size: 1.6rem; line-height: 1;
+  border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-bg);
+  font-size: calc(var(--panzoom-toolbar-size) / 1.25); line-height: 1;
 }
 .panzoom-toolbar-at-bottom-left .panzoom-toolbar, .panzoom-toolbar-at-top-left .panzoom-toolbar {
   right: auto; left: calc(var(--pz-left) + 10px); justify-content: flex-start;
@@ -207,11 +215,12 @@ a.panzoom-link:focus-visible { outline: none; }
   position: relative; display: grid; place-items: center; box-sizing: border-box; padding: 0;
   width: 1.25em; height: 1.25em; border: 0; border-radius: var(--panzoom-toolbar-radius);
   background: transparent; color: var(--panzoom-toolbar-fg); cursor: pointer;
+  /* The toolbar's, not the browser's own 13.33 px for a button, which a page
+     without Bootstrap (such as revealjs slides) keeps. */
+  font-size: inherit;
 }
-/* On a touch screen, 44 px square buttons (with a 16 px root), the size of
-   the close button, for a fingertip. */
 @media (pointer: coarse) {
-  .panzoom-toolbar { font-size: 2rem; }
+  .panzoom-toolbar { font-size: calc(var(--panzoom-toolbar-size) / 1.375); }
   .panzoom-toolbar button { width: 1.375em; height: 1.375em; }
 }
 .panzoom-toolbar svg { width: 0.75em; height: 0.75em; }

@@ -186,6 +186,13 @@ async function checkDeck(browser, base) {
     ),
   );
   check(`${name}: caption in the slide font`, fonts[0] === fonts[1], fonts);
+  // Slides have no Bootstrap to give buttons the font size around them.
+  const button = await page.evaluate(() => {
+    const b = document.querySelector(".panzoom-toolbar button");
+    const em = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    return b.getBoundingClientRect().width / em;
+  });
+  check(`${name}: toolbar buttons 2rem wide`, button === 2, button);
   for (const key of ["ArrowRight", "ArrowLeft", " ", "PageDown", "o"]) {
     await page.keyboard.press(key);
     await wait(200);

@@ -1,3 +1,14 @@
+## Unreleased
+
+### Added
+
+- A CSS variable for the size of the toolbar buttons, `--panzoom-toolbar-size`.
+
+### Fixed
+
+- The toolbar buttons in revealjs slides, and on other pages without Bootstrap,
+  were half their size.
+
 ## 0.6.0
 
 ### Added

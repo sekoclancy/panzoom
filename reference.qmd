@@ -254,7 +254,7 @@ figures](examples/h-wide-and-tall-r.qmd) for an example.
 The toolbar shows its buttons in groups. By default there are three: zoom and
 reset, caption and all controls, and copy link and full screen. It floats over
 the image, each group on a dark see-through background. These CSS variables
-change its colors, its shape, and the dividers between its groups:
+change its colors, its size, its shape, and the dividers between its groups:
 
 ::: {.table-responsive}
   | CSS variables                  | Element                                             | Default                                      |
@@ -264,6 +264,7 @@ change its colors, its shape, and the dividers between its groups:
   | `--panzoom-toolbar-hover-bg`   | Hovered or focused toolbar button                   | `rgba(255, 255, 255, 0.2)`                   |
   | `--panzoom-toolbar-tooltip-bg` | Tooltips                                            | `rgba(0, 0, 0, 0.8)`                         |
   | `--panzoom-toolbar-outline`    | Thin outline around each toolbar icon               | `transparent` (such as `rgba(0, 0, 0, 0.8)`) |
+  | `--panzoom-toolbar-size`       | Width and height of a toolbar button, icon included | `2rem` (`2.75rem` on a touch screen)         |
   | `--panzoom-toolbar-radius`     | Corners of the toolbar, its groups, and its buttons | `4px` (`999px` for ovals)                    |
   | `--panzoom-toolbar-group-bg`   | Background of each group of toolbar buttons         | `rgba(0, 0, 0, 0.7)`                         |
   | `--panzoom-toolbar-gap`        | Space between the groups                            | `0.25em`                                     |
