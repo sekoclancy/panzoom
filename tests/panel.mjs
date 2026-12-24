@@ -1,0 +1,357 @@
+/*
+  The list of all controls (the "sheet" in panzoom.js), on the front page and
+  page F (render first):
+  - the hint button and h open it, with the focus in it, and the rest of the
+    viewer inert; h, Esc, its close button, and a press outside close it, not
+    the viewer, and the focus goes back;
+  - each row does what it says, leaves the list open, and shows its keys and
+    state; a row that can do nothing says so and does nothing;
+  - Tab stays in it, Up and Down move along its rows, and the viewer's own
+    keys still work;
+  - it is on the screen for each place of the toolbar, and on a small phone
+    turned either way, and scrolls if it is longer;
+  - axe finds nothing wrong with it, light and dark.
+
+  Usage, from tests/:
+    npm run panel
+*/
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SITE = path.resolve(HERE, "..", "docs");
+const CHROME =
+  process.env.CHROME ||
+  path.join(
+    os.homedir(),
+    ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
+  );
+
+function serve(root) {
+  const TYPES = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
+    ".json": "application/json",
+  };
+  const server = http.createServer((req, res) => {
+    const f = path.join(
+      root,
+      decodeURIComponent(new URL(req.url, "http://localhost").pathname),
+    );
+    if (
+      !f.startsWith(root + path.sep) ||
+      !fs.existsSync(f) ||
+      !fs.statSync(f).isFile()
+    ) {
+      res.writeHead(404);
+      return res.end();
+    }
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(f)] || "application/octet-stream",
+    });
+    fs.createReadStream(f).pipe(res);
+  });
+  return new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve(server)),
+  );
+}
+
+const server = await serve(SITE);
+const base = `http://127.0.0.1:${server.address().port}/`;
+const AXE = fs.readFileSync(
+  path.join(HERE, "node_modules", "axe-core", "axe.min.js"),
+  "utf8",
+);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let failed = 0;
+function check(name, ok, got) {
+  if (ok) return;
+  failed++;
+  console.log(`FAILED ${name}: ${JSON.stringify(got)}`);
+}
+const browser = await puppeteer.launch({
+  executablePath: CHROME,
+  args: ["--no-sandbox"],
+});
+const go = async (file, size, sel = "img.panzoom") => {
+  const page = await browser.newPage();
+  await page.setViewport(size || { width: 1200, height: 800 });
+  page.on("pageerror", (e) =>
+    check(`script error on ${file}`, false, e.message),
+  );
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.evaluate((sel) => {
+    window.QuartoPanzoom.open(document.querySelector(sel));
+  }, sel);
+  await wait(400);
+  return page;
+};
+const look = (page) =>
+  page.evaluate(() => {
+    const o = document.querySelector(".panzoom-overlay.open"),
+      x = o?.querySelector(".panzoom-sheet"),
+      a = document.activeElement;
+    const rows = {};
+    for (const b of x?.querySelectorAll(".panzoom-sheet-rows button") || [])
+      if (!b.hidden)
+        rows[b.querySelector(".panzoom-sheet-name").textContent] = {
+          off: b.getAttribute("aria-disabled") === "true",
+          on: b.getAttribute("aria-pressed"),
+          keys: b.querySelector("kbd").textContent,
+        };
+    const img = o?.querySelector("img");
+    return {
+      viewer: !!o,
+      list: !!x && !x.hidden,
+      focusIn: !!x?.contains(a),
+      focus: a?.getAttribute("aria-label") || a?.textContent || "",
+      inert: [...(o?.children || [])]
+        .filter((e) => e !== x)
+        .every((e) => e.inert),
+      loose: [...(o?.children || [])].every((e) => !e.inert),
+      scale: +(/scale\(([\d.]+)/.exec(img?.style.transform || "")?.[1] || 0),
+      hint: o ? !o.querySelector(".panzoom-hint").hidden : null,
+      caption: o ? !o.querySelector(".panzoom-caption").hidden : null,
+      rows,
+    };
+  });
+const row = async (page, name) => {
+  await page.evaluate((name) => {
+    [...document.querySelectorAll(".panzoom-sheet-rows button")]
+      .find((b) => b.textContent.startsWith(name))
+      .click();
+  }, name);
+  await wait(300);
+  return look(page);
+};
+
+const page = await go("index.html");
+let s = await look(page);
+check("closed at first", s.viewer && !s.list && s.loose, s);
+
+// Ways to open and close it.
+const closers = {
+  h: () => page.keyboard.press("h"),
+  Esc: () => page.keyboard.press("Escape"),
+  "its close button": () => page.click(".panzoom-sheet-close"),
+  "a press on the background": () => page.mouse.click(20, 400),
+  "a press on the image": () => page.mouse.click(300, 300),
+  "the hint button again": async () => {
+    const r = await page.$eval(".panzoom-hint-toggle", (b) => {
+      const q = b.getBoundingClientRect();
+      return [q.x + q.width / 2, q.y + q.height / 2];
+    });
+    await page.mouse.click(...r);
+  },
+};
+for (const [name, shut] of Object.entries(closers)) {
+  const before = (await look(page)).scale;
+  await page.click(".panzoom-hint-toggle");
+  s = await look(page);
+  check("the button opens it", s.list && s.focusIn && s.inert, s);
+  await shut();
+  await wait(100);
+  s = await look(page);
+  check(
+    `closed by ${name}`,
+    s.viewer && !s.list && s.loose && s.scale === before,
+    s,
+  );
+  check(`focus back after ${name}`, s.focus === "All controls", s.focus);
+}
+await page.keyboard.press("h");
+s = await look(page);
+check("h opens it", s.list && s.focusIn && s.inert, s);
+
+// The rows.
+const names = Object.keys(s.rows).join(", ");
+check(
+  "rows",
+  names ===
+    "Zoom in, Zoom out, Reset zoom, Captions, Hint line, Copy link, Full screen",
+  names,
+);
+check(
+  "keys on the rows",
+  s.rows["Zoom in"].keys === "+ or =" && s.rows.Captions.keys === "c",
+  s.rows,
+);
+check(
+  "at the opening view, no zoom out or reset",
+  !s.rows["Zoom in"].off && s.rows["Zoom out"].off && s.rows["Reset zoom"].off,
+  s.rows,
+);
+const start = s.scale;
+s = await row(page, "Zoom out");
+check("a row that is off does nothing", s.scale === start && s.list, s.scale);
+s = await row(page, "Zoom in");
+check(
+  "Zoom in",
+  Math.abs(s.scale / start - 1.25) < 0.01 && s.list && !s.rows["Zoom out"].off,
+  s,
+);
+s = await row(page, "Zoom out");
+check("Zoom out", Math.abs(s.scale - start) < 1e-4, s);
+await row(page, "Zoom in");
+s = await row(page, "Reset zoom");
+check("Reset zoom", s.scale === start && s.rows["Reset zoom"].off, s);
+for (const [name, part] of [
+  ["Captions", "caption"],
+  ["Hint line", "hint"],
+]) {
+  s = await row(page, name);
+  check(`${name} off`, !s[part] && s.rows[name].on === "false" && s.list, s);
+  s = await row(page, name);
+  check(`${name} on`, s[part] && s.rows[name].on === "true" && s.list, s);
+}
+s = await row(page, "Full screen");
+const full = await page.evaluate(() => !!document.fullscreenElement);
+check("Full screen", full && s.list && "Exit full screen" in s.rows, {
+  full,
+  s,
+});
+s = await row(page, "Exit full screen");
+check(
+  "Exit full screen",
+  !(await page.evaluate(() => !!document.fullscreenElement)) && s.viewer,
+  s,
+);
+
+// The keyboard.
+await page.keyboard.press("+");
+await wait(300);
+s = await look(page);
+check("+ still zooms", s.scale > start && s.list, s);
+await page.keyboard.press("0");
+await wait(300);
+await page.evaluate(() => document.querySelector(".panzoom-sheet").focus());
+await page.keyboard.press("ArrowDown");
+const down = (await look(page)).focus;
+await page.keyboard.press("ArrowDown");
+const down2 = (await look(page)).focus;
+await page.keyboard.press("ArrowUp");
+await page.keyboard.press("ArrowUp");
+const up = (await look(page)).focus;
+check(
+  "Up and Down move along the rows",
+  down.startsWith("Zoom in") &&
+    down2.startsWith("Zoom out") &&
+    up.startsWith("Full screen"),
+  { down, down2, up },
+);
+let inside = true;
+for (let i = 0; i < 12; i++) {
+  await page.keyboard.press("Tab");
+  inside &&= (await look(page)).focusIn;
+}
+check("Tab stays in it", inside);
+// Closed with the viewer, it isn't there the next time.
+await page.evaluate(() => window.QuartoPanzoom.close());
+await wait(200);
+await page.evaluate(() => {
+  window.QuartoPanzoom.open(document.querySelector("img.panzoom"));
+});
+await wait(300);
+s = await look(page);
+check("closed with the viewer", s.viewer && !s.list && s.loose, s);
+await page.close();
+
+// On the screen, wherever the toolbar is.
+const fits = async (p, name) => {
+  await p.keyboard.press("h");
+  await wait(150);
+  const r = await p.evaluate(() => {
+    const x = document.querySelector(".panzoom-sheet"),
+      q = x.getBoundingClientRect(),
+      c = x.querySelector(".panzoom-sheet-close").getBoundingClientRect();
+    x.scrollTop = 1e4;
+    const l = x.querySelector("li:last-child").getBoundingClientRect();
+    const t = document.querySelector(".panzoom-toolbar");
+    const b = t.getBoundingClientRect();
+    return {
+      box: [q.left, q.top, q.right, q.bottom].map(Math.round),
+      on:
+        q.left >= 0 &&
+        q.top >= 0 &&
+        q.right <= innerWidth &&
+        q.bottom <= innerHeight,
+      close: c.top >= q.top && c.right <= q.right,
+      end: l.bottom <= q.bottom + 1,
+      clear:
+        innerWidth <= 600 ||
+        t.hidden ||
+        q.bottom <= b.top + 1 ||
+        q.top >= b.bottom - 1,
+    };
+  });
+  check(name, r.on && r.close && r.end && r.clear, r);
+  await p.keyboard.press("h");
+};
+const places = await go(
+  "examples/f-cell-options-r.html",
+  null,
+  "[data-panzoom-toolbar]",
+);
+const n = await places.$$eval("[data-panzoom-toolbar]", (l) => l.length);
+for (let i = 0; i < n; i++) {
+  const where = await places.evaluate((i) => {
+    const el = document.querySelectorAll("img[data-panzoom-toolbar]")[i];
+    window.QuartoPanzoom.open(el);
+    return el?.dataset.panzoomToolbar;
+  }, i);
+  await wait(200);
+  await fits(places, `on the screen, toolbar ${where}`);
+}
+check("toolbar places seen", n >= 5, n);
+await places.close();
+for (const [w, h] of [
+  [320, 568],
+  [568, 320],
+  [390, 760],
+]) {
+  const p = await go("index.html", { width: w, height: h });
+  await fits(p, `on a ${w} by ${h} screen`);
+  await p.close();
+}
+
+// axe, light and dark.
+for (const dark of [false, true]) {
+  const p = await go("index.html");
+  if (dark) await p.evaluate(() => window.quartoToggleColorScheme());
+  await wait(400);
+  await p.keyboard.press("h");
+  await p.evaluate(AXE);
+  const bad = await p.evaluate(async () => {
+    const r = await window.axe.run(document.querySelector(".panzoom-sheet"), {
+      runOnly: [
+        "wcag2a",
+        "wcag2aa",
+        "wcag2aaa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa",
+        "best-practice",
+      ],
+    });
+    return r.violations.map(
+      (v) => `${v.id}: ${v.nodes.map((x) => x.target).join(" ")}`,
+    );
+  });
+  check(`axe, ${dark ? "dark" : "light"}`, bad.length === 0, bad);
+  await p.close();
+}
+
+await browser.close();
+server.close();
+console.log(failed ? `panel: ${failed} FAILED` : "panel ok");
+if (failed) process.exitCode = 1;

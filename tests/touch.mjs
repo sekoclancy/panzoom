@@ -540,27 +540,61 @@ try {
     s.open && tapped.includes("pinch to zoom") && !tapped.includes("Esc"),
     s.open ? tapped || "hidden" : "viewer not open",
   );
-  // A tap on the hint button hides the line, and a second one shows it
-  // again. What the button does lasts for the page, so this leaves the
-  // next viewer as it would be without the taps. The button moves with the
-  // caption band, so it is found again before each tap.
-  const hintButton = () =>
-    page.$eval(".panzoom-hint-toggle", (e) => {
+  // A tap on the hint button lists all controls, with the touch gestures and
+  // no keys, along the bottom of the screen. A tap on a row does what it
+  // says. A tap outside closes the list, not the viewer.
+  const at = (sel) =>
+    page.$eval(sel, (e) => {
       const r = e.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     });
-  let hb = await hintButton();
-  await tap(cdp, hb.x, hb.y);
+  const list = () =>
+    page.evaluate(() => {
+      const o = document.querySelector(".panzoom-overlay.open"),
+        x = o?.querySelector(".panzoom-sheet");
+      if (!x || x.hidden) return { viewer: !!o, list: false };
+      const r = x.getBoundingClientRect();
+      return {
+        viewer: true,
+        list: true,
+        text: x.textContent,
+        keys: [...x.querySelectorAll("kbd")].some((k) => k.checkVisibility()),
+        across: r.left === 0 && Math.abs(r.right - o.clientWidth) < 1,
+        atBottom: Math.abs(r.bottom - o.clientHeight) < 1,
+        room: r.top > 100,
+      };
+    });
+  let p = await at(".panzoom-hint-toggle");
+  await tap(cdp, p.x, p.y);
   await settle(page);
-  const hidden = await hintText();
-  hb = await hintButton();
-  await tap(cdp, hb.x, hb.y);
-  await settle(page);
-  const back = await hintText();
+  const listed = await list();
   check(
-    "hint button tap hides and shows the line",
-    !hidden && back.includes("pinch to zoom"),
-    `after one tap: ${hidden || "hidden"}; after two: ${back || "hidden"}`,
+    "hint button tap lists the controls and gestures",
+    listed.list &&
+      listed.text.includes("Pinch to zoom") &&
+      !listed.keys &&
+      listed.across &&
+      listed.atBottom &&
+      listed.room,
+    JSON.stringify(listed),
+  );
+  const scale0 = (await state(page)).scale;
+  p = await at(".panzoom-sheet-rows button");
+  await tap(cdp, p.x, p.y);
+  await settle(page);
+  const scale1 = (await state(page)).scale;
+  check(
+    "a tap on Zoom in zooms, list still open",
+    scale1 > scale0 && (await list()).list,
+    `${scale0} to ${scale1}`,
+  );
+  await tap(cdp, 60, 60);
+  await settle(page);
+  const outside = await list();
+  check(
+    "a tap outside closes the list, not the viewer",
+    outside.viewer && !outside.list,
+    JSON.stringify(outside),
   );
   await page.keyboard.press("Escape");
   await settle(page);

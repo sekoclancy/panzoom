@@ -42,6 +42,7 @@ const SECONDS = {
   share: 20,
   zoom: 25,
   lazy: 10,
+  panel: 15,
   touch: 15,
   lightbox: 13,
   api: 8,

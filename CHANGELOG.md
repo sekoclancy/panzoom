@@ -16,10 +16,16 @@
 - CSS variables for the shape of the toolbar and the dividers between its groups
   of buttons: `--panzoom-toolbar-radius`, `--panzoom-toolbar-group-bg`,
   `--panzoom-toolbar-gap`, and `--panzoom-toolbar-divider`.
+- A list of all controls, with their keys, opens with the ? button and the `h`
+  key. Each control in it works with a click or a tap.
 - The tooltip of a toolbar button names its key, such as "Zoom in (+)".
 
 ### Changed
 
+- The hint line is shorter: how to zoom, pan, and close, and the key for the
+  list of all controls. The ? button and `h` open that list, where "Hint line"
+  hides or shows the line, in place of doing so themselves. `hint: false`
+  removes the line and keeps the button.
 - Images that open in the viewer load as the reader gets near them (`loading` is
   `lazy`), so a page with many plots opens faster. The page keeps their place
   until then. The first image, SVG and WebP images, and images from other

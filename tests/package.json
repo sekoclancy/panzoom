@@ -24,6 +24,7 @@
     "share": "node share.mjs",
     "zoom": "node zoom.mjs",
     "lazy": "node lazy.mjs",
+    "panel": "node panel.mjs",
     "order": "node order.mjs",
     "formats": "node formats.mjs",
     "canary": "node canary.mjs",

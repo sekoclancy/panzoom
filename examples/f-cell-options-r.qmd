@@ -102,11 +102,11 @@ wave(k = 1)
 ```
 :::
 
-## No hint {expect-open="panzoom" expect-hint="hidden" expect-hint-key="nothing"}
+## No hint {expect-open="panzoom" expect-hint="hidden" expect-hint-row="none"}
 
 An R cell with `hint: false` under the `panzoom` cell option. It opens in
-panzoom without the hint line, which the page shows by default, and the h key
-does nothing.
+panzoom without the hint line, which the page shows by default, and the list of
+all controls (the h key) has no "Hint line" row to show it.
 
 ```{r}
 #| panzoom:
@@ -132,10 +132,11 @@ bottom, except when opened by a tap.
 wave(k = 4)
 ```
 
-## Hint starts hidden {expect-open="panzoom" expect-hint="hidden" expect-hint-key="shows"}
+## Hint starts hidden {expect-open="panzoom" expect-hint="hidden" expect-hint-row="shows"}
 
 An R cell with `hint: hide` under the `panzoom` cell option. It opens in panzoom
-without the hint line, and the h key shows it.
+without the hint line, and "Hint line" in the list of all controls (the h key)
+shows it.
 
 ```{r}
 #| panzoom:

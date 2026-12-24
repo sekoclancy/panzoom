@@ -228,6 +228,11 @@
   // The kind of pointer last pressed: a click doesn't say whether it came
   // from a tap in every browser.
   let lastPointer = "";
+  // The list of all controls (see openSheet()), what had the focus when it
+  // opened, and whether a tap opened it.
+  let sheet = null,
+    sheetFrom = null,
+    sheetTouch = false;
   // The zoom being drawn (see glide()): where the image starts from, until
   // the next paint(), and its animation.
   let glideFrom = null,
@@ -377,6 +382,7 @@
     );
     fullBtn.innerHTML = icon(full ? "full-exit" : "full");
     nameKeys(fullBtn, full ? ["Escape"] : []);
+    fillSheet();
   }
   // The page's scroll position right as the viewer opened. The viewer's
   // pushState keeps the page's URL, including any #anchor, so stepping back
@@ -491,45 +497,33 @@
     }
   }
 
-  // The hint line's parts, naming the keys bound: the caption key only when
-  // the image has a caption or description, to hide it or, once hidden, to
-  // show it. "captions"/"hints", not "the caption"/"the hint": both keys
-  // stay in effect for as long as the page is open (see hideCaption),
-  // not just this image. Opened from the keyboard, the hint names the keys
-  // for zooming, panning, and resetting in place of the mouse. Opened by a
-  // tap, or shown by a tap on the hint button, it names the touch gestures
-  // and no keys.
-  function hintParts(captioned) {
-    if (touchHint) {
-      return [
-        "pinch to zoom",
-        "drag to pan",
-        "double-tap to zoom",
-        "swipe up or down to close",
-      ];
-    }
+  const panKey = () =>
+    /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+      ? "Cmd"
+      : "Ctrl";
+
+  // The hint line's parts: how to zoom, pan, and close, and the key that
+  // lists the rest (see the sheet, below). Opened from the keyboard, the
+  // line names the keys for zooming and panning in place of the mouse;
+  // opened by a tap, the touch gestures and no keys.
+  function hintParts() {
+    if (touchHint)
+      return ["pinch to zoom", "drag to pan", "swipe up or down to close"];
     const named = (a) => keys()[a].map(keyName).join(" or ");
-    const cap = captioned ? named("caption") : "",
-      hin = named("hint"),
+    const all = keys().hint[0],
       shut = named("close");
-    let parts = ["scroll to zoom", "drag to pan", "double-click to zoom"];
+    let parts = ["scroll to zoom", "drag to pan"];
     if (!byPointer) {
       const zin = keys()["zoom-in"][0],
-        zout = keys()["zoom-out"][0],
-        reset = named("reset");
-      const mac = /Mac|iPhone|iPad/.test(
-        navigator.platform || navigator.userAgent,
-      );
+        zout = keys()["zoom-out"][0];
       parts = [];
       // With one zoom key switched off, the other says which way it zooms.
       if (zin && zout) parts.push(`${zin} and ${zout} to zoom`);
       else if (zin) parts.push(`${zin} to zoom in`);
       else if (zout) parts.push(`${zout} to zoom out`);
-      parts.push(`${mac ? "Cmd" : "Ctrl"}+arrows to pan`);
-      if (reset) parts.push(`${reset} to reset`);
+      parts.push(`${panKey()}+arrows to pan`);
     }
-    if (cap) parts.push(`${cap} to ${hideCaption ? "show" : "hide"} captions`);
-    if (hin) parts.push(`${hin} to hide hints`);
+    if (all) parts.push(`${keyName(all)} for all controls`);
     if (shut) parts.push(`${shut} to close`);
     return parts;
   }
@@ -899,17 +893,13 @@
     caption.hidden = hideCaption || !caption.innerHTML;
     desc.hidden = hideCaption || !desc.innerHTML.trim();
     hint.hidden = opts.hint === "none" || (opts.hint === "hide") !== flipHint;
-    fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts(captioned));
+    fillHint(hint.querySelector(".panzoom-hint-keys"), hintParts());
     hint.querySelector(".panzoom-hint-gallery .panzoom-hint-part").textContent =
       touchHint
         ? "swipe sideways for other images"
         : "\u2190 \u2192 for other images";
     captionBtn.hidden = !captioned;
     captionBtn.setAttribute("aria-pressed", String(!hideCaption));
-    hintBtn.hidden = opts.hint === "none";
-    hintBtn.setAttribute("aria-expanded", String(!hint.hidden));
-    toolbar.querySelector(".panzoom-toolbar-sep-end").hidden =
-      captionBtn.hidden && hintBtn.hidden;
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
     overlay.style.setProperty(
@@ -921,6 +911,7 @@
       `${footer.offsetWidth}px`,
     );
     markScrollable();
+    fillSheet();
   }
 
   // Puts the caption band where the image's desc-position says (a class on
@@ -946,22 +937,173 @@
     );
   }
 
-  // c and h ("caption" and "hint"), and the caption and hint buttons: hide
-  // or show the caption or the hint. The image gets the room the band gave
-  // up (or gives it back): an untouched view fits afresh, and a zoomed or
-  // panned one keeps its place, held within the new space. `touch`, from
-  // the hint button only: whether a tap pressed it (see touchHint).
-  function toggleFooter(which, touch) {
+  // The caption key and button, and the sheet's rows: hide or show the
+  // caption or the hint line. The image gets the room the band gave up (or
+  // gives it back): an untouched view fits afresh, and a zoomed or panned
+  // one keeps its place, held within the new space.
+  function toggleFooter(which) {
     if (which === "caption") hideCaption = !hideCaption;
     else if (opts.hint === "none") return;
-    else {
-      flipHint = !flipHint;
-      if (touch !== undefined) touchHint = touch;
-    }
+    else flipHint = !flipHint;
     const refit = atOpening();
     showFooter();
     if (refit) fit();
     else contain();
+  }
+
+  // The sheet: a list of every control, with its keys, and of the gestures.
+  // The hint button and key open it, over the image, by the toolbar (on a
+  // phone, from the bottom of the screen). Each row does what it says and
+  // leaves the sheet open; the viewer's keys keep working. Esc, its close
+  // button, the hint key, or a press outside it closes it, not the viewer.
+  //
+  // A row: its icon, its name, the action whose keys it shows, what it
+  // does, and, if it has them, whether it applies to the image (`shows`),
+  // can do anything now (`works`), and is on (`on`).
+  const ROWS = [
+    {
+      icon: "zoom-in",
+      name: () => "Zoom in",
+      keys: "zoom-in",
+      run: () => zoomInBtn.click(),
+      works: () => !!pz && pz.getScale() < pz.getOptions().maxScale - 1e-9,
+    },
+    {
+      icon: "zoom-out",
+      name: () => "Zoom out",
+      keys: "zoom-out",
+      run: () => zoomOutBtn.click(),
+      works: () => !!pz && pz.getScale() > pz.getOptions().minScale + 1e-9,
+    },
+    {
+      icon: "reset",
+      name: () => "Reset zoom",
+      keys: "reset",
+      run: () => glide(resetView),
+      works: () => !atOpening(),
+    },
+    {
+      icon: "caption",
+      name: () => "Captions",
+      keys: "caption",
+      run: () => toggleFooter("caption"),
+      shows: () => !captionBtn.hidden,
+      on: () => !hideCaption,
+    },
+    {
+      icon: "hint",
+      name: () => "Hint line",
+      run: () => toggleFooter("hint"),
+      shows: () => opts.hint !== "none",
+      on: () => !hint.hidden,
+    },
+    {
+      icon: "share",
+      name: () => "Copy link",
+      run: copyLink,
+      shows: () => !shareBtn.hidden,
+    },
+    {
+      icon: "full",
+      name: () => fullBtn.getAttribute("aria-label"),
+      run: toggleFull,
+      shows: () => !fullBtn.hidden,
+    },
+  ];
+
+  function buildSheet() {
+    const list = sheet.querySelector(".panzoom-sheet-rows");
+    ROWS.forEach((row) => {
+      const b = document.createElement("button");
+      b.innerHTML =
+        icon(row.icon) +
+        '<span class="panzoom-sheet-name"></span>' +
+        '<span class="panzoom-sheet-state"></span><kbd></kbd>';
+      const bound = row.keys ? keys()[row.keys] : [];
+      b.querySelector("kbd").textContent = bound.map(keyName).join(" or ");
+      b.querySelector("kbd").hidden = !bound.length;
+      nameKeys(b, bound);
+      b.addEventListener("click", () => {
+        if (b.getAttribute("aria-disabled") !== "true") row.run();
+        fillSheet();
+      });
+      row.button = b;
+      list.appendChild(b);
+    });
+    sheet
+      .querySelector(".panzoom-sheet-close")
+      .addEventListener("click", () => closeSheet());
+    // A press outside the sheet closes it and does nothing else. The rest
+    // of the viewer is inert meanwhile, so the press lands on the overlay.
+    overlay.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (sheet.hidden || sheet.contains(e.target)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeSheet();
+      },
+      true,
+    );
+  }
+
+  // The state of each row, and the gestures. `aria-disabled`, not
+  // `disabled`, which would lose the focus of a row pressed until it stops.
+  function fillSheet() {
+    if (sheet.hidden) return;
+    ROWS.forEach((row) => {
+      const b = row.button;
+      b.hidden = !!row.shows && !row.shows();
+      b.querySelector(".panzoom-sheet-name").textContent = row.name();
+      b.setAttribute("aria-disabled", String(!!row.works && !row.works()));
+      if (!row.on) return;
+      const on = row.on();
+      b.setAttribute("aria-pressed", String(on));
+      b.querySelector(".panzoom-sheet-state").textContent = on ? "on" : "off";
+    });
+    sheet.classList.toggle("panzoom-sheet-touch", sheetTouch);
+    const many = gallery.length > 1;
+    const gestures = sheetTouch
+      ? [
+          "Pinch to zoom",
+          "Drag to pan",
+          "Double-tap to zoom in, or back out",
+          many && "Swipe sideways for other images",
+          "Swipe up or down to close",
+        ]
+      : [
+          "Scroll or pinch to zoom at the pointer",
+          `Drag, or ${panKey()}+arrows, to pan`,
+          "Double-click to zoom in, or back out",
+          many && "\u2190 \u2192 for other images",
+          `${["Click the background", ...keys().close.map(keyName)].join(" or ")} to close`,
+        ];
+    const ul = sheet.querySelector(".panzoom-sheet-gestures");
+    ul.textContent = "";
+    gestures.filter(Boolean).forEach((g) => {
+      ul.appendChild(document.createElement("li")).textContent = g;
+    });
+  }
+
+  // `touch`: opened by a tap, so it lists the touch gestures.
+  function openSheet(touch) {
+    sheetTouch = touch;
+    sheetFrom = document.activeElement;
+    sheet.hidden = false;
+    fillSheet();
+    for (const el of overlay.children) if (el !== sheet) el.inert = true;
+    hintBtn.setAttribute("aria-expanded", "true");
+    sheet.scrollTop = 0;
+    sheet.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    for (const el of overlay.children) el.inert = false;
+    hintBtn.setAttribute("aria-expanded", "false");
+    const back = overlay.contains(sheetFrom) ? sheetFrom : overlay;
+    back.focus({ preventScroll: true });
+    sheetFrom = null;
   }
 
   // The space the image is shown in: the overlay less the caption band,
@@ -1078,6 +1220,7 @@
     el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
     if (glideFrom) startGlide(el);
     updateToolbar();
+    fillSheet();
   }
 
   // Runs after every Panzoom change and moves Panzoom's own pan inside too,
@@ -1523,6 +1666,7 @@
         }
       }
     }
+    closeSheet();
     stopBounce();
     if (pz) {
       pz.destroy();
@@ -1582,7 +1726,9 @@
   // and a caption or description panel that scrolls (see markScrollable()).
   function focusables() {
     return Array.prototype.filter.call(
-      overlay.querySelectorAll("button, a[href], .panzoom-scrollable"),
+      (sheet.hidden ? overlay : sheet).querySelectorAll(
+        "button, a[href], .panzoom-scrollable",
+      ),
       (x) => !x.disabled && x.offsetParent !== null,
     );
   }
@@ -1664,9 +1810,9 @@
       ) +
       tool(
         "hint",
-        "Hints",
+        "All controls",
         "panzoom-hint-toggle",
-        'aria-expanded="true" aria-controls="panzoom-hint"',
+        'aria-expanded="false" aria-controls="panzoom-sheet" aria-haspopup="dialog"',
       ) +
       "</span>" +
       '<span class="panzoom-toolbar-sep panzoom-toolbar-sep-full" aria-hidden="true"></span>' +
@@ -1681,7 +1827,12 @@
       '<div class="panzoom-hint" id="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
       '<span class="panzoom-hint-part"></span></span></div>' +
-      "</div>";
+      "</div>" +
+      '<div class="panzoom-sheet panzoom-exclude" id="panzoom-sheet" role="dialog" aria-modal="true" aria-label="All controls" tabindex="-1" hidden>' +
+      '<div class="panzoom-sheet-head"><span>All controls</span>' +
+      `<button class="panzoom-sheet-close" aria-label="Close the list">${icon("close")}</button></div>` +
+      '<div class="panzoom-sheet-rows"></div>' +
+      '<ul class="panzoom-sheet-gestures"></ul></div>';
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
     closeBtn = overlay.querySelector(".panzoom-close");
@@ -1701,6 +1852,8 @@
     caption = overlay.querySelector(".panzoom-caption");
     desc = overlay.querySelector(".panzoom-description");
     hint = overlay.querySelector(".panzoom-hint");
+    sheet = overlay.querySelector(".panzoom-sheet");
+    buildSheet();
     closeBtn.addEventListener("click", () => {
       close();
     });
@@ -1726,7 +1879,7 @@
     captionBtn.addEventListener("click", () => toggleFooter("caption"));
     // A click from the keyboard (Enter or Space) has no detail count.
     hintBtn.addEventListener("click", (e) =>
-      toggleFooter("hint", e.detail > 0 && lastPointer === "touch"),
+      openSheet(e.detail > 0 && lastPointer === "touch"),
     );
     nameKeys(zoomOutBtn, keys()["zoom-out"]);
     nameKeys(zoomInBtn, keys()["zoom-in"]);
@@ -1787,7 +1940,7 @@
     overlay.addEventListener(
       "wheel",
       (e) => {
-        if (footer.contains(e.target)) return;
+        if (footer.contains(e.target) || sheet.contains(e.target)) return;
         e.preventDefault();
         if (e.ctrlKey && gesture) return;
         const unit = e.deltaMode === 1 ? 16 : 1;
@@ -1985,6 +2138,14 @@
         i = list.indexOf(active),
         n = list.length;
       if (n) list[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
+    } else if (!sheet.hidden && (action === "close" || e.key === "Escape"))
+      closeSheet();
+    else if (!sheet.hidden && !pan && /^Arrow(Up|Down)$/.test(e.key)) {
+      // Up and Down move along the sheet's rows.
+      const rows = ROWS.map((r) => r.button).filter((b) => !b.hidden),
+        n = rows.length,
+        i = rows.indexOf(active);
+      rows[(i + (e.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + n) % n].focus();
     } else if (e.key === "Escape" && ownFull()) leaveFull();
     else if (action === "close") close();
     // A focused caption or description panel takes the scrolling keys.
@@ -2007,7 +2168,11 @@
     else if (action === "reset") glide(resetView);
     else if (action === "zoom-in") glide(() => zoomAt(1.25, cx, cy));
     else if (action === "zoom-out") glide(() => zoomAt(0.8, cx, cy));
-    else if (action === "caption" || action === "hint") toggleFooter(action);
+    else if (action === "caption") toggleFooter(action);
+    else if (action === "hint") {
+      if (sheet.hidden) openSheet(false);
+      else closeSheet();
+    }
   }
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onKey, true);

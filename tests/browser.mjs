@@ -452,15 +452,13 @@ async function state(page) {
         fit: img.dataset.fit || "",
         format: img.classList.contains("panzoom-vector") ? "svg" : "bitmap",
         hintShown: !pz.querySelector(".panzoom-hint").hidden,
-        // The hint names the caption key only when there is a caption or
-        // description to hide or show (and a key bound to it).
+        // The hint names the key of the list of all controls, or on a page
+        // without one, no list.
         hintCaptionOk:
-          /to (hide|show) captions/.test(
+          / for all controls/.test(
             pz.querySelector(".panzoom-hint-keys").textContent,
           ) ===
-          (window.PANZOOM_OPTIONS?.keys?.caption !== false &&
-            (!!caption.innerHTML ||
-              !!pz.querySelector(".panzoom-description").innerHTML.trim())),
+          (window.PANZOOM_OPTIONS?.keys?.hint !== false),
         overlayClass: pz.className,
         overlayBg: getComputedStyle(pz).backgroundColor,
         bandBg: getComputedStyle(pz.querySelector(".panzoom-panel"))
@@ -945,10 +943,9 @@ const ISOLATION_KEYS = [
 
 // The caption button of the toolbar, at the opening view: it shows only
 // for an image with a caption or description, hides and shows them,
-// and says which in aria-pressed. The hint button hides and shows the hint
-// line and says which in aria-expanded. With `hint: false` (no hint
-// button), the line stays hidden. Each button is pressed twice, so the
-// page is left as it was. A focused button names itself, and its key, in a
+// and says which in aria-pressed. The hint button opens the list of all
+// controls and says so in aria-expanded, and Esc closes the list, not the
+// viewer (panel.mjs checks the rest of it). A focused button names itself, and its key, in a
 // tooltip.
 // Returns the failed parts, or [].
 async function checkControls(page, frames) {
@@ -967,9 +964,8 @@ async function checkControls(page, frames) {
         shown:
           !q(".panzoom-caption").hidden || !q(".panzoom-description").hidden,
         hintBtn: !hintBtn.hidden && !q(".panzoom-toolbar").hidden,
-        hintOff: hintBtn.hidden,
         expanded: hintBtn.getAttribute("aria-expanded") === "true",
-        line: !q(".panzoom-hint").hidden,
+        sheet: !q(".panzoom-sheet").hidden,
       };
     });
   const bad = [];
@@ -990,19 +986,16 @@ async function checkControls(page, frames) {
   }
   const h0 = await look();
   if (h0.hintBtn) {
-    if (h0.expanded !== h0.line) bad.push("aria-expanded");
+    if (h0.expanded || h0.sheet) bad.push("controls list open at first");
     await page.click(".panzoom-hint-toggle");
     await frames();
     const h1 = await look();
-    await page.click(".panzoom-hint-toggle");
+    await page.keyboard.press("Escape");
     await frames();
     const h2 = await look();
-    if (h1.line === h0.line || h1.expanded !== h1.line)
-      bad.push("hint button toggle");
-    if (h2.line !== h0.line || h2.expanded !== h0.expanded)
-      bad.push("hint button back");
-  } else if (h0.hintOff && h0.line) {
-    bad.push("hint line with hint: false");
+    if (!h1.sheet || !h1.expanded) bad.push("hint button opens the list");
+    if (h2.sheet || h2.expanded) bad.push("Esc closes the list");
+    if (!(await page.$(".panzoom-overlay.open"))) bad.push("Esc on the list");
   }
   // Focused from the keyboard, a toolbar button shows its name in a
   // tooltip. On hover it shows the same tooltip, which headless Chrome
@@ -1027,7 +1020,7 @@ async function checkControls(page, frames) {
     for (const [sel, name, action, usual, spoken] of [
       [".panzoom-zoom-in", "Zoom in", "zoom-in", ["+", "="], "Plus ="],
       [".panzoom-caption-toggle", "Caption", "caption", ["c"], "c"],
-      [".panzoom-hint-toggle", "Hints", "hint", ["h"], "h"],
+      [".panzoom-hint-toggle", "All controls", "hint", ["h"], "h"],
     ]) {
       if (await page.$eval(sel, (b) => b.hidden)) continue;
       await page.focus(sel);
@@ -1301,11 +1294,11 @@ async function checkKeyboard(page, handle) {
   await settle(page);
   out.spaceOpens = (await state(page)).opened === "panzoom";
 
-  // c and h (or the page's `keys:`) hide the caption (with the
-  // description) and the hint, and show them again; with both hidden the
-  // caption band goes, and the image, still at its opening view, fits the
-  // room it leaves. A key set to false does nothing, and c and h then
-  // stand in for it, doing nothing either.
+  // c (or the page's `keys:`) hides the caption (with the description), and
+  // the list's "Hint line" row the hint, and show them again; with both
+  // hidden the caption band goes, and the image, still at its opening view,
+  // fits the room it leaves. h opens and closes the list. A key set to false
+  // does nothing, and c and h then stand in for it, doing nothing either.
   const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys || {});
   const first = (a, dflt) =>
     bound[a] === false ? null : (bound[a] || [dflt])[0];
@@ -1315,28 +1308,17 @@ async function checkKeyboard(page, handle) {
     (bound[a] === false ? [] : bound[a] || dflt)
       .map((k) => (k === "Escape" ? "Esc" : k))
       .join(" or ");
-  const { hintText, captioned } = await page.evaluate(() => {
+  const hintText = await page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay");
-    return {
-      hintText: o.querySelector(".panzoom-hint-keys").textContent,
-      captioned:
-        !!o.querySelector(".panzoom-caption").innerHTML ||
-        !!o.querySelector(".panzoom-description").innerHTML.trim(),
-    };
+    return o.querySelector(".panzoom-hint-keys").textContent;
   });
-  // The caption key is named only when there is a caption or description.
-  const cap = captioned ? named("caption", ["c"]) : "",
-    hin = named("hint", ["h"]),
-    shut = named("close", ["Escape"]);
+  const shut = named("close", ["Escape"]);
   // Each bound key is its own item on the hint line.
   const items = hintText.split(/\s\u00b7\s/);
   out.hintNamesKeys =
-    (cap
-      ? items.includes(`${cap} to hide captions`)
-      : !hintText.includes("caption")) &&
-    (hin
-      ? items.includes(`${hin} to hide hints`)
-      : !hintText.includes("hints")) &&
+    (hintKey
+      ? items.includes(`${hintKey} for all controls`)
+      : !hintText.includes("all controls")) &&
     (shut ? items.includes(`${shut} to close`) : !hintText.includes("close"));
   const band = () =>
     page.evaluate(() => {
@@ -1348,40 +1330,51 @@ async function checkKeyboard(page, handle) {
         desc: shown(".panzoom-description"),
         hint: shown(".panzoom-hint"),
         band: f.offsetParent !== null && f.offsetHeight > 0,
-        hintKeys: o
-          .querySelector(".panzoom-hint-keys")
-          .textContent.split(/\s\u00b7\s/),
         imgH: o.querySelector("img").getBoundingClientRect().height,
       };
     });
   const b0 = await band();
+  // The "Hint line" row, where the image has one (not with `hint: false`).
+  const hintRow = () =>
+    page.evaluate(() => {
+      document.querySelector(".panzoom-hint-toggle").click();
+      const row = [
+        ...document.querySelectorAll(".panzoom-sheet-rows button"),
+      ].find((b) => b.textContent.startsWith("Hint line"));
+      const there = !row.hidden;
+      if (there) row.click();
+      document.querySelector(".panzoom-sheet-close").click();
+      return there;
+    });
   await page.keyboard.press(capKey || "c");
   await settle(page);
   const b1 = await band();
-  await page.keyboard.press(hintKey || "h");
+  const rowThere = await hintRow();
   await settle(page);
   const b2 = await band();
   await page.keyboard.press(capKey || "c");
-  await page.keyboard.press(hintKey || "h");
+  await hintRow();
   await settle(page);
   const b3 = await band();
-  // With the caption hidden, the hint says its key shows it again.
+  const listOpen = () =>
+    page.$eval(".panzoom-sheet", (x) => !x.hidden && x.offsetHeight > 0);
+  await page.keyboard.press(hintKey || "h");
+  const l1 = await listOpen();
+  await page.keyboard.press(hintKey || "h");
+  const l2 = await listOpen();
   out.captionToggles = capKey
     ? !b1.caption &&
       !b1.desc &&
       b3.caption === b0.caption &&
-      b3.desc === b0.desc &&
-      (!cap ||
-        (b1.hintKeys.includes(`${cap} to show captions`) &&
-          b3.hintKeys.includes(`${cap} to hide captions`)))
+      b3.desc === b0.desc
     : b1.caption === b0.caption && b1.desc === b0.desc;
-  // A hint shown at first goes; one that starts hidden (`hint: hide`, shown
-  // by the key; see expect-hint-key) or is off may show or stay hidden.
-  out.hintToggles = hintKey
-    ? (!b0.hint || !b2.hint) && b3.hint === b0.hint
-    : b2.hint === b0.hint;
-  out.bandGoes =
-    capKey && hintKey && !b2.hint ? !b2.band && b2.imgH >= b0.imgH - 1 : true;
+  // A line shown at first goes, and one that starts hidden (`hint: hide`)
+  // shows. With `hint: false` there is no row, and no line.
+  out.hintToggles =
+    (rowThere ? b2.hint !== b0.hint : !b0.hint && !b2.hint) &&
+    b3.hint === b0.hint;
+  out.hintKeyLists = l1 === !!hintKey && !l2;
+  out.bandGoes = capKey && !b2.hint ? !b2.band && b2.imgH >= b0.imgH - 1 : true;
   await page.keyboard.press("Escape");
   await settle(page);
   out.escReturnsFocus =
@@ -1649,12 +1642,19 @@ const KEYBOARD_CHECKS = [
     "Opened with the mouse, no focus ring after Esc until the next key press",
   ],
   ["otherKeysClose", "Close keys other than Esc (from keys:) close"],
-  ["hintNamesKeys", "The hint line names the caption, hint, and close keys"],
+  ["hintNamesKeys", "The hint line names the hint and close keys"],
   [
     "captionToggles",
-    "c (or its keys: key) hides the caption and description, and shows them again; the hint says which",
+    "c (or its keys: key) hides the caption and description, and shows them again",
   ],
-  ["hintToggles", "h (or its keys: key) hides the hint, and shows it again"],
+  [
+    "hintToggles",
+    "The Hint line row hides or shows the hint line, and puts it back",
+  ],
+  [
+    "hintKeyLists",
+    "h (or its keys: key) opens and closes the list of controls",
+  ],
   [
     "bandGoes",
     "With both hidden, the caption band goes and the image keeps or gains room",
@@ -1948,9 +1948,9 @@ async function checkPage(browser, base, file) {
               })(),
             expectCaption: sec.dataset.expectCaption || null,
             expectHint: sec.dataset.expectHint || null,
-            // What the hint key does on the image (page F): "shows" the hint
-            // (`hint: hide`) or "nothing" (`hint: false`).
-            expectHintKey: sec.dataset.expectHintKey || null,
+            // The list's "Hint line" row (page F): "shows" the hint
+            // (`hint: hide`), or "none" (`hint: false`).
+            expectHintRow: sec.dataset.expectHintRow || null,
             expectMaxZoom: sec.dataset.expectMaxZoom
               ? +sec.dataset.expectMaxZoom
               : null,
@@ -2824,39 +2824,26 @@ async function checkPage(browser, base, file) {
     await settle(page);
   }
 
-  // The hint key (`expect-hint-key`), checked last: what it does lasts for
-  // the page. On an image with no hint it does nothing, and an image with
-  // the hint on still shows it after; on one that starts hidden it shows it.
-  const keyCases = results
-    .filter((r) => r.opened === "panzoom" && r.expectHintKey)
-    .sort(
-      (a, b) =>
-        (a.expectHintKey === "nothing" ? 0 : 1) -
-        (b.expectHintKey === "nothing" ? 0 : 1),
-    );
-  if (keyCases.length) {
-    const bound = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys?.hint);
-    const key = bound === false ? null : (bound || ["h"])[0];
-    const hintShown = () =>
-      page.evaluate(
-        () => !document.querySelector(".panzoom-overlay .panzoom-hint").hidden,
-      );
-    const withHint = results.find(
-      (r) => r.opened === "panzoom" && r.expectHint === "shown",
-    );
-    for (const r of keyCases) {
-      await openImage(page, r);
-      if (key) await page.keyboard.press(key);
-      await settle(page);
-      const shown = await hintShown();
-      await closeAll(page);
-      r.hintKeyOk = r.expectHintKey === "shows" ? shown : !shown;
-      if (r.hintKeyOk && r.expectHintKey === "nothing" && withHint) {
-        await openImage(page, withHint);
-        r.hintKeyOk = await hintShown();
-        await closeAll(page);
-      }
-    }
+  // The list's "Hint line" row (`expect-hint-row`), checked last: what it
+  // does lasts for the page. An image with `hint: false` has no such row
+  // ("none"); on one whose line starts hidden, the row shows it ("shows").
+  for (const r of results.filter(
+    (r) => r.opened === "panzoom" && r.expectHintRow,
+  )) {
+    await openImage(page, r);
+    r.hintRowOk = await page.evaluate((expected) => {
+      const q = (s) => document.querySelector(`.panzoom-overlay ${s}`);
+      const listed = !q(".panzoom-hint-toggle").hidden;
+      q(".panzoom-hint-toggle").click();
+      const row = [
+        ...document.querySelectorAll(".panzoom-sheet-rows button"),
+      ].find((b) => b.textContent.startsWith("Hint line"));
+      if (expected === "none") return listed && row.hidden;
+      row.click();
+      return listed && !q(".panzoom-hint").hidden;
+    }, r.expectHintRow);
+    await page.keyboard.press("Escape");
+    await closeAll(page);
   }
 
   // The toolbar fade (`expect-fade="none"`): with no input for longer than
@@ -3029,7 +3016,7 @@ function optionsOk(r) {
   if (r.expectOpen && r.opened !== r.expectOpen) return false;
   if (r.expectCaption === "none" && r.caption) return false;
   if (r.expectHint && r.hintShown !== (r.expectHint === "shown")) return false;
-  if (r.expectHintKey && r.hintKeyOk !== true) return false;
+  if (r.expectHintRow && r.hintRowOk !== true) return false;
   if (
     r.expectMaxZoom &&
     !(Math.abs((r.maxScaleReached ?? 0) - r.expectMaxZoom) < 0.01)
@@ -3061,7 +3048,7 @@ function hasOptionChecks(r) {
     r.expectOpen ||
     r.expectCaption ||
     r.expectHint ||
-    r.expectHintKey ||
+    r.expectHintRow ||
     r.expectMaxZoom ||
     r.expectFormat ||
     r.expectClass ||
@@ -3349,8 +3336,7 @@ function report(
         r.expectOpen && `opens ${r.expectOpen}`,
         r.expectCaption && `caption ${r.expectCaption}`,
         r.expectHint && `hint ${r.expectHint}`,
-        r.expectHintKey &&
-          `hint key ${r.expectHintKey === "shows" ? "shows it" : "does nothing"}`,
+        r.expectHintRow && `hint row ${r.expectHintRow}`,
         r.expectMaxZoom && `zoom stops at ${r.expectMaxZoom}`,
         r.expectFormat && `as ${r.expectFormat}`,
         r.expectClass && `viewer class ${r.expectClass}`,
@@ -3368,8 +3354,8 @@ function report(
         `opened ${r.opened}`,
         r.expectCaption && `caption ${r.caption ? `"${r.caption}"` : "none"}`,
         r.expectHint && `hint ${r.hintShown ? "shown" : "hidden"}`,
-        r.expectHintKey &&
-          `hint key ${r.hintKeyOk ? "as expected" : "**NOT** as expected"}`,
+        r.expectHintRow &&
+          `hint row ${r.hintRowOk ? "as expected" : "**NOT** as expected"}`,
         r.expectMaxZoom &&
           `zoom stopped at ${r.maxScaleReached === null || r.maxScaleReached === undefined ? "?" : +r.maxScaleReached.toFixed(3)}`,
         r.expectFormat && `as ${r.format}`,
@@ -3758,7 +3744,7 @@ try {
     if (opened.length)
       extra.push(
         hintWrong.length
-          ? `HINT CAPTION KEY WRONG (${hintWrong.map((r) => `case ${r.case} img ${r.n}`).join(", ")})`
+          ? `HINT LINE WRONG (${hintWrong.map((r) => `case ${r.case} img ${r.n}`).join(", ")})`
           : "hint keys ok",
       );
     const anchored = opened.filter((r) => r.anchorChecked);

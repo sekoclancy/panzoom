@@ -251,8 +251,67 @@ a.panzoom-link:focus-visible { outline: none; }
 @media (hover: hover) {
   .panzoom-toolbar button:hover::before { visibility: visible; }
 }
+/* The list of all controls (see the sheet in panzoom.js), in the colors of
+   the caption band: by the toolbar, whatever its place, or on a phone along
+   the bottom of the screen. */
+.panzoom-sheet {
+  position: absolute; z-index: 2; box-sizing: border-box; cursor: default;
+  right: calc(var(--pz-right) + 10px); bottom: calc(var(--pz-bottom) + 10px + 2.4rem);
+  width: 20rem; max-width: calc(100% - 20px); max-height: calc(100% - var(--pz-bottom) - 20px - 2.4rem);
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  padding: 0.5rem; border-radius: 8px; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  background: var(--panzoom-panel-bg); color: var(--panzoom-panel-fg);
+  font-size: 0.95rem; line-height: 1.4; text-align: start;
+}
+.panzoom-sheet:focus { outline: none; }
+.panzoom-toolbar-at-bottom-left .panzoom-sheet,
+.panzoom-toolbar-at-top-left .panzoom-sheet { right: auto; left: calc(var(--pz-left) + 10px); }
+.panzoom-toolbar-at-bottom .panzoom-sheet,
+.panzoom-toolbar-at-top .panzoom-sheet { left: var(--pz-left); right: var(--pz-right); margin: 0 auto; }
+.panzoom-toolbar-top .panzoom-sheet {
+  bottom: auto; top: calc(var(--pz-top) + 10px + 2.4rem);
+  max-height: calc(100% - var(--pz-top) - 20px - 2.4rem);
+}
+.panzoom-sheet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 0 0.25rem 0.5rem; font-weight: 600;
+}
+.panzoom-sheet button {
+  display: flex; align-items: center; gap: 0.75rem; box-sizing: border-box;
+  min-height: 2.25rem; padding: 0.25rem 0.5rem; border: 0; border-radius: 4px;
+  background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.panzoom-sheet-rows button { width: 100%; }
+.panzoom-sheet svg { flex: none; width: 1.25em; height: 1.25em; }
+.panzoom-sheet-name { flex: 1; }
+.panzoom-sheet-state { font-size: 0.85em; color: var(--panzoom-hint-fg); }
+.panzoom-sheet kbd {
+  min-width: 1.5em; box-sizing: border-box; padding: 0.1em 0.4em; border: 1px solid currentColor; border-radius: 4px;
+  background: none; color: inherit; font: inherit; font-size: 0.85em; text-align: center;
+}
+/* Opened by a tap: no keyboard, most likely. */
+.panzoom-sheet-touch kbd { display: none; }
+.panzoom-sheet button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (hover: hover) {
+  .panzoom-sheet button:hover:not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--panzoom-panel-fg) 12%, transparent);
+  }
+}
+.panzoom-sheet [aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.panzoom-sheet-gestures {
+  margin: 0.4rem 0 0; padding: 0.5rem 0.5rem 0.1rem; list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--panzoom-panel-fg) 25%, transparent);
+  font-size: 0.85rem; color: var(--panzoom-hint-fg);
+}
+@media (max-width: 600px) {
+  .panzoom-overlay .panzoom-sheet {
+    left: 0; right: 0; top: auto; bottom: 0; margin: 0; width: auto; max-width: none; max-height: 60%;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0;
+  }
+  .panzoom-sheet button { min-height: 2.75rem; }
+}
 /* A short bar below the icon marks the caption button while the caption
-   shows, and the hint button while the hint shows. */
+   shows, and the hint button while the list of controls is open. */
 .panzoom-toolbar [aria-pressed="true"]::after,
 .panzoom-toolbar [aria-expanded="true"]::after {
   content: ""; position: absolute; left: 30%; right: 30%; bottom: 0.1em;
