@@ -7,7 +7,8 @@
   Opens docs/index.html in headless Chrome, plays a short scripted session
   (from the gallery: open its first image, wheel-zoom, drag,
   double-click to reset, turn it from the list of all controls, next image, Esc; open the wide figure on its
-  highlighted panel and pan with Ctrl plus the right and left arrow keys), with
+  highlighted panel, zoom in with the + key, and pan with Ctrl plus each
+  arrow key), with
   a drawn mouse pointer, since headless Chrome draws none, and a label
   naming each click, key, scroll, drag, and double-click, shown before
   the action so it never trails what it names. Frames come from Chrome's screencast, each with its own timestamp,
@@ -323,7 +324,8 @@ async function session(page) {
   await page.keyboard.press("Escape");
   await wait(300);
 
-  // 2. The wide figure: open on the highlighted panel, pan right, then left.
+  // 2. The wide figure: open on the highlighted panel, zoom in, and pan right,
+  // down, left, and up.
   await label(page, "scroll down", 1200);
   await scrollToEl(page, WIDE, 0.4);
   p = await pointIn(page, WIDE, 5.5 / 8, 0.55);
@@ -334,22 +336,28 @@ async function session(page) {
   await wait(700);
   if (!(await isOpen(page)))
     throw new Error("viewer didn't open on the wide figure");
-  await label(page, "Ctrl+right", 800);
-  await page.keyboard.down("Control");
-  for (let i = 0; i < 2; i++) {
-    await page.keyboard.press("ArrowRight");
-    await wait(150);
+  // Zoomed in, so there is room to pan up and down too.
+  await label(page, "+", 900);
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press("+");
+    await wait(200);
   }
-  await page.keyboard.up("Control");
-  await wait(300);
-  await label(page, "Ctrl+left", 900);
-  await page.keyboard.down("Control");
-  for (let i = 0; i < 4; i++) {
-    await page.keyboard.press("ArrowLeft");
-    await wait(150);
-  }
-  await page.keyboard.up("Control");
   await wait(400);
+  for (const [name, key, times] of [
+    ["Ctrl+right", "ArrowRight", 3],
+    ["Ctrl+down", "ArrowDown", 2],
+    ["Ctrl+left", "ArrowLeft", 4],
+    ["Ctrl+up", "ArrowUp", 3],
+  ]) {
+    await label(page, name, 800);
+    await page.keyboard.down("Control");
+    for (let i = 0; i < times; i++) {
+      await page.keyboard.press(key);
+      await wait(150);
+    }
+    await page.keyboard.up("Control");
+    await wait(400);
+  }
   await label(page, "Esc", 700);
   await page.keyboard.press("Escape");
   await wait(300);

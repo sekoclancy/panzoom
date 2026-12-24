@@ -15,8 +15,8 @@ Rotating, flipping, the floating toolbar, and smooth zooming follow
 
 ![Opening a gallery image, zooming with the wheel, dragging, resetting with a
 double-click, turning the image from the list of all controls, stepping to the
-next image, and panning a wide figure with Ctrl/Cmd+arrow
-keys.](images/demo.gif)
+next image, and zooming in on a wide figure and panning it right, down, left,
+and up with Ctrl/Cmd+arrow keys.](images/demo.gif)
 
 ## Installation
 
