@@ -71,35 +71,6 @@ def collage(seed=1, n=12, height=0.8, width=8):
     plt.show()
 ```
 
-## Plot in a callout {expect-open="panzoom"}
-
-A cell with `#| panzoom: true` in a callout. It opens in panzoom.
-
-````source
-::: {.callout-note title="A note with a plot"}
-```{{python}}
-#| panzoom: true
-#| fig-alt: "A sine curve, shaded between the curve and y = 0"
-#| fig-cap: >-
-#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.
-
-wave(1)
-```
-:::
-````
-
-::: {.callout-note title="A note with a plot"}
-```{python}
-#| panzoom: true
-#| echo: false
-#| fig-alt: "A sine curve, shaded between the curve and y = 0"
-#| fig-cap: >-
-#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.
-
-wave(1)
-```
-:::
-
 ## Callout in a `.panzoom` div {expect-open="panzoom"}
 
 A callout with a cell that has no `panzoom` option, inside a `.panzoom` div. The
@@ -132,6 +103,63 @@ wave(2)
 :::::
 :::
 
+## Callout with `.panzoom` {expect-open="panzoom"}
+
+A callout with `.panzoom` in its own braces, next to the callout class. It marks
+every figure in the callout, as a div around it does, and takes a `group` too.
+
+````source
+::: {.callout-note .panzoom title="A note with a plot"}
+```{{python}}
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.
+
+wave(5)
+```
+:::
+````
+
+::: {.callout-note .panzoom title="A note with a plot"}
+```{python}
+#| echo: false
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.
+
+wave(5)
+```
+:::
+
+## Plot in a callout {expect-open="panzoom"}
+
+A cell with `#| panzoom: true` in a callout. It opens in panzoom.
+
+````source
+::: {.callout-note title="A note with a plot"}
+```{{python}}
+#| panzoom: true
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.
+
+wave(1)
+```
+:::
+````
+
+::: {.callout-note title="A note with a plot"}
+```{python}
+#| panzoom: true
+#| echo: false
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.
+
+wave(1)
+```
+:::
+
 ## Collapsed callout {expect-open="panzoom"}
 
 A cell with `#| panzoom: true` in a callout that starts collapsed. Expand the
@@ -159,6 +187,120 @@ wave(3)
 #|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.
 
 wave(3)
+```
+:::
+
+## Tabset in a `.panzoom` div {expect-open="panzoom"}
+
+A tabset with a cell that has no `panzoom` option on each tab, inside a
+`.panzoom` div. Each plot opens in panzoom on its own.
+
+The `.panzoom` div goes around the tabset, or inside one tab to mark only the
+figures on that tab. It can't go inside the tabset around all the tabs: Quarto
+then finds no tab headings, and leaves the content out.
+
+````source
+::: {.panzoom}
+::: {.panel-tabset}
+### Wave 3
+
+```{{python}}
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.
+
+wave(3)
+```
+
+### Wave 6
+
+```{{python}}
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.
+
+wave(6)
+```
+:::
+:::
+````
+
+::: {.panzoom}
+::::: {.panel-tabset}
+### Wave 3
+
+```{python}
+#| echo: false
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.
+
+wave(3)
+```
+
+### Wave 6
+
+```{python}
+#| echo: false
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.
+
+wave(6)
+```
+:::::
+:::
+
+## Tabset with `.panzoom` {expect-open="panzoom" expect-steps="true"}
+
+A tabset with `.panzoom` in its own braces, and `group="tabset"`. It marks the
+plot on each tab, and the group joins them in a two-image gallery.
+
+````source
+::: {.panel-tabset .panzoom group="tabset"}
+### Wave 1
+
+```{{python}}
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.
+
+wave(1)
+```
+
+### Wave 5
+
+```{{python}}
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.
+
+wave(5)
+```
+:::
+````
+
+::: {.panel-tabset .panzoom group="tabset"}
+### Wave 1
+
+```{python}
+#| echo: false
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 1: y = sin(x); the area between the curve and y = 0 is shaded.
+
+wave(1)
+```
+
+### Wave 5
+
+```{python}
+#| echo: false
+#| fig-alt: "A sine curve, shaded between the curve and y = 0"
+#| fig-cap: >-
+#|   Wave 5: y = sin(5x); the area between the curve and y = 0 is shaded.
+
+wave(5)
 ```
 :::
 
@@ -279,63 +421,6 @@ wave(2)
 
 wave(5)
 ```
-:::
-
-## Tabset in a `.panzoom` div {expect-open="panzoom"}
-
-A tabset with a cell that has no `panzoom` option on each tab, inside a
-`.panzoom` div. Each plot opens in panzoom on its own.
-
-````source
-::: {.panzoom}
-::: {.panel-tabset}
-### Wave 3
-
-```{{python}}
-#| fig-alt: "A sine curve, shaded between the curve and y = 0"
-#| fig-cap: >-
-#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.
-
-wave(3)
-```
-
-### Wave 6
-
-```{{python}}
-#| fig-alt: "A sine curve, shaded between the curve and y = 0"
-#| fig-cap: >-
-#|   Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.
-
-wave(6)
-```
-:::
-:::
-````
-
-::: {.panzoom}
-::::: {.panel-tabset}
-### Wave 3
-
-```{python}
-#| echo: false
-#| fig-alt: "A sine curve, shaded between the curve and y = 0"
-#| fig-cap: >-
-#|   Wave 3: y = sin(3x); the area between the curve and y = 0 is shaded.
-
-wave(3)
-```
-
-### Wave 6
-
-```{python}
-#| echo: false
-#| fig-alt: "A sine curve, shaded between the curve and y = 0"
-#| fig-cap: >-
-#|   Wave 6: y = sin(6x); the area between the curve and y = 0 is shaded.
-
-wave(6)
-```
-:::::
 :::
 
 ## Collage across the screen {expect-fit="height"}

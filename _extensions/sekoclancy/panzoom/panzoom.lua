@@ -1135,9 +1135,49 @@ local mark_pass = {
 -- plain Divs and Figures, which the handlers above already cover.
 if quarto.FloatRefTarget then mark_pass.FloatRefTarget = container end
 
+-- Quarto turns a callout or a tabset into a node of its own before this
+-- filter runs, so `{.callout-note .panzoom}` never reaches container(). Its
+-- `.panzoom` (with a `group`) or `.nopanzoom` goes on a div around its
+-- content instead, one for each tab, which the marking reads like any other;
+-- `unwrap` takes the div away again.
+local WRAPPER = "data-panzoom-wrapper"
+local function wrap(attr, content)
+  local class = has(attr.classes, "nopanzoom") and "nopanzoom" or "panzoom"
+  local div = pandoc.Div(content, pandoc.Attr("", { class }, { [WRAPPER] = "true" }))
+  if class == "panzoom" then div.attributes["group"] = attr.attributes["group"] end
+  return pandoc.Blocks({ div })
+end
+local function is_ours(attr)
+  return attr ~= nil and (has(attr.classes, "panzoom") or has(attr.classes, "nopanzoom"))
+end
+local wrap_pass = {}
+if quarto.Callout then
+  wrap_pass.Callout = function(el)
+    if not is_ours(el.attr) then return nil end
+    el.content = wrap(el.attr, el.content)
+    return el
+  end
+end
+if quarto.Tabset then
+  wrap_pass.Tabset = function(el)
+    if not is_ours(el.attr) then return nil end
+    for i = 1, #el.tabs do
+      el.tabs[i].content = wrap(el.attr, el.tabs[i].content)
+    end
+    return el
+  end
+end
+local unwrap = {
+  Div = function(div)
+    if div.attributes[WRAPPER] then return div.content end
+  end,
+}
+
 return {
   { Meta = setup },
+  wrap_pass,
   mark_pass,
+  unwrap,
   -- Without JavaScript, a marked image is a link to its own file, as with
   -- Quarto's lightbox; panzoom.js stops the link and opens the viewer.
   -- Images already inside a link keep that link.

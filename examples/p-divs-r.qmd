@@ -10,8 +10,9 @@ filters:
 ---
 
 Figures inside the divs built into Quarto: callouts, tabsets, page columns, and
-conditional content, each on its own and inside a `.panzoom` div. lightbox is
-off, so clicking an image panzoom leaves alone does nothing.
+conditional content, each on its own, with `.panzoom` in its own braces, and
+inside a `.panzoom` div. lightbox is off, so clicking an image panzoom leaves
+alone does nothing.
 
 An image on a tab not selected, or in a collapsed callout, opens once the reader
 selects the tab or expands the callout.
@@ -71,17 +72,6 @@ wave <- function(k = 1) {
 }
 ```
 
-## Image in a callout {expect-open="panzoom"}
-
-An image with `.panzoom` in a callout. It opens in panzoom.
-
-```show-source
-::: {.callout-note title="A note with a photo"}
-
-![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){.panzoom width=50% fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
-:::
-```
-
 ## Callout in a `.panzoom` div {expect-open="panzoom"}
 
 A callout with a plain image, inside a `.panzoom` div. The div marks every image
@@ -96,6 +86,30 @@ in it, so the image opens in panzoom.
 :::
 ```
 
+## Callout with `.panzoom` {expect-open="panzoom"}
+
+A callout with `.panzoom` in its own braces, next to the callout class. It marks
+every image in the callout, as a div around it does, and takes a `group` too.
+
+```show-source
+::: {.callout-note .panzoom title="A note with a photo"}
+
+![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg){width=30% fig-alt="A sailboat with a flag-striped sail off a sandy beach"}
+:::
+```
+
+## Image in a callout {expect-open="panzoom"}
+
+An image with `.panzoom` in a callout. Only this image is marked, not others in
+the callout. It opens in panzoom.
+
+```show-source
+::: {.callout-note title="A note with a photo"}
+
+![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){.panzoom width=50% fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
+:::
+```
+
 ## Collapsed callout {expect-open="panzoom"}
 
 An image with `.panzoom` in a callout that starts collapsed. Expand the callout,
@@ -105,6 +119,46 @@ and the image opens in panzoom.
 ::: {.callout-note collapse="true" title="Expand for a photo"}
 
 ![A gingerbread cottage in Oak Bluffs, Martha's Vineyard.](../images/mv-3.jpg){.panzoom width=50% fig-alt="A shingled gingerbread cottage with pink and green trim, behind a garden path"}
+:::
+```
+
+## Tabset in a `.panzoom` div {expect-open="panzoom"}
+
+A tabset with a plain image on each tab, inside a `.panzoom` div. Each opens in
+panzoom on its own.
+
+The `.panzoom` div goes around the tabset, or inside one tab to mark only the
+images on that tab. It can't go inside the tabset around all the tabs: Quarto
+then finds no tab headings, and leaves the content out.
+
+```show-source
+::: {.panzoom}
+::: {.panel-tabset}
+### Cottage
+
+![A gingerbread cottage in Oak Bluffs, Martha's Vineyard.](../images/mv-3.jpg){width=50% fig-alt="A shingled gingerbread cottage with pink and green trim, behind a garden path"}
+
+### Sunset
+
+![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg){width=50% fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}
+:::
+:::
+```
+
+## Tabset with `.panzoom` {expect-open="panzoom" expect-steps="true"}
+
+A tabset with `.panzoom` in its own braces, and `group="tabset"`. It marks the
+image on each tab, and the group joins them in a two-image gallery.
+
+```show-source
+::: {.panel-tabset .panzoom group="tabset"}
+### Cliffs
+
+![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){width=50% fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
+
+### Sailboat
+
+![A sailboat off Edgartown, Martha's Vineyard.](../images/mv-4.jpg){width=30% fig-alt="A sailboat with a flag-striped sail off a sandy beach"}
 :::
 ```
 
@@ -140,25 +194,6 @@ button shows the image on the other tab without selecting that tab.
 ### Lighthouse
 
 ![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){.panzoom group="tabs" width=50% fig-alt="A white lighthouse against a blue sky"}
-:::
-```
-
-## Tabset in a `.panzoom` div {expect-open="panzoom"}
-
-A tabset with a plain image on each tab, inside a `.panzoom` div. Each opens in
-panzoom on its own.
-
-```show-source
-::: {.panzoom}
-::: {.panel-tabset}
-### Cottage
-
-![A gingerbread cottage in Oak Bluffs, Martha's Vineyard.](../images/mv-3.jpg){width=50% fig-alt="A shingled gingerbread cottage with pink and green trim, behind a garden path"}
-
-### Sunset
-
-![Sunset at Chilmark Beach, Martha's Vineyard.](../images/mv-0.jpg){width=50% fig-alt="Sunset over a sandy beach, with a tall rock stack against the sun"}
-:::
 :::
 ```
 
@@ -424,6 +459,18 @@ The `.nopanzoom` div wins over both, so clicking the image does nothing.
 ::: {.nopanzoom}
 ![Edgartown Lighthouse, Martha's Vineyard.](../images/mv-2.jpg){.panzoom fig-alt="A white lighthouse against a blue sky"}
 :::
+:::
+```
+
+## Opted-out callout {expect-open="nothing"}
+
+A callout with `.nopanzoom` in its own braces, around an image marked
+`.panzoom`. The callout wins, so clicking the image does nothing.
+
+```show-source
+::: {.callout-note .nopanzoom title="A note left out"}
+
+![Waves breaking below the clay cliffs at Aquinnah, Martha's Vineyard.](../images/mv-1.jpg){.panzoom width=50% fig-alt="Waves breaking below grassy clay cliffs at Aquinnah"}
 :::
 ```
 

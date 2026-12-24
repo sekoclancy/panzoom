@@ -2,6 +2,8 @@
 
 ### Added
 
+- `.panzoom` works in the braces of a callout or a tabset, as in
+  `{.callout-note .panzoom}`, with a `group` too. So does `.nopanzoom`.
 - A CSS variable for the size of the toolbar buttons, `--panzoom-toolbar-size`.
 
 ### Changed
