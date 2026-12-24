@@ -637,13 +637,19 @@ async function exercisePanzoom(page) {
   // Wheel-zoom at an off-center point of the image (30% across, 60% down,
   // kept on screen). Zooming toward the cursor means that image point stays
   // under the cursor; Anchor px is how far it drifted.
-  const imageRect = () =>
-    page.evaluate(() => {
+  // Read once a zoom's glide has ended (`panzoom-moving`).
+  const imageRect = async () => {
+    await page.waitForFunction(
+      () => !document.querySelector(".panzoom-overlay.panzoom-moving"),
+      { polling: 16, timeout: 2000 },
+    );
+    return page.evaluate(() => {
       const r = document
         .querySelector(".panzoom-overlay img")
         .getBoundingClientRect();
       return { left: r.left, top: r.top, width: r.width, height: r.height };
     });
+  };
   const r0 = await imageRect();
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const px = clamp(r0.left + 0.3 * r0.width, 20, VIEWPORT.width - 20);
@@ -2566,7 +2572,7 @@ async function checkPage(browser, base, file) {
     await page.keyboard.up("Control");
     await settle(page);
     await page.keyboard.press("0");
-    await sleep(50);
+    await settle(page);
     c.resetBack = Math.abs((await viewAt()).left - mid.left) < 0.5;
     await closeAll(page);
     await clickAt(strip, 0.97, 0.5);

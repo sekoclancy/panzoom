@@ -40,6 +40,7 @@ const SECONDS = {
   nojs: 20,
   options: 18,
   share: 20,
+  zoom: 25,
   touch: 15,
   lightbox: 13,
   api: 8,

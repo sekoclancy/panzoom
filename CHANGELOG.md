@@ -17,6 +17,12 @@
   `--panzoom-toolbar-gap`, and `--panzoom-toolbar-divider`.
 - The tooltip of a toolbar button names its key, such as "Zoom in (+)".
 
+### Changed
+
+- Zooming with the keys, the toolbar, a double-click, or a mouse wheel, and
+  resetting the zoom, glides to the new view instead of jumping. With "reduce
+  motion" set on the device, it still jumps.
+
 ## 0.5.0
 
 ### Added

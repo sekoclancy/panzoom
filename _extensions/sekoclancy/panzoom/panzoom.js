@@ -90,6 +90,11 @@
     SWIPE_CLOSE_TOUCH = 0.3;
   const DOUBLETAP_MS = 350; // max gap between two taps counted as a double-tap
   const DOUBLETAP_PX = 60; // max distance between them, a finger being imprecise
+  const ZOOM_MS = 200; // a zoom step or reset glides this long (glide())
+  const BACK_MS = 350; // a double-click back to the opening view, a longer way
+  // A wheel turn of at least this many px is a mouse wheel's notch, which
+  // glides. A trackpad sends smaller ones, which follow the fingers.
+  const NOTCH = 80;
   const DOUBLE_ZOOM = 2; // zoom of a double-click or double-tap (doubleZoom())
   const THIN = 0.25; // fit: auto fills the screen below this fraction of it
   const STRIP = 3; // ...but only for images at least this many times wider than tall (or vice versa)
@@ -225,6 +230,11 @@
   // The kind of pointer last pressed: a click doesn't say whether it came
   // from a tap in every browser.
   let lastPointer = "";
+  // The zoom being drawn (see glide()): where the image starts from, until
+  // the next paint(), and its animation.
+  let glideFrom = null,
+    glideMs = 0,
+    gliding = null;
   // The page's address when the viewer opened (see show()).
   let pageAddress = null;
   let bouncing = false,
@@ -1082,6 +1092,7 @@
   function paint(el, v) {
     const p = shown(v.x, v.y, v.scale);
     el.style.transform = `scale(${v.scale}) translate(${p.x}px, ${p.y}px)`;
+    if (glideFrom) startGlide(el);
     updateToolbar();
   }
 
@@ -1101,11 +1112,49 @@
   }
 
   // Whether a bounce or spring-back is running. The overlay carries the
-  // `panzoom-moving` class meanwhile, for CSS or scripts (the browser tests
+  // `panzoom-moving` class meanwhile, and during a glide (startGlide()), for CSS or scripts (the browser tests
   // wait for it to go).
   function setBouncing(on) {
     bouncing = on;
     if (overlay) overlay.classList.toggle("panzoom-moving", on);
+  }
+
+  // Runs `zoom` (a zoom step or reset) so the image glides to its new view.
+  // Panzoom is at the new view at once, so steps in quick succession add up;
+  // only the drawing lags, and a new step glides on from where it is. The
+  // browser moves the scale and the place on screen (a matrix's last two
+  // numbers) at the same rate, which keeps the fixed point of the zoom
+  // still. Panzoom's own animation doesn't (see resetView()).
+  function glide(zoom, ms = ZOOM_MS) {
+    const from =
+      pz && !reducedMotion() ? getComputedStyle(img).transform : "none";
+    zoom();
+    glideFrom = from === "none" ? null : from;
+    glideMs = ms;
+  }
+  // From paint(), with the new view drawn: with no end given, the animation
+  // ends at the image's own transform.
+  function startGlide(el) {
+    const a = el.animate(
+      { transform: [glideFrom], offset: [0] },
+      {
+        duration: glideMs,
+        easing: glideMs > ZOOM_MS ? "ease-in-out" : "ease-out",
+      },
+    );
+    glideFrom = null;
+    gliding = a;
+    overlay.classList.add("panzoom-moving");
+    a.onfinish = () => {
+      if (gliding === a) stopGlide();
+    };
+  }
+  function stopGlide() {
+    glideFrom = null;
+    if (!gliding) return;
+    gliding.cancel();
+    gliding = null;
+    overlay.classList.toggle("panzoom-moving", bouncing);
   }
 
   // Animated pan to (x, y), then `then`. Only a pan at a fixed scale is
@@ -1125,9 +1174,10 @@
     }, ms);
   }
 
-  // Ends a bounce or spring-back early (a new pan, zoom, drag or image),
+  // Ends a glide, bounce or spring-back early (a new pan, zoom, drag or image),
   // leaving the image where it belongs.
   function stopBounce() {
+    stopGlide();
     if (bounceTimer) clearTimeout(bounceTimer);
     bounceTimer = null;
     if (!bouncing) return;
@@ -1216,8 +1266,8 @@
   // phone. Once zoomed or panned, back to the opening view. A touch screen
   // can then zoom without a pinch (WCAG 2.5.1).
   function doubleZoom(px, py) {
-    if (atOpening()) zoomAt(DOUBLE_ZOOM, px, py);
-    else resetView();
+    if (atOpening()) glide(() => zoomAt(DOUBLE_ZOOM, px, py));
+    else glide(resetView, BACK_MS);
   }
 
   // Pan the view by (dx, dy) screen px: the image moves the other way.
@@ -1682,11 +1732,13 @@
     const zoomMiddle = (factor) => {
       const a = area(),
         box = overlay.getBoundingClientRect();
-      zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2);
+      glide(() =>
+        zoomAt(factor, box.left + a.x + a.w / 2, box.top + a.y + a.h / 2),
+      );
     };
     zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
-    resetBtn.addEventListener("click", resetView);
+    resetBtn.addEventListener("click", () => glide(resetView));
     captionBtn.addEventListener("click", () => toggleFooter("caption"));
     // A click from the keyboard (Enter or Space) has no detail count.
     hintBtn.addEventListener("click", (e) =>
@@ -1773,11 +1825,14 @@
         lastWheel = -Infinity;
         const dy = e.deltaY * unit;
         // ctrlKey = trackpad pinch (small deltas), so it gets a higher gain
-        zoomAt(
-          Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)),
-          e.clientX,
-          e.clientY,
-        );
+        const zoom = () =>
+          zoomAt(
+            Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)),
+            e.clientX,
+            e.clientY,
+          );
+        if (!e.ctrlKey && Math.abs(dy) >= NOTCH) glide(zoom);
+        else zoom();
       },
       { passive: false },
     );
@@ -1965,9 +2020,9 @@
     else if (pan && e.key === "ArrowDown") panBy(0, 0.1, e.repeat);
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
-    else if (action === "reset") resetView();
-    else if (action === "zoom-in") zoomAt(1.25, cx, cy);
-    else if (action === "zoom-out") zoomAt(0.8, cx, cy);
+    else if (action === "reset") glide(resetView);
+    else if (action === "zoom-in") glide(() => zoomAt(1.25, cx, cy));
+    else if (action === "zoom-out") glide(() => zoomAt(0.8, cx, cy));
     else if (action === "caption" || action === "hint") toggleFooter(action);
   }
   window.addEventListener("keydown", onKey, true);
