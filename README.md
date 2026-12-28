@@ -20,7 +20,7 @@ and up with Ctrl/Cmd+arrow keys.](images/demo.gif)
 
 ## Installation
 
-You can install this extension using the Quarto CLI (Quarto >=1.8.27):
+You can install this extension using the Quarto CLI (Quarto >=1.9.36):
 
 ```bash
 quarto add sekoclancy/panzoom

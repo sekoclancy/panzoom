@@ -33,7 +33,7 @@ and with R (knitr) and Python (Jupyter) code cells.
 
 ## Installation
 
-You can install this extension using the Quarto CLI (Quarto >=1.8.27):
+You can install this extension using the Quarto CLI (Quarto >=1.9.36):
 
 ```bash
 quarto add sekoclancy/panzoom

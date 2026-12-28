@@ -83,7 +83,7 @@ name as an exception.
 
   | Need                                                                           | For                         | Install                                            |
   | ------------------------------------------------------------------------------ | --------------------------- | -------------------------------------------------- |
-  | [Quarto](https://quarto.org) 1.8.27 or later                                   | Rendering                   |                                                    |
+  | [Quarto](https://quarto.org) 1.9.36 or later                                   | Rendering                   |                                                    |
   | R 4.6 and [rv](https://github.com/A2-ai/rv)                                    | The R pages                 | `rv sync` ([Setup](../CONTRIBUTING.md#setup))      |
   | Python 3.14 venv                                                               | Pages J–M, Q, and T         | `uv sync` ([Setup](../CONTRIBUTING.md#setup))      |
   | [Node.js](https://nodejs.org) 22.12 or later                                   | The scripts                 |                                                    |
@@ -206,7 +206,7 @@ of them in a copy of the repo, so `docs/` and `_freeze/` keep the usual build,
 and runs `npm test`, `options`, `standalone`, and `nojs` there:
 
 ```bash
-tools/quarto-version.sh 1.8.27    # from the repo root
+tools/quarto-version.sh 1.9.36    # from the repo root
 ```
 
   | Quarto                          | Result                                                                                                                                                                                                                                                                                                                            |
