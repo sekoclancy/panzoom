@@ -12,12 +12,13 @@
 -- value ends in a quote, so a boundary counts only as `,"key":` straight
 -- after a complete value: a closing quote if the value is a string. Only
 -- a description containing `","key":` exactly is still split there.
+-- Returns the values, their text as written, and the keys in order.
 local function parse_options(value)
   local body = value:match("^%s*{(.*)}%s*$")
-  if body == nil then return {}, { order = {} } end
+  if body == nil then return {}, {}, {} end
   local starts = {}
   local first_s, first_e, first_key = body:find('^%s*"([%w_%-]+)"%s*:')
-  if first_s == nil then return {}, { order = {} } end
+  if first_s == nil then return {}, {}, {} end
   table.insert(starts, { s = first_s, e = first_e, key = first_key })
   local pos = first_e + 1
   while true do
@@ -31,12 +32,12 @@ local function parse_options(value)
     end
     pos = s + 1
   end
-  local cfg, raws = {}, { order = {} }
+  local cfg, raws, order = {}, {}, {}
   for i, k in ipairs(starts) do
     local stop = starts[i + 1] and starts[i + 1].s - 1 or #body
     local raw = body:sub(k.e + 1, stop):gsub("^%s+", ""):gsub("[%s,]+$", "")
     raws[k.key] = raw
-    table.insert(raws.order, k.key)
+    table.insert(order, k.key)
     if raw:sub(1, 1) == '"' and raw:sub(-1) == '"' and #raw >= 2 then
       cfg[k.key] = raw:sub(2, -2)
     elseif raw == "true" or raw == "false" then
@@ -47,7 +48,7 @@ local function parse_options(value)
       cfg[k.key] = raw
     end
   end
-  return cfg, raws
+  return cfg, raws, order
 end
 
 -- A line break in an option's string (a YAML `|` block) arrives as the

@@ -17,6 +17,8 @@
 - A filter listed before panzoom, such as highlight-text, now changes the text
   of descriptions too, not only of captions.
 - Code annotations work on a cell with a panzoom description.
+- A cell option named `order` is reported as unknown, as others are, instead of
+  stopping the render with a Lua error.
 
 ## 0.6.1
 

@@ -514,10 +514,10 @@ end
 -- Checks a cell's (or div's) parsed `#| panzoom:` map, and removes the
 -- options that fail. Values come from parse_options: booleans, numbers,
 -- quoted strings, or the raw text of anything else.
-local function validate_cell(cfg, raw, el)
+local function validate_cell(cfg, raw, order, el)
   local known = names(CELL_OPTIONS)
-  rename_aliases({ cfg, raw }, raw.order, function(key) return "panzoom:" .. key .. ", in " .. place(el) end)
-  for _, key in ipairs(raw.order) do
+  rename_aliases({ cfg, raw }, order, function(key) return "panzoom:" .. key .. ", in " .. place(el) end)
+  for _, key in ipairs(order) do
     local v = cfg[key]
     local where = "panzoom:" .. key .. ", in " .. place(el)
     local spec = CELL_OPTIONS[key]
@@ -828,8 +828,8 @@ local function cell_option(el)
       is_cell and value or nil)
   end
   if value:sub(1, 1) == "{" then
-    local cfg, raws = parse_options(value)
-    validate_cell(cfg, raws, el)
+    local cfg, raws, order = parse_options(value)
+    validate_cell(cfg, raws, order, el)
     local keys = { "max-zoom", "hint", "caption", "group", "fit", "desc-position", "toolbar" }
     for _, key in ipairs(STYLE_NAMES) do table.insert(keys, key) end
     for _, key in ipairs(keys) do

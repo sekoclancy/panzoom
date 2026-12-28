@@ -40,6 +40,8 @@ expect-errors:
   - "property name keys is invalid"
   - "ℹ The error happened in location panzoom:keys, in the cell starting `plot(6)`."
   - "ℹ keys applies to the whole document. Set it under panzoom: in the YAML header."
+  - "property name order is invalid"
+  - "ℹ The error happened in location panzoom:order, in the cell starting `plot(9)`."
 ---
 
 Mistakes in `#| panzoom:` cell options (also in a cell inside a `.panzoom` div),
@@ -98,4 +100,12 @@ plot(5)
 #|     close: q
 
 plot(6)
+```
+
+```{r}
+#| panzoom:
+#|   order: 1
+#|   max-zoom: 3
+
+plot(9)
 ```
