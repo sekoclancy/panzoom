@@ -203,12 +203,12 @@ a `_brand.yml` palette name, or a brand role such as `primary`. Quote hex colors
 in YAML. `panel-colour` and `link-colour` are aliases.
 
 ::: {.table-responsive}
-  | Option             | Default              | CSS variable         | Applies to                          |
-  | ---                | ---                  | ---                  | ---                                 |
-  | `backdrop`         | `rgba(0, 0, 0, 0.7)` | `--panzoom-backdrop` | Layer over the page.                |
-  | `panel-background` | Page background      | `--panzoom-panel-bg` | Caption band or side panel.         |
-  | `panel-color`      | Page text color      | `--panzoom-panel-fg` | Caption, description, and hint.     |
-  | `link-color`       | Page link color      | `--panzoom-link`     | Links in captions and descriptions. |
+  | Option             | Default              | CSS variable         | Applies to                                                |
+  | ---                | ---                  | ---                  | ---                                                       |
+  | `backdrop`         | `rgba(0, 0, 0, 0.7)` | `--panzoom-backdrop` | Layer over the page.                                      |
+  | `panel-background` | Page background      | `--panzoom-panel-bg` | Caption band or side panel, and the list of all controls. |
+  | `panel-color`      | Page text color      | `--panzoom-panel-fg` | Caption, description, hint, and the list of all controls. |
+  | `link-color`       | Page link color      | `--panzoom-link`     | Links in captions and descriptions.                       |
 :::
 
 ```yaml
@@ -315,16 +315,16 @@ The rest of the viewer has these variables, with no option. Set them on
 only.
 
 ::: {.table-responsive}
-  | CSS variables                                  | Element                                                      | Default                                                |
-  | ---------------------------------------------- | ----------------------------------------------------         | ------------------------------------------------------ |
-  | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the four pairs below, and for the toolbar | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
-  | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, icon, focus ring                    | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
-  | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, icon, focus ring           | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
-  | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                                  | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
-  | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text         | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
-  | `--panzoom-hint-fg`                            | Hint line text                                               | 80% `--panzoom-panel-fg`                               |
-  | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)               | `min(12rem, 32vw)`                                     |
-  | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs               | `min(22rem, 32vw)`                                     |
+  | CSS variables                                  | Element                                                                                | Default                                                |
+  | ---------------------------------------------- | ----------------------------------------------------                                   | ------------------------------------------------------ |
+  | `--panzoom-button-bg`, `--panzoom-button-fg`   | Shared default for the four pairs below; the toolbar takes only the color of its icons | `rgba(0, 0, 0, 0.6)`, `#eee`                           |
+  | `--panzoom-close-bg`, `--panzoom-close-fg`     | Close button background, icon, focus ring                                              | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-nav-bg`, `--panzoom-nav-fg`         | Previous/next buttons background, icon, focus ring                                     | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                                                            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text                                   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
+  | `--panzoom-hint-fg`                            | Hint line text, and the small text in the list of all controls                         | 80% `--panzoom-panel-fg`                               |
+  | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)                                         | `min(12rem, 32vw)`                                     |
+  | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs                                         | `min(22rem, 32vw)`                                     |
 :::
 
 ## Image loading
