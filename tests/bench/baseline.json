@@ -1,63 +1,63 @@
 {
-  "date": "2026-12-24 09:10",
+  "date": "2026-12-28 20:23",
   "quarto": "1.11.9",
   "machine": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz (40 threads)",
   "rounds": 5,
   "render": {
-    "median": 11167.116999,
-    "fastest": 10948.003043
+    "median": 13666.428216,
+    "fastest": 12811.909531
   },
   "metrics": {
     "Viewer JS + CSS": {
-      "value": 140721,
+      "value": 62378,
       "kind": "bytes"
     },
     "Viewer JS + CSS, gzipped": {
-      "value": 44035,
+      "value": 20732,
       "kind": "bytes"
     },
     "Page HTML": {
-      "value": 35101,
+      "value": 35107,
       "kind": "bytes"
     },
     "Page load: DOMContentLoaded": {
-      "value": 166.5999984741211,
+      "value": 144.70000076293945,
       "kind": "slowTime"
     },
     "Page load: load": {
-      "value": 301.29999923706055,
+      "value": 252.5,
       "kind": "slowTime"
     },
     "First open, settled (full speed)": {
-      "value": 56.5,
+      "value": 55.20000076293945,
       "kind": "time"
     },
     "Open, visible (full speed)": {
-      "value": 19.799999237060547,
+      "value": 20,
       "kind": "time"
     },
     "Open, settled (full speed)": {
-      "value": 19.799999237060547,
+      "value": 20,
       "kind": "time"
     },
     "Close (full speed)": {
-      "value": 14.700000762939453,
+      "value": 15.10000228881836,
       "kind": "time"
     },
     "First open, settled (CPU 4x slower)": {
-      "value": 108.39999771118164,
+      "value": 102.30000305175781,
       "kind": "slowTime"
     },
     "Open, visible (CPU 4x slower)": {
-      "value": 33.19999694824219,
+      "value": 45.5,
       "kind": "slowTime"
     },
     "Open, settled (CPU 4x slower)": {
-      "value": 33.19999694824219,
+      "value": 45.5,
       "kind": "slowTime"
     },
     "Close (CPU 4x slower)": {
-      "value": 14.800003051757812,
+      "value": 17.599998474121094,
       "kind": "slowTime"
     }
   }
