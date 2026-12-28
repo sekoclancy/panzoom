@@ -87,7 +87,6 @@ end
 -- or a brand for one mode only). Anything else is a CSS color, kept as
 -- written.
 local function brand_color(text)
-  if quarto.brand == nil or quarto.brand.get_color_css == nil then return text end
   local found
   for _, mode in ipairs({ "light", "dark" }) do
     if found == nil and quarto.brand.has_mode(mode) then
@@ -301,8 +300,6 @@ end
 local function meta_value(v)
   local t = pandoc.utils.type(v)
   if t == "boolean" then return v, tostring(v), tostring(v) end
-  -- q2 passes a YAML number as a number; quarto passes its text.
-  if t == "number" then return v, tostring(v), tostring(v) end
   if t == "Inlines" or t == "Blocks" or t == "string" then
     local s = pandoc.utils.stringify(v)
     -- A boolean written without quotes arrives as a boolean, so this one was
@@ -984,6 +981,7 @@ end
 local mark_pass = {
   traverse = "topdown",
   Div = container,
+  FloatRefTarget = container, -- a labeled figure
   Link = keep_link,
   Para = block_image,
   Plain = block_image,
@@ -1005,9 +1003,6 @@ local mark_pass = {
     end
   end,
 }
--- quarto turns labeled figures into FloatRefTarget nodes; q2 keeps them as
--- plain Divs and Figures, which the handlers above already cover.
-if quarto.FloatRefTarget then mark_pass.FloatRefTarget = container end
 
 -- Quarto turns a callout or a tabset into a node of its own before this
 -- filter runs, so `{.callout-note .panzoom}` never reaches container(). Its
@@ -1024,28 +1019,25 @@ end
 local function is_ours(attr)
   return attr ~= nil and (has(attr.classes, "panzoom") or has(attr.classes, "nopanzoom"))
 end
-local wrap_pass = {}
-if quarto.Callout then
-  wrap_pass.Callout = function(el)
+local wrap_pass = {
+  Callout = function(el)
     if not is_ours(el.attr) then return nil end
     el.content = wrap(el.attr, el.content)
     return el
-  end
-end
-if quarto.Tabset then
-  wrap_pass.Tabset = function(el)
+  end,
+  Tabset = function(el)
     if not is_ours(el.attr) then return nil end
     for i = 1, #el.tabs do
       el.tabs[i].content = wrap(el.attr, el.tabs[i].content)
     end
     return el
-  end
-end
--- A labeled figure is a node of its own too, which the marking of a
--- `.panzoom` div around it doesn't see.
-wrap_pass.FloatRefTarget = function(el)
-  if has(el.classes, "nopanzoom") then return opt_out(el) end
-end
+  end,
+  -- A labeled figure is a node of its own too, which the marking of a
+  -- `.panzoom` div around it doesn't see.
+  FloatRefTarget = function(el)
+    if has(el.classes, "nopanzoom") then return opt_out(el) end
+  end,
+}
 local unwrap = {
   Div = function(div)
     if div.attributes[WRAPPER] then return div.content end
