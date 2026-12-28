@@ -3,12 +3,16 @@ title: "The options file of the extension"
 metadata-files:
   - _extensions/sekoclancy/panzoom/_panzoom.yml
 panzoom:
+  toolbar-buttons: [zoom, help]
   keys:
     caption: r
 expect-errors: []
+expect-html:
+  - '"toolbarButtons":["zoom","help"]'
 ---
 
-The options come from the `_panzoom.yml` of the extension, with a key of its
-own: the page must render, with no errors.
+The options come from the `_panzoom.yml` of the extension, with a key and a
+shorter list of toolbar buttons of its own: the page must render, with no errors
+and those buttons.
 
 ![A marked image.](../../images/mv-1.jpg){.panzoom}

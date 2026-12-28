@@ -58,8 +58,12 @@ metadata-files:
 
 It holds the `filters:` list and the options under `panzoom:`. All pages of the
 project use it, in subfolders too. An option set on a page wins over the same
-option in the file, and the others stay. Change the copy, not the file in
-`_extensions`: updating the extension replaces that one.
+option in the file, and the others stay. There are two exceptions. Quarto joins
+lists, so a page can add to a `toolbar-buttons` list in the file but not shorten
+it. And `panzoom: true` on a page replaces all the options in the file: to
+select every figure and keep them, set `match: auto` under `panzoom:` instead.
+Change the copy, not the file in `_extensions`: updating the extension replaces
+that one.
 
 ## Selecting images
 

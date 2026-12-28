@@ -22,7 +22,8 @@ panzoom:
   fit: auto
   # desc-position: bottom    # default: fig-cap-location of the figure
   toolbar: bottom-right
-  toolbar-buttons: [zoom, reset, caption, help, link, full-screen]
+  # A page can only add to a list set here, not shorten it:
+  # toolbar-buttons: [zoom, reset, caption, help, link, full-screen]
   # css-class: my-viewer     # default: none
   # backdrop: rgba(0, 0, 0, 0.7)
   # panel-background: white  # default: page background
