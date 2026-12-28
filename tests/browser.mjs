@@ -330,11 +330,6 @@ async function viewerTransform(page) {
   });
 }
 
-// How far, in px, a reset may land from where the image opened. Math typeset
-// after the image opens changes the height of the caption band, and a reset
-// centers the image in the new space (see atOpening() in panzoom.js).
-const SETTLED = 2;
-
 // A trackpad pinch (Ctrl+wheel, one step a frame) in near the right end
 // of the open viewer, then out to the whole image, each frame recorded.
 // The image moves one way along each axis, and eases into the center (no
@@ -739,8 +734,8 @@ async function exercisePanzoom(page) {
       ? !!(
           back &&
           back.s === fit.s &&
-          Math.abs(back.x - fit.x) < SETTLED &&
-          Math.abs(back.y - fit.y) < SETTLED
+          Math.abs(back.x - fit.x) < 1 &&
+          Math.abs(back.y - fit.y) < 1
         )
       : null; // null: no image loaded
 
@@ -775,8 +770,8 @@ async function exercisePanzoom(page) {
         back: !!(
           backAgain &&
           backAgain.s === fit.s &&
-          Math.abs(backAgain.x - fit.x) < SETTLED &&
-          Math.abs(backAgain.y - fit.y) < SETTLED
+          Math.abs(backAgain.x - fit.x) < 1 &&
+          Math.abs(backAgain.y - fit.y) < 1
         ),
       };
 
@@ -839,8 +834,8 @@ async function exercisePanzoom(page) {
           back: !!(
             b &&
             b.s === fit.s &&
-            Math.abs(b.x - fit.x) < SETTLED &&
-            Math.abs(b.y - fit.y) < SETTLED
+            Math.abs(b.x - fit.x) < 1 &&
+            Math.abs(b.y - fit.y) < 1
           ),
           controls: await checkControls(page, frames),
         };

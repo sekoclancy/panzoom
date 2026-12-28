@@ -26,6 +26,7 @@
   without a word. Put it in quotes to show it.
 - The `group` of a `.panzoom` div, callout, or tabset works inside another
   `.panzoom` div.
+- An image fits the space above a caption whose math or font loads late.
 
 ## 0.6.1
 

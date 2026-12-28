@@ -1,0 +1,109 @@
+/*
+  Keys, buttons and focus in the viewer, on the built site (render first):
+  - an untouched image fits again when its caption changes size, as with math
+    typeset late;
+
+  Usage, from tests/:
+    npm run keys
+*/
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const CHROME =
+  process.env.CHROME ||
+  path.join(
+    os.homedir(),
+    ".local/share/quarto/chrome-headless-shell/chrome-headless-shell-linux64/chrome-headless-shell",
+  );
+let failed = 0;
+function check(name, ok, got) {
+  if (ok) return;
+  failed++;
+  console.log(`FAILED ${name}: ${JSON.stringify(got)}`);
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({
+  executablePath: CHROME,
+  args: ["--no-sandbox", "--allow-file-access-from-files"],
+});
+// The page `file`, with its marked image number `n` in the viewer.
+async function go(file, n = 0, height = 800) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1200, height });
+  page.on("pageerror", (e) =>
+    check(`script error on ${file}`, false, e.message),
+  );
+  const url = pathToFileURL(path.resolve(HERE, "..", "docs", file)).href;
+  await page.goto(url, { waitUntil: "load" });
+  await page.evaluate((n) => {
+    const i = document.querySelectorAll("img.panzoom")[n];
+    (i.closest("a") || i).focus();
+  }, n);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(".panzoom-overlay.open img[data-fit]");
+  await wait(500);
+  return page;
+}
+const look = (page) =>
+  page.evaluate(() => {
+    const o = document.querySelector(".panzoom-overlay");
+    if (!o.classList.contains("open")) return { open: false };
+    const r = o.querySelector("img").getBoundingClientRect();
+    const band = o.querySelector(".panzoom-panel");
+    return {
+      open: true,
+      x: r.x + r.width / 2,
+      height: r.height,
+      bottom: r.bottom,
+      room: band.offsetHeight ? band.getBoundingClientRect().top : innerHeight,
+      focus: document.activeElement.getAttribute("aria-label"),
+      caption: o.querySelector(".panzoom-caption").offsetParent !== null,
+      list: !o.querySelector(".panzoom-sheet").hidden,
+      way: new DOMMatrix(getComputedStyle(o.querySelector("img")).transform).b,
+    };
+  });
+const press = async (page, ...keys) => {
+  for (const k of keys) {
+    await page.keyboard.press(k);
+    await wait(350);
+  }
+  return look(page);
+};
+
+// A caption that grows after the image opened, as math typeset late does.
+{
+  const page = await go("examples/g-captions-r.html", 3, 600);
+  const grow = async (px) => {
+    await page.$eval(
+      ".panzoom-caption",
+      (c, px) => {
+        c.style.paddingBottom = `${px}px`;
+      },
+      px,
+    );
+    await wait(300);
+    return look(page);
+  };
+  const first = await look(page);
+  let s = await grow(60);
+  check(
+    "fits again above a caption that grew",
+    s.height < first.height - 20 && s.bottom <= s.room,
+    [first, s],
+  );
+  const zoomed = await press(page, "+");
+  s = await grow(20);
+  check("a zoomed image stays", Math.abs(s.height - zoomed.height) < 1, [
+    zoomed,
+    s,
+  ]);
+  await page.close();
+}
+
+// The end.
+await browser.close();
+console.log(failed ? `keys: ${failed} FAILED` : "keys ok");
+if (failed) process.exitCode = 1;

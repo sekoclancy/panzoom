@@ -468,6 +468,8 @@
     flipHint = false;
   // The document's keys (see keys()): action -> list of keys.
   let bindings = null;
+  // The size of the caption band fit() last left room for (see refit()).
+  let fittedTo = "";
   // The opening view fit() set ({ s, x, y }), to tell whether the reader
   // has zoomed or panned since.
   let opening = null;
@@ -871,6 +873,7 @@
   // `keep` keeps the Panzoom there is: a new one goes to its opening view
   // once more a moment later, which would undo what turn() does next.
   function fit(keep) {
+    fittedTo = bandSize();
     stopBounce();
     held = { x: null, y: null };
     const a = area(),
@@ -956,10 +959,20 @@
     updateToolbar();
   }
 
+  // The caption band can change size after the image opens (math typeset
+  // late, a font loading). An untouched view then fits the new space; a
+  // zoomed or panned one stays, and a reset fits it.
+  const bandSize = () => `${footer.offsetWidth} ${footer.offsetHeight}`;
+  function refit() {
+    if (!pz || !overlay.classList.contains("open")) return;
+    if (bandSize() === fittedTo) return;
+    const untouched = atOpening();
+    showFooter();
+    if (untouched) fit(true);
+  }
+
   // Whether the view is still the opening one: not zoomed or panned. The
-  // opening view is taken as it sits in the space now: the caption band can
-  // change size after the image opens (math typeset late, a font loading),
-  // and a reset then shows it held in the new space, a pixel or so away.
+  // opening view is taken as it sits in the space now.
   function atOpening() {
     if (!pz || !opening) return false;
     const p = pz.getPan(),
@@ -1054,9 +1067,9 @@
     if (which === "caption") hideCaption = !hideCaption;
     else if (opts.hint === "none") return;
     else flipHint = !flipHint;
-    const refit = atOpening();
+    const untouched = atOpening();
     showFooter();
-    if (refit) fit();
+    if (untouched) fit();
     else contain();
   }
 
@@ -2378,6 +2391,7 @@
       if (!e.target.closest(".panzoom-exclude"))
         doubleZoom(e.clientX, e.clientY);
     });
+    new ResizeObserver(refit).observe(footer);
     // Resize events can fire many times a frame; lay out once per frame.
     let resizeFrame = 0;
     window.addEventListener("resize", () => {
