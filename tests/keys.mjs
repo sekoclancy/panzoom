@@ -33,14 +33,52 @@ function check(name, ok, got) {
   console.log(`FAILED ${name}: ${JSON.stringify(got)}`);
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Waits until the viewer is still: its image loaded, no glide or bounce
+// running (`panzoom-moving`), and the view the same for 5 frames.
+async function still(page) {
+  await page.evaluate(() => {
+    window.__still = null;
+  });
+  await page.waitForFunction(
+    () => {
+      const o = document.querySelector(".panzoom-overlay");
+      const img = o.querySelector("img");
+      const open = o.classList.contains("open");
+      const r = img.getBoundingClientRect();
+      const snap = JSON.stringify([
+        o.className,
+        r.x,
+        r.y,
+        r.width,
+        r.height,
+        img.style.transform,
+        o.querySelector(".panzoom-panel").offsetHeight,
+        o.querySelector(".panzoom-counter").textContent,
+        o.querySelector(".panzoom-sheet").hidden,
+        document.activeElement.className,
+      ]);
+      const busy =
+        open && (!img.complete || o.classList.contains("panzoom-moving"));
+      if (busy || window.__still?.snap !== snap)
+        window.__still = { snap, frames: 0 };
+      return window.__still.frames++ >= 5;
+    },
+    { polling: "raf", timeout: 5000 },
+  );
+}
 const browser = await puppeteer.launch({
   executablePath: CHROME,
   args: ["--no-sandbox", "--allow-file-access-from-files"],
 });
-// The page `file`, with its marked image number `n` in the viewer.
-async function go(file, n = 0, height = 800) {
+// The page `file`, with its marked image number `n` in the viewer. Without
+// `animate`, a zoom is there at once (zoom.mjs checks the glide).
+async function go(file, n = 0, { height = 800, animate = false } = {}) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height });
+  if (!animate)
+    await page.emulateMediaFeatures([
+      { name: "prefers-reduced-motion", value: "reduce" },
+    ]);
   page.on("pageerror", (e) =>
     check(`script error on ${file}`, false, e.message),
   );
@@ -52,7 +90,7 @@ async function go(file, n = 0, height = 800) {
   }, n);
   await page.keyboard.press("Enter");
   await page.waitForSelector(".panzoom-overlay.open img[data-fit]");
-  await wait(500);
+  await still(page);
   return page;
 }
 const look = (page) =>
@@ -76,14 +114,14 @@ const look = (page) =>
 const press = async (page, ...keys) => {
   for (const k of keys) {
     await page.keyboard.press(k);
-    await wait(350);
+    await still(page);
   }
   return look(page);
 };
 
 // Page G, a figure with a caption, in a low window, where the band matters.
 {
-  const page = await go("examples/g-captions-r.html", 3, 600);
+  const page = await go("examples/g-captions-r.html", 3, { height: 600 });
   const first = await look(page);
   const same = (s) =>
     Math.abs(s.height - first.height) < 3 && s.bottom <= s.room;
@@ -102,7 +140,7 @@ const press = async (page, ...keys) => {
 
 // A caption that grows after the image opened, as math typeset late does.
 {
-  const page = await go("examples/g-captions-r.html", 3, 600);
+  const page = await go("examples/g-captions-r.html", 3, { height: 600 });
   const grow = async (px) => {
     await page.$eval(
       ".panzoom-caption",
@@ -111,7 +149,7 @@ const press = async (page, ...keys) => {
       },
       px,
     );
-    await wait(300);
+    await still(page);
     return look(page);
   };
   const first = await look(page);
@@ -163,11 +201,12 @@ const press = async (page, ...keys) => {
   const hold = async (key) => {
     for (let i = 0; i < 3; i++) {
       await page.keyboard.down(key);
-      await wait(150);
+      await wait(50); // about as fast as a held key repeats
     }
+    await still(page);
     const s = await look(page);
     await page.keyboard.up(key);
-    await wait(250);
+    await still(page);
     return s;
   };
   const first = await look(page);
@@ -211,7 +250,7 @@ const press = async (page, ...keys) => {
       key,
       shiftKey,
     );
-    await wait(400);
+    await still(page);
     return look(page);
   };
   check("c hides the caption", !(await caps("C", false)).caption, null);
@@ -228,7 +267,7 @@ const press = async (page, ...keys) => {
 // the background.
 for (const zoomed of [false, true])
   for (const move of [true, false]) {
-    const page = await go("index.html");
+    const page = await go("index.html", 0, { animate: true });
     if (zoomed) await press(page, "+", "+", "+", "+");
     await page.evaluate(() => {
       window.addEventListener(
@@ -260,18 +299,18 @@ for (const zoomed of [false, true])
     });
     if (move) {
       await page.mouse.move(760, 420, { steps: 4 });
-      await wait(300);
+      await still(page);
       const s = await place();
       check(`${name}: the image stays`, same(before, s), [before, s]);
     }
     await page.mouse.click(600, 350);
-    await wait(500);
+    await still(page);
     const s = await place();
     check(`${name}: a click ends it`, same(before, s), [before, s]);
     await page.mouse.move(600, 350);
     await page.mouse.down();
     await page.mouse.move(640, 350, { steps: 4 });
-    await wait(100);
+    await still(page);
     const d = await place();
     check(`${name}: the next drag works`, d.dragging && d.x === before.x + 40, [
       before,
@@ -280,7 +319,7 @@ for (const zoomed of [false, true])
     await page.mouse.up();
     await press(page, "0");
     await page.mouse.click(20, 350);
-    await wait(400);
+    await still(page);
     check(`${name}: the background closes`, !(await look(page)).open, null);
     await page.close();
   }
