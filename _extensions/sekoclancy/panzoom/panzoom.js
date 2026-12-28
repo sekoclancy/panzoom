@@ -557,9 +557,16 @@
     return bindings;
   }
 
-  // The action a key does, or null.
-  function actionOf(key) {
-    const k = keys();
+  // The action a key does, or null. With Caps Lock on, Shift alone tells r
+  // from R.
+  function actionOf(e) {
+    const k = keys(),
+      caps = e.key.length === 1 && e.getModifierState("CapsLock"),
+      key = !caps
+        ? e.key
+        : e.shiftKey
+          ? e.key.toUpperCase()
+          : e.key.toLowerCase();
     for (const a in k) if (k[a].indexOf(key) >= 0) return a;
     return null;
   }
@@ -2427,7 +2434,7 @@
     if (e.type !== "keydown") return;
     const active = document.activeElement;
     const onControl = active !== overlay && overlay.contains(active);
-    const action = actionOf(e.key);
+    const action = actionOf(e);
     // Held down, only moving, zooming and scrolling go on.
     if (
       e.repeat &&

@@ -7,6 +7,7 @@
   - a button that reaches its limit keeps the focus, and does nothing more;
   - a held key does its action once, except to move, zoom or scroll;
   - + and - zoom around the middle of the space, as the buttons do;
+  - letters do the same with Caps Lock on.
 
   Usage, from tests/:
     npm run keys
@@ -191,6 +192,32 @@ const press = async (page, ...keys) => {
   check("+ keeps the middle", Math.abs(s.x - first.x) < 2, [first.x, s.x]);
   s = await press(page, "+", "-");
   check("- keeps the middle", Math.abs(s.x - first.x) < 2, [first.x, s.x]);
+  await page.close();
+}
+
+// Caps Lock: c, r, and Shift+r (which some systems then send as "r").
+{
+  const page = await go("index.html");
+  const caps = async (key, shiftKey) => {
+    await page.evaluate(
+      (key, shiftKey) => {
+        const init = { key, shiftKey, modifierCapsLock: true, bubbles: true };
+        document.activeElement.dispatchEvent(
+          new KeyboardEvent("keydown", init),
+        );
+      },
+      key,
+      shiftKey,
+    );
+    await wait(400);
+    return look(page);
+  };
+  check("c hides the caption", !(await caps("C", false)).caption, null);
+  let s = await caps("R", false);
+  check("r turns right", s.way > 0, s);
+  await press(page, "0");
+  s = await caps("r", true);
+  check("Shift+r turns left", s.way < 0, s);
   await page.close();
 }
 

@@ -35,6 +35,7 @@
   images.
 - The + and - keys zoom around the middle of the space for the image, as the
   buttons do, not around the middle of the window.
+- Letter keys work with Caps Lock on.
 - An image fits the space above a caption whose math or font loads late.
 
 ## 0.6.1
