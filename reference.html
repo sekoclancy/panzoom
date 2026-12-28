@@ -446,60 +446,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Enable the extension by adding panzoom to the <code>filters:</code> list in the YAML header, or in <code>_quarto.yml</code> for a whole project. Set options under <code>panzoom:</code> in the document header, under <code>#| panzoom:</code> in a code cell, or as attributes on a selected markdown image. Cell and image options override document options.</p>
+<p>Other filters can be listed before or after panzoom. Either way, they also reach the text of captions and descriptions.</p>
 <p>panzoom works in HTML output, revealjs slides and dashboards included. Formats without JavaScript, such as PDF, Word, epub, and Markdown, render as usual, with plain images and the panzoom options ignored.</p>
 <p>See <a href="./controls.html">controls</a> for the mouse, trackpad, touch screen, and keyboard controls of the viewer.</p>
 <section id="defaults" class="level2">
 <h2 class="anchored" data-anchor-id="defaults">Defaults</h2>
-<p>Every document option, at its default; an option in a comment shows an example or its default. This is the file <code>_extensions/sekoclancy/panzoom/_panzoom.yml</code>, which comes with the extension. Copy the lines to change into a YAML header, or the whole file to <a href="#options-for-a-project">share options across a project</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every panzoom option for a whole project, at its default. Copy this file next</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># to _quarto.yml, keep the options to change, and name it there:</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   metadata-files: [_panzoom.yml]</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># An option set on a page wins over the same option here. Remove the # in front</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># of an option in a comment to use it.</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> panzoom</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># css: panzoom.css           # a stylesheet of your own, next to _quarto.yml</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">  # match: auto              # default: selected images only</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max-zoom</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">fit</span><span class="kw">:</span><span class="at"> auto</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">  # desc-position: bottom    # default: fig-cap-location of the figure</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">toolbar</span><span class="kw">:</span><span class="at"> bottom-right</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">toolbar-buttons</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">zoom</span><span class="kw">,</span><span class="at"> reset</span><span class="kw">,</span><span class="at"> caption</span><span class="kw">,</span><span class="at"> help</span><span class="kw">,</span><span class="at"> link</span><span class="kw">,</span><span class="at"> full-screen</span><span class="kw">]</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">  # css-class: my-viewer     # default: none</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">  # backdrop: rgba(0, 0, 0, 0.7)</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-background: white  # default: page background</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-color: black       # default: page text color</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">  # link-color: blue         # default: page link color</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">  # keys:</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">  #   caption: c</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">  #   hint: h</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">  #   help: ["?", "/"]</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">  #   close: Escape</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co">  #   reset: "0"</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co">  #   zoom-in: ["+", "="]</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co">  #   zoom-out: "-"</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">  #   rotate-right: r</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co">  #   rotate-left: R</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co">  #   flip: f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every document option, at its default. Most options in comments have no fixed default (they follow the page or the figure). This is the file <code>_extensions/sekoclancy/panzoom/_panzoom.yml</code>, which comes with the extension. Copy the lines to change into a YAML header, or the whole file to <a href="#options-for-a-project">share options across a project</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All panzoom options, to set them once for a whole project:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Copy this file into the folder that has your _quarto.yml.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Add this line to _quarto.yml, so that Quarto reads the copy:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#      metadata-files: [_panzoom.yml]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. In the copy, change the values you want. The rest can stay as they are.</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># If a page sets one of these options too, the page's value is used.</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The values below are the defaults. Most options in comments have no fixed</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># default (they follow the page or the figure).</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> panzoom</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">panzoom</span><span class="kw">:</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">  # match: auto              # default: selected images only</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max-zoom</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hint</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">caption</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">fit</span><span class="kw">:</span><span class="at"> auto</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">  # desc-position: bottom    # default: fig-cap-location of the figure</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">toolbar</span><span class="kw">:</span><span class="at"> bottom-right</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">  # A page can only add to a list set here, not shorten it:</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">  # toolbar-buttons: [zoom, reset, caption, help, link, full-screen]</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">  # css-class: my-viewer     # default: none</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">  # backdrop: rgba(0, 0, 0, 0.7)</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-background: white  # default: page background</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">  # panel-color: black       # default: page text color</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">  # link-color: blue         # default: page link color</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">  # keys:</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">  #   caption: c</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co">  #   hint: h</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co">  #   help: ["?", "/"]</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co">  #   close: Escape</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">  #   reset: "0"</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co">  #   zoom-in: ["+", "="]</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co">  #   zoom-out: "-"</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co">  #   rotate-right: r</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co">  #   rotate-left: R</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="co">  #   flip: f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The sections below explain each option. A map under <code>panzoom:</code> selects only the images marked for panzoom. Add <code>match: auto</code> to the map, or write <code>panzoom: true</code> with no options, to select every figure.</p>
 </section>
 <section id="options-for-a-project" class="level2">
 <h2 class="anchored" data-anchor-id="options-for-a-project">Options for a project</h2>
 <p>The options can go in a file of their own, so <code>_quarto.yml</code> stays short. Copy the file above next to <code>_quarto.yml</code>, from a terminal in the project folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> _extensions/sekoclancy/panzoom/_panzoom.yml .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then name it in <code>_quarto.yml</code>:</p>
+<p>Then add it to <code>_quarto.yml</code>, so that Quarto reads it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">metadata-files</span><span class="kw">:</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> _panzoom.yml</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It holds the <code>filters:</code> list, the options under <code>panzoom:</code>, and with <code>css:</code>, a stylesheet for the viewer. All pages of the project use it, in subfolders too. An option set on a page wins over the same option in the file, and the others stay. Change the copy, not the file in <code>_extensions</code>: updating the extension replaces that one, and a stylesheet next to it is not copied into the site.</p>
+<p>It holds the <code>filters:</code> list and the options under <code>panzoom:</code>. All pages of the project use it, in subfolders too. An option set on a page wins over the same option in the file, and the others stay. There are two exceptions. Quarto joins lists, so a page can add to a <code>toolbar-buttons</code> list in the file but not shorten it. And <code>panzoom: true</code> on a page replaces all the options in the file: to select every figure and keep them, set <code>match: auto</code> under <code>panzoom:</code> instead. Change the copy, not the file in <code>_extensions</code>: updating the extension replaces that one.</p>
 </section>
 <section id="selecting-images" class="level2">
 <h2 class="anchored" data-anchor-id="selecting-images">Selecting images</h2>
@@ -646,7 +650,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </div>
-<p>With <code>fit: auto</code>, most images open whole. Very wide images open at screen height, and very tall images at screen width, each at the clicked spot (from the keyboard, at the left end or top). No image opens larger than its real size. Choose <code>contain</code> to always open the whole image, or <code>height</code> or <code>width</code> to force the corresponding fit. Reset (0, or a double-click once zoomed or panned) returns to this opening view, and zooming out always reaches the whole image.</p>
+<p>With <code>fit: auto</code>, most images open whole. Very wide images open at screen height, and very tall images at screen width, each at the clicked spot (from the keyboard, at the left end or top). No image opens larger than its real size. Choose <code>contain</code> to always open the whole image, or <code>height</code> or <code>width</code> to force the corresponding fit. Reset (0, or a double-click once zoomed or panned) returns to this opening view, and zooming out always reaches the whole image. The 0 key and the reset button also undo rotations and flips.</p>
 <p>See <a href="./examples/f-cell-options-r.html">cell options</a>, <a href="./examples/g-captions-r.html">captions and descriptions</a>, and <a href="./examples/h-wide-and-tall-r.html">wide and tall figures</a>.</p>
 <p>A self-contained page (<code>embed-resources: true</code>) does not include the <code>full-size</code> file. The image on the page opens instead, unless the file is a URL or sits next to the page.</p>
 <section id="document-example" class="level3">
@@ -687,6 +691,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Set <code>keys</code> in the document’s <code>panzoom:</code> map. Each action accepts one key, a list of keys, or <code>false</code> to disable its binding. Omitted actions keep their defaults.</p>
 <div class="table-responsive">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Action</th>
@@ -718,7 +727,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>reset</code></td>
 <td><code>"0"</code></td>
-<td>Return to the opening view.</td>
+<td>Return to the opening view, and undo rotations and flips.</td>
 </tr>
 <tr class="even">
 <td><code>zoom-in</code></td>
@@ -786,13 +795,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>panel-background</code></td>
 <td>Page background</td>
 <td><code>--panzoom-panel-bg</code></td>
-<td>Caption band or side panel.</td>
+<td>Caption band or side panel, and the list of all controls.</td>
 </tr>
 <tr class="odd">
 <td><code>panel-color</code></td>
 <td>Page text color</td>
 <td><code>--panzoom-panel-fg</code></td>
-<td>Caption, description, and hint.</td>
+<td>Caption, description, hint, and the list of all controls.</td>
 </tr>
 <tr class="even">
 <td><code>link-color</code></td>
@@ -835,7 +844,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>reset</code></td>
-<td>Reset zoom</td>
+<td>Reset view</td>
 <td>shown</td>
 </tr>
 <tr class="odd">
@@ -915,7 +924,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>--panzoom-toolbar-outline</code></td>
-<td>Thin outline around each toolbar icon</td>
+<td>Thin outline around each toolbar icon and the focus ring</td>
 <td><code>transparent</code> (such as <code>rgba(0, 0, 0, 0.8)</code>)</td>
 </tr>
 <tr class="even">
@@ -989,7 +998,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>--panzoom-button-bg</code>, <code>--panzoom-button-fg</code></td>
-<td>Shared default for the four pairs below, and for the toolbar</td>
+<td>Shared default for the four pairs below; the toolbar takes only the color of its icons</td>
 <td><code>rgba(0, 0, 0, 0.6)</code>, <code>#eee</code></td>
 </tr>
 <tr class="even">
@@ -1014,7 +1023,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>--panzoom-hint-fg</code></td>
-<td>Hint line text</td>
+<td>Hint line text, and the small text in the list of all controls</td>
 <td>80% <code>--panzoom-panel-fg</code></td>
 </tr>
 <tr class="odd">
@@ -1051,7 +1060,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode markdown markdown-example code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>This site uses panzoom {{&lt; panzoom-version &gt;}}.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This site uses panzoom 0.6.1.</p>
+<p>This site uses panzoom 0.7.0.</p>
 
 
 </section>
