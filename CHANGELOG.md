@@ -39,6 +39,8 @@
 - An image fits the space above a caption whose math or font loads late.
 - Links in the caption and description have the color of the slide theme on
   revealjs slides, and are readable on a dark one.
+- The gallery counter is clear of a toolbar at the top left when the caption is
+  at the top.
 
 ## 0.6.1
 

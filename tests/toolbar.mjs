@@ -6,7 +6,9 @@
   - the hint button always stays, and the panel has every control;
   - the rotate and flip buttons work, and flip shows its state;
   - with every button, the toolbar stays on a phone's screen for each place,
-    clear of the close button and the counter.
+    clear of the close button and the counter;
+  - on a wide screen the counter is clear of the toolbar and the caption, for
+    each place of both.
 
   Usage, from tests/:
     npm run toolbar
@@ -82,22 +84,26 @@ const go = async (
   place,
   file = "index.html",
   sel = "img.panzoom",
+  side = null,
 ) => {
   const page = await browser.newPage();
   await page.setViewport(size || { width: 1200, height: 800 });
   page.on("pageerror", (e) => check("script error", false, e.message));
   await page.goto(base + file, { waitUntil: "load" });
   await page.evaluate(
-    (toolbarButtons, toolbar, sel) => {
+    (toolbarButtons, toolbar, sel, side) => {
       window.PANZOOM_OPTIONS = { ...window.PANZOOM_OPTIONS };
       if (toolbarButtons)
         window.PANZOOM_OPTIONS.toolbarButtons = toolbarButtons;
       if (toolbar) window.PANZOOM_OPTIONS.toolbar = toolbar;
-      window.QuartoPanzoom.open(document.querySelector(sel));
+      const img = document.querySelector(sel);
+      if (side) img.dataset.panzoomDescPosition = side;
+      window.QuartoPanzoom.open(img);
     },
     buttons,
     place,
     sel,
+    side,
   );
   await page.waitForSelector(".panzoom-overlay.open img[data-fit]");
   await wait(150);
@@ -249,6 +255,44 @@ for (const [width, height] of [
   [320, 568],
 ])
   await Promise.all(PLACES.map((place) => checkPhone(width, height, place)));
+
+// The counter on a wide screen, for each place of the toolbar and side of the
+// caption: clear of the toolbar and the caption.
+const checkCounter = async (place, side) => {
+  const q = await go(
+    ALL,
+    null,
+    place,
+    "examples/b-mixed-r.html",
+    "section[data-number='4'] #fig-md-a img",
+    side,
+  );
+  const r = await q.evaluate((side) => {
+    const o = document.querySelector(".panzoom-overlay");
+    const box = (s) => o.querySelector(s).getBoundingClientRect();
+    const c = box(".panzoom-counter");
+    const hits = (b) =>
+      b.width > 0 &&
+      c.left < b.right &&
+      b.left < c.right &&
+      c.top < b.bottom &&
+      b.top < c.bottom;
+    return {
+      side: o.classList.contains(`panzoom-desc-${side}`),
+      shown: c.width > 0,
+      toolbar: hits(box(".panzoom-toolbar")),
+      band: hits(box(".panzoom-panel")),
+    };
+  }, side);
+  check(
+    `counter with the toolbar at ${place}, caption ${side}`,
+    r.side && r.shown && !r.toolbar && !r.band,
+    r,
+  );
+  await q.close();
+};
+for (const side of ["bottom", "top", "left", "right"])
+  await Promise.all(PLACES.map((place) => checkCounter(place, side)));
 
 await browser.close();
 server.close();

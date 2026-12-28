@@ -372,7 +372,7 @@ a.panzoom-link:focus-visible { outline: none; }
 }
 
 .panzoom-counter {
-  position: absolute; top: 14px; left: 16px; z-index: 1;
+  position: absolute; top: calc(var(--pz-top) + 14px); left: calc(var(--pz-left) + 16px); z-index: 1;
   border-radius: 4px; padding: 0.15em 0.5em;
   background: var(--panzoom-counter-bg); color: var(--panzoom-counter-fg); font-size: 0.9rem;
 }
@@ -418,9 +418,7 @@ a.panzoom-link:focus-visible { outline: none; }
   content: "\A"; white-space: pre;
 }
 .panzoom-desc-top .panzoom-close { top: calc(var(--panzoom-band-height, 0px) + 10px); }
-.panzoom-desc-top .panzoom-counter { top: calc(var(--panzoom-band-height, 0px) + 14px); }
 .panzoom-desc-left .panzoom-prev { left: calc(var(--panzoom-band-width, 0px) + 10px); }
-.panzoom-desc-left .panzoom-counter { left: calc(var(--panzoom-band-width, 0px) + 16px); }
 .panzoom-desc-right .panzoom-next { right: calc(var(--panzoom-band-width, 0px) + 10px); }
 .panzoom-desc-right .panzoom-close { right: calc(var(--panzoom-band-width, 0px) + 14px); }
 
