@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Added
+
+- The list of all controls shows how far the image is rotated.
+
 ### Changed
 
 - panzoom needs Quarto 1.9.36 or later.

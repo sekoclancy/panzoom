@@ -1068,7 +1068,8 @@
   //
   // A row: its icon, its name, the action whose keys it shows, what it
   // does, and, if it has them, whether it applies to the image (`shows`),
-  // can do anything now (`works`), and is on (`on`).
+  // can do anything now (`works`), is on (`on`), and its text at the end
+  // (`state`).
   const ROWS = [
     {
       icon: "zoom-in",
@@ -1097,6 +1098,7 @@
       keys: "rotate-right",
       run: () => turn(1),
       works: () => !!pz,
+      state: () => (angleNow() > 0 ? `${angleNow()}°` : ""),
     },
     {
       icon: "rotate-left",
@@ -1104,6 +1106,7 @@
       keys: "rotate-left",
       run: () => turn(-1),
       works: () => !!pz,
+      state: () => (angleNow() < 0 ? `${angleNow()}°` : ""),
     },
     {
       icon: "flip",
@@ -1188,6 +1191,8 @@
       b.hidden = !!row.shows && !row.shows();
       b.querySelector(".panzoom-sheet-name").textContent = row.name();
       b.setAttribute("aria-disabled", String(!!row.works && !row.works()));
+      if (row.state)
+        b.querySelector(".panzoom-sheet-state").textContent = row.state();
       if (!row.on) return;
       const on = row.on();
       b.setAttribute("aria-pressed", String(on));
@@ -1578,6 +1583,11 @@
     );
   };
   const isUpright = () => turned.angle % 360 === 0 && turned.mirror === 1;
+  // How far the image is turned on the screen, clockwise: 0, 90, 180 or -90.
+  const angleNow = () => {
+    const a = (((turned.angle * turned.mirror) % 360) + 360) % 360;
+    return a === 270 ? -90 : a;
+  };
   // Turns the image a quarter clockwise (1) or counterclockwise (-1), or
   // flips it left to right, as seen on the screen. At the opening view it
   // opens again the new way round; zoomed or panned, the zoom stays, and so

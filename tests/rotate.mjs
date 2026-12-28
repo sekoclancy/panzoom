@@ -8,7 +8,7 @@
   - reset (0 and the button) undoes the turn, a double-click keeps it;
     another image, or closing, undoes it;
   - a page that uses r, R or f for something else keeps its own;
-  - the panel's rows do the same, and screen readers hear what happened.
+  - the panel's rows do the same, and show the angle, and screen readers hear what happened.
 
   Usage, from tests/:
     npm run rotate
@@ -329,6 +329,35 @@ const flipRow = () =>
     return b.getAttribute("aria-pressed");
   });
 check("Flip row", z.way === "-1 0 0 1" && (await flipRow()) === "true", z);
+// The angle, on the row of its direction, and gone once reset.
+const angles = () =>
+  page.evaluate(() =>
+    ["Rotate right", "Rotate left"]
+      .map(
+        (n) =>
+          [...document.querySelectorAll(".panzoom-sheet-rows button")]
+            .find((b) => b.textContent.startsWith(n))
+            .querySelector(".panzoom-sheet-state").textContent,
+      )
+      .join("|"),
+  );
+await rowOf("Reset view");
+check("no angle at first", (await angles()) === "|", await angles());
+for (const [name, want] of [
+  ["Rotate right", "90°|"],
+  ["Rotate right", "180°|"],
+  ["Rotate right", "|-90°"],
+  ["Rotate right", "|"],
+  ["Rotate left", "|-90°"],
+  ["Rotate left", "180°|"],
+  ["Reset view", "|"],
+  ["Flip", "|"],
+  ["Rotate right", "90°|"],
+  ["Reset view", "|"],
+]) {
+  await rowOf(name);
+  check(`${name} shows ${want}`, (await angles()) === want, await angles());
+}
 const kbd = await page.$$eval(".panzoom-sheet-rows button", (l) =>
   l
     .map((b) => b.querySelector("kbd").textContent)
