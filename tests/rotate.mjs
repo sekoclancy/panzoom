@@ -302,7 +302,8 @@ for (const keys of [["r"], ["r", "r"], ["R"], ["f"], ["r", "f", "+", "+"]]) {
 await animate(page, true);
 z = await press(page, "r", "r", "r");
 check("three fast turns", z.way === "0 -1 1 0", z.way);
-await press(page, "0");
+z = await press(page, "0");
+check("0 undoes three fast turns", isStart(z), z);
 await animate(page, false);
 // The panel.
 await page.keyboard.press("?");
