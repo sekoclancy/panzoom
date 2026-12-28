@@ -31,7 +31,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { still } from "./still.mjs";
+import { settle, still } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -80,24 +80,6 @@ function serve(root) {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const isOpen = (page) =>
   page.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
-
-// Waits until an open or close has played out: the viewer's history entry
-// there while it is open and gone once closed (the browser steps back in its
-// own time), full screen on or off if `full` says so, and the viewer still. If
-// that never comes, goes on after 2 s, for the checks to fail.
-const settle = async (page, full) => {
-  await page
-    .waitForFunction(
-      (full) =>
-        !!document.querySelector(".panzoom-overlay.open") ===
-          !!history.state?.panzoom &&
-        (full === undefined || !!document.fullscreenElement === full),
-      { polling: "raf", timeout: 2000 },
-      full,
-    )
-    .catch(() => {});
-  await still(page);
-};
 
 let failed = 0;
 function check(name, ok, detail) {

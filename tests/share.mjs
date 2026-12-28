@@ -21,6 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settle } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -68,7 +69,12 @@ function serve(root) {
 
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Waits until `test` is true on the page. If it never is, goes on after 3 s, for
+// the check that follows to fail.
+const until = (page, test, ...args) =>
+  page
+    .waitForFunction(test, { polling: "raf", timeout: 3000 }, ...args)
+    .catch(() => {});
 let failed = 0;
 function check(name, ok, got) {
   if (ok) return;
@@ -84,7 +90,7 @@ const go = async (url, size) => {
   await p.setViewport(size || { width: 1200, height: 800 });
   p.on("pageerror", (e) => check(`script error on ${url}`, false, e.message));
   await p.goto(url, { waitUntil: "load" });
-  await wait(300);
+  await settle(p);
   return p;
 };
 const state = (p) =>
@@ -111,7 +117,7 @@ const openNth = async (p, n) => {
     el.scrollIntoView({ block: "center", behavior: "instant" });
     window.QuartoPanzoom.open(el);
   }, n);
-  await wait(250);
+  await settle(p);
 };
 
 // Each link opens its image in a new tab.
@@ -144,7 +150,7 @@ await Promise.all(
       );
       await q.close();
       await p.keyboard.press("Escape");
-      await wait(200);
+      await settle(p);
       const after = await state(p);
       check(
         `${name} ${n}: closed, the address is the page's`,
@@ -167,7 +173,7 @@ let page = await go(`${F}#panzoom=waves&slide=2`);
 let s = await state(page);
 check("gallery link: second image", s.open && s.counter === "2 / 3", s);
 await page.keyboard.press("ArrowRight");
-await wait(250);
+await settle(page);
 s = await state(page);
 const third = s.url;
 check(
@@ -176,11 +182,11 @@ check(
   s,
 );
 await page.reload({ waitUntil: "load" });
-await wait(300);
+await settle(page);
 s = await state(page);
 check("a reload keeps the image", s.counter === "3 / 3" && s.url === third, s);
 await page.goBack();
-await wait(300);
+await settle(page);
 s = await state(page);
 check("Back closes it", !s.open && s.url === F, s);
 check(
@@ -200,12 +206,19 @@ for (const slide of [1, 3]) {
   await page.evaluate((h) => {
     location.hash = h;
   }, `panzoom=waves&slide=${slide}`);
-  await wait(400);
+  await until(
+    page,
+    (n) =>
+      document.querySelector(".panzoom-overlay.open .panzoom-counter")
+        ?.textContent === `${n} / 3`,
+    slide,
+  );
+  await settle(page);
   s = await state(page);
   check(`pasted link, image ${slide}`, s.counter === `${slide} / 3`, s);
 }
 await page.keyboard.press("Escape");
-await wait(300);
+await settle(page);
 s = await state(page);
 check("closed after a pasted link", !s.open && s.url === F, s);
 await page.close();
@@ -223,14 +236,18 @@ for (const bad of [
 page = await go(`${F}#quarto-document-content`);
 await openNth(page, 0);
 await page.keyboard.press("Escape");
-await wait(300);
+await settle(page);
 s = await state(page);
 check("the anchor comes back", s.url === `${F}#quarto-document-content`, s);
 
 // The button.
 const copies = async (p) => {
   await p.click(".panzoom-share");
-  await wait(150);
+  await until(
+    p,
+    () =>
+      document.querySelector(".panzoom-status").textContent === "Link copied",
+  );
   return p.evaluate(() => ({
     copied: window.__copied,
     said: document.querySelector(".panzoom-status").textContent,
@@ -254,7 +271,10 @@ check(
   c.copied === c.url && c.said === "Link copied",
   c,
 );
-await wait(1700);
+await until(
+  page,
+  () => document.querySelector(".panzoom-status").textContent === "",
+);
 c = await page.$eval(".panzoom-status", (x) => x.textContent);
 check("button: the message goes", c === "", c);
 await page.evaluate(() => {
@@ -279,7 +299,7 @@ await page.evaluate(() => {
   i.src = document.querySelector("img.panzoom").src;
   window.QuartoPanzoom.open(i);
 });
-await wait(200);
+await settle(page);
 check(
   "button: hidden for an image with no link",
   await page.$eval(".panzoom-share", (b) => b.hidden),
@@ -289,12 +309,15 @@ await page.close();
 // Slides.
 const R = `${base}formats/revealjs-slides.html`;
 page = await go(R);
+// Reveal writes the slide into the address in its own time.
+const atFirst = await page.evaluate(() => location.hash);
 await page.evaluate(() => {
   const el = document.querySelector("img.panzoom");
   const at = window.Reveal.getIndices(el.closest("section"));
   window.Reveal.slide(at.h, at.v);
 });
-await wait(900);
+await until(page, (hash) => location.hash !== hash, atFirst);
+await settle(page);
 await page.evaluate(() => {
   Object.defineProperty(navigator, "clipboard", {
     value: {
@@ -305,7 +328,7 @@ await page.evaluate(() => {
   });
   window.QuartoPanzoom.open(document.querySelector("img.panzoom"));
 });
-await wait(300);
+await settle(page);
 const slide = await state(page);
 c = await copies(page);
 check(
@@ -317,11 +340,12 @@ check(
 );
 await page.close();
 page = await go(c.copied);
-await wait(900);
+await until(page, () => document.querySelector(".panzoom-overlay.open"));
+await settle(page);
 s = await state(page);
 check("slides: the link opens the image", s.open && s.src === slide.src, s);
 await page.keyboard.press("Escape");
-await wait(400);
+await settle(page);
 s = await state(page);
 check("slides: closed on the same slide", !s.open && s.url === slide.url, {
   s,
