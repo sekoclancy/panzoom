@@ -101,7 +101,9 @@ const go = async (file, width, hold) => {
   const fetched = [];
   await page.setRequestInterception(true);
   page.on("request", (r) => {
-    if (r.resourceType() !== "image") return r.continue();
+    // A `data:` image is in the page itself, or its styles.
+    if (r.resourceType() !== "image" || r.url().startsWith("data:"))
+      return r.continue();
     fetched.push(decodeURIComponent(new URL(r.url(), base).pathname));
     // Held back: never answered, as on a very slow connection.
     if (!hold) r.continue();
