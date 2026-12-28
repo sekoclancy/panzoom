@@ -28,6 +28,8 @@
   `.panzoom` div.
 - Reset and zooming out fit the image to its space after the caption or hint
   line was hidden or shown while zoomed.
+- A button that reaches its limit keeps the focus. Enter pressed once more no
+  longer resets the zoom, or goes back an image.
 - An image fits the space above a caption whose math or font loads late.
 
 ## 0.6.1

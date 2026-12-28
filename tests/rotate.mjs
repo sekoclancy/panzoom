@@ -125,7 +125,10 @@ const look = (page) =>
       nh: img.naturalHeight,
       m: [m.a, m.b, m.c, m.d],
       spoken: document.querySelector(".panzoom-spoken").textContent,
-      reset: !document.querySelector(".panzoom-reset").disabled,
+      reset:
+        document
+          .querySelector(".panzoom-reset")
+          .getAttribute("aria-disabled") !== "true",
     };
   });
 const press = async (page, ...list) => {

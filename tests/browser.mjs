@@ -785,8 +785,13 @@ async function exercisePanzoom(page) {
         const r = t.getBoundingClientRect();
         const tol = 0.5;
         return {
-          resetOff: o.querySelector(".panzoom-reset").disabled,
-          inOff: o.querySelector(".panzoom-zoom-in").disabled,
+          resetOff:
+            o.querySelector(".panzoom-reset").getAttribute("aria-disabled") ===
+            "true",
+          inOff:
+            o
+              .querySelector(".panzoom-zoom-in")
+              .getAttribute("aria-disabled") === "true",
           // On the screen and clear of the other controls and the caption
           // band, wherever the `toolbar` option puts it: the controls it
           // overlaps, or "screen".
@@ -823,7 +828,10 @@ async function exercisePanzoom(page) {
           await frames();
         }
         const z = await viewerTransform(page);
-        const resetOn = await page.$eval(".panzoom-reset", (b) => !b.disabled);
+        const resetOn = await page.$eval(
+          ".panzoom-reset",
+          (b) => b.getAttribute("aria-disabled") !== "true",
+        );
         await page.click(".panzoom-reset");
         await frames();
         const b = await viewerTransform(page);
@@ -1579,7 +1587,12 @@ async function checkGallery(page, handle) {
   await settle(page);
   // Without loop, the first image has no previous one; with loop it does.
   out.prevDisabledAtStart =
-    m[1] === "1" ? await page.$eval(".panzoom-prev", (b) => b.disabled) : null;
+    m[1] === "1"
+      ? await page.$eval(
+          ".panzoom-prev",
+          (b) => b.getAttribute("aria-disabled") === "true",
+        )
+      : null;
   if (out.loop && out.prevDisabledAtStart !== null)
     out.prevDisabledAtStart = !out.prevDisabledAtStart;
   // Next to the last image: focus stays in the viewer, even when the
@@ -1598,7 +1611,10 @@ async function checkGallery(page, handle) {
   // disabled and Right does nothing; with `loop`, Right goes to the first
   // image. Bare Right always switches regardless of size now, so no
   // button-click fallback is needed here even if the image overflows.
-  out.nextDisabledAtEnd = await page.$eval(".panzoom-next", (b) => b.disabled);
+  out.nextDisabledAtEnd = await page.$eval(
+    ".panzoom-next",
+    (b) => b.getAttribute("aria-disabled") === "true",
+  );
   if (out.loop) out.nextDisabledAtEnd = !out.nextDisabledAtEnd;
   const last = await counter();
   await page.keyboard.press("ArrowRight");

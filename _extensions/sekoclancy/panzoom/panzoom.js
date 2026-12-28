@@ -1296,25 +1296,20 @@
     return { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
   }
 
+  // `aria-disabled`, not `disabled`: a focused button keeps the focus, so
+  // pressing it once more does nothing, not something else. Tab passes over
+  // it (see focusables()).
+  const greyOut = (b, off) => b.setAttribute("aria-disabled", String(off));
   // Greys out the toolbar buttons that would do nothing: zoom out at the
-  // whole image, zoom in at max-zoom, reset at the opening view, unturned. A focused
-  // button that greys out hands focus to one that still works, so focus
-  // stays in the viewer.
+  // whole image, zoom in at max-zoom, reset at the opening view, unturned.
   function updateToolbar() {
     if (!pz || !toolbar || toolbar.hidden) return;
     const o = pz.getOptions(),
       s = pz.getScale();
-    zoomOutBtn.disabled = s <= o.minScale + 1e-9;
-    zoomInBtn.disabled = s >= o.maxScale - 1e-9;
-    resetBtn.disabled = atOpening() && isUpright();
+    greyOut(zoomOutBtn, s <= o.minScale + 1e-9);
+    greyOut(zoomInBtn, s >= o.maxScale - 1e-9);
+    greyOut(resetBtn, atOpening() && isUpright());
     flipBtn.setAttribute("aria-pressed", String(turned.mirror < 0));
-    const focused = document.activeElement;
-    if (focused?.disabled && toolbar.contains(focused)) {
-      const other = [zoomInBtn, resetBtn, zoomOutBtn].find(
-        (b) => !b.disabled && b.offsetParent,
-      );
-      (other || overlay).focus();
-    }
   }
 
   // Which ways the image is larger than that space less its margins (zoomed
@@ -1738,14 +1733,8 @@
     const n = gallery.length,
       many = n > 1;
     prevBtn.hidden = nextBtn.hidden = counter.hidden = !many;
-    prevBtn.disabled = !opts.loop && i === 0;
-    nextBtn.disabled = !opts.loop && i === n - 1;
-    // A disabled button loses focus to the page behind; keep it in the viewer.
-    const focused = document.activeElement;
-    if ((focused === prevBtn || focused === nextBtn) && focused.disabled) {
-      const other = focused === nextBtn ? prevBtn : nextBtn;
-      (other.disabled ? overlay : other).focus();
-    }
+    greyOut(prevBtn, !opts.loop && i === 0);
+    greyOut(nextBtn, !opts.loop && i === n - 1);
     counter.textContent = `${i + 1} / ${n}`;
     caption.innerHTML = opts.caption ? captionOf(el) : "";
     desc.innerHTML = opts.caption ? descriptionOf(el) : "";
@@ -2014,14 +2003,18 @@
     true,
   );
 
-  // The controls Tab moves between: visible, enabled buttons, caption links,
-  // and a caption or description panel that scrolls (see markScrollable()).
+  // The controls Tab moves between: visible buttons that do something (and
+  // the focused one), caption links, and a caption or description panel that scrolls (see markScrollable()).
   function focusables() {
     return Array.prototype.filter.call(
       (sheet.hidden ? overlay : sheet).querySelectorAll(
         "button, a[href], .panzoom-scrollable",
       ),
-      (x) => !x.disabled && x.offsetParent !== null,
+      (x) =>
+        x.offsetParent !== null &&
+        (x === document.activeElement ||
+          !sheet.hidden ||
+          x.getAttribute("aria-disabled") !== "true"),
     );
   }
 

@@ -4,6 +4,7 @@
     hidden or shown while zoomed;
   - an untouched image fits again when its caption changes size, as with math
     typeset late;
+  - a button that reaches its limit keeps the focus, and does nothing more;
 
   Usage, from tests/:
     npm run keys
@@ -121,6 +122,33 @@ const press = async (page, ...keys) => {
     zoomed,
     s,
   ]);
+  await page.close();
+}
+
+// Enter on Zoom in up to max-zoom, and on Next to the last image.
+{
+  let page = await go("index.html");
+  await page.focus(".panzoom-zoom-in");
+  let s = await press(page, ...Array(14).fill("Enter"));
+  const top = s.height;
+  check("Zoom in keeps the focus", s.focus === "Zoom in", s);
+  s = await press(page, "Enter", "Enter");
+  check("Zoom in stays at the limit", Math.abs(s.height - top) < 1, [top, s]);
+  await page.keyboard.press("Tab");
+  await page.keyboard.down("Shift");
+  s = await press(page, "Tab");
+  await page.keyboard.up("Shift");
+  check("Tab passes over it", s.focus !== "Zoom in", s.focus);
+  await page.close();
+  page = await go("examples/n-color-options-r.html", 4);
+  const place = () => page.$eval(".panzoom-counter", (c) => c.textContent);
+  await page.focus(".panzoom-next");
+  s = await press(page, "Enter", "Enter", "Enter", "Enter", "Enter");
+  check(
+    "Next stays on the last image",
+    (await place()) === "3 / 3" && s.focus === "Next image",
+    [await place(), s.focus],
+  );
   await page.close();
 }
 

@@ -140,7 +140,7 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-prev { left: 10px; }
 .panzoom-next { right: 10px; }
 .panzoom-prev:hover, .panzoom-next:hover { background: color-mix(in srgb, var(--panzoom-nav-bg), black 25%); }
-.panzoom-prev:disabled, .panzoom-next:disabled { opacity: 0.3; cursor: default; }
+.panzoom-prev[aria-disabled="true"], .panzoom-next[aria-disabled="true"] { opacity: 0.3; cursor: default; }
 .panzoom-prev:focus-visible, .panzoom-next:focus-visible {
   outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
 }
@@ -248,9 +248,9 @@ a.panzoom-link:focus-visible { outline: none; }
    Not a touch screen's hover, which stays on the last button tapped. */
 .panzoom-toolbar button:focus-visible { background: var(--panzoom-toolbar-hover-bg); }
 @media (hover: hover) {
-  .panzoom-toolbar button:hover:not(:disabled) { background: var(--panzoom-toolbar-hover-bg); }
+  .panzoom-toolbar button:hover:not([aria-disabled="true"]) { background: var(--panzoom-toolbar-hover-bg); }
 }
-.panzoom-toolbar button:disabled { opacity: 0.3; cursor: default; }
+.panzoom-toolbar [aria-disabled="true"] { opacity: 0.3; cursor: default; }
 .panzoom-toolbar button:focus-visible {
   outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
 }
