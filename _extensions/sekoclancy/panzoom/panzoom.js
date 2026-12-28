@@ -2390,6 +2390,23 @@
     }
     document.addEventListener("pointerup", release);
     document.addEventListener("pointercancel", release);
+    // A release the page never got (a menu that opened during the press, say):
+    // the same pointer moves with no button down, or presses again. Ends the
+    // old press first, here and in Panzoom, which listens for this event too.
+    function endLost(e) {
+      if (!press?.ids.includes(e.pointerId)) return;
+      if (e.type === "pointermove" && e.buttons) return;
+      document.dispatchEvent(
+        new PointerEvent("pointercancel", {
+          pointerId: e.pointerId,
+          pointerType: e.pointerType,
+          clientX: e.clientX,
+          clientY: e.clientY,
+        }),
+      );
+    }
+    document.addEventListener("pointermove", endLost, true);
+    overlay.addEventListener("pointerdown", endLost, true);
 
     // Desktop double-click; see release() above for a double-tap's own path.
     // Some browsers also send "dblclick" after a double-tap: release() has

@@ -7,7 +7,9 @@
   - a button that reaches its limit keeps the focus, and does nothing more;
   - a held key does its action once, except to move, zoom or scroll;
   - + and - zoom around the middle of the space, as the buttons do;
-  - letters do the same with Caps Lock on.
+  - letters do the same with Caps Lock on;
+  - a drag whose mouse release never arrived ends when the mouse moves with no
+    button down, or presses again.
 
   Usage, from tests/:
     npm run keys
@@ -220,6 +222,68 @@ const press = async (page, ...keys) => {
   check("Shift+r turns left", s.way < 0, s);
   await page.close();
 }
+
+// A mouse press whose release the page never gets, on an image that fits and
+// on a zoomed one, then a move with no button, or a press, and a click on
+// the background.
+for (const zoomed of [false, true])
+  for (const move of [true, false]) {
+    const page = await go("index.html");
+    if (zoomed) await press(page, "+", "+", "+", "+");
+    await page.evaluate(() => {
+      window.addEventListener(
+        "pointerup",
+        (e) => {
+          if (window.lose) e.stopImmediatePropagation();
+        },
+        true,
+      );
+      window.lose = true;
+    });
+    const place = () =>
+      page.$eval(".panzoom-overlay", (o) => {
+        const r = o.querySelector("img").getBoundingClientRect();
+        return {
+          x: Math.round(r.x),
+          y: Math.round(r.y),
+          dragging: o.classList.contains("dragging"),
+        };
+      });
+    const same = (a, b) => a.x === b.x && a.y === b.y && !b.dragging;
+    const name = `${zoomed ? "zoomed" : "whole"}, lost release`;
+    const before = await place();
+    await page.mouse.move(600, 350);
+    await page.mouse.down();
+    await page.mouse.up();
+    await page.evaluate(() => {
+      window.lose = false;
+    });
+    if (move) {
+      await page.mouse.move(760, 420, { steps: 4 });
+      await wait(300);
+      const s = await place();
+      check(`${name}: the image stays`, same(before, s), [before, s]);
+    }
+    await page.mouse.click(600, 350);
+    await wait(500);
+    const s = await place();
+    check(`${name}: a click ends it`, same(before, s), [before, s]);
+    await page.mouse.move(600, 350);
+    await page.mouse.down();
+    await page.mouse.move(640, 350, { steps: 4 });
+    await wait(100);
+    const d = await place();
+    check(`${name}: the next drag works`, d.dragging && d.x === before.x + 40, [
+      before,
+      d,
+    ]);
+    await page.mouse.up();
+    await press(page, "0");
+    await page.mouse.click(20, 350);
+    await wait(400);
+    check(`${name}: the background closes`, !(await look(page)).open, null);
+    await page.close();
+  }
 
 // The end.
 await browser.close();

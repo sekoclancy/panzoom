@@ -43,6 +43,8 @@
   at the top.
 - The focus ring of a toolbar button has the outline set with
   `--panzoom-toolbar-outline`, so it shows on a light image with bare icons.
+- The image no longer follows the mouse with no button down after the browser
+  missed its release.
 
 ## 0.6.1
 
