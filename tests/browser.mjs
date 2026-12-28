@@ -2090,7 +2090,14 @@ async function checkPage(browser, base, file) {
     r.screenshot = shot;
 
     if (r.opened === "panzoom") {
+      // With reduced motion, each zoom is there at once instead of gliding for
+      // 200 ms, on every image. The glide is checked by zoom.mjs, and the
+      // spring-back of a drag by checkIsolation().
+      await page.emulateMediaFeatures([
+        { name: "prefers-reduced-motion", value: "reduce" },
+      ]);
       Object.assign(r, await exercisePanzoom(page));
+      await page.emulateMediaFeatures([]);
       // Background click: reopen, click the top-left corner of the space the
       // image is shown in (clear of a caption band above or beside it).
       await closeAll(page);
