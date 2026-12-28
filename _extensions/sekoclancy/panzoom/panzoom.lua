@@ -199,6 +199,13 @@ local function rename_aliases(maps, keys, where)
   end
 end
 
+local function includes(values, x)
+  for _, v in ipairs(values) do
+    if v == x then return true end
+  end
+  return false
+end
+
 local function one_of(values)
   local quoted = {}
   for _, v in ipairs(values) do table.insert(quoted, "`" .. v .. "`") end
@@ -271,10 +278,7 @@ local function check(key, spec, value, text, shown, where)
   if spec.kind == "boolean" then
     ok, expected = type(value) == "boolean", BOOLEAN
   elseif spec.kind == "hint" then
-    ok, expected = type(value) == "boolean", "`true`, `false`, `show`, or `hide`"
-    for _, v in ipairs(HINTS) do
-      if text == v then ok = true end
-    end
+    ok, expected = type(value) == "boolean" or includes(HINTS, text), "`true`, `false`, `show`, or `hide`"
   elseif spec.kind == "number" then
     local n = text and tonumber(text)
     ok, expected = n ~= nil and n > 0, "a number greater than 0"
@@ -285,10 +289,8 @@ local function check(key, spec, value, text, shown, where)
   elseif spec.kind == "color" then
     ok, expected = text ~= nil and type(value) ~= "boolean" and not text:find("[;{}<]"), "a CSS color"
   else
-    ok, expected = false, spec.values[1] == "auto" and #spec.values == 1 and "'auto'" or one_of(spec.values)
-    for _, v in ipairs(spec.values) do
-      if text == v then ok = true end
-    end
+    ok = includes(spec.values, text)
+    expected = #spec.values == 1 and "'" .. spec.values[1] .. "'" or one_of(spec.values)
   end
   if not ok then bad_value(key, shown, expected, where, type(value) ~= "boolean" and text or nil) end
   return ok
@@ -345,18 +347,10 @@ local KEY = "one character, " .. table.concat(NAMED_KEYS, ", ") .. ", a list of 
 
 -- Checks one key of an action; returns true if it can be used.
 local function check_key(action, key, where)
-  local ok = key ~= "" and not key:find("^%s$") and utf8.len(key) == 1
-  for _, k in ipairs(NAMED_KEYS) do
-    if key == k then ok = true end
-  end
-  if ok then return true end
+  if includes(NAMED_KEYS, key) or (utf8.len(key) == 1 and not key:find("^%s$")) then return true end
   local lines = { 'Field "' .. action .. '" has value ' .. (key == "" and '""' or key) .. ", which must instead be " .. KEY,
     "\u{2139} The error happened in location " .. where .. "." }
-  local fixed = key:find("^F%d%d?$") ~= nil
-  for _, k in ipairs(FIXED_KEYS) do
-    if key == k then fixed = true end
-  end
-  if fixed then
+  if includes(FIXED_KEYS, key) or key:find("^F%d%d?$") then
     table.insert(lines, "\u{2139} " .. key .. " already has its own use in the viewer.")
   elseif key == "" then
     table.insert(lines, '\u{2139} Markdown read the key as formatting: escape it with a backslash, as in "\\\\>".')
@@ -441,9 +435,7 @@ local function validate_tools(cfg)
   local good, help = {}, false
   for _, x in ipairs(t == "List" and v or { v }) do
     local name = pandoc.utils.stringify(x)
-    local known = false
-    for _, k in ipairs(TOOLS) do known = known or k == name end
-    if known then
+    if includes(TOOLS, name) then
       table.insert(good, name)
       help = help or name == "help"
     else
@@ -573,10 +565,7 @@ local early = {}
 -- The version in _extension.yml, which names the site_libs folder, so a new
 -- release does not reuse the cached files of the old one.
 local function extension_version()
-  local file = io.open(quarto.utils.resolve_path("_extension.yml"), "r")
-  local text = file:read("a")
-  file:close()
-  return text:match("\nversion:%s*([^%s]+)")
+  return dofile(quarto.utils.resolve_path("panzoom-version.lua"))["panzoom-version"]().text
 end
 
 local function has(classes, name)
@@ -621,33 +610,20 @@ local function mark(img)
     img.attributes["data-panzoom-desc"] = add_description(desc)
     img.attributes["description"] = nil
   end
-  -- `desc-position="..."` (as for Quarto's lightbox).
-  local pos = img.attributes["desc-position"]
-  if pos ~= nil then
-    img.attributes["desc-position"] = nil
-    if check("desc-position", { kind = "enum", values = POSITIONS }, pos, pos, pos,
-        "desc-position, on the image " .. img.src) then
-      img.attributes["data-panzoom-desc-position"] = pos
+  -- Turns an option written on the image into a data attribute, if it is valid.
+  local on_image = ", on the image " .. img.src
+  local function take(key)
+    local v = img.attributes[key]
+    if v == nil then return end
+    img.attributes[key] = nil
+    -- Attributes are text, but `hint` takes a boolean too.
+    local value = v
+    if key == "hint" and (v == "true" or v == "false") then value = v == "true" end
+    if check(key, CELL_OPTIONS[key], value, v, v, key .. on_image) then
+      img.attributes["data-panzoom-" .. key] = IS_COLOR[key] and brand_color(v) or v
     end
   end
-  -- `toolbar="..."` on the image itself: one of TOOLBARS.
-  local bar = img.attributes["toolbar"]
-  if bar ~= nil then
-    img.attributes["toolbar"] = nil
-    if check("toolbar", { kind = "enum", values = TOOLBARS }, bar, bar, bar,
-        "toolbar, on the image " .. img.src) then
-      img.attributes["data-panzoom-toolbar"] = bar
-    end
-  end
-  -- `hint="..."` on the image itself: `true`, `false`, `show`, or `hide`.
-  local hint = img.attributes["hint"]
-  if hint ~= nil then
-    img.attributes["hint"] = nil
-    local v = hint == "true" or (hint ~= "false" and hint)
-    if check("hint", { kind = "hint" }, v, hint, hint, "hint, on the image " .. img.src) then
-      img.attributes["data-panzoom-hint"] = hint
-    end
-  end
+  for _, key in ipairs({ "desc-position", "toolbar", "hint" }) do take(key) end
   -- `full-size="..."`: a larger file, which the viewer opens in place of the
   -- one on the page.
   local full = img.attributes["full-size"]
@@ -660,17 +636,8 @@ local function mark(img)
   for key in pairs(ALIASES) do
     if img.attributes[key] ~= nil then table.insert(given, key) end
   end
-  rename_aliases({ img.attributes }, given, function(key) return key .. ", on the image " .. img.src end)
-  for _, key in ipairs(STYLE_NAMES) do
-    local v = img.attributes[key]
-    if v ~= nil then
-      img.attributes[key] = nil
-      local where = key .. ", on the image " .. img.src
-      if check(key, STYLE_OPTIONS[key], v, v, v, where) then
-        img.attributes["data-panzoom-" .. key] = IS_COLOR[key] and brand_color(v) or v
-      end
-    end
-  end
+  rename_aliases({ img.attributes }, given, function(key) return key .. on_image end)
+  for _, key in ipairs(STYLE_NAMES) do take(key) end
   img.classes = img.classes:filter(function(c) return c ~= "lightbox" end)
   if not has(img.classes, "panzoom") then img.classes:insert("panzoom") end
   if not has(img.classes, "nolightbox") then img.classes:insert("nolightbox") end
@@ -946,33 +913,16 @@ local function setup(meta)
       if type(h) ~= "boolean" then h = pandoc.utils.stringify(h) end
       options.hint = h == "hide" and "hide" or h ~= false
     end
-    if cfg.caption ~= nil then
-      options.caption = cfg.caption ~= false
-    end
-    if cfg.loop ~= nil then
-      options.loop = cfg.loop == true
-    end
-    if cfg.fit ~= nil then
-      options.fit = pandoc.utils.stringify(cfg.fit)
-    end
-    if cfg["desc-position"] ~= nil then
-      options.descPosition = pandoc.utils.stringify(cfg["desc-position"])
-    end
-    if cfg.toolbar ~= nil then
-      options.toolbar = pandoc.utils.stringify(cfg.toolbar)
-    end
-    -- Already checked by validate_tools.
-    if cfg["toolbar-buttons"] ~= nil then
-      options.toolbarButtons = cfg["toolbar-buttons"]
-    end
-    -- As Quarto's `lightbox: css-class:`, but added to the viewer as
-    -- written, next to `panzoom-overlay` (GLightbox replaces its skin).
-    if cfg["css-class"] ~= nil then
-      options.cssClass = pandoc.utils.stringify(cfg["css-class"])
-    end
-    -- Already checked and made plain by validate_keys.
-    if cfg.keys ~= nil then
-      options.keys = cfg.keys
+    -- validate_document has checked these, and made the lists plain.
+    options.caption, options.loop = cfg.caption, cfg.loop
+    options.toolbarButtons, options.keys = cfg["toolbar-buttons"], cfg.keys
+    -- `css-class` is as Quarto's `lightbox: css-class:`, but added to the
+    -- viewer next to `panzoom-overlay` (GLightbox replaces its skin).
+    for key, name in pairs({
+      ["fit"] = "fit", ["desc-position"] = "descPosition",
+      ["toolbar"] = "toolbar", ["css-class"] = "cssClass",
+    }) do
+      if cfg[key] ~= nil then options[name] = pandoc.utils.stringify(cfg[key]) end
     end
     colors = color_rules(cfg)
   end
