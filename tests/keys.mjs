@@ -1,5 +1,7 @@
 /*
   Keys, buttons and focus in the viewer, on the built site (render first):
+  - reset fits the image to the space it has now, after the caption was
+    hidden or shown while zoomed;
   - an untouched image fits again when its caption changes size, as with math
     typeset late;
 
@@ -72,6 +74,25 @@ const press = async (page, ...keys) => {
   }
   return look(page);
 };
+
+// Page G, a figure with a caption, in a low window, where the band matters.
+{
+  const page = await go("examples/g-captions-r.html", 3, 600);
+  const first = await look(page);
+  const same = (s) =>
+    Math.abs(s.height - first.height) < 3 && s.bottom <= s.room;
+  check("fits above the caption", same(first), first);
+  let s = await press(page, "c", "+", "c", "0");
+  check("reset after the caption came back", same(s), [first, s]);
+  s = await press(page, "c", "+", "c", "-", "-", "-");
+  check("zoomed out after the caption came back", same(s), [first, s]);
+  s = await press(page, "+", "c", "0");
+  check("reset uses the caption's room", s.height > first.height + 20, [
+    first,
+    s,
+  ]);
+  await page.close();
+}
 
 // A caption that grows after the image opened, as math typeset late does.
 {

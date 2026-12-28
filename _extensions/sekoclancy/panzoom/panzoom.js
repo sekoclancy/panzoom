@@ -1070,7 +1070,18 @@
     const untouched = atOpening();
     showFooter();
     if (untouched) fit();
-    else contain();
+    else if (pz) {
+      const s = pz.getScale(),
+        p = pz.getPan();
+      fit(true);
+      const o = pz.getOptions();
+      pz.zoom(Math.min(o.maxScale, Math.max(o.minScale, s)), {
+        animate: false,
+        force: true,
+      });
+      pz.pan(p.x, p.y, { animate: false, force: true });
+      contain();
+    }
   }
 
   // The sheet: a list of every control, with its keys, and of the gestures.
@@ -1577,10 +1588,6 @@
     });
   }
 
-  // Back to the opening view, without Panzoom's default animation: it
-  // transitions scale and (unscaled) translate separately, and when the
-  // opening scale is tiny (a whole collage) the translate is huge, so the
-  // image flies far off-screen mid-animation and snaps back.
   // Tells screen readers what a turn did; on the screen it shows by itself.
   function say(text) {
     spoken.textContent = "";
@@ -1648,10 +1655,11 @@
           : "Flipped back",
     );
   }
+  // Back to the opening view, fitted to the space there is now. Not with
+  // Panzoom's own animated reset: it moves scale and (unscaled) translate
+  // separately, so a collage opened tiny flies far off the screen.
   function resetView() {
-    stopBounce();
-    held = { x: null, y: null };
-    if (pz) pz.reset({ animate: false });
+    if (pz) fit(true);
   }
   // The reset key and button: the opening view, with any turn or flip
   // undone. The angle goes to the nearest full turn, the short way back.
@@ -1663,7 +1671,7 @@
     }
     glide(() => {
       turned = { angle: 360 * Math.round(turned.angle / 360), mirror: 1 };
-      fit(true);
+      resetView();
     }, TURN_MS);
     say("Rotation and flip undone");
   }
