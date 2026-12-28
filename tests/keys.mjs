@@ -5,6 +5,7 @@
   - an untouched image fits again when its caption changes size, as with math
     typeset late;
   - a button that reaches its limit keeps the focus, and does nothing more;
+  - a held key does its action once, except to move, zoom or scroll;
 
   Usage, from tests/:
     npm run keys
@@ -149,6 +150,34 @@ const press = async (page, ...keys) => {
     (await place()) === "3 / 3" && s.focus === "Next image",
     [await place(), s.focus],
   );
+  await page.close();
+}
+
+// A key held down: its first press, then two repeats.
+{
+  const page = await go("index.html");
+  const hold = async (key) => {
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.down(key);
+      await wait(150);
+    }
+    const s = await look(page);
+    await page.keyboard.up(key);
+    await wait(250);
+    return s;
+  };
+  const first = await look(page);
+  check("? held opens the list", (await hold("?")).list, null);
+  check("? held closes it", !(await hold("?")).list, null);
+  check("c held hides the caption", !(await hold("c")).caption, null);
+  check("c held shows it", (await hold("c")).caption, null);
+  await press(page, "?");
+  const s = await hold("Escape");
+  check("Esc held closes the list only", s.open && !s.list, s);
+  const z = await hold("+");
+  check("+ held goes on zooming", z.height > first.height * 1.4, [first, z]);
+  await page.focus(".panzoom-close");
+  check("Enter held on Close closes", !(await hold("Enter")).open, null);
   await page.close();
 }
 

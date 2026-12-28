@@ -2430,6 +2430,14 @@
     const active = document.activeElement;
     const onControl = active !== overlay && overlay.contains(active);
     const action = actionOf(e.key);
+    // Held down, only moving, zooming and scrolling go on.
+    if (
+      e.repeat &&
+      !/^(Arrow\w+|Page\w+|Home|End|Tab)$/.test(e.key) &&
+      !/^zoom/.test(action) &&
+      !(e.key === " " && active.classList.contains("panzoom-scrollable"))
+    )
+      return;
     if (e.key === "Tab") {
       // Focus trap: cycle through the viewer's own controls.
       const list = focusables(),
@@ -2605,7 +2613,8 @@
     const t = target(e);
     if (!t) return;
     e.preventDefault();
-    open(t);
+    // Not a key still held from closing the viewer.
+    if (!e.repeat) open(t);
   });
 
   // Make marked images reachable with Tab and announced as buttons. An

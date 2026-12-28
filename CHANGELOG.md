@@ -30,6 +30,9 @@
   line was hidden or shown while zoomed.
 - A button that reaches its limit keeps the focus. Enter pressed once more no
   longer resets the zoom, or goes back an image.
+- A key held down does its action once: Enter on the close button no longer
+  opens the viewer again. Holding a key still pans, zooms, scrolls, and changes
+  images.
 - An image fits the space above a caption whose math or font loads late.
 
 ## 0.6.1
