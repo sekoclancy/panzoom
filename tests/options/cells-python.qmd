@@ -14,6 +14,8 @@ expect-errors:
   - "property name gruop is invalid"
   - "ℹ The error happened in location panzoom:gruop, in the cell starting `plt.plot([3, 4])`."
   - "ℹ Did you mean group?"
+  - 'Field "description" has value 2024, which must instead be a string or a list of strings'
+  - "ℹ The error happened in location panzoom:description, in the cell starting `x = 10`."
 ---
 
 Mistakes in `#| panzoom:` cell options, as Jupyter passes them (sorted by name),
@@ -38,3 +40,13 @@ plt.plot([1, 2])
 plt.plot([3, 4])
 ```
 :::
+
+```{python}
+#| panzoom:
+#|   description: 2024
+
+x = 10
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```

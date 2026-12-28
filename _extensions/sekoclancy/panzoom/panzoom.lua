@@ -281,7 +281,7 @@ local function check(key, spec, value, text, shown, where)
   elseif spec.kind == "string" then
     ok, expected = text ~= nil and type(value) ~= "boolean", "a string"
   elseif spec.kind == "strings" then
-    ok, expected = text ~= nil and type(value) ~= "boolean", "a string or a list of strings"
+    ok, expected = text ~= nil and type(value) == "string", "a string or a list of strings"
   elseif spec.kind == "color" then
     ok, expected = text ~= nil and type(value) ~= "boolean" and not text:find("[;{}<]"), "a CSS color"
   else

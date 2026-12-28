@@ -22,6 +22,8 @@
 - `.nopanzoom` on a labeled figure works inside a `.panzoom` div.
 - An image with a link and a caption keeps its link inside a `.panzoom` div or
   cell when lightbox is on.
+- A description that is only a number is reported as an error, not left out
+  without a word. Put it in quotes to show it.
 
 ## 0.6.1
 

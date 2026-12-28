@@ -42,6 +42,8 @@ expect-errors:
   - "ℹ keys applies to the whole document. Set it under panzoom: in the YAML header."
   - "property name order is invalid"
   - "ℹ The error happened in location panzoom:order, in the cell starting `plot(9)`."
+  - 'Field "description" has value 2024, which must instead be a string or a list of strings'
+  - "ℹ The error happened in location panzoom:description, in the cell starting `plot(10)`."
 ---
 
 Mistakes in `#| panzoom:` cell options (also in a cell inside a `.panzoom` div),
@@ -108,4 +110,11 @@ plot(6)
 #|   max-zoom: 3
 
 plot(9)
+```
+
+```{r}
+#| panzoom:
+#|   description: 2024
+
+plot(10)
 ```
