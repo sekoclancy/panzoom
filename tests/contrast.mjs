@@ -5,16 +5,21 @@
   (Quarto's toggle, set through its localStorage key before the page
   loads), and measures the WCAG contrast ratio of every visible piece of
   text in the page content and, with the first marked image opened, in
-  the viewer: the text color against the background behind it, found by
-  stacking the background colors of the element and its ancestors (alpha
-  included). Text below 4.5:1 (3:1 for large text: 24 px, or 18.66 px
-  bold) is reported, grouped by element and colors.
+  the viewer and its list of all controls: the text color against the
+  background behind it, found by stacking the background colors of the
+  element and its ancestors (alpha included). Text below 4.5:1 (3:1 for
+  large text: 24 px, or 18.66 px bold) is reported, grouped by element
+  and colors.
 
   The viewer must also follow the page's theme, as Quarto's lightbox
   does: its caption band takes the page's background and text colors
   (`theme ok`; `THEME FAILED` names the colors that differ).
 
-  Not measured: text over images or gradients, typeset math (MathJax,
+  The list has a gradient over its background color, for the shadows at its
+  ends, so axe can't tell its contrast (panel.mjs); here it is measured against
+  that color.
+
+  Not measured: text over images or other gradients, typeset math (MathJax,
   KaTeX), and Quarto's page chrome (navbar, sidebar, footer).
 
   Usage: render first, then from tests/:
@@ -211,7 +216,7 @@ async function checkPage(browser, base, file, dark) {
   );
   const main = await page.evaluate(measure, root);
   const found = main.low.map((g) => ({ ...g, where: "page" }));
-  const checked = { page: main.checked, viewer: 0 };
+  const checked = { page: main.checked, viewer: 0, list: null };
   let theme = null;
   // null: no image to open on this page.
   let opened = null;
@@ -260,6 +265,21 @@ async function checkPage(browser, base, file, dark) {
       });
       checked.viewer = viewer.checked;
       found.push(...viewer.low.map((g) => ({ ...g, where: "viewer" })));
+      // The list of all controls, where the toolbar has its button.
+      const listed = await page.evaluate(() => {
+        const button = document.querySelector(".panzoom-hint-toggle");
+        if (!button.checkVisibility()) return false;
+        button.click();
+        return true;
+      });
+      if (listed) {
+        const list = await page.evaluate(
+          measure,
+          ".panzoom-overlay.open .panzoom-sheet",
+        );
+        checked.list = list.checked;
+        found.push(...list.low.map((g) => ({ ...g, where: "list" })));
+      }
     }
   }
   await page.close();
@@ -311,7 +331,8 @@ try {
         found.length +
         (Array.isArray(theme) && theme.length ? 1 : 0) +
         (opened === false ? 1 : 0) +
-        (checked.page === 0 ? 1 : 0);
+        (checked.page === 0 ? 1 : 0) +
+        (checked.list === 0 ? 1 : 0);
       const themeNote =
         theme === null
           ? ""
@@ -321,7 +342,7 @@ try {
               ? `, THEME FAILED (${theme.join("; ")})`
               : ", theme ok";
       console.log(
-        `${name} (${scheme}): ${checked.page ? `${checked.page} text runs on the page` : "NO TEXT CHECKED on the page"}, ${opened === false ? "VIEWER DID NOT OPEN" : `${checked.viewer} in the viewer`}${themeNote}, ` +
+        `${name} (${scheme}): ${checked.page ? `${checked.page} text runs on the page` : "NO TEXT CHECKED on the page"}, ${opened === false ? "VIEWER DID NOT OPEN" : `${checked.viewer} in the viewer`}${checked.list === null ? "" : checked.list ? `, ${checked.list} in the list` : ", NO TEXT CHECKED in the list"}${themeNote}, ` +
           (found.length ? `${found.length} LOW CONTRAST` : "ok"),
       );
       for (const g of found.sort((a, b) => a.ratio - b.ratio)) {
