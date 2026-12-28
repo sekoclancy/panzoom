@@ -37,6 +37,8 @@
   buttons do, not around the middle of the window.
 - Letter keys work with Caps Lock on.
 - An image fits the space above a caption whose math or font loads late.
+- Links in the caption and description have the color of the slide theme on
+  revealjs slides, and are readable on a dark one.
 
 ## 0.6.1
 

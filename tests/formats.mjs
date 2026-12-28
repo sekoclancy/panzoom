@@ -186,6 +186,22 @@ async function checkDeck(browser, base) {
     ),
   );
   check(`${name}: caption in the slide font`, fonts[0] === fonts[1], fonts);
+  // A link in the caption has the color of a link on a slide.
+  const links = await page.evaluate(() =>
+    [".panzoom-caption", ".reveal .slides section.present"].map((s) => {
+      const a = document.createElement("a");
+      a.href = "#";
+      document.querySelector(s).append(a);
+      const c = getComputedStyle(a).color;
+      a.remove();
+      return c;
+    }),
+  );
+  check(
+    `${name}: caption link in the slide's color`,
+    links[0] === links[1],
+    links,
+  );
   // Slides have no Bootstrap to give buttons the font size around them.
   const button = await page.evaluate(() => {
     const b = document.querySelector(".panzoom-toolbar button");

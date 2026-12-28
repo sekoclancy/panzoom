@@ -34,7 +34,7 @@ a.panzoom-link:focus-visible { outline: none; }
   --panzoom-backdrop: rgba(0, 0, 0, 0.7);
   --panzoom-panel-bg: var(--quarto-body-bg, var(--bs-body-bg, Canvas));
   --panzoom-panel-fg: var(--quarto-body-color, var(--bs-body-color, CanvasText));
-  --panzoom-link: var(--bs-link-color, LinkText);
+  --panzoom-link: var(--bs-link-color, var(--r-link-color, LinkText));
   /* Shared default for the close button, the previous/next pair, the
      counter, and the status, each stylable on its own below. */
   --panzoom-button-bg: rgba(0, 0, 0, 0.6);
