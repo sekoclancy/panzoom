@@ -250,12 +250,10 @@
   // Where the caption band is now (see place()): opts.descPosition, or
   // bottom instead of left or right on a narrow screen.
   let side = "bottom";
-  // Whether the viewer was opened with the mouse or a tap (see close()),
-  // and whether by a tap (see hintParts()).
-  let byPointer = false,
-    byTouch = false;
-  // Whether the hint line names the touch gestures: set when a tap opens
-  // the viewer, and by each press of the hint button (see hintParts()).
+  // Whether the viewer was opened with the mouse or a tap (see close()).
+  let byPointer = false;
+  // Whether the hint line names the touch gestures: a tap opened the viewer
+  // (see hintParts()).
   let touchHint = false;
   // The page's own inline overflow and scrollbar-gutter, put back on close.
   let pageStyle = null;
@@ -316,7 +314,7 @@
     clearTimeout(fadeTimer);
     fadeTimer = null;
     overlay.classList.remove("panzoom-toolbar-faded");
-    if (!overlay.classList.contains("open")) return;
+    if (!isOpen()) return;
     const delay = fadeDelay();
     if (delay == null) return;
     fadeTimer = setTimeout(() => {
@@ -388,7 +386,7 @@
     document.documentElement.requestFullscreen().then(
       () => {
         // Closed before the browser got there.
-        if (!overlay.classList.contains("open")) leaveFull();
+        if (!isOpen()) leaveFull();
       },
       () => {},
     );
@@ -402,8 +400,7 @@
       .catch(() => {})
       .then(() => {
         leavingFull = false;
-        if (pos && !overlay.classList.contains("open"))
-          window.scrollTo(pos.x, pos.y);
+        if (pos && !isOpen()) window.scrollTo(pos.x, pos.y);
       });
   }
   // The button shows only where the page can go full screen (not on an
@@ -501,22 +498,16 @@
     };
     const flag = (v, dflt) =>
       v !== undefined ? v !== "false" && v !== false : dflt;
-    const maxZoom =
-      d.panzoomMaxZoom !== undefined ? Number(d.panzoomMaxZoom) : o.maxZoom;
-    const fit = d.panzoomFit !== undefined ? d.panzoomFit : o.fit;
-    const bar = d.panzoomToolbar !== undefined ? d.panzoomToolbar : o.toolbar;
-    const pos =
-      d.panzoomDescPosition !== undefined
-        ? d.panzoomDescPosition
-        : o.descPosition !== undefined
-          ? o.descPosition
-          : pagePosition(el);
+    const maxZoom = Number(d.panzoomMaxZoom ?? o.maxZoom);
+    const fit = d.panzoomFit ?? o.fit;
+    const bar = d.panzoomToolbar ?? o.toolbar;
+    const pos = d.panzoomDescPosition ?? o.descPosition ?? pagePosition(el);
     return {
       fit: FITS.indexOf(fit) >= 0 ? fit : "auto",
       descPosition: POSITIONS.indexOf(pos) >= 0 ? pos : "bottom",
       toolbar: TOOLBARS.indexOf(bar) >= 0 ? bar : "bottom-right",
-      maxZoom: typeof maxZoom === "number" && maxZoom > 0 ? maxZoom : 4,
-      hint: hintMode(d.panzoomHint !== undefined ? d.panzoomHint : o.hint),
+      maxZoom: maxZoom > 0 ? maxZoom : 4,
+      hint: hintMode(d.panzoomHint ?? o.hint),
       caption: flag(d.panzoomCaption, flag(o.caption, true)),
       loop: flag(o.loop, false),
     };
@@ -731,10 +722,7 @@
   function galleryOf(el) {
     const g = groupOf(el);
     if (!g) return [el];
-    const all = Array.prototype.filter.call(
-      document.querySelectorAll(SELECTOR),
-      (x) => groupOf(x) === g && opens(x) && !otherRendering(x),
-    );
+    const all = marked(document).filter((x) => groupOf(x) === g);
     return all.includes(el) ? all : [el];
   }
 
@@ -930,23 +918,15 @@
       pz.destroy();
       pz = null;
     }
+    // The opening view is also where reset (0, see doubleZoom()) returns.
+    const start = contained((cx - d.w / 2) / s, (cy - d.h / 2) / s, s);
     const o = {
       canvas: true, // drag anywhere on the overlay, not just the image
       cursor: "grab",
       setTransform: paint,
       startScale: s,
-      // The opening view is also where reset (0, see doubleZoom()) returns.
-      startX: containAxis(
-        (cx - d.w / 2) / s,
-        s,
-        d.w,
-        w,
-        vw,
-        null,
-        a.x,
-        marginX,
-      ),
-      startY: containAxis((cy - d.h / 2) / s, s, d.h, h, vh, null, a.y, margin),
+      startX: start.x,
+      startY: start.y,
       minScale: Math.min(whole, s),
       maxScale: Math.max(opts.maxZoom, s),
     };
@@ -971,7 +951,7 @@
   // zoomed or panned one stays, and a reset fits it.
   const bandSize = () => `${footer.offsetWidth} ${footer.offsetHeight}`;
   function refit() {
-    if (!pz || !overlay.classList.contains("open")) return;
+    if (!pz || !isOpen()) return;
     if (bandSize() === fittedTo) return;
     const untouched = atOpening();
     showFooter();
@@ -983,32 +963,11 @@
   function atOpening() {
     if (!pz || !opening) return false;
     const p = pz.getPan(),
-      a = area(),
-      d = dims();
-    const ox = containAxis(
-        opening.x,
-        opening.s,
-        d.w,
-        d.across,
-        a.w,
-        null,
-        a.x,
-        marginX,
-      ),
-      oy = containAxis(
-        opening.y,
-        opening.s,
-        d.h,
-        d.down,
-        a.h,
-        null,
-        a.y,
-        margin,
-      );
+      c = contained(opening.x, opening.y, opening.s, { x: null, y: null });
     return (
       Math.abs(pz.getScale() - opening.s) < 1e-6 &&
-      (Math.abs(p.x - opening.x) < 0.5 || Math.abs(p.x - ox) < 0.5) &&
-      (Math.abs(p.y - opening.y) < 0.5 || Math.abs(p.y - oy) < 0.5)
+      (Math.abs(p.x - opening.x) < 0.5 || Math.abs(p.x - c.x) < 0.5) &&
+      (Math.abs(p.y - opening.y) < 0.5 || Math.abs(p.y - c.y) < 0.5)
     );
   }
 
@@ -1345,9 +1304,8 @@
   // to the left); `mg` the margin along the axis (see fit()).
   function containAxis(t, s, n, m, avail, hold, off, mg) {
     const size = m * s;
-    off = off || 0;
     if (size <= avail - 2 * mg) {
-      let h = hold === null || hold === undefined ? avail / 2 : hold - off;
+      let h = hold === null ? avail / 2 : hold - off;
       h = Math.min(avail - mg - size / 2, Math.max(mg + size / 2, h));
       return (off + h - n / 2) / s;
     }
@@ -1356,13 +1314,14 @@
     return (off + c - n / 2) / s;
   }
 
-  // The contained pan for (x, y) at scale s.
-  function contained(x, y, s) {
+  // The contained pan for (x, y) at scale s, with the image's center held at
+  // `at` along an axis where it fits (null: centered).
+  function contained(x, y, s, at = held) {
     const a = area(),
       d = dims();
     return {
-      x: containAxis(x, s, d.w, d.across, a.w, held.x, a.x, marginX),
-      y: containAxis(y, s, d.h, d.down, a.h, held.y, a.y, margin),
+      x: containAxis(x, s, d.w, d.across, a.w, at.x, a.x, marginX),
+      y: containAxis(y, s, d.h, d.down, a.h, at.y, a.y, margin),
     };
   }
 
@@ -1730,6 +1689,15 @@
     panPx(fx * overlay.clientWidth, fy * overlay.clientHeight, more);
   }
 
+  // Ends the view of the shown image, with its zoom and any turn.
+  function clearView() {
+    if (pz) pz.destroy();
+    pz = drawn = null;
+    turned = { angle: 0, mirror: 1 };
+    img.style.transform = "";
+    delete img.dataset.fit;
+  }
+
   // Shows gallery image `i`, fitted to the screen.
   function show(i) {
     stopBounce();
@@ -1753,14 +1721,7 @@
       "aria-label",
       `Image viewer${many ? `, image ${i + 1} of ${n}` : ""}`,
     );
-    if (pz) {
-      pz.destroy();
-      pz = null;
-    }
-    img.style.transform = "";
-    turned = { angle: 0, mirror: 1 };
-    drawn = null;
-    delete img.dataset.fit;
+    clearView();
     img.alt = el.alt || "";
     img.style.backgroundColor = backdropOf(el);
     const inline = el.currentSrc || el.src;
@@ -1864,11 +1825,10 @@
     clicked = point ? { el: el, fx: point.fx, fy: point.fy } : null;
     returnFocus = document.activeElement;
     byPointer = !!pointer;
-    byTouch = byPointer && lastPointer === "touch";
-    touchHint = byTouch;
+    touchHint = byPointer && lastPointer === "touch";
     gallery = galleryOf(el);
     const html = document.documentElement;
-    if (!overlay.classList.contains("open")) {
+    if (!isOpen()) {
       pageStyle = {
         overflow: html.style.overflow,
         gutter: html.style.scrollbarGutter,
@@ -1954,19 +1914,12 @@
     }
     closeSheet();
     stopBounce();
-    if (pz) {
-      pz.destroy();
-      pz = null;
-    }
+    clearView();
     // Forget the image being loaded (see load()), and stop downloading it.
     loadId++;
     clearTimeout(loadTimer);
     img.onload = img.onerror = null;
     img.removeAttribute("src");
-    img.style.transform = "";
-    turned = { angle: 0, mirror: 1 };
-    drawn = null;
-    delete img.dataset.fit;
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
     wake();
     restyle(null);
@@ -2123,7 +2076,7 @@
       '<div class="panzoom-panel panzoom-exclude">' +
       '<div class="panzoom-caption"></div>' +
       '<div class="panzoom-description"></div>' +
-      '<div class="panzoom-hint" id="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
+      '<div class="panzoom-hint"><span class="panzoom-hint-keys"></span>' +
       '<span class="panzoom-hint-gallery"><span class="panzoom-hint-sep">&nbsp;&middot; </span>' +
       '<span class="panzoom-hint-part"></span></span></div>' +
       "</div>" +
@@ -2423,7 +2376,7 @@
       if (resizeFrame) return;
       resizeFrame = requestAnimationFrame(() => {
         resizeFrame = 0;
-        if (!overlay.classList.contains("open")) return;
+        if (!isOpen()) return;
         place();
         showFooter();
         if (!overlay.classList.contains("panzoom-loading")) fit();
@@ -2439,7 +2392,7 @@
   // Browser shortcuts with Ctrl/Cmd/Alt, and function keys, pass through,
   // except Ctrl/Cmd+arrow (pan; see KEYS_PAN below).
   function onKey(e) {
-    if (!overlay?.classList.contains("open")) return;
+    if (!isOpen()) return;
     const pan =
       KEYS_PAN.indexOf(e.key) >= 0 && (e.ctrlKey || e.metaKey) && !e.altKey;
     if (!pan && (e.ctrlKey || e.metaKey || e.altKey)) return;
@@ -2510,7 +2463,7 @@
   // slide change. A history entry left behind is stepped over later (see
   // the popstate listener).
   document.addEventListener("slidechanged", () => {
-    if (overlay?.classList.contains("open")) close(true);
+    if (isOpen()) close(true);
   });
 
   window.addEventListener("popstate", (e) => {
@@ -2518,14 +2471,14 @@
     // A viewer opened in full screen has no entry (see `inFullscreen`), so
     // Back or Forward moves the page under it, such as to another revealjs
     // slide: close the viewer too.
-    if (inFullscreen && !inHistory && overlay?.classList.contains("open")) {
+    if (inFullscreen && !inHistory && isOpen()) {
       close(true);
       return;
     }
     if (stepping && !ours) {
       stepping = false;
       // Opened again before the step back landed: add its entry now.
-      if (overlay.classList.contains("open") && !inFullscreen) {
+      if (isOpen() && !inFullscreen) {
         pageAddress = location.href;
         history.pushState({ panzoom: true }, "");
         inHistory = true;
@@ -2551,12 +2504,7 @@
   // likely (see `inFullscreen`), so close the viewer too.
   [document].concat(framedIn.map((f) => f.doc)).forEach((doc) => {
     doc.addEventListener("fullscreenchange", () => {
-      if (
-        inFullscreen &&
-        !isFullscreen() &&
-        overlay?.classList.contains("open")
-      )
-        close();
+      if (inFullscreen && !isFullscreen() && isOpen()) close();
     });
   });
   // Reloaded with the viewer open: its entry stays, but the viewer doesn't.
