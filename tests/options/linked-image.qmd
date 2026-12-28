@@ -1,0 +1,15 @@
+---
+title: "A linked image in a `.panzoom` div"
+filters:
+  - panzoom
+lightbox: auto
+expect-errors: []
+expect-html:
+  - 'href="https://example.com/kept"'
+expect-no-html:
+  - 'class="panzoom-link"'
+---
+
+::: {.panzoom}
+[![A linked image.](../images/example-screenshot.jpg)](https://example.com/kept)
+:::

@@ -26,6 +26,8 @@
                        must keep working
     nopanzoom-figure.qmd
                        a labeled `.nopanzoom` figure in a `.panzoom` div
+    linked-image.qmd   an image with a link in a `.panzoom` div, with
+                       lightbox on, which must keep the link
     toolbar-buttons.qmd, toolbar-names.qmd
                        toolbar-buttons: without `help`, which renders with a
                        warning, and with names it doesn't know

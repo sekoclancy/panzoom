@@ -20,6 +20,8 @@
 - A cell option named `order` is reported as unknown, as others are, instead of
   stopping the render with a Lua error.
 - `.nopanzoom` on a labeled figure works inside a `.panzoom` div.
+- An image with a link and a caption keeps its link inside a `.panzoom` div or
+  cell when lightbox is on.
 
 ## 0.6.1
 
