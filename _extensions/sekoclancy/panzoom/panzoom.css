@@ -253,6 +253,10 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-toolbar [aria-disabled="true"] { opacity: 0.3; cursor: default; }
 .panzoom-toolbar button:focus-visible {
   outline: 2px solid var(--panzoom-toolbar-fg); outline-offset: -2px;
+  /* The outline of the icons, if set, on both sides of the ring, over the
+     shadow Quarto gives everything focused. */
+  box-shadow: 0 0 0 1px var(--panzoom-toolbar-outline), inset 0 0 0 3px var(--panzoom-toolbar-outline),
+    var(--quarto-focus-ring-shadow, 0 0 transparent);
 }
 /* Each toolbar button shows its name, and its key if it has one, in a tooltip, above the toolbar (below
    it with `toolbar: top`), on hover with a mouse and on keyboard focus. Not

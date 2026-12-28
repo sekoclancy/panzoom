@@ -8,7 +8,8 @@
   - with every button, the toolbar stays on a phone's screen for each place,
     clear of the close button and the counter;
   - on a wide screen the counter is clear of the toolbar and the caption, for
-    each place of both.
+    each place of both;
+  - the focus ring has the outline of the icons, if set.
 
   Usage, from tests/:
     npm run toolbar
@@ -197,6 +198,32 @@ const keys = await p.$$eval(".panzoom-toolbar button", (l) =>
 );
 check("their keys", keys.join() === "Shift+r,r,f", keys);
 await p.close();
+
+// The focus ring of a button takes the outline of bare icons, if set.
+{
+  const q = await go();
+  const ring = async (color) => {
+    await q.$eval(
+      ".panzoom-overlay",
+      (o, c) => o.style.setProperty("--panzoom-toolbar-outline", c),
+      color,
+    );
+    await q.keyboard.press("Shift");
+    await q.focus(".panzoom-zoom-in");
+    return q.$eval(
+      ".panzoom-zoom-in",
+      (b) => getComputedStyle(b).boxShadow.match(/rgba?\([^)]*\)/g) || [],
+    );
+  };
+  const quarto = "rgb(255, 255, 255)"; // Quarto's own, in the page color
+  let r = await ring("rgba(0, 0, 0, 0.8)");
+  const dark = "rgba(0, 0, 0, 0.8)";
+  check("outlined focus ring", r.join() === [dark, dark, quarto].join(), r);
+  r = await ring("transparent");
+  const none = "rgba(0, 0, 0, 0)";
+  check("no outline by default", r.join() === [none, none, quarto].join(), r);
+  await q.close();
+}
 
 // Every button on a phone, in a gallery (with a counter), for each place.
 const PLACES = [

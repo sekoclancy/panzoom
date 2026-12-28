@@ -41,6 +41,8 @@
   revealjs slides, and are readable on a dark one.
 - The gallery counter is clear of a toolbar at the top left when the caption is
   at the top.
+- The focus ring of a toolbar button has the outline set with
+  `--panzoom-toolbar-outline`, so it shows on a light image with bare icons.
 
 ## 0.6.1
 
