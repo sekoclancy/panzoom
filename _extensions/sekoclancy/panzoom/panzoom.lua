@@ -558,6 +558,21 @@ local function extension_version()
   return dofile(quarto.utils.resolve_path("panzoom-version.lua"))["panzoom-version"]().text
 end
 
+-- The file of the viewer to load, "js" or "css": the minified copy, unless
+-- the readable file has changed since it was made (tests/minify.mjs).
+local function viewer_file(kind)
+  local function read(name)
+    local file = io.open(quarto.utils.resolve_path(name), "rb")
+    if not file then return "" end
+    local text = file:read("a")
+    file:close()
+    return text
+  end
+  local small, source = "viewer.min." .. kind, "panzoom." .. kind
+  local made_from = read(small):match("^/%* %S+ (%x+), minified")
+  return made_from == pandoc.utils.sha1(read(source)) and small or source
+end
+
 local function has(classes, name)
   return classes ~= nil and classes:includes(name)
 end
@@ -921,8 +936,8 @@ local function setup(meta)
     name = "panzoom",
     version = extension_version(),
     -- Panzoom (https://github.com/timmywil/panzoom), then the viewer
-    scripts = { "panzoom.min.js", "panzoom.js" },
-    stylesheets = { "panzoom.css" },
+    scripts = { "panzoom.min.js", viewer_file("js") },
+    stylesheets = { viewer_file("css") },
   })
   quarto.doc.include_text(
     "in-header",

@@ -67,11 +67,19 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    (cd tests && npm run demo)
    ```
 
-2. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
+2. Build the small copies of the viewer that pages load, and commit them if they
+   changed. Until then, pages load `panzoom.js` and `panzoom.css` themselves, so
+   this isn't needed while working on them:
+
+   ```bash
+   (cd tests && npm run minify)
+   ```
+
+3. In `CHANGELOG.md`, rename `## Unreleased` to the new version. Set the same
    `version:` in `_extensions/sekoclancy/panzoom/_extension.yml`, and commit as
    "Bump version to X.Y.Z".
 
-3. Render the whole site, run every suite, then render the accessibility check
+4. Render the whole site, run every suite, then render the accessibility check
    into `_site-axe/` and test it. With `caddy run`, each page under `/axe/`
    lists its axe violations:
 
@@ -95,14 +103,14 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    (cd tests && npm run bench:save)
    ```
 
-4. Check that every page loads the new version. This should print one folder,
+5. Check that every page loads the new version. This should print one folder,
    `panzoom-X.Y.Z`:
 
    ```bash
    grep -rhoE --include='*.html' 'quarto-contrib/panzoom-[0-9.]+' docs | sort -u
    ```
 
-5. Push, tag, and release, with the version section of `CHANGELOG.md` as the
+6. Push, tag, and release, with the version section of `CHANGELOG.md` as the
    notes:
 
    ```bash
@@ -114,7 +122,7 @@ Biome's version is pinned in `tests/package.json`; its settings are in
    gh release create v$v --title v$v --notes-file notes.md
    ```
 
-6. Publish the site as rendered. gh-pages has no prek config, so the variable
+7. Publish the site as rendered. gh-pages has no prek config, so the variable
    lets its commit through:
 
    ```bash

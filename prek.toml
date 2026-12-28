@@ -9,7 +9,7 @@
 # vendored or generated files
 exclude = '''(?x)^(
   rv/
-  | _extensions/sekoclancy/panzoom/panzoom\.min\.js$
+  | _extensions/sekoclancy/panzoom/(panzoom\.min\.js|viewer\.min\.(js|css))$
 )'''
 
 [[repos]]
