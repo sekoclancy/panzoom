@@ -1,3 +1,14 @@
+## Unreleased
+
+### Changed
+
+- panzoom needs Quarto 1.9.36 or later.
+
+### Fixed
+
+- A filter listed before panzoom, such as highlight-text, now changes the text
+  of descriptions too, not only of captions.
+
 ## 0.6.1
 
 ### Added

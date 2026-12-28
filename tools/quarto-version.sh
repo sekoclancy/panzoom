@@ -19,11 +19,11 @@ OPTIONS:
   --no-prune    keep the quarto environment in the uv cache
 
 ARGUMENTS:
-  VERSION       a quarto-cli release on PyPI (1.4 or later)
+  VERSION       a quarto-cli release on PyPI (1.9.36 or later)
 
 EXAMPLES:
-  $0 1.8.27
-  $0 --no-prune 1.8.27
+  $0 1.9.36
+  $0 --no-prune 1.9.36
 EOF
 }
 

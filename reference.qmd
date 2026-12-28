@@ -14,6 +14,9 @@ header, or in `_quarto.yml` for a whole project. Set options under `panzoom:` in
 the document header, under `#| panzoom:` in a code cell, or as attributes on a
 selected markdown image. Cell and image options override document options.
 
+Other filters can be listed before or after panzoom. Either way, they also reach
+the text of captions and descriptions.
+
 panzoom works in HTML output, revealjs slides and dashboards included. Formats
 without JavaScript, such as PDF, Word, epub, and Markdown, render as usual, with
 plain images and the panzoom options ignored.
