@@ -363,7 +363,7 @@ const kbd = await page.$$eval(".panzoom-sheet-rows button", (l) =>
     .map((b) => b.querySelector("kbd").textContent)
     .filter((k) => /^(Shift.)?[rf]$/i.test(k)),
 );
-check("keys shown", kbd.join() === "r,Shift+R,f", kbd);
+check("keys shown", kbd.join() === "r,Shift+r,f", kbd);
 await page.keyboard.press("?");
 // Closing undoes it.
 await page.evaluate(() => window.QuartoPanzoom.close());

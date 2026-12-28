@@ -10,6 +10,7 @@
 - The `0` key and the reset button also undo rotations and flips. A double-click
   still goes back to the opening view without undoing them. The button is now
   named "Reset view".
+- The key for "Rotate left" is shown as Shift+r, not Shift+R.
 
 ### Fixed
 

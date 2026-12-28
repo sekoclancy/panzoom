@@ -189,7 +189,7 @@ const keys = await p.$$eval(".panzoom-toolbar button", (l) =>
     .map((b) => b.getAttribute("aria-keyshortcuts"))
     .filter((k) => /r|f/i.test(k || "")),
 );
-check("their keys", keys.join() === "Shift+R,r,f", keys);
+check("their keys", keys.join() === "Shift+r,r,f", keys);
 await p.close();
 
 // Every button on a phone, in a gallery (with a counter), for each place.

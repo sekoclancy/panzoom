@@ -564,7 +564,7 @@
 
   // A key as the hint line and the tooltips show it.
   const keyName = (k) =>
-    k === "Escape" ? "Esc" : /^[A-Z]$/.test(k) ? `Shift+${k}` : k;
+    k === "Escape" ? "Esc" : /^[A-Z]$/.test(k) ? `Shift+${k.toLowerCase()}` : k;
 
   // Names a toolbar button's first key in its tooltip (panzoom.css), and all
   // its keys for screen readers, apart from the button's name. The attribute
