@@ -209,10 +209,10 @@ and runs `npm test`, `options`, `standalone`, and `nojs` there:
 tools/quarto-version.sh 1.9.36    # from the repo root
 ```
 
-  | Quarto         | Result                                                                            |
-  | -------------- | --------------------------------------------------------------------------------- |
-  | 1.9.36, 1.11.9 | All pass                                                                          |
-  | 1.8.27         | Quarto stops with an error: it doesn't accept `at:` on the filter of an extension |
+  | Quarto                                                | Result                                                                            |
+  | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+  | 1.9.36, 1.9.38, 1.10.19, 1.11.9, 1.12.4 (pre-release) | All pass                                                                          |
+  | 1.8.27                                                | Quarto stops with an error: it doesn't accept `at:` on the filter of an extension |
 
 ## Demo
 
