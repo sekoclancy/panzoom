@@ -1,83 +1,22 @@
 /*
   panzoom: full-screen pan/zoom viewer for `.panzoom` images, built on
   Panzoom (https://github.com/timmywil/panzoom; panzoom.min.js, loaded first
-  as the global `Panzoom`).
+  as the global `Panzoom`), which does the panning and zooming. This file adds
+  the viewer around it. What each control and option does is on the website
+  (controls.qmd and reference.qmd); how it is done here, by the code.
 
-  Panzoom does the panning and zooming: drag (or one-finger drag) pans,
-  two-finger pinch zooms. This file adds the viewer around it: click image ->
-  overlay, wheel / trackpad pinch zooms toward the cursor, double-click (or a
-  double-tap; see doubleZoom()) zooms in at the opening view and resets
-  elsewhere, 0 resets the view, +/- zoom, Esc / x /
-  background click closes, c hides or shows the caption and description, h
-  the hint line, and ? lists all controls. The document's `keys:` option changes these keys (see KEYS).
-  The hint line names the mouse and keyboard controls, or the touch
-  gestures in a viewer opened by a tap.
+  From the page (panzoom.lua writes it):
+  - `window.PANZOOM_OPTIONS`, the document's options (see options() and
+    keys());
+  - `data-panzoom-*` on an <img>, its own options, which win over them;
+  - the nearest <figcaption>, for the caption, and the hidden `.panzoom-desc`
+    div that `data-panzoom-desc` names, for the description, both as Quarto
+    rendered them (math, citations, cross-references).
 
-  Toolbar: zoom out, zoom in, reset, then caption (hides or shows the
-  caption band, as c), hint (lists all controls, as ?), copy link, and full
-  screen (see toggleFull()).
-
-  Captions: the viewer shows the image's figure caption, taken from the
-  rendered page (the nearest <figcaption>), so "Figure N:" prefixes and
-  typeset math come through. Below it, the image's description: a copy
-  of the hidden `.panzoom-desc` div its `data-panzoom-desc` names, which
-  panzoom.lua made from the `description` attribute or cell option and
-  Quarto rendered with the page (citations, cross-references, math).
-
-  Caption position: `desc-position` (top, bottom, left or right; as for
-  Quarto's lightbox) puts the caption band above or below the image, or
-  beside it as a panel, and the image fits the rest of the screen. On a
-  screen narrower than NARROW, left and right show below, as lightbox
-  does.
-
-  Galleries: images with the same group are stepped through with the
-  prev/next buttons, a horizontal swipe, or bare Left/Right, which always
-  switch (never pan, even on a larger-than-screen image; Ctrl/Cmd+arrow is
-  for that, below). The group is `data-panzoom-group` (cell option), else
-  `data-group` (`group="..."` on a markdown image, as for Quarto's
-  lightbox), else `data-ref-parent` (subfigures of one figure, as Quarto's
-  lightbox groups them).
-
-  Panning: drag, Ctrl/Cmd+arrow (any direction; KEYS_PAN), Shift+wheel or
-  sideways trackpad scrolling (sideways), and Alt+wheel (up and down). The
-  image is kept on screen: centered in a direction where it fits, and
-  stopping at its ends where it doesn't.
-
-  Keyboard: marked images are focusable buttons that open on Enter or Space.
-  The open viewer takes focus, keeps Tab inside it, and gives focus back to
-  what had it before when it closes. That image shows its focus ring only if
-  the viewer was opened from the keyboard: opened with the mouse or a tap,
-  the ring stays hidden until the next key press, even when Esc closed it. A
-  caption or description too long for its panel is a Tab stop too, and the
-  arrows, Page Up/Down, Home, End and Space scroll it while it has focus.
-
-  Fit: by default (`fit: auto`) the viewer opens on the whole image, unless
-  it is a strip (at least 3 times wider than tall, or 3 times taller than
-  wide) that would show too thin to read (shorter than a quarter of the
-  screen height, or narrower than a quarter of its width): then it fills the
-  screen height from the left end (or the width from the top). The shape
-  condition keeps ordinary portrait photos whole on wide screens.
-  `fit: contain | height | width` forces one of these. Zooming out always
-  goes down to the whole image. A strip clicked on the page opens with the
-  clicked spot (its focal point) in the middle (as far as its ends allow);
-  opened from the keyboard, at its left end (or top). Reset (0)
-  returns to the opening view, unturned; a double-click once zoomed or
-  panned returns to it too, but keeps a turn.
-
-  Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
-  document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
-  loop: false, fit: "auto", descPosition (default: where the page puts the
-  caption, see pagePosition()), toolbar: "bottom-right", cssClass: "",
-  keys: {} };
-  cssClass is added to the viewer's classes, for styling it, and keys
-  rebinds the viewer's keys (see KEYS). A cell's `#| panzoom:` options
-  override maxZoom, hint, caption, fit, descPosition and toolbar per image,
-  via `data-panzoom-max-zoom`, `data-panzoom-hint`, `data-panzoom-caption`,
-  `data-panzoom-fit`, `data-panzoom-desc-position` and
-  `data-panzoom-toolbar` on the <img> (the last two also from
-  `desc-position="..."` and `toolbar="..."` on a markdown image). The styling options of a cell
-  or an image (`data-panzoom-css-class` and the colors, see STYLES) apply
-  while that image is shown, on top of the document's.
+  A gallery is the images with the same group: `data-panzoom-group` (cell
+  option), else `data-group` (`group="..."` on a markdown image), else
+  `data-ref-parent` (subfigures of one figure), as Quarto's lightbox groups
+  them.
 */
 (() => {
   const SELECTOR = "img.panzoom:not(.nopanzoom)";
@@ -403,9 +342,6 @@
         if (pos && !isOpen()) window.scrollTo(pos.x, pos.y);
       });
   }
-  // The button shows only where the page can go full screen (not on an
-  // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
-  // in full screen, which closes when full screen ends.
   // Hides a group with no button to show, and its divider: each one but the
   // first shown has one before it.
   function showGroups() {
@@ -436,6 +372,9 @@
             name !== "help" && !picked.includes(name),
           );
   }
+  // The button shows only where the page can go full screen (not on an
+  // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
+  // in full screen, which closes when full screen ends.
   function showFull() {
     const full = ownFull();
     fullBtn.hidden = inFullscreen || !document.fullscreenEnabled;
@@ -491,7 +430,7 @@
     const o = window.PANZOOM_OPTIONS || {};
     const d = el?.dataset || {};
     // `hint`: true or "show" (the default), "hide" (starts hidden), or
-    // false (none: no hint button, and the hint key does nothing).
+    // false (none: the hint key does nothing).
     const hintMode = (v) => {
       if (v === false || v === "false") return "none";
       return v === "hide" ? "hide" : "show";
@@ -2507,7 +2446,8 @@
       if (inFullscreen && !isFullscreen() && isOpen()) close();
     });
   });
-  // Reloaded with the viewer open: its entry stays, but the viewer doesn't.
+  // Reloaded with the viewer open, on slides: its entry stays, but the viewer
+  // doesn't. (Elsewhere the address opens it again.)
   if (history.state?.panzoom) history.replaceState(null, "");
 
   // Whether a marked image opens the viewer: not one inside the viewer, and

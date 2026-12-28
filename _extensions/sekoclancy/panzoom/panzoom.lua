@@ -13,17 +13,10 @@
 -- `lightbox: false` does).
 -- The document setting takes the forms Quarto's `lightbox:` does.
 --
--- Cell options (`max-zoom`, `hint`, `caption`, `group`, `fit`,
--- `desc-position`, `toolbar`, and the styling options below) become
--- `data-panzoom-*` attributes on the cell's images; document options
--- (`max-zoom`, `hint`, `caption`, `loop`, `fit`, `desc-position`,
--- `toolbar`, `css-class`, `keys`) go to
--- `window.PANZOOM_OPTIONS`; the document's color options
--- (`backdrop`, `panel-background`, `panel-color`, `link-color`) set the
--- viewer's CSS variables in a <style> rule. The styling options
--- (`css-class` and the colors) also work for one cell, or for one markdown
--- image as attributes (`![](x.png){.panzoom backdrop="black"}`); panzoom.js
--- applies them while that image is shown.
+-- Cell options, and options on a markdown image, become `data-panzoom-*`
+-- attributes on the images. Document options go to
+-- `window.PANZOOM_OPTIONS`, and the document's colors to a <style> rule that
+-- sets the viewer's CSS variables. See DOCUMENT_OPTIONS and CELL_OPTIONS.
 -- Captions and galleries are built in panzoom.js from the rendered page.
 -- A description (`description` on an image or cell) becomes a hidden
 -- `.panzoom-desc` div after the image's top-level block, which Quarto
@@ -592,8 +585,8 @@ local function take_early(doc)
   })
 end
 
--- A description's content. Its markdown is read here if it wasn't before:
--- the image came from another filter, or a shortcode changed the text.
+-- A description's content. Its markdown is read here if another filter added
+-- the image or changed the text.
 local function description_content(text)
   if early[text] and #early[text] > 0 then return table.remove(early[text], 1) end
   return pandoc.read(text, "markdown").blocks

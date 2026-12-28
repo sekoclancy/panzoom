@@ -145,8 +145,7 @@ a.panzoom-link:focus-visible { outline: none; }
   outline: 2px solid var(--panzoom-nav-fg); outline-offset: 2px;
 }
 
-/* Toolbar (zoom out, zoom in, reset, caption, hint, full screen): TOOLBAR_GAP
-   (panzoom.js) inside the space the image is shown in, in its bottom
+/* Toolbar: 10 px inside the space the image is shown in, in its bottom
    right corner by default (the `toolbar` option: a corner, centered at the
    bottom or top, or none). That space ends at the caption band, or beside a
    side panel (--panzoom-band-height and --panzoom-band-width, set by
@@ -193,16 +192,16 @@ a.panzoom-link:focus-visible { outline: none; }
 @media (max-width: 600px) {
   .panzoom-toolbar-top .panzoom-counter { top: calc(var(--pz-top) + 10px + var(--panzoom-toolbar-height, 2rem) + 8px); }
 }
-/* Faded out after --panzoom-toolbar-fade-delay with no input (panzoom.js),
-   but not while it has keyboard focus or the mouse is over it. A button
-   focused by a click or a tap doesn't keep it, nor a touch screen's hover,
-   which stays on the last button tapped. Only its opacity: the buttons
-   stay in the tab order and reachable by screen readers. */
 /* Windows high contrast would give the icons the system's button text color
    (black in a light theme) on this dark background. */
 @media (forced-colors: active) {
   .panzoom-toolbar { forced-color-adjust: none; }
 }
+/* Faded out after --panzoom-toolbar-fade-delay with no input (panzoom.js),
+   but not while it has keyboard focus or the mouse is over it. A button
+   focused by a click or a tap doesn't keep it, nor a touch screen's hover,
+   which stays on the last button tapped. Only its opacity: the buttons
+   stay in the tab order and reachable by screen readers. */
 .panzoom-toolbar { transition: opacity 0.3s; }
 .panzoom-toolbar-faded .panzoom-toolbar:not(:has(:focus-visible)) { opacity: 0; }
 @media (hover: hover) {
@@ -243,8 +242,7 @@ a.panzoom-link:focus-visible { outline: none; }
   display: grid; place-items: center; width: var(--panzoom-toolbar-gap); color: var(--panzoom-toolbar-fg);
 }
 .panzoom-toolbar-sep::before { content: ""; height: 0.75em; border-left: var(--panzoom-toolbar-divider); }
-/* Hover and keyboard focus put a dark square behind the button, by
-   default the background of the close button, so the focus ring shows on any image.
+/* Hover and keyboard focus put a lighter square behind the button.
    Not a touch screen's hover, which stays on the last button tapped. */
 .panzoom-toolbar button:focus-visible { background: var(--panzoom-toolbar-hover-bg); }
 @media (hover: hover) {
@@ -352,7 +350,8 @@ a.panzoom-link:focus-visible { outline: none; }
   .panzoom-sheet button { min-height: 2.75rem; }
 }
 /* A short bar below the icon marks the caption button while the caption
-   shows, and the hint button while the list of controls is open. */
+   shows, the flip button while the image is flipped, and the ? button while
+   the list of controls is open. */
 .panzoom-toolbar [aria-pressed="true"]::after,
 .panzoom-toolbar [aria-expanded="true"]::after {
   content: ""; position: absolute; left: 30%; right: 30%; bottom: 0.1em;
@@ -396,9 +395,7 @@ a.panzoom-link:focus-visible { outline: none; }
    image, or a panel beside it with its text centered up and down, and the
    buttons it would cover moved out of its way. */
 .panzoom-desc-top .panzoom-panel { top: 0; bottom: auto; }
-/* A panel beside the image is as wide as its text needs, between 12rem and
-   22rem (and no more than a third of the screen), so a short caption leaves
-   the image more room. */
+/* A short caption in a panel beside the image leaves the image more room. */
 .panzoom-desc-left .panzoom-panel,
 .panzoom-desc-right .panzoom-panel {
   top: 0; bottom: 0; box-sizing: border-box;
