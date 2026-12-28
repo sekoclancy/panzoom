@@ -1,15 +1,17 @@
-# Every panzoom option for a whole project, at its default. Copy this file next
-# to _quarto.yml, keep the options to change, and name it there:
+# All panzoom options, to set them once for a whole project:
 #
-#   metadata-files: [_panzoom.yml]
+# 1. Copy this file into the folder that has your _quarto.yml.
+# 2. Add this line to _quarto.yml, so that Quarto reads the copy:
+#      metadata-files: [_panzoom.yml]
+# 3. In the copy, change the values you want. The rest can stay as they are.
 #
-# An option set on a page wins over the same option here. Remove the # in front
-# of an option in a comment to use it.
+# If a page sets one of these options too, the page's value is used.
+#
+# The values below are the defaults. Most options in comments have no fixed
+# default (they follow the page or the figure).
 
 filters:
   - panzoom
-
-# css: panzoom.css           # a stylesheet of your own, next to _quarto.yml
 
 panzoom:
   # match: auto              # default: selected images only
