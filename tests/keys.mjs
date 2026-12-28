@@ -18,6 +18,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
+import { still } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CHROME =
@@ -33,39 +34,6 @@ function check(name, ok, got) {
   console.log(`FAILED ${name}: ${JSON.stringify(got)}`);
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-// Waits until the viewer is still: its image loaded, no glide or bounce
-// running (`panzoom-moving`), and the view the same for 5 frames.
-async function still(page) {
-  await page.evaluate(() => {
-    window.__still = null;
-  });
-  await page.waitForFunction(
-    () => {
-      const o = document.querySelector(".panzoom-overlay");
-      const img = o.querySelector("img");
-      const open = o.classList.contains("open");
-      const r = img.getBoundingClientRect();
-      const snap = JSON.stringify([
-        o.className,
-        r.x,
-        r.y,
-        r.width,
-        r.height,
-        img.style.transform,
-        o.querySelector(".panzoom-panel").offsetHeight,
-        o.querySelector(".panzoom-counter").textContent,
-        o.querySelector(".panzoom-sheet").hidden,
-        document.activeElement.className,
-      ]);
-      const busy =
-        open && (!img.complete || o.classList.contains("panzoom-moving"));
-      if (busy || window.__still?.snap !== snap)
-        window.__still = { snap, frames: 0 };
-      return window.__still.frames++ >= 5;
-    },
-    { polling: "raf", timeout: 5000 },
-  );
-}
 const browser = await puppeteer.launch({
   executablePath: CHROME,
   args: ["--no-sandbox", "--allow-file-access-from-files"],

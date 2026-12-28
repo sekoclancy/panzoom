@@ -19,6 +19,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { still } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -66,7 +67,6 @@ function serve(root) {
 
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
 function check(name, ok, got) {
   if (ok) return;
@@ -78,6 +78,11 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox"],
 });
 
+// Whether turns and zooms glide on `page`, or are there at once.
+const animate = (page, on) =>
+  page.emulateMediaFeatures(
+    on ? [] : [{ name: "prefers-reduced-motion", value: "reduce" }],
+  );
 const go = async (file, keys, sel = "img.panzoom", size) => {
   const page = await browser.newPage();
   await page.setViewport(size || { width: 1200, height: 800 });
@@ -96,13 +101,6 @@ const go = async (file, keys, sel = "img.panzoom", size) => {
   await page.waitForSelector(".panzoom-overlay.open img[data-fit]");
   await still(page);
   return page;
-};
-const still = async (page) => {
-  await wait(60);
-  await page.waitForFunction(
-    () => !document.querySelector(".panzoom-overlay.panzoom-moving"),
-  );
-  await wait(40);
 };
 // The image as drawn: its box, and its matrix without the scale, such as
 // "0 1 -1 0" for a quarter clockwise.
@@ -147,6 +145,9 @@ const pixel = (v, x, y) => {
 const near = (p, q, by) => Math.hypot(p[0] - q[0], p[1] - q[1]) < by;
 
 const page = await go("index.html");
+// No glides on this page, for its many turns, except where one could change
+// the result (three fast turns). They play on the other pages below.
+await animate(page, false);
 const start = await look(page);
 check("upright at first", start.way === "1 0 0 1", start);
 // What each key does to the image as it is on the screen.
@@ -207,7 +208,6 @@ check(
   [v, start],
 );
 await press(page, "r");
-await wait(80);
 check(
   "turn is spoken",
   (await look(page)).spoken === "Rotated right",
@@ -242,7 +242,6 @@ for (const [key, far] of [
   await page.keyboard.down("Control");
   for (let i = 0; i < 90; i++) await page.keyboard.press(key);
   await page.keyboard.up("Control");
-  await wait(500);
   const q = await still(page).then(() => look(page));
   check(`panned to the end with ${key}`, far(q), q);
 }
@@ -300,9 +299,11 @@ for (const keys of [["r"], ["r", "r"], ["R"], ["f"], ["r", "f", "+", "+"]]) {
   check(`the reset button undoes ${keys.join(" ")}`, isStart(z), z);
 }
 // Fast presses add up.
+await animate(page, true);
 z = await press(page, "r", "r", "r");
 check("three fast turns", z.way === "0 -1 1 0", z.way);
 await press(page, "0");
+await animate(page, false);
 // The panel.
 await page.keyboard.press("?");
 const rowOf = async (name) => {
@@ -311,7 +312,6 @@ const rowOf = async (name) => {
       .find((b) => b.textContent.startsWith(name))
       .click();
   }, name);
-  await wait(100);
   await still(page);
   return look(page);
 };
@@ -370,11 +370,11 @@ check("keys shown", kbd.join() === "r,Shift+r,f", kbd);
 await page.keyboard.press("?");
 // Closing undoes it.
 await page.evaluate(() => window.QuartoPanzoom.close());
-await wait(200);
+await still(page);
 await page.evaluate(() => {
   window.QuartoPanzoom.open(document.querySelector("img.panzoom"));
 });
-await wait(300);
+await still(page);
 z = await look(page);
 check("upright when opened again", z.way === "1 0 0 1", z.way);
 await page.close();
@@ -387,7 +387,6 @@ const g = await go(
 );
 await press(g, "r", "f");
 await press(g, "ArrowRight");
-await wait(400);
 z = await look(g);
 check("the next image is upright", z.way === "1 0 0 1", z.way);
 await g.close();
