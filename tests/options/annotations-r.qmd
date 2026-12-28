@@ -1,0 +1,23 @@
+---
+title: "Code annotations next to a description"
+filters:
+  - panzoom
+expect-errors: []
+expect-descriptions:
+  - "A description."
+expect-html:
+  - 'class="code-annotation-anchor"'
+  - 'class="code-annotation-container-grid"'
+---
+
+The note under the cell is Quarto's code annotation, and the description must
+not come between the two.
+
+```{r}
+#| panzoom:
+#|   description: "A description."
+
+plot(1) # <1>
+```
+
+1. Draws one point.

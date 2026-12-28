@@ -22,12 +22,16 @@
     filter-after-r.qmd, filter-after-python.qmd
                        another filter (_upper.lua), listed before or after
                        panzoom, which must reach the descriptions either way
+    annotations-r.qmd  a description on a cell with code annotations, which
+                       must keep working
     toolbar-buttons.qmd, toolbar-names.qmd
                        toolbar-buttons: without `help`, which renders with a
                        warning, and with names it doesn't know
   A page can also list `expect-warnings:`, the warnings about
   toolbar-buttons, and `expect-descriptions:`, the text of each description
   in the rendered page, in order (Quarto's curly quotes included).
+  `expect-html:` and `expect-no-html:` list text the rendered page must and
+  must not have in its HTML.
 
   options/_extensions is a symlink to the repo's _extensions/, as for
   standalone/. Usage, from tests/: node options.mjs
@@ -152,11 +156,17 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
   if (warned !== warnings)
     problems.push(`expected warnings "${warnings}", got "${warned}"`);
   const descs = expected(page, "expect-descriptions");
+  const html =
+    code === 0
+      ? fs.readFileSync(path.join(DIR, page.replace(/\.qmd$/, ".html")), "utf8")
+      : "";
+  if (code === 0) {
+    for (const t of expected(page, "expect-html") || [])
+      if (!html.includes(t)) problems.push(`not in the page: ${t}`);
+    for (const t of expected(page, "expect-no-html") || [])
+      if (html.includes(t)) problems.push(`in the page: ${t}`);
+  }
   if (descs && code === 0) {
-    const html = fs.readFileSync(
-      path.join(DIR, page.replace(/\.qmd$/, ".html")),
-      "utf8",
-    );
     const text = (h) =>
       h
         .replace(/<[^>]+>/g, "")

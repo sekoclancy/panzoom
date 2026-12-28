@@ -1154,9 +1154,9 @@ return {
     Pandoc = function(doc)
       if n_descriptions == 0 then return nil end
       local blocks = pandoc.Blocks({})
-      for _, block in ipairs(doc.blocks) do
+      local ids = {}
+      for i, block in ipairs(doc.blocks) do
         blocks:insert(block)
-        local ids = {}
         pandoc.Blocks({ block }):walk({
           Image = function(img)
             local id = img.attributes["data-panzoom-desc"]
@@ -1165,7 +1165,12 @@ return {
             end
           end,
         })
-        for _, id in ipairs(ids) do
+        -- Not between a cell and a list: Quarto looks for the notes of a
+        -- code annotation right after the cell.
+        local after = doc.blocks[i + 1]
+        local due = {}
+        if not (after and after.t == "OrderedList") then due, ids = ids, {} end
+        for _, id in ipairs(due) do
           if descriptions[id] then
             blocks:insert(pandoc.Div(description_content(descriptions[id]),
               pandoc.Attr(id, { "panzoom-desc" })))

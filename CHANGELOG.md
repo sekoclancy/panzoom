@@ -16,6 +16,7 @@
 
 - A filter listed before panzoom, such as highlight-text, now changes the text
   of descriptions too, not only of captions.
+- Code annotations work on a cell with a panzoom description.
 
 ## 0.6.1
 
