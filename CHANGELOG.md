@@ -33,6 +33,8 @@
 - A key held down does its action once: Enter on the close button no longer
   opens the viewer again. Holding a key still pans, zooms, scrolls, and changes
   images.
+- The + and - keys zoom around the middle of the space for the image, as the
+  buttons do, not around the middle of the window.
 - An image fits the space above a caption whose math or font loads late.
 
 ## 0.6.1

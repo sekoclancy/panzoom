@@ -2425,8 +2425,6 @@
     e.stopImmediatePropagation();
     e.preventDefault();
     if (e.type !== "keydown") return;
-    const cx = overlay.clientWidth / 2,
-      cy = overlay.clientHeight / 2;
     const active = document.activeElement;
     const onControl = active !== overlay && overlay.contains(active);
     const action = actionOf(e.key);
@@ -2471,17 +2469,12 @@
     else if (pan && e.key === "ArrowDown") panBy(0, 0.1, e.repeat);
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
-    else if (action === "reset") resetAll();
-    else if (action === "zoom-in") glide(() => zoomAt(1.25, cx, cy));
-    else if (action === "zoom-out") glide(() => zoomAt(0.8, cx, cy));
-    else if (action === "rotate-right") turn(1);
-    else if (action === "rotate-left") turn(-1);
-    else if (action === "flip") turn(0);
-    else if (action === "caption" || action === "hint") toggleFooter(action);
     else if (action === "help") {
       if (sheet.hidden) openSheet(false);
       else closeSheet();
     }
+    // The rest are rows of the list of all controls.
+    else if (action) ROWS.find((r) => r.keys === action).run();
   }
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("keyup", onKey, true);

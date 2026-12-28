@@ -6,6 +6,7 @@
     typeset late;
   - a button that reaches its limit keeps the focus, and does nothing more;
   - a held key does its action once, except to move, zoom or scroll;
+  - + and - zoom around the middle of the space, as the buttons do;
 
   Usage, from tests/:
     npm run keys
@@ -178,6 +179,18 @@ const press = async (page, ...keys) => {
   check("+ held goes on zooming", z.height > first.height * 1.4, [first, z]);
   await page.focus(".panzoom-close");
   check("Enter held on Close closes", !(await hold("Enter")).open, null);
+  await page.close();
+}
+
+// Page F, an image with its caption in a panel at the side.
+{
+  const page = await go("examples/f-cell-options-r.html", 9);
+  const first = await look(page);
+  check("in the middle, beside the panel", Math.abs(first.x - 600) > 50, first);
+  let s = await press(page, "+");
+  check("+ keeps the middle", Math.abs(s.x - first.x) < 2, [first.x, s.x]);
+  s = await press(page, "+", "-");
+  check("- keeps the middle", Math.abs(s.x - first.x) < 2, [first.x, s.x]);
   await page.close();
 }
 
