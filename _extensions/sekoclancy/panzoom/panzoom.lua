@@ -1087,6 +1087,11 @@ if quarto.Tabset then
     return el
   end
 end
+-- A labeled figure is a node of its own too, which the marking of a
+-- `.panzoom` div around it doesn't see.
+wrap_pass.FloatRefTarget = function(el)
+  if has(el.classes, "nopanzoom") then return opt_out(el) end
+end
 local unwrap = {
   Div = function(div)
     if div.attributes[WRAPPER] then return div.content end

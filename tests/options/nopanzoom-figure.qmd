@@ -1,0 +1,18 @@
+---
+title: "A labeled figure left out of a `.panzoom` div"
+filters:
+  - panzoom
+expect-errors: []
+expect-html:
+  - 'class="nopanzoom '
+expect-no-html:
+  - 'class="panzoom-link"'
+---
+
+::: {.panzoom}
+::::: {#fig-out .nopanzoom}
+![](../images/example-screenshot.jpg)
+
+A figure that doesn't open.
+:::::
+:::

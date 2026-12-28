@@ -19,6 +19,7 @@
 - Code annotations work on a cell with a panzoom description.
 - A cell option named `order` is reported as unknown, as others are, instead of
   stopping the render with a Lua error.
+- `.nopanzoom` on a labeled figure works inside a `.panzoom` div.
 
 ## 0.6.1
 

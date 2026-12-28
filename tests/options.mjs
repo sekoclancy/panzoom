@@ -24,6 +24,8 @@
                        panzoom, which must reach the descriptions either way
     annotations-r.qmd  a description on a cell with code annotations, which
                        must keep working
+    nopanzoom-figure.qmd
+                       a labeled `.nopanzoom` figure in a `.panzoom` div
     toolbar-buttons.qmd, toolbar-names.qmd
                        toolbar-buttons: without `help`, which renders with a
                        warning, and with names it doesn't know
