@@ -107,6 +107,7 @@ keyboard, at the left end or top). No image opens larger than its real size.
 Choose `contain` to always open the whole image, or `height` or `width` to force
 the corresponding fit. Reset (0, or a double-click once zoomed or panned)
 returns to this opening view, and zooming out always reaches the whole image.
+The 0 key and the reset button also undo rotations and flips.
 
 See [cell options](examples/f-cell-options-r.qmd), [captions and
 descriptions](examples/g-captions-r.qmd), and [wide and tall
@@ -159,18 +160,18 @@ Set `keys` in the document's `panzoom:` map. Each action accepts one key, a list
 of keys, or `false` to disable its binding. Omitted actions keep their defaults.
 
 ::: {.table-responsive}
-  | Action | Default | Behavior |
-  | --- | --- | --- |
-  | `caption` | `c` | Hide or show the caption and description. |
-  | `hint` | `h` | Hide or show the hint line. |
-  | `help` | `["?", "/"]` | Open or close the list of all controls. |
-  | `close` | `Escape` | Close the viewer. |
-  | `reset` | `"0"` | Return to the opening view. |
-  | `zoom-in` | `["+", "="]` | Zoom in. |
-  | `zoom-out` | `"-"` | Zoom out. |
-  | `rotate-right` | `r` | Turn the image a quarter clockwise. |
-  | `rotate-left` | `R` | Turn the image a quarter counterclockwise. |
-  | `flip` | `f` | Flip the image left to right, or back. |
+  | Action         | Default      | Behavior                                                  |
+  | ---            | ---          | ---                                                       |
+  | `caption`      | `c`          | Hide or show the caption and description.                 |
+  | `hint`         | `h`          | Hide or show the hint line.                               |
+  | `help`         | `["?", "/"]` | Open or close the list of all controls.                   |
+  | `close`        | `Escape`     | Close the viewer.                                         |
+  | `reset`        | `"0"`        | Return to the opening view, and undo rotations and flips. |
+  | `zoom-in`      | `["+", "="]` | Zoom in.                                                  |
+  | `zoom-out`     | `"-"`        | Zoom out.                                                 |
+  | `rotate-right` | `r`          | Turn the image a quarter clockwise.                       |
+  | `rotate-left`  | `R`          | Turn the image a quarter counterclockwise.                |
+  | `flip`         | `f`          | Flip the image left to right, or back.                    |
 :::
 
 ```yaml
@@ -228,7 +229,7 @@ toolbar:
   | Name          | Buttons                                            | By default   |
   | ---           | ---                                                | ---          |
   | `zoom`        | Zoom out, zoom in                                  | shown        |
-  | `reset`       | Reset zoom                                         | shown        |
+  | `reset`       | Reset view                                         | shown        |
   | `rotate`      | Rotate left, rotate right                          | left out     |
   | `flip`        | Flip                                               | left out     |
   | `caption`     | Caption, on an image with a caption or description | shown        |

@@ -5,7 +5,8 @@
   - on its side, the image fits the screen by its turned size, stays inside
     when panned, and zooms at the pointer;
   - zoomed in, a turn keeps the zoom and the spot in the middle;
-  - reset keeps the turn; another image, or closing, undoes it;
+  - reset (0 and the button) undoes the turn, a double-click keeps it;
+    another image, or closing, undoes it;
   - a page that uses r, R or f for something else keeps its own;
   - the panel's rows do the same, and screen readers hear what happened.
 
@@ -188,7 +189,11 @@ for (const keys of [
       Math.abs(v.h - (side ? v.nw : v.nh) * v.s) < 1,
     v,
   );
-  check(`${way}: nothing to reset`, !v.reset, v.reset);
+  check(
+    `${way}: something to reset only if turned`,
+    v.reset === (way !== start.way),
+    v.reset,
+  );
 }
 const v = await look(page);
 check(
@@ -206,8 +211,7 @@ check(
   (await look(page)).spoken,
 );
 
-// On its side: the wheel zooms at the pointer, pans stop at the ends, and
-// reset goes back to the opening view, still on its side.
+// On its side: the wheel zooms at the pointer, and pans stop at the ends.
 const side = await look(page);
 await page.mouse.move(640, 300);
 for (let i = 0; i < 12; i++) await page.mouse.wheel({ deltaY: -120 });
@@ -266,15 +270,36 @@ for (const k of ["r", "f", "r", "f"]) {
   );
 }
 check("zoomed past the screen for that", z0.w > 1200 && z0.h > 800, z0);
-z = await press(page, "0");
+// A double-click goes back to the opening view, still on its side; reset
+// undoes the turn too, by the key and by the button, zoomed in or not.
+const twice = async () => {
+  await page.mouse.click(600, 300, { count: 2 });
+  await still(page);
+  return look(page);
+};
+await press(page, "0", "r", "+", "+");
+z = await twice();
 check(
-  "reset keeps the turn",
-  z.way === side.way && Math.abs(z.s - side.s) < 1e-6 && !z.reset,
+  "a double-click keeps the turn",
+  z.way === side.way && Math.abs(z.s - side.s) < 1e-6 && z.reset,
   z,
 );
+const isStart = (q) =>
+  q.way === start.way && Math.abs(q.s - start.s) < 1e-6 && !q.reset;
+for (const keys of [["r"], ["r", "r"], ["R"], ["f"], ["r", "f", "+", "+"]]) {
+  await press(page, ...keys);
+  z = await press(page, "0");
+  check(`0 undoes ${keys.join(" ")}`, isStart(z), z);
+  await press(page, ...keys);
+  await page.click(".panzoom-reset");
+  await still(page);
+  z = await look(page);
+  check(`the reset button undoes ${keys.join(" ")}`, isStart(z), z);
+}
 // Fast presses add up.
 z = await press(page, "r", "r", "r");
-check("three fast turns", z.way === "1 0 0 1", z.way);
+check("three fast turns", z.way === "0 -1 1 0", z.way);
+await press(page, "0");
 // The panel.
 await page.keyboard.press("?");
 const rowOf = async (name) => {

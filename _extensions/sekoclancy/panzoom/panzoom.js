@@ -7,7 +7,7 @@
   two-finger pinch zooms. This file adds the viewer around it: click image ->
   overlay, wheel / trackpad pinch zooms toward the cursor, double-click (or a
   double-tap; see doubleZoom()) zooms in at the opening view and resets
-  elsewhere, 0 resets to fit, +/- zoom, Esc / x /
+  elsewhere, 0 resets the view, +/- zoom, Esc / x /
   background click closes, c hides or shows the caption and description, h
   the hint line, and ? lists all controls. The document's `keys:` option changes these keys (see KEYS).
   The hint line names the mouse and keyboard controls, or the touch
@@ -60,8 +60,9 @@
   `fit: contain | height | width` forces one of these. Zooming out always
   goes down to the whole image. A strip clicked on the page opens with the
   clicked spot (its focal point) in the middle (as far as its ends allow);
-  opened from the keyboard, at its left end (or top). Reset (0, or a
-  double-click once zoomed or panned) returns to the opening view.
+  opened from the keyboard, at its left end (or top). Reset (0)
+  returns to the opening view, unturned; a double-click once zoomed or
+  panned returns to it too, but keeps a turn.
 
   Options come from `window.PANZOOM_OPTIONS` (written by panzoom.lua from the
   document's `panzoom:` metadata): { maxZoom: 4, hint: true, caption: true,
@@ -1085,10 +1086,10 @@
     },
     {
       icon: "reset",
-      name: () => "Reset zoom",
+      name: () => "Reset view",
       keys: "reset",
-      run: () => glide(resetView),
-      works: () => !atOpening(),
+      run: resetAll,
+      works: () => !atOpening() || !isUpright(),
     },
     {
       icon: "rotate-right",
@@ -1267,7 +1268,7 @@
   }
 
   // Greys out the toolbar buttons that would do nothing: zoom out at the
-  // whole image, zoom in at max-zoom, reset at the opening view. A focused
+  // whole image, zoom in at max-zoom, reset at the opening view, unturned. A focused
   // button that greys out hands focus to one that still works, so focus
   // stays in the viewer.
   function updateToolbar() {
@@ -1276,7 +1277,7 @@
       s = pz.getScale();
     zoomOutBtn.disabled = s <= o.minScale + 1e-9;
     zoomInBtn.disabled = s >= o.maxScale - 1e-9;
-    resetBtn.disabled = atOpening();
+    resetBtn.disabled = atOpening() && isUpright();
     flipBtn.setAttribute("aria-pressed", String(turned.mirror < 0));
     const focused = document.activeElement;
     if (focused?.disabled && toolbar.contains(focused)) {
@@ -1628,6 +1629,20 @@
     stopBounce();
     held = { x: null, y: null };
     if (pz) pz.reset({ animate: false });
+  }
+  // The reset key and button: the opening view, with any turn or flip
+  // undone. The angle goes to the nearest full turn, the short way back.
+  function resetAll() {
+    if (!pz) return;
+    if (isUpright()) {
+      glide(resetView);
+      return;
+    }
+    glide(() => {
+      turned = { angle: 360 * Math.round(turned.angle / 360), mirror: 1 };
+      fit(true);
+    }, TURN_MS);
+    say("Rotation and flip undone");
   }
 
   // A double-click or double-tap at (px, py): at the opening view, zooms in
@@ -2045,7 +2060,7 @@
       '<span class="panzoom-toolbar-group">' +
       tool("zoom-out", "Zoom out", "panzoom-zoom-out") +
       tool("zoom-in", "Zoom in", "panzoom-zoom-in") +
-      tool("reset", "Reset zoom", "panzoom-reset") +
+      tool("reset", "Reset view", "panzoom-reset") +
       "</span>" +
       '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
       '<span class="panzoom-toolbar-group">' +
@@ -2123,7 +2138,7 @@
     // of the + and - keys.
     zoomOutBtn.addEventListener("click", () => zoomMiddle(0.8));
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
-    resetBtn.addEventListener("click", () => glide(resetView));
+    resetBtn.addEventListener("click", resetAll);
     captionBtn.addEventListener("click", () => toggleFooter("caption"));
     // A click from the keyboard (Enter or Space) has no detail count.
     hintBtn.addEventListener("click", (e) =>
@@ -2423,7 +2438,7 @@
     else if (pan && e.key === "ArrowDown") panBy(0, 0.1, e.repeat);
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
-    else if (action === "reset") glide(resetView);
+    else if (action === "reset") resetAll();
     else if (action === "zoom-in") glide(() => zoomAt(1.25, cx, cy));
     else if (action === "zoom-out") glide(() => zoomAt(0.8, cx, cy));
     else if (action === "rotate-right") turn(1);

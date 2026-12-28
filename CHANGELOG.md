@@ -3,6 +3,9 @@
 ### Changed
 
 - panzoom needs Quarto 1.9.36 or later.
+- The `0` key and the reset button also undo rotations and flips. A double-click
+  still goes back to the opening view without undoing them. The button is now
+  named "Reset view".
 
 ### Fixed
 

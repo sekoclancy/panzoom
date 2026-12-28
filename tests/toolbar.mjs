@@ -123,7 +123,7 @@ const ALL = [
 ];
 const ZOOM = "Zoom out, Zoom in",
   ROWS =
-    "Zoom in, Zoom out, Reset zoom, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen";
+    "Zoom in, Zoom out, Reset view, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen";
 const checkList = async ([list, want]) => {
   const p = await go(list);
   const got = await shown(p);
@@ -142,15 +142,15 @@ await Promise.all(
   [
     [
       null,
-      `${ZOOM}, Reset zoom, |, Caption, All controls, |, Copy link, Full screen`,
+      `${ZOOM}, Reset view, |, Caption, All controls, |, Copy link, Full screen`,
     ],
     [
       ALL,
-      `${ZOOM}, Reset zoom, |, Rotate left, Rotate right, Flip, |, Caption, All controls, |, Copy link, Full screen`,
+      `${ZOOM}, Reset view, |, Rotate left, Rotate right, Flip, |, Caption, All controls, |, Copy link, Full screen`,
     ],
     [
       ["zoom", "reset", "rotate", "help"],
-      `${ZOOM}, Reset zoom, |, Rotate left, Rotate right, |, All controls`,
+      `${ZOOM}, Reset view, |, Rotate left, Rotate right, |, All controls`,
     ],
     [
       ["link", "flip", "zoom"],

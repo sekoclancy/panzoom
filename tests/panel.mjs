@@ -193,7 +193,7 @@ const names = Object.keys(s.rows).join(", ");
 check(
   "rows",
   names ===
-    "Zoom in, Zoom out, Reset zoom, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen",
+    "Zoom in, Zoom out, Reset view, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen",
   names,
 );
 check(
@@ -205,7 +205,7 @@ check(
 );
 check(
   "at the opening view, no zoom out or reset",
-  !s.rows["Zoom in"].off && s.rows["Zoom out"].off && s.rows["Reset zoom"].off,
+  !s.rows["Zoom in"].off && s.rows["Zoom out"].off && s.rows["Reset view"].off,
   s.rows,
 );
 const start = s.scale;
@@ -220,8 +220,8 @@ check(
 s = await row(page, "Zoom out");
 check("Zoom out", Math.abs(s.scale - start) < 1e-4, s);
 await row(page, "Zoom in");
-s = await row(page, "Reset zoom");
-check("Reset zoom", s.scale === start && s.rows["Reset zoom"].off, s);
+s = await row(page, "Reset view");
+check("Reset view", s.scale === start && s.rows["Reset view"].off, s);
 for (const [name, part] of [
   ["Captions", "caption"],
   ["Hint line", "hint"],
