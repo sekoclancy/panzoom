@@ -31,6 +31,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { still } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -79,6 +80,24 @@ function serve(root) {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const isOpen = (page) =>
   page.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
+
+// Waits until an open or close has played out: the viewer's history entry
+// there while it is open and gone once closed (the browser steps back in its
+// own time), full screen on or off if `full` says so, and the viewer still. If
+// that never comes, goes on after 2 s, for the checks to fail.
+const settle = async (page, full) => {
+  await page
+    .waitForFunction(
+      (full) =>
+        !!document.querySelector(".panzoom-overlay.open") ===
+          !!history.state?.panzoom &&
+        (full === undefined || !!document.fullscreenElement === full),
+      { polling: "raf", timeout: 2000 },
+      full,
+    )
+    .catch(() => {});
+  await still(page);
+};
 
 let failed = 0;
 function check(name, ok, detail) {
@@ -151,7 +170,7 @@ const CLOSERS = {
 let closes = 0;
 for (const [name, closer] of Object.entries(CLOSERS)) {
   const opened = await page.evaluate(() => window.__open());
-  await wait(150);
+  await settle(page);
   check(`open, before ${name}`, opened === true && (await isOpen(page)));
   check(
     `shown, before ${name}`,
@@ -162,7 +181,7 @@ for (const [name, closer] of Object.entries(CLOSERS)) {
     ),
   );
   await closer();
-  await wait(200);
+  await settle(page);
   const after = await page.evaluate(() => ({
     closes: window.__closes,
     focus: document.activeElement?.id,
@@ -245,16 +264,16 @@ const found = await page.evaluate(() => {
 check("events: the front page has a gallery to step through", found);
 if (found) {
   await (await page.$('img[data-api-name="gallery"]')).click();
-  await wait(200);
+  await settle(page);
   const first = await shownSrc();
   await page.keyboard.press("ArrowRight");
-  await wait(200);
+  await settle(page);
   const second = await shownSrc();
   await page.keyboard.press("ArrowLeft");
-  await wait(200);
+  await settle(page);
   const back = await shownSrc();
   await page.keyboard.press("Escape");
-  await wait(200);
+  await settle(page);
   const clickedEvents = await events();
   check(
     "events: open and close from the clicked image, none on steps",
@@ -277,7 +296,7 @@ if (found) {
     );
     window.QuartoPanzoom.close();
   });
-  await wait(200);
+  await settle(page);
   const overEvents = await events();
   check(
     "events: opened over an open viewer, in order with onClose",
@@ -304,7 +323,7 @@ await page.evaluate(() => {
   window.QuartoPanzoom.open(img);
   window.QuartoPanzoom.close();
 });
-await wait(200);
+await settle(page);
 const againEvents = await events();
 check(
   "events: the same image opened again sends none",
@@ -321,7 +340,7 @@ await page.evaluate(() => {
   window.QuartoPanzoom.open(window.__loose);
   window.QuartoPanzoom.close();
 });
-await wait(200);
+await settle(page);
 const looseEvents = await events();
 check(
   "events: from the document for an image not on the page",
@@ -345,9 +364,9 @@ const full = () =>
   });
 const openFull = async () => {
   await page.evaluate(() => window.__open());
-  await wait(150);
+  await settle(page);
   await page.click(".panzoom-full");
-  await wait(400);
+  await settle(page, true);
   return full();
 };
 const is = (s, isFull, open, label) =>
@@ -362,7 +381,7 @@ check(
   fs1,
 );
 await page.click(".panzoom-full");
-await wait(400);
+await settle(page, false);
 fs1 = await full();
 check(
   "full screen: the button leaves it, viewer open",
@@ -370,9 +389,9 @@ check(
   fs1,
 );
 await page.click(".panzoom-full");
-await wait(400);
+await settle(page, true);
 await page.keyboard.press("Escape");
-await wait(400);
+await settle(page, false);
 fs1 = await full();
 check(
   "full screen: Esc leaves it, viewer open",
@@ -380,13 +399,13 @@ check(
   fs1,
 );
 await page.keyboard.press("Escape");
-await wait(300);
+await settle(page, false);
 fs1 = await full();
 check("full screen: Esc again closes the viewer", is(fs1, false, false), fs1);
 for (const name of ["close button", "Back", "close()"]) {
   const before = await openFull();
   await CLOSERS[name]();
-  await wait(400);
+  await settle(page, false);
   fs1 = await full();
   check(
     `full screen: ${name} closes the viewer, leaves it, and keeps the page's place`,
@@ -399,7 +418,7 @@ await page.evaluate(() => {
   window.QuartoPanzoom.close();
   window.__open();
 });
-await wait(500);
+await settle(page, false);
 fs1 = await full();
 check(
   "full screen: a viewer opened while leaving it stays open",
@@ -407,10 +426,10 @@ check(
   fs1,
 );
 await page.evaluate(() => window.QuartoPanzoom.close());
-await wait(200);
+await settle(page);
 await page.evaluate(() => document.documentElement.requestFullscreen());
 await page.evaluate(() => window.__open());
-await wait(200);
+await still(page); // no history entry in full screen, for settle() to see
 fs1 = await full();
 check(
   "full screen: no button in a viewer opened in it",
@@ -418,7 +437,7 @@ check(
   fs1,
 );
 await page.evaluate(() => document.exitFullscreen());
-await wait(400);
+await settle(page, false);
 await page.evaluate(() => {
   Object.defineProperty(document, "fullscreenEnabled", {
     configurable: true,
@@ -426,7 +445,7 @@ await page.evaluate(() => {
   });
   window.__open();
 });
-await wait(200);
+await settle(page);
 fs1 = await full();
 check(
   "full screen: no button in a browser without it",
@@ -437,7 +456,7 @@ await page.evaluate(() => {
   delete document.fullscreenEnabled;
   window.QuartoPanzoom.close();
 });
-await wait(200);
+await settle(page);
 
 // An unmarked image in a group, given to open(): it opens alone, though
 // the marked images of that group form a gallery.
@@ -575,7 +594,7 @@ const demo = async (how) => {
     await page.focus("#open-volcano");
     await page.keyboard.press("Enter");
   }
-  await wait(200);
+  await settle(page);
   const s = await page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay");
     return {
@@ -587,7 +606,7 @@ const demo = async (how) => {
     };
   });
   await page.keyboard.press("Escape");
-  await wait(200);
+  await settle(page);
   s.focus = await page.evaluate(() => document.activeElement?.id);
   return s;
 };
@@ -608,7 +627,7 @@ check(
 
 // Print with the viewer open.
 await page.evaluate(() => window.__open());
-await wait(150);
+await settle(page);
 await page.emulateMediaType("print");
 const print = await page.evaluate(() => ({
   overlay: getComputedStyle(document.querySelector(".panzoom-overlay")).display,
