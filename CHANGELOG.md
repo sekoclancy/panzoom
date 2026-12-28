@@ -24,6 +24,8 @@
   cell when lightbox is on.
 - A description that is only a number is reported as an error, not left out
   without a word. Put it in quotes to show it.
+- The `group` of a `.panzoom` div, callout, or tabset works inside another
+  `.panzoom` div.
 
 ## 0.6.1
 

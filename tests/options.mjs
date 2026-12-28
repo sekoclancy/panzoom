@@ -26,6 +26,8 @@
                        must keep working
     nopanzoom-figure.qmd
                        a labeled `.nopanzoom` figure in a `.panzoom` div
+    nested-group.qmd   a `.panzoom` div and a tabset with a group, in a div with
+                       another
     linked-image.qmd   an image with a link in a `.panzoom` div, with
                        lightbox on, which must keep the link
     toolbar-buttons.qmd, toolbar-names.qmd

@@ -1,0 +1,26 @@
+---
+title: "Groups in a `.panzoom` div with a group"
+filters:
+  - panzoom
+expect-errors: []
+expect-html:
+  - 'data-panzoom-group="outer"'
+  - 'data-panzoom-group="inner"'
+  - 'data-panzoom-group="tabs"'
+expect-no-html:
+  - ' group="'
+---
+
+::: {.panzoom group="outer"}
+![In the outer group.](../images/example-screenshot.jpg)
+
+::::: {.panzoom group="inner"}
+![In the inner group.](../images/example-screenshot.jpg)
+:::::
+
+::::: {.panel-tabset .panzoom group="tabs"}
+## A tab
+
+![In the group of the tabset.](../images/example-screenshot.jpg)
+:::::
+:::

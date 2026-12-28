@@ -858,6 +858,18 @@ local function check_descriptions(attrs, el)
   end
 end
 
+-- `group="..."` on a `.panzoom` div: every image in it joins one gallery (an
+-- image's own `group` or a cell's option still wins). Returns `attrs` with it.
+local function add_group(el, attrs)
+  local group = el.attributes and el.attributes["group"]
+  if group == nil or not has(el.classes, "panzoom") then return attrs end
+  el.attributes["group"] = nil
+  if not check("group", { kind = "string" }, group, group, group, "group, in " .. place(el)) then return attrs end
+  local merged = { ["data-panzoom-group"] = group }
+  for k, v in pairs(attrs or {}) do merged[k] = v end
+  return merged
+end
+
 -- Walks `el` and marks every image in it, except those inside links.
 -- `attrs` (optional) are per-cell options, copied onto each marked image.
 local function mark_all(el, attrs)
@@ -869,7 +881,8 @@ local function mark_all(el, attrs)
     Div = function(div)
       local on, own = cell_option(div)
       if on == false or has(div.classes, "nopanzoom") then return opt_out(div), false end
-      if on then
+      own = add_group(div, own)
+      if own then
         drop_option(div, "lightbox")
         local merged = {}
         for k, v in pairs(attrs or {}) do merged[k] = v end
@@ -1000,17 +1013,7 @@ local function container(el)
   if on == false or has(el.classes, "nopanzoom") then return opt_out(el), false end
   if on or has(el.classes, "panzoom") then
     drop_option(el, "lightbox")
-    -- `group="..."` on a `.panzoom` div: every image in it joins one
-    -- gallery (an image's own `group` or a cell's option still wins).
-    local group = el.attributes and el.attributes["group"]
-    if group ~= nil and has(el.classes, "panzoom") then
-      el.attributes["group"] = nil
-      if check("group", { kind = "string" }, group, group, group, "group, in " .. place(el)) then
-        local merged = { ["data-panzoom-group"] = group }
-        for k, v in pairs(attrs or {}) do merged[k] = v end
-        attrs = merged
-      end
-    end
+    attrs = add_group(el, attrs)
     -- A FloatRefTarget is a Quarto custom node without :walk(); its content
     -- is ordinary Pandoc AST (nested subfigures are plain Divs inside it).
     local cell = el
