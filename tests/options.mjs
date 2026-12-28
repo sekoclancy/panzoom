@@ -18,7 +18,10 @@
     descriptions-r.qmd, descriptions-python.qmd
                        descriptions with quotes, commas, braces, and text
                        like `, "hint":`, which must come through whole
-
+    filter-before-r.qmd, filter-before-python.qmd,
+    filter-after-r.qmd, filter-after-python.qmd
+                       another filter (_upper.lua), listed before or after
+                       panzoom, which must reach the descriptions either way
     toolbar-buttons.qmd, toolbar-names.qmd
                        toolbar-buttons: without `help`, which renders with a
                        warning, and with names it doesn't know

@@ -6,4 +6,6 @@ contributes:
   shortcodes:
     - panzoom-version.lua
   filters:
+    - path: panzoom-descriptions.lua
+      at: pre-ast
     - panzoom.lua

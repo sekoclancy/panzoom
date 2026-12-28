@@ -1,0 +1,52 @@
+---
+title: "A filter before panzoom (Jupyter)"
+filters:
+  - _upper.lua
+  - panzoom
+jupyter: python3
+expect-errors: []
+expect-descriptions:
+  - "An image, RED."
+  - "In a callout, RED."
+  - "A cell, RED and “quoted”."
+  - "First, RED."
+  - "Second, BLUE."
+---
+
+Another filter, listed before panzoom, changes text in the descriptions. The
+image without `.panzoom` is left alone, and its description is not on the page.
+
+![An image.](../images/example-screenshot.jpg){.panzoom description="An image,
+[red]{.test-upper}."}
+
+![Not for panzoom.](../images/example-screenshot.jpg){description="Left alone,
+[red]{.test-upper}."}
+
+::: {.callout-note}
+![In a callout.](../images/example-screenshot.jpg){.panzoom description="In a
+callout, [red]{.test-upper}."}
+:::
+
+```{python}
+#| panzoom:
+#|   description: 'A cell, [red]{.test-upper} and "quoted".'
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   group: pair
+#|   description:
+#|     - First, [red]{.test-upper}.
+#|     - Second, [blue]{.test-upper}.
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+plt.show()
+plt.plot([2, 1])
+plt.show()
+```

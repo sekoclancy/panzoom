@@ -1,0 +1,45 @@
+---
+title: "A filter before panzoom (knitr)"
+filters:
+  - _upper.lua
+  - panzoom
+expect-errors: []
+expect-descriptions:
+  - "An image, RED."
+  - "In a callout, RED."
+  - "A cell, RED and “quoted”."
+  - "First, RED."
+  - "Second, BLUE."
+---
+
+Another filter, listed before panzoom, changes text in the descriptions. The
+image without `.panzoom` is left alone, and its description is not on the page.
+
+![An image.](../images/example-screenshot.jpg){.panzoom description="An image,
+[red]{.test-upper}."}
+
+![Not for panzoom.](../images/example-screenshot.jpg){description="Left alone,
+[red]{.test-upper}."}
+
+::: {.callout-note}
+![In a callout.](../images/example-screenshot.jpg){.panzoom description="In a
+callout, [red]{.test-upper}."}
+:::
+
+```{r}
+#| panzoom:
+#|   description: 'A cell, [red]{.test-upper} and "quoted".'
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   group: pair
+#|   description:
+#|     - First, [red]{.test-upper}.
+#|     - Second, [blue]{.test-upper}.
+
+plot(1)
+plot(2)
+```
