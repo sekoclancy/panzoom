@@ -3,7 +3,6 @@ title: "Revealjs Slides"
 format:
   revealjs:
     slide-number: true
-    embed-resources: true
 filters:
   - panzoom
 panzoom: true

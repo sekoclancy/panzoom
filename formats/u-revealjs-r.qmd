@@ -7,14 +7,11 @@ slides, then move between them with the arrow keys. In the frame, the viewer
 covers the slides only; in full screen, or with the [slides on their
 own](revealjs-slides.html), it covers the whole screen.
 
-The following YAML header turns panzoom on for all images in the slides. With
-`embed-resources: true`, the slides are one file for the frame to load.
+The following YAML header turns panzoom on for all images in the slides.
 
 ```yaml
 ---
-format:
-  revealjs:
-    embed-resources: true
+format: revealjs
 filters:
   - panzoom
 panzoom: true
