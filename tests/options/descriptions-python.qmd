@@ -11,6 +11,8 @@ expect-descriptions:
   - "Braces } and ] and , “x”:"
   - 'It’s a “quoted” one, with \(\theta = \alpha_1\)'
   - 'Two lines, joined as one, with \(\nabla f \neq 0\).'
+  - 'It costs $5 now, or $6 with \(x\).'
+  - 'The mean: \[ x^2 + y \\ \nabla z \] and the rest.'
   - "First of two, with a “quote”, and a comma."
   - "Second of two."
 ---
@@ -73,6 +75,35 @@ plt.plot([1, 2])
 #|   description: |
 #|     Two lines, joined
 #|     as one, with $\nabla f \neq 0$.
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description: |
+#|     It costs $5
+#|     now, or $6
+#|     with $x$.
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description: |
+#|     The mean:
+#|     $$
+#|     x^2 + y \\
+#|     \nabla z
+#|     $$
+#|     and the rest.
 #|   hint: false
 
 import matplotlib.pyplot as plt

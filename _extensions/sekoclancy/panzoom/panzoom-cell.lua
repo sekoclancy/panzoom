@@ -51,31 +51,86 @@ local function parse_options(value)
   return cfg, raws, order
 end
 
+-- TeX commands that start with n. In math, `\n` and one of these is the
+-- command, and any other `\n` a line break.
+local TEX_N = {}
+for name in ([[nabla natural ncong ne nearrow neg negthickspace negthinspace
+  neq newcommand newline nexists ngeq ngeqq ngeqslant ngtr ni nLeftarrow
+  nleftarrow nLeftrightarrow nleftrightarrow nleq nleqq nleqslant nless nmid
+  nobreakspace nolimits nonumber normalsize not notag notin notni nparallel
+  nprec npreceq nRightarrow nrightarrow nshortmid nshortparallel nsim
+  nsubseteq nsubseteqq nsucc nsucceq nsupseteq nsupseteqq ntriangleleft
+  ntrianglelefteq ntriangleright ntrianglerighteq nu nVDash nVdash nvDash
+  nvdash nwarrow]]):gmatch("%a+") do
+  TEX_N[name] = true
+end
+
+-- Whether math has a line break, written `\n`, at `pos`.
+local function breaks_at(text, pos)
+  local word = text:match("^\\(n%a*)", pos)
+  return word ~= nil and not TEX_N[word]
+end
+
+-- The last character of the math that `delim` (`$` or `$$`) opens at `i`, or
+-- nil if it is just a dollar sign. Pandoc's rules for `$...$`: no space or
+-- line break inside next to either `$`, no digit after it, and no blank line.
+local function math_end(text, i, delim)
+  local pos, inline = i + #delim, delim == "$"
+  local space = false
+  if inline and (text:find("^%s", pos) or breaks_at(text, pos)) then return nil end
+  while pos <= #text do
+    if text:sub(pos, pos + #delim - 1) == delim and not (inline and (space or text:find("^%d", pos + 1))) then
+      return pos + #delim - 1
+    end
+    if breaks_at(text, pos) then
+      if inline and text:find("^%s*\\n", pos + 2) and breaks_at(text, text:find("\\", pos + 2, true)) then return nil end
+      space = true
+      pos = pos + 2
+    else
+      space = text:find("^%s", pos) ~= nil
+      pos = pos + (text:sub(pos, pos) == "\\" and 2 or 1)
+    end
+  end
+  return nil
+end
+
+-- Turns `\n` into line breaks in math. Several in a row become one: Jupyter
+-- doubles them, and math can't have a blank line.
+local function math_line_breaks(math)
+  local out, i = {}, 1
+  while i <= #math do
+    if breaks_at(math, i) then
+      if out[#out] ~= "\n" then table.insert(out, "\n") end
+      i = i + 2
+    else
+      local n = math:sub(i, i) == "\\" and 2 or 1
+      table.insert(out, math:sub(i, i + n - 1))
+      i = i + n
+    end
+  end
+  return table.concat(out)
+end
+
 -- A line break in an option's string (a YAML `|` block) arrives as the
 -- two characters `\n`: knitr and Jupyter write it JSON-escaped, and Pandoc,
 -- which unescapes the quotes and backslashes, leaves `\n` alone. Read as
 -- markdown, `\nEach` would be a LaTeX command and vanish, so turn `\n`
--- back into a line break. Not inside `$...$` or `$$...$$`, where `\nabla`
--- or `\neq` is TeX; outside math, `\n...` could only be a command HTML
--- drops anyway.
+-- back into a line break. In math, `\nabla` or `\neq` is TeX (see TEX_N);
+-- outside it, `\n...` could only be a command HTML drops anyway.
 local function line_breaks(text)
   if not text:find("\\n") then return text end
-  local out, i, inside = {}, 1, nil
+  local out, i = {}, 1
   while i <= #text do
     local c = text:sub(i, i)
     if c == "\\" then
-      if text:sub(i + 1, i + 1) == "n" and not inside then
-        table.insert(out, "\n")
-      else
-        -- An escape, kept whole (so `\$` isn't a math delimiter).
-        table.insert(out, text:sub(i, i + 1))
-      end
+      -- Another escape is kept whole (so `\$` isn't a math delimiter).
+      table.insert(out, text:sub(i + 1, i + 1) == "n" and "\n" or text:sub(i, i + 1))
       i = i + 2
     elseif c == "$" then
-      local d = text:sub(i, i + 1) == "$$" and "$$" or "$"
-      if inside == nil then inside = d elseif inside == d then inside = nil end
-      table.insert(out, d)
-      i = i + #d
+      local delim = text:sub(i, i + 1) == "$$" and "$$" or "$"
+      local stop = math_end(text, i, delim)
+      table.insert(out, stop and math_line_breaks(text:sub(i, stop)) or delim)
+      i = (stop or i + #delim - 1) + 1
     else
       table.insert(out, c)
       i = i + 1

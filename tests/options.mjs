@@ -17,7 +17,9 @@
                        which render
     descriptions-r.qmd, descriptions-python.qmd
                        descriptions with quotes, commas, braces, and text
-                       like `, "hint":`, which must come through whole
+                       like `, "hint":`, which must come through whole,
+                       and with dollar signs and equations over several
+                       lines
     filter-before-r.qmd, filter-before-python.qmd,
     filter-after-r.qmd, filter-after-python.qmd
                        another filter (_upper.lua), listed before or after

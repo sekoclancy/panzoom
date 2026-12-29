@@ -25,6 +25,8 @@
 
 - On a phone, "Link copied" and other messages show over the list of all
   controls, not behind it.
+- In a cell's `description` over several lines, a lone dollar sign ("$5") no
+  longer drops words after it, and an equation can take several lines.
 
 ## 0.7.0
 

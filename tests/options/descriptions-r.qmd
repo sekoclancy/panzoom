@@ -10,6 +10,8 @@ expect-descriptions:
   - "Braces } and ] and , “x”:"
   - 'It’s a “quoted” one, with \(\theta = \alpha_1\)'
   - 'Two lines, joined as one, with \(\nabla f \neq 0\).'
+  - 'It costs $5 now, or $6 with \(x\).'
+  - 'The mean: \[ x^2 + y \\ \nabla z \] and the rest.'
   - "First of two, with a “quote”, and a comma."
   - "Second of two."
 ---
@@ -62,6 +64,31 @@ plot(1)
 #|   description: |
 #|     Two lines, joined
 #|     as one, with $\nabla f \neq 0$.
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description: |
+#|     It costs $5
+#|     now, or $6
+#|     with $x$.
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description: |
+#|     The mean:
+#|     $$
+#|     x^2 + y \\
+#|     \nabla z
+#|     $$
+#|     and the rest.
 #|   hint: false
 
 plot(1)
