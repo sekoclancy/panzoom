@@ -116,8 +116,8 @@ which git ignores.
 
    Then, with nothing else running, compare the size and speed of the viewer
    with the last release. `npm run all` leaves this out. If a number is over its
-   limit for a good reason, say so in the commit. Save the new baseline either
-   way, and commit it:
+   limit for a good reason, say so in the commit. Add the run to
+   `tests/bench/runs.csv` either way, and commit it:
 
    ```bash
    (cd tests && npm run bench)

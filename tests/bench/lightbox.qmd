@@ -1,0 +1,8 @@
+---
+title: "Benchmark: lightbox"
+lightbox:
+  match: auto
+  effect: none
+---
+
+{{< include _body.qmd >}}

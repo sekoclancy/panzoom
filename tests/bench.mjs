@@ -1,10 +1,12 @@
 /*
-  Benchmark: panzoom against its own baseline, to catch regressions.
+  Benchmark: panzoom against its last release, to catch regressions, and
+  against timmywil/panzoom (the library it is built on) alone, Quarto's lightbox
+  and a page with no viewer, which don't change with panzoom's features.
 
   bench/panzoom.qmd (`panzoom: true`, body in bench/_body.qmd: four photos,
   eight R plots and a figure with two subfigures) is rendered and measured,
-  and each number is compared with bench/baseline.json, saved by an earlier
-  run with --save on the same machine.
+  and each number is compared with the last run in bench/runs.csv, which --save
+  adds to.
 
   Measures:
   - Render: `quarto render panzoom.qmd` wall time, `--rounds` times (median
@@ -12,6 +14,11 @@
     reported but not checked.
   - Weight: the viewer's script and stylesheet files (as written and
     gzipped, as a web server would send them) and the page's HTML.
+  - Compared: bench/none.qmd and bench/lightbox.qmd have the same body. The three
+    pages take turns, so they share what else the machine does: page load, and
+    opening and closing for the library alone, lightbox and panzoom. Lightbox
+    has its opening animation (half a second) off, as panzoom has none.
+    Reported, not checked.
   - Load: DOMContentLoaded and load, from navigation start, in a fresh
     browser context (no cache) each time.
   - Open and close: click an image, then time until the viewer is first
@@ -21,22 +28,24 @@
     the median over `--rounds` fresh page loads. Also with the CPU slowed
     4x, roughly a mid-range phone.
 
-  A checked number is a regression when it is more than LIMITS allow above
-  the baseline: a file or page 5% heavier, or a time 1.5 times the
-  baseline and more than a few ms longer (small times jitter by a few ms).
+  The viewer's files, gzipped, have a fixed limit (MAX_SIZE), so they can't
+  grow a little with each release. Any other checked number is a
+  regression when it is more than LIMITS allow above the last run: the page 5%
+  heavier, or a time 1.5 times as long and more than a few ms longer (small
+  times jitter by a few ms).
   Any regression, or a viewer that never settled, fails the run (exit 1).
-  Without a baseline, the run reports its numbers and passes.
+  Without an earlier run, it reports its numbers and passes.
 
-  Times depend on the machine: a baseline from another CPU is compared
+  Times depend on the machine: a run on another CPU is compared
   anyway, with a warning. Chrome is headless and draws without a GPU.
 
   Usage, from tests/:
     npm run bench                   # render, measure, compare (rounds: 5)
     node bench.mjs --rounds 10
     node bench.mjs --no-render      # measure the page already rendered
-    node bench.mjs --save           # ...and save this run as the baseline
+    node bench.mjs --save           # ...and add this run to runs.csv
 
-  Output: results/bench/report.md and results/bench/results.json.
+  Output: results/bench/results.csv, and each time measured in results.json.
 */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -51,7 +60,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const DIR = path.join(HERE, "bench");
 const OUT = path.join(HERE, "results", "bench");
-const BASELINE = path.join(DIR, "baseline.json");
+const RUNS = path.join(DIR, "runs.csv");
 const CHROME =
   process.env.CHROME ||
   path.join(
@@ -65,12 +74,79 @@ const SAVE = argv.includes("--save");
 const PAGE = "panzoom";
 const OPENS = 6; // images opened per CPU speed
 const CPU = [1, 4];
-// How much worse than the baseline counts as a regression.
+const LOADS = 4 * ROUNDS; // page loads of each page compared
+const MAX_SIZE = 25 * 1024; // the viewer's files, gzipped
+// How much worse than the last run counts as a regression.
 const LIMITS = {
   bytes: { ratio: 1.05, abs: 0 },
   time: { ratio: 1.5, abs: 10 }, // ms
   slowTime: { ratio: 1.5, abs: 30 }, // ms; at 4x CPU, and page load
 };
+// How to find, open and close each viewer. `open` and `close` run in the page,
+// `open` with the number of the image as `i`.
+const all = (sel) => `document.querySelectorAll(${JSON.stringify(sel)})`;
+const PANZOOM = {
+  name: "sekoclancy/panzoom",
+  page: PAGE,
+  box: ".panzoom-overlay.open",
+  img: ".panzoom-overlay.open img",
+  opener: "a.panzoom-link img",
+  open: `${all("a.panzoom-link img")}[i].click()`,
+  close: `${all(".panzoom-close")}[0].click()`,
+};
+const LIGHTBOX = {
+  name: "biati-digital/glightbox",
+  page: "lightbox",
+  box: ".glightbox-container",
+  img: ".gslide.current img",
+  opener: "a.lightbox",
+  open: `${all("a.lightbox")}[i].click()`,
+  close: `${all(".gclose")}[0].click()`,
+};
+// The library by timmywil that this viewer is built on, alone, on the page with no viewer: a copy of the
+// image on a plain background, made zoomable.
+const RAW = {
+  name: "timmywil/panzoom",
+  page: "none",
+  script: path.join(ROOT, "_extensions/sekoclancy/panzoom/panzoom.min.js"),
+  box: "#raw",
+  img: "#raw img",
+  opener: "main img",
+  open: `
+    const box = document.createElement("div");
+    box.id = "raw";
+    box.style.cssText = "position:fixed;inset:0;background:#000;z-index:9999";
+    const img = new Image();
+    img.src = ${all("main img")}[i].src;
+    img.style.cssText = "max-width:100%;max-height:100%";
+    box.append(img);
+    document.body.append(box);
+    window.Panzoom(img, { maxScale: 8 });`,
+  close: `document.querySelector("#raw").remove()`,
+};
+const VIEWERS = [RAW, LIGHTBOX, PANZOOM];
+// Names with their version, as in runs.csv; read once the pages are rendered.
+const VERSIONS = {
+  [RAW.name]: () => /Panzoom (\d[\w.-]*)/.exec(fs.readFileSync(RAW.script)),
+  [LIGHTBOX.name]: () =>
+    /"(\d+\.\d+\.\d+)"/.exec(
+      fs.readFileSync(
+        path.join(
+          DIR,
+          "lightbox_files/libs/quarto-contrib/glightbox/glightbox.min.js",
+        ),
+      ),
+    ),
+  [PANZOOM.name]: () =>
+    /^version: (\S+)$/m.exec(
+      fs.readFileSync(
+        path.join(ROOT, "_extensions/sekoclancy/panzoom/_extension.yml"),
+      ),
+    ),
+};
+const versioned = (name) =>
+  VERSIONS[name] ? `${name}@${VERSIONS[name]()?.[1] ?? "unknown"}` : name;
+const unversioned = (viewer) => viewer.replace(/@[^@]*$/, "");
 
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b),
@@ -98,6 +174,17 @@ function render() {
     process.stdout.write(`render round ${r + 1}/${ROUNDS}\r`);
   }
   process.stdout.write("\n");
+  // The pages compared, once: their render isn't timed.
+  for (const page of ["none", LIGHTBOX.page]) {
+    const res = spawnSync("quarto", ["render", `${page}.qmd`, "--to", "html"], {
+      cwd: DIR,
+      encoding: "utf8",
+    });
+    if (res.status !== 0) {
+      console.error(`${page}.qmd: render failed\n${res.stdout}${res.stderr}`);
+      process.exit(1);
+    }
+  }
   return times;
 }
 
@@ -168,10 +255,10 @@ function serve(root) {
 
 // In the page: what is on screen. The viewer and its image, their opacity
 // and geometry; `shown` once something of the viewer is visible.
-function viewerState() {
-  const box = document.querySelector(".panzoom-overlay.open");
+function viewerState(viewer) {
+  const box = document.querySelector(viewer.box);
   if (!box) return { shown: false, key: "none" };
-  const img = box.querySelector("img");
+  const img = document.querySelector(viewer.img);
   const cs = getComputedStyle(box);
   const op = (el) => {
     let o = 1;
@@ -201,10 +288,12 @@ function viewerState() {
 // shown) and has not changed for 100 ms. Returns the times, from just
 // before `act`, of the first frame the viewer was (or stopped being) shown
 // and of the settled state.
-async function timed(page, act, want) {
+async function timed(page, act, want, viewer = PANZOOM) {
   return page.evaluate(
-    (act, want, stateSrc) => {
-      const state = new Function(`return (${stateSrc})()`);
+    (act, want, stateSrc, viewer) => {
+      const state = new Function(
+        `return (${stateSrc})(${JSON.stringify(viewer)})`,
+      );
       return new Promise((resolve) => {
         const t0 = performance.now();
         let first = null,
@@ -233,7 +322,63 @@ async function timed(page, act, want) {
     act,
     want,
     viewerState.toString(),
+    viewer,
   );
+}
+
+// Page load without a viewer, with lightbox and with panzoom, and opening and
+// closing for the two and for the library alone, taking turns.
+async function compare(browser, folder) {
+  const fresh = async (page, waitUntil) => {
+    const ctx = await browser.createBrowserContext();
+    const p = await ctx.newPage();
+    await p.setViewport({ width: 1280, height: 900 });
+    await p.goto(`${folder}${page}.html`, { waitUntil });
+    return p;
+  };
+  const pages = ["none", LIGHTBOX.page, PANZOOM.page];
+  const out = { load: {} };
+  for (const page of pages) out.load[page] = [];
+  for (let r = 0; r < LOADS; r++)
+    for (let i = 0; i < pages.length; i++) {
+      const page = pages[(r + i) % pages.length];
+      const p = await fresh(page, "load");
+      out.load[page].push(
+        await p.evaluate(
+          () =>
+            performance.getEntriesByType("navigation")[0].loadEventEnd ||
+            performance.now(),
+        ),
+      );
+      await p.browserContext().close();
+    }
+  for (const rate of CPU) {
+    const at = {};
+    out[`cpu${rate}`] = at;
+    for (const v of VIEWERS) at[v.name] = { first: [], later: [], close: [] };
+    for (let r = 0; r < ROUNDS; r++)
+      for (let k = 0; k < VIEWERS.length; k++) {
+        const v = VIEWERS[(r + k) % VIEWERS.length];
+        const p = await fresh(v.page, "networkidle0");
+        if (v.script) await p.addScriptTag({ path: v.script });
+        await p.emulateCPUThrottling(rate);
+        for (let i = 0; i < 4; i++) {
+          await p.$$eval(
+            v.opener,
+            (els, i) => els[i].scrollIntoView({ block: "center" }),
+            i,
+          );
+          await new Promise((res) => setTimeout(res, 200));
+          const open = await timed(p, `const i = ${i}; ${v.open}`, "open", v);
+          const shut = await timed(p, v.close, "closed", v);
+          at[v.name][i ? "later" : "first"].push(open.settled);
+          at[v.name].close.push(shut.settled);
+          await new Promise((res) => setTimeout(res, 200));
+        }
+        await p.browserContext().close();
+      }
+  }
+  return out;
 }
 
 async function measure(browser, url) {
@@ -317,8 +462,12 @@ async function measure(browser, url) {
 // (LIMITS) and the unit.
 function metrics(weights, timing) {
   const m = {
-    "Viewer JS + CSS": { value: weights.raw, kind: "bytes" },
-    "Viewer JS + CSS, gzipped": { value: weights.gz, kind: "bytes" },
+    "Viewer JS + CSS": { value: weights.raw, kind: "bytes", max: null },
+    "Viewer JS + CSS, gzipped": {
+      value: weights.gz,
+      kind: "bytes",
+      max: MAX_SIZE,
+    },
     "Page HTML": { value: weights.html, kind: "bytes" },
     "Page load: DOMContentLoaded": {
       value: median(timing.dcl),
@@ -351,10 +500,11 @@ function metrics(weights, timing) {
 
 if (RENDER) console.log(`Rendering ${PAGE}.qmd, ${ROUNDS} rounds...`);
 const renderTimes = RENDER ? render() : null;
-if (!fs.existsSync(path.join(DIR, `${PAGE}.html`))) {
-  console.error(`bench/${PAGE}.html is missing; run without --no-render.`);
-  process.exit(1);
-}
+for (const page of [PAGE, "none", LIGHTBOX.page])
+  if (!fs.existsSync(path.join(DIR, `${page}.html`))) {
+    console.error(`bench/${page}.html is missing; run without --no-render.`);
+    process.exit(1);
+  }
 const weights = weight();
 
 const server = await serve(ROOT);
@@ -363,26 +513,20 @@ const browser = await puppeteer.launch({
   headless: true,
   args: ["--no-sandbox", "--disable-gpu"],
 });
-let timing;
+let timing, compared;
 try {
   console.log("Measuring in Chrome...");
-  timing = await measure(
-    browser,
-    `http://127.0.0.1:${server.address().port}/tests/bench/${PAGE}.html`,
-  );
+  const folder = `http://127.0.0.1:${server.address().port}/tests/bench/`;
+  timing = await measure(browser, `${folder}${PAGE}.html`);
+  compared = await compare(browser, folder);
 } finally {
   await browser.close();
   server.close();
 }
 
-const quarto = spawnSync("quarto", ["--version"], {
-  encoding: "utf8",
-}).stdout.trim();
-const machine = `${os.cpus()[0].model.trim()} (${os.cpus().length} threads)`;
+const say = (command, ...args) =>
+  spawnSync(command, args, { cwd: ROOT, encoding: "utf8" }).stdout.trim();
 const now = metrics(weights, timing);
-const base = fs.existsSync(BASELINE)
-  ? JSON.parse(fs.readFileSync(BASELINE, "utf8"))
-  : null;
 // Opens or closes that never settled, the first opens included.
 const timeouts =
   CPU.flatMap((r) => timing[`cpu${r}`] || []).filter(
@@ -390,133 +534,193 @@ const timeouts =
   ).length +
   CPU.flatMap((r) => timing[`first${r}`] || []).filter((r) => r.timeout).length;
 
-const lines = [
-  "# Benchmark: panzoom against its baseline",
-  "",
-  `${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC; Quarto ${quarto}; ${machine}; ` +
-    `headless Chrome, no GPU; ${ROUNDS} rounds.`,
-  "",
+// The run as rows of runs.csv.
+const run = {
+  date: `${new Date().toISOString().replace("T", " ").slice(0, 19)} UTC`,
+  commit: say("git", "rev-parse", "--short", "HEAD"),
+  quarto: say("quarto", "--version"),
+  machine: `${os.cpus()[0].model.trim()} (${os.cpus().length} threads)`,
+};
+const COLUMNS = [
+  ...Object.keys(run),
+  "set",
+  "viewer",
+  "measure",
+  "value",
+  "unit",
 ];
-if (!base)
-  lines.push(
-    "No baseline yet (`bench/baseline.json`): run `node bench.mjs --save` to save this run as one.",
-    "",
-  );
-else {
-  lines.push(
-    `Baseline: ${base.date} UTC; Quarto ${base.quarto}; ${base.machine}.`,
-    "",
-  );
-  if (base.machine !== machine) {
-    lines.push(
-      `**Warning:** the baseline was measured on another machine; times are not comparable. ` +
-        "Save a new baseline here (`--save`) before relying on them.",
-      "",
-    );
-  }
-}
+const rows = [];
+const add = (set, viewer, measure, value, unit) =>
+  rows.push({
+    ...run,
+    set,
+    viewer: versioned(viewer),
+    measure,
+    value: value === null ? null : Number(value.toFixed(unit === "ms" ? 1 : 0)),
+    unit,
+  });
 if (renderTimes) {
-  lines.push(
-    "## Render (`quarto render`, R included; not checked)",
-    "",
-    "| | Median | Fastest |",
-    "|---|---|---|",
-    `| Now | ${ms(median(renderTimes))} | ${ms(Math.min(...renderTimes))} |`,
+  add("render", PANZOOM.name, "Render, median", median(renderTimes), "ms");
+  add(
+    "render",
+    PANZOOM.name,
+    "Render, fastest",
+    Math.min(...renderTimes),
+    "ms",
   );
-  if (base?.render)
-    lines.push(
-      `| Baseline | ${ms(base.render.median)} | ${ms(base.render.fastest)} |`,
-    );
-  lines.push("");
 }
-const fmt = (v, kind) => (kind === "bytes" ? kb(v) : ms(v));
-const regressions = [];
-// Metrics with no value: every run of them timed out or never opened.
-const missing = [];
-lines.push(
-  "## Checked",
-  "",
-  `Times are medians; *first open* builds the viewer (median of ${ROUNDS} fresh page loads), the others ` +
-    `are the median of the rest (${OPENS} images opened at each CPU speed). *Visible*: the first frame showing the viewer; ` +
-    "*settled*: its image loaded, fully opaque and nothing moving. " +
-    `A regression is more than ${Math.round((LIMITS.bytes.ratio - 1) * 100)}% heavier, or ` +
-    `${LIMITS.time.ratio} times as long and over ${LIMITS.time.abs} ms ` +
-    `(${LIMITS.slowTime.abs} ms for page load and the slowed CPU) longer.`,
-  "",
-  "| | Now | Baseline | Change | |",
-  "|---|---|---|---|---|",
-);
-for (const [name, { value, kind }] of Object.entries(now)) {
-  const b = base?.metrics?.[name]?.value;
+for (const [name, { value, kind }] of Object.entries(now))
+  add("checked", PANZOOM.name, name, value, kind === "bytes" ? "bytes" : "ms");
+// Medians; nothing where every run timed out.
+const middle = (xs) => {
+  const ok = xs.filter((x) => x !== null);
+  return ok.length ? median(ok) : null;
+};
+for (const [page, xs] of Object.entries(compared.load))
+  add(
+    "compared",
+    VIEWERS.find((v) => v.page === page && !v.script)?.name || page,
+    "Page load",
+    middle(xs),
+    "ms",
+  );
+for (const rate of CPU)
+  for (const [page, at] of Object.entries(compared[`cpu${rate}`]))
+    for (const [what, name] of [
+      ["first", "First open"],
+      ["later", "Later opens"],
+      ["close", "Close"],
+    ])
+      add(
+        "compared",
+        page,
+        rate === 1 ? name : `${name} (CPU ${rate}x slower)`,
+        middle(at[what]),
+        "ms",
+      );
+
+const csv = (list) =>
+  list
+    .map((r) => {
+      const cells = COLUMNS.map((c) =>
+        r[c] === null
+          ? "NA"
+          : typeof r[c] === "number"
+            ? r[c]
+            : `"${String(r[c]).replace(/"/g, '""')}"`,
+      );
+      return `${cells.join(",")}\n`;
+    })
+    .join("");
+const header = `${COLUMNS.map((c) => `"${c}"`).join(",")}\n`;
+// The last run saved: the rows with its date.
+const saved = fs.existsSync(RUNS)
+  ? fs
+      .readFileSync(RUNS, "utf8")
+      .trim()
+      .split("\n")
+      .slice(1)
+      .map((line) => {
+        const cells = line
+          .match(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)
+          .map((c) => c.replace(/,$/, ""));
+        return Object.fromEntries(
+          COLUMNS.map((c, i) => [
+            c,
+            cells[i] === "NA"
+              ? null
+              : cells[i].startsWith('"')
+                ? cells[i].slice(1, -1).replace(/""/g, '"')
+                : Number(cells[i]),
+          ]),
+        );
+      })
+  : [];
+const base = saved.filter((r) => r.date === saved.at(-1).date);
+const before = (row) =>
+  base.find(
+    (r) =>
+      r.set === row.set &&
+      unversioned(r.viewer) === unversioned(row.viewer) &&
+      r.measure === row.measure,
+  )?.value ?? null;
+
+// Prints rows of cells in columns: the first to the left, the others right.
+const print = (title, list) => {
+  const wide = list[0].map((_, i) =>
+    Math.max(...list.map((r) => String(r[i]).length)),
+  );
+  console.log(`\n${title}`);
+  for (const r of list)
+    console.log(
+      `  ${r.map((c, i) => (i ? String(c).padStart(wide[i]) : String(c).padEnd(wide[i]))).join("  ")}`.trimEnd(),
+    );
+};
+const fmt = (v, unit) => (unit === "bytes" ? kb(v) : ms(v));
+const last = base.length ? base[0].viewer : "–";
+if (base.length && base[0].machine !== run.machine)
+  console.log(
+    `${last} was measured on another machine, so its times are not comparable.`,
+  );
+
+const problems = [];
+const checked = [["", last, versioned(PANZOOM.name), "change", ""]];
+for (const row of rows.filter((r) => r.set !== "compared")) {
+  const { measure, value, unit } = row;
+  const { kind, max } = now[measure] || {};
+  const b = before(row);
   let change = "",
     verdict = "";
-  if (value === null) {
-    verdict = "**no value**";
-    missing.push(name);
-  } else if (b !== undefined && b !== null) {
-    const d = value - b,
-      lim = LIMITS[kind];
-    const sign = d >= 0 ? "+" : "−";
-    const pct = b ? ` (${sign}${Math.abs(Math.round((100 * d) / b))}%)` : "";
-    change = `${sign}${fmt(Math.abs(d), kind)}${pct}`;
-    const worse = value > b * lim.ratio && d > lim.abs;
-    verdict = worse ? "**REGRESSION**" : "ok";
-    if (worse) regressions.push(name);
+  if (b !== null && value !== null) {
+    const sign = value >= b ? "+" : "−";
+    change = `${sign}${Math.abs(Math.round((100 * (value - b)) / b))}%`;
   }
-  lines.push(
-    `| ${name} | ${fmt(value, kind)} | ${fmt(b, kind)} | ${change} | ${verdict} |`,
-  );
+  if (value === null) verdict = "NO VALUE";
+  else if (max && value > max) verdict = `OVER ${kb(max)}`;
+  else if (
+    kind &&
+    max === undefined &&
+    b !== null &&
+    value > b * LIMITS[kind].ratio &&
+    value - b > LIMITS[kind].abs
+  )
+    verdict = "REGRESSION";
+  if (verdict) problems.push(`${measure}: ${verdict}`);
+  checked.push([measure, fmt(b, unit), fmt(value, unit), change, verdict]);
 }
-lines.push(
-  "",
-  `- Viewer files: ${weights.files.map((f) => `\`${f}\``).join(", ")}`,
-);
-if (timeouts)
-  lines.push(`- **${timeouts} opens or closes never settled** (10 s).`);
-const failed = regressions.length > 0 || timeouts > 0 || missing.length > 0;
-lines.push(
-  "",
-  failed
-    ? `**FAILED:** ${[
-        ...regressions,
-        ...(timeouts ? ["viewer never settled"] : []),
-        ...missing.map((m) => `no value for ${m}`),
-      ].join("; ")}.`
-    : base
-      ? "No regressions."
-      : "Nothing to compare with.",
-  "",
-);
+print("Against the last run saved", checked);
 
-const result = {
-  date: new Date().toISOString().slice(0, 16).replace("T", " "),
-  quarto,
-  machine,
-  rounds: ROUNDS,
-  render: renderTimes && {
-    median: median(renderTimes),
-    fastest: Math.min(...renderTimes),
-  },
-  metrics: now,
-};
+const beside = rows.filter((r) => r.set === "compared");
+print("The same page with each viewer, taking turns (not checked)", [
+  ["", "no viewer", ...VIEWERS.map((v) => versioned(v.name))],
+  ...[...new Set(beside.map((r) => r.measure))].map((measure) => [
+    measure,
+    ...["none", ...VIEWERS.map((v) => versioned(v.name))].map((viewer) => {
+      const r = beside.find(
+        (r) => r.measure === measure && r.viewer === viewer,
+      );
+      return r ? ms(r.value) : "";
+    }),
+  ]),
+]);
+
+if (timeouts) problems.push(`${timeouts} opens or closes never settled`);
+console.log(
+  problems.length ? `\nbench: FAILED: ${problems.join("; ")}` : "\nbench ok",
+);
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, "report.md"), lines.join("\n"));
+fs.writeFileSync(path.join(OUT, "results.csv"), header + csv(rows));
 fs.writeFileSync(
   path.join(OUT, "results.json"),
-  JSON.stringify({ ...result, renderTimes, weights, timing }, null, 2),
+  JSON.stringify({ ...run, renderTimes, weights, timing, compared }, null, 2),
 );
-console.log(lines.join("\n"));
-console.log(`-> ${path.relative(process.cwd(), path.join(OUT, "report.md"))}`);
 if (SAVE) {
-  if (timeouts || missing.length) {
-    console.error(
-      "Not saved as the baseline: the viewer never settled in some runs, or a metric has no value.",
-    );
+  if (timeouts || rows.some((r) => r.value === null)) {
+    console.error("Not saved: the viewer never settled in some runs.");
     process.exit(1);
   }
-  fs.writeFileSync(BASELINE, `${JSON.stringify(result, null, 2)}\n`);
-  console.log(
-    `Saved as the baseline: ${path.relative(process.cwd(), BASELINE)}`,
-  );
+  if (!fs.existsSync(RUNS)) fs.writeFileSync(RUNS, header);
+  fs.appendFileSync(RUNS, csv(rows));
+  console.log(`Added to ${path.relative(process.cwd(), RUNS)}`);
 }
-process.exit(failed && !SAVE ? 1 : 0);
+process.exitCode = problems.length && !SAVE ? 1 : 0;
