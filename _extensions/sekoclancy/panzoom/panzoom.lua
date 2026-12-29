@@ -744,7 +744,7 @@ end
 
 -- Images inside links are never marked, so the link keeps working. But
 -- with Quarto's lightbox on, Quarto drops the link around a captioned
--- image (Quarto 1.9 and 1.10 bug), and an image the author marked
+-- image (a bug in Quarto 1.9 to 1.11), and an image the author marked
 -- `.panzoom` would then open the viewer instead of following its link. So
 -- such an image gets `.nolightbox`, which keeps Quarto away, and the link;
 -- in auto mode, where panzoom takes the figures lightbox would, and in a
