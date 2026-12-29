@@ -22,6 +22,7 @@
     "offline": "node standalone.mjs --offline && node browser.mjs --offline ../docs/examples/*.html standalone/*.html",
     "options": "node options.mjs",
     "descriptions": "quarto run descriptions.lua",
+    "coverage": "node coverage.mjs",
     "everywhere": "node everywhere.mjs",
     "suggest": "node suggest.mjs",
     "api": "node api.mjs",

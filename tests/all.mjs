@@ -24,6 +24,7 @@ const SKIP = [
   "bench:save",
   "offline",
   "demo",
+  "coverage",
 ];
 
 // A suite waits for the ones listed here: nojs reads the standalone pages.
