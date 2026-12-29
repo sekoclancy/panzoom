@@ -122,19 +122,21 @@ async function checkPage(browser, base, file) {
     : base + path.relative(ROOT, file).split(path.sep).join("/");
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);
-  // A click on an author link to another site lands on an empty page, so
-  // the URL it went to is checked without waiting on that site. Other
-  // requests to other sites fail, as with no internet.
+  // A click counts by the address it asks for: the answer is "no content", so
+  // the page stays, and nothing waits for the file to load. Other requests to
+  // other sites fail, as with no internet.
+  let clicked = null;
   await page.setRequestInterception(true);
   page.on("request", (req) => {
     const u = req.url();
-    if (
+    if (clicked && req.isNavigationRequest()) {
+      clicked(u);
+      req.respond({ status: 204 });
+    } else if (
       /^(data|blob|about|file):/.test(u) ||
       new URL(u).hostname === "127.0.0.1"
     )
       req.continue();
-    else if (req.isNavigationRequest())
-      req.respond({ status: 200, contentType: "text/html", body: "" });
     else req.abort("internetdisconnected");
   });
   const res = await page.goto(url, { waitUntil: "load" });
@@ -212,31 +214,20 @@ async function checkPage(browser, base, file) {
 
     // Click it and see where the browser goes.
     if (!url.startsWith("file:") && img.wrapper !== "none") {
-      await page.goto(url, { waitUntil: "load" });
-      const handle = await page.$(`img[data-nojs-idx="${img.idx}"]`);
-      if (!handle) {
-        // The index is set by evaluate() above, and lost on reload: set it again.
-        await page.evaluate(() =>
-          document
-            .querySelectorAll("img.panzoom:not(.nopanzoom)")
-            .forEach((el, i) => {
-              el.dataset.nojsIdx = i;
-            }),
-        );
-      }
       const h = await page.$(`img[data-nojs-idx="${img.idx}"]`);
       await h.evaluate((el) => el.scrollIntoView({ block: "center" }));
       const box = await h.boundingBox();
       if (!box || box.width < 2) {
         r.clicked = "not visible";
       } else {
-        const [resp] = await Promise.all([
-          page.waitForNavigation({ timeout: 3000 }).catch(() => null),
-          page.mouse.click(box.x + box.width / 2, box.y + box.height / 2),
-        ]);
-        r.clicked = page.url() === url ? "nothing" : page.url();
-        if (resp === null && r.clicked === "nothing")
-          r.problems.push("click did nothing");
+        const asked = new Promise((resolve) => {
+          clicked = resolve;
+          setTimeout(resolve, 3000, "nothing");
+        });
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        r.clicked = await asked;
+        clicked = null;
+        if (r.clicked === "nothing") r.problems.push("click did nothing");
         else if (r.clicked !== img.href)
           r.problems.push("click went elsewhere");
       }
