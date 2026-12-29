@@ -3,6 +3,7 @@
   the boxed part of the image fills the space for it:
   - at the opening view, zoomed in, turned and flipped, at most at max-zoom,
     and with a glide unless motion is reduced;
+  - a box over the whole height of a flat image leaves it in the middle;
   - only the part of the box over the image counts, and a box beside the image
     or of a few px does nothing;
   - Esc, a lost release and a pointercancel drop the box, and the viewer stays;
@@ -316,6 +317,30 @@ v = await boxZoom(page, [side.l - 200, 200, side.l + 150, 320]);
       r < v.w + 2,
     { corners: [l, t, r, b], s: [side.s, v.s], most },
   );
+}
+// In a tall window, a box over the whole height of the image, from above it to
+// below it: as wide as the window then, the image is still shorter than the
+// space, and stays in the middle of it, also when a key zooms on.
+{
+  const p = await go("index.html", "img.panzoom");
+  await p.setViewport({ width: 700, height: 1100 });
+  await still(p);
+  const whole = await look(p),
+    part = [250, whole.t, 600, whole.b],
+    w = await boxZoom(p, [250, whole.t - 40, 600, whole.b + 40]),
+    got = fills(whole, w, part);
+  check(
+    "a box over the whole height of a flat image",
+    got.ok && w.s > whole.s * 1.5 && w.b - w.t < w.h - 20,
+    got,
+  );
+  const on = await press(p, "-");
+  check(
+    "zoomed out a step, it is still in the middle of the height",
+    on.s < w.s && Math.abs(on.t + on.b - on.h) < 4,
+    { w, on },
+  );
+  await p.close();
 }
 // Max-zoom, and a box at max-zoom, which only centers.
 await press(page, "0");

@@ -254,6 +254,41 @@ for (const [where, width] of [
   }
   await p.close();
 }
+// The same up and down, beside a caption panel at the side: hiding the caption
+// changes only the width of the space.
+{
+  const p = await go(
+    "examples/f-cell-options-r.html",
+    { width: 1200, height: 1000 },
+    '.panzoom[data-panzoom-desc-position="right"]',
+  );
+  const at = () =>
+    p.$eval(".panzoom-overlay img", (el) => {
+      const q = el.getBoundingClientRect();
+      return [q.top, q.bottom, q.left, q.right];
+    });
+  const whole = await at();
+  await p.mouse.move((whole[2] + whole[3]) / 2, whole[0] + 5);
+  await p.mouse.wheel({ deltaY: -150 });
+  await still(p);
+  const zoomed = await at();
+  check(
+    "zoomed off the middle of the height, beside a caption",
+    zoomed[0] > 0 && zoomed[1] < 1000 && zoomed[0] + zoomed[1] > 1020,
+    { whole, zoomed },
+  );
+  for (const name of ["hidden", "shown"]) {
+    await p.keyboard.press("c");
+    await still(p);
+    const now = await at();
+    check(
+      `a zoomed image keeps its height on the screen: caption ${name}`,
+      [0, 1].every((i) => Math.abs(now[i] - zoomed[i]) < 0.6),
+      { zoomed, now },
+    );
+  }
+  await p.close();
+}
 for (const shown of [false, true]) {
   await page.keyboard.press("h");
   await still(page);

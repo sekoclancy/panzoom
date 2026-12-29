@@ -1,0 +1,17 @@
+---
+title: "Wrong kinds of values for keys and toolbar-buttons"
+filters:
+  - panzoom
+panzoom:
+  keys: [c, h]
+  toolbar-buttons:
+    zoom: "z"
+expect-errors:
+  - 'Field "keys" has value [c, h], which must instead be a map of actions to keys'
+  - "ℹ The error happened in location panzoom:keys."
+  - 'Field "toolbar-buttons" has value a map, which must instead be a list of one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `hint`, `help`, `link`, `full-screen`'
+  - "ℹ The error happened in location panzoom:toolbar-buttons."
+---
+
+A list for `keys:` and a map for `toolbar-buttons:`, each the kind of value that
+the other takes.

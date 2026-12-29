@@ -6,6 +6,8 @@
     typeset late;
   - a button that reaches its limit keeps the focus, and does nothing more;
   - a held key does its action once, except to move, zoom or scroll;
+  - Tab and Shift+Tab go round the controls; Space and Shift+Space scroll a long
+    caption;
   - + and - zoom around the middle of the space, as the buttons do;
   - letters do the same with Caps Lock on;
   - a drag whose mouse release never arrived ends when the mouse moves with no
@@ -189,6 +191,80 @@ const press = async (page, ...keys) => {
   check("+ held goes on zooming", z.height > first.height * 1.4, [first, z]);
   await page.focus(".panzoom-close");
   check("Enter held on Close closes", !(await hold("Enter")).open, null);
+  await page.close();
+}
+
+// Tab and Shift+Tab go round the viewer's controls. Space and Shift+Space
+// scroll a long caption, and Space held down goes on scrolling it.
+{
+  const page = await go("examples/g-captions-r.html", 3, { height: 600 });
+  await page.$eval(".panzoom-caption", (c) => {
+    c.append(" More text for a long caption.".repeat(400));
+  });
+  await still(page);
+  const now = () =>
+    page.evaluate(() => {
+      const p = document.querySelector(".panzoom-scrollable");
+      return {
+        open: !!document.querySelector(".panzoom-overlay.open"),
+        focus: [...document.querySelectorAll(".panzoom-overlay *")].indexOf(
+          document.activeElement,
+        ),
+        onText: !!p && document.activeElement === p,
+        top: p?.scrollTop,
+        most: p && p.scrollHeight - p.clientHeight,
+      };
+    });
+  const tab = async (shift) => {
+    if (shift) await page.keyboard.down("Shift");
+    await page.keyboard.press("Tab");
+    if (shift) await page.keyboard.up("Shift");
+    return now();
+  };
+  // Through them all, until one comes again.
+  const order = [];
+  let s = await tab();
+  while (!order.includes(s.focus) && order.length < 50) {
+    order.push(s.focus);
+    s = await tab();
+  }
+  const first = Math.min(...order),
+    last = Math.max(...order);
+  check(
+    "Tab goes round the controls",
+    s.focus === order[0] && order.length > 5,
+    order,
+  );
+  for (let i = 0; i < order.length && s.focus !== first; i++) s = await tab();
+  s = await tab(true);
+  check("Shift+Tab on the first goes to the last", s.focus === last, [
+    order,
+    s.focus,
+  ]);
+  s = await tab();
+  check("Tab on the last goes to the first", s.focus === first, [
+    order,
+    s.focus,
+  ]);
+
+  for (let i = 0; i < order.length && !s.onText; i++) s = await tab();
+  check("the long caption takes the focus", s.onText && s.most > 400, s);
+  await page.keyboard.press("Space");
+  const down = await now();
+  check("Space scrolls it", down.open && down.top > s.top + 20, [s, down]);
+  await page.keyboard.down("Shift");
+  await page.keyboard.press("Space");
+  await page.keyboard.up("Shift");
+  const up = await now();
+  check("Shift+Space scrolls back", up.open && up.top === s.top, [s, up]);
+  for (let i = 0; i < 3; i++) await page.keyboard.down("Space");
+  await page.keyboard.up("Space");
+  const held = await now();
+  check(
+    "Space held goes on scrolling",
+    held.open && held.top > s.top + 2.5 * (down.top - s.top),
+    [down, held],
+  );
   await page.close();
 }
 

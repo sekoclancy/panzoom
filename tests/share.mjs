@@ -9,7 +9,8 @@
   - the button copies the link, says so, and falls back to the older way to
     copy without `navigator.clipboard`; it is hidden for an image that no
     link leads to;
-  - slides: the link is in the query, the slide stays in the hash;
+  - slides: the link is in the query, the slide stays in the hash, and it opens
+    once the slides are ready;
   - the toolbar fits a 320 px phone.
 
   Usage, from tests/:
@@ -345,6 +346,50 @@ check("slides: closed on the same slide", !s.open && s.url === slide.url, {
   s,
   slide,
 });
+await page.close();
+
+// The same link, with slides that get ready only after the page has loaded, as
+// with a slow plugin: it opens then.
+page = await browser.newPage();
+await page.setViewport({ width: 1200, height: 800 });
+page.on("pageerror", (e) =>
+  check("script error on slow slides", false, e.message),
+);
+await page.evaluateOnNewDocument(() => {
+  let reveal;
+  Object.defineProperty(window, "Reveal", {
+    get: () => reveal,
+    set: (r) => {
+      reveal = r;
+      const initialize = r.initialize;
+      const slow = {
+        id: "slow",
+        init: () =>
+          new Promise((done) => {
+            window.goOn = done;
+          }),
+      };
+      r.initialize = (o) =>
+        initialize.call(r, { ...o, plugins: [...(o.plugins || []), slow] });
+    },
+  });
+});
+await page.goto(c.copied, { waitUntil: "load" });
+await settle(page);
+const early = {
+  ...(await state(page)),
+  waiting: await page.evaluate(() => !!window.goOn && !window.Reveal.isReady()),
+};
+check("slow slides: closed until ready", early.waiting && !early.open, early);
+await page.evaluate(() => window.goOn?.());
+await until(page, () => document.querySelector(".panzoom-overlay.open"));
+await settle(page);
+s = await state(page);
+check(
+  "slow slides: the link opens the image",
+  s.open && s.src === slide.src,
+  s,
+);
 await page.close();
 
 // A small phone.
