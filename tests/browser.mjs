@@ -313,10 +313,13 @@ async function settle(page, quiet = 60, timeout = 5000) {
         ]);
         const now = performance.now();
         if (!window.__settle || window.__settle.snap !== snap)
-          window.__settle = { snap, since: now };
-        return now - window.__settle.since >= quiet;
+          window.__settle = { snap, since: now, frames: 0 };
+        // A busy machine can take longer than `quiet` to draw a frame.
+        return (
+          window.__settle.frames++ >= 4 && now - window.__settle.since >= quiet
+        );
       },
-      { polling: 16, timeout },
+      { polling: "raf", timeout },
       quiet,
     )
     .catch(() => {});
