@@ -68,6 +68,13 @@ const PAGES = ARGS.length
         .sort()
         .map((p) => path.join(ROOT, "docs", "examples", p)),
     ];
+// Chromes at once, over all the pages. They wait more than they compute, so
+// there can be more than cores: 4 a core by default, up to 16. WORKERS=32 for
+// more.
+const WORKERS =
+  Number(process.env.WORKERS) || Math.min(16, 4 * os.availableParallelism());
+// How many images of a page make another Chrome worth starting for it.
+const IMAGES_EACH = 5;
 const VIEWPORT = { width: 1280, height: 900 };
 // A phone, for long caption panels; and the widest window where captions
 // set beside the image show below it (NARROW in panzoom.js), for the
@@ -1825,12 +1832,8 @@ const BACK_CHECKS = [
   ["linkBackReturns", "Back from that link returns to the page"],
 ];
 
-async function checkPage(browser, base, file) {
-  const name = path.basename(file, ".html");
-  const outDir = path.join(RESULTS, name);
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
-
+// Opens `file` in `browser`, ready to check, and lists its images.
+async function openPage(browser, base, file) {
   const page = await browser.newPage();
   await page.setViewport(VIEWPORT);
   const errors = [];
@@ -2053,9 +2056,25 @@ async function checkPage(browser, base, file) {
     });
     return out;
   });
+  return {
+    page,
+    url,
+    images,
+    pageTeX,
+    mathjaxStalled,
+    errors,
+    external,
+    failed,
+  };
+}
 
+// Opens images of the page, and checks the viewer on each (exercisePanzoom()),
+// until none is left. Several Chromes can take from the same `pool`.
+async function checkImages(page, images, pool, outDir) {
   const results = [];
-  for (const img of images) {
+  pool.size = images.length;
+  while (pool.next < images.length) {
+    const img = images[pool.next++];
     const r = { ...img };
     const handle = await page.$(`img[data-test-idx="${img.idx}"]`);
     if (!handle) {
@@ -2118,6 +2137,37 @@ async function checkPage(browser, base, file) {
     await closeAll(page);
     results.push(r);
   }
+  return results;
+}
+
+async function checkPage(browser, base, file, pool) {
+  const name = path.basename(file, ".html");
+  const outDir = path.join(RESULTS, name);
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const {
+    page,
+    url,
+    images,
+    pageTeX,
+    mathjaxStalled,
+    errors,
+    external,
+    failed,
+  } = await openPage(browser, base, file);
+  const results = await checkImages(page, images, pool, outDir);
+  // What the other Chromes on this page found (helpWith()). The checks after
+  // this need the results of all the images.
+  for (const help of await Promise.all(pool.helpers)) {
+    if (help.error) throw help.error;
+    results.push(...help.results);
+    // What went wrong there, without what they all report.
+    for (const e of help.errors) if (!errors.includes(e)) errors.push(e);
+    for (const u of help.external) external.add(u);
+    for (const u of help.failed) failed.add(u);
+  }
+  results.sort((a, b) => a.idx - b.idx);
 
   // Viewer isolation, on the first image that opens the viewer.
   let isolation = null;
@@ -3670,14 +3720,68 @@ const launch = (hideScrollbars = true) =>
   });
 const browsers = [];
 try {
-  // Start every page at once; report them in order as they finish.
-  const runs = PAGES.map(async (file) => {
+  // At most WORKERS Chromes: the others wait for one to close.
+  let free = WORKERS;
+  const queue = [];
+  const withChrome = async (use) => {
+    if (free) free--;
+    else await new Promise((go) => queue.push(go));
+    try {
+      return await use();
+    } finally {
+      if (queue.length) queue.shift()();
+      else free++;
+    }
+  };
+  const inChrome = async (use) => {
     const browser = await launch();
     browsers.push(browser);
-    const checked = await checkPage(browser, base, file);
-    checked.still = await checkStill(base, file);
-    return checked;
-  });
+    try {
+      return await use(browser);
+    } finally {
+      await browser.close();
+    }
+  };
+  // Another Chrome for the images of a page, unless none is left by the time
+  // it can start.
+  const helpWith = (file, pool) =>
+    withChrome(async () => {
+      if (pool.next >= pool.size) return;
+      const help = inChrome(async (browser) => {
+        const own = await openPage(browser, base, file);
+        const outDir = path.join(RESULTS, path.basename(file, ".html"));
+        const results = await checkImages(own.page, own.images, pool, outDir);
+        return { ...own, results };
+      }).catch((error) => ({ error }));
+      pool.helpers.push(help);
+      await help;
+    });
+  // The pages with the most to check start first, each with its helpers.
+  const work = (file) => {
+    const html = fs.readFileSync(file, "utf8");
+    const count = (re) => (html.match(re) || []).length;
+    const images = count(/<img /g);
+    return {
+      images,
+      size: images + 3 * count(/data-expect-(fit|zoom-out)=/g),
+    };
+  };
+  const started = new Map();
+  for (const [file, { images }] of PAGES.map((f) => [f, work(f)]).sort(
+    (a, b) => b[1].size - a[1].size,
+  )) {
+    const pool = { next: 0, size: Infinity, helpers: [] };
+    const run = withChrome(async () => {
+      const checked = await inChrome((b) => checkPage(b, base, file, pool));
+      checked.still = await checkStill(base, file);
+      return checked;
+    });
+    run.catch(() => {}); // reported below, in order
+    started.set(file, run);
+    for (let n = IMAGES_EACH; n < images; n += IMAGES_EACH)
+      helpWith(file, pool);
+  }
+  const runs = PAGES.map((file) => started.get(file));
   for (const run of runs) {
     const {
       name,
