@@ -998,16 +998,27 @@
     keepView(showFooter);
   }
 
-  // Runs `change`, which changes the space for the image (see area()).
+  // Runs `change`, which can change the space for the image (see area()). If
+  // it doesn't, the image stays as it is. If only the height changes, a zoomed
+  // image stays where it is sideways, and the other way round.
   function keepView(change) {
-    const untouched = atOpening();
+    const untouched = atOpening(),
+      was = area(),
+      at = held;
     change();
+    const now = area(),
+      sameX = now.x === was.x && now.w === was.w,
+      sameY = now.y === was.y && now.h === was.h;
+    if (sameX && sameY) return;
     if (untouched) fit(true);
     else if (pz) {
       const s = pz.getScale(),
         p = pz.getPan();
       fit(true);
       const o = pz.getOptions();
+      // Shown whole, it is in the middle.
+      if (s > o.minScale)
+        held = { x: sameX ? at.x : null, y: sameY ? at.y : null };
       pz.zoom(Math.min(o.maxScale, Math.max(o.minScale, s)), {
         animate: false,
         force: true,

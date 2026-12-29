@@ -29,6 +29,8 @@
   longer drops words after it, and an equation can take several lines.
 - A list of descriptions can have quoted words with a comma between them ("yes",
   "no") in an item, which stopped the render.
+- Hiding or showing the caption or the hint line no longer moves a zoomed image
+  sideways to the middle.
 
 ## 0.7.0
 

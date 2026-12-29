@@ -191,6 +191,69 @@ for (const [name, shut] of Object.entries(closers)) {
   );
   check(`focus back after ${name}`, s.focus === "All controls", s.focus);
 }
+// An image zoomed at a point near its left end, but still narrower than the
+// window, is off the middle, and stays there sideways when the list, the
+// caption or the hint line comes or goes. By the toolbar the list takes no space
+// from the image, so it doesn't move at all; on a phone it does.
+for (const [where, width] of [
+  ["", 1200],
+  [" on a phone", 500],
+]) {
+  const p = await go("index.html", { width, height: 800 });
+  const at = () =>
+    p.$eval(".panzoom-overlay img", (el) => {
+      const q = el.getBoundingClientRect();
+      return [q.left, q.right, q.top, q.bottom];
+    });
+  const press = async (key) => {
+    await p.keyboard.press(key);
+    await still(p);
+    return at();
+  };
+  for (const [name, on, off, stays] of [
+    ["the list", "?", "Escape", width > 600],
+    ["the caption", "c", "c", false],
+    ["the hint line", "h", "h", false],
+  ]) {
+    // On its side, it is narrow.
+    const [left] = await press("r");
+    await p.mouse.move(left + 5, 250);
+    await p.mouse.wheel({ deltaY: -150 });
+    await still(p);
+    const zoomed = await at();
+    check(
+      `zoomed off the middle${where}, for ${name}`,
+      zoomed[0] > 0 && zoomed[1] < width && zoomed[0] + zoomed[1] > width + 20,
+      zoomed,
+    );
+    for (const key of [on, off]) {
+      const now = await press(key);
+      check(
+        `a zoomed image keeps its place${where}: ${key}, for ${name}`,
+        now
+          .slice(0, stays ? 4 : 2)
+          .every((v, i) => Math.abs(v - zoomed[i]) < 0.6),
+        { zoomed, now },
+      );
+    }
+    await press("0");
+  }
+  if (width === 500) {
+    // Zoomed a little in the space above the list, it is smaller than the whole
+    // image without the list: closing the list shows it whole, in the middle.
+    await press("r");
+    await press("?");
+    const small = await press("+");
+    const now = await press("Escape");
+    check(
+      "shown whole in the middle once the list closes",
+      now[1] - now[0] > small[1] - small[0] + 1 &&
+        Math.abs(now[0] + now[1] - width) < 1,
+      { small, now },
+    );
+  }
+  await p.close();
+}
 for (const shown of [false, true]) {
   await page.keyboard.press("h");
   await still(page);
