@@ -196,7 +196,8 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
   if (problems.length) {
     failed++;
     console.log(`${page}: FAILED\n  ${problems.join("\n  ")}`);
-    if (want.length === 0 && code !== 0) console.log(log);
+    // Stopped by something else than the mistakes in the page: show what.
+    if (code !== 0 && !want.some((l) => got.includes(l))) console.log(log);
   } else {
     console.log(
       `${page}: ${want.length ? `${((n) => `${n} error${n === 1 ? "" : "s"}`)(got.filter((l) => !l.startsWith("ℹ")).length)} reported, as expected; render stopped` : "rendered, no errors"}`,
