@@ -3,8 +3,8 @@ title: "Bad cell and div options (knitr)"
 filters:
   - panzoom
 expect-errors:
-  - "property name gruop is invalid"
-  - "ℹ The error happened in location panzoom:gruop, in the cell starting `plot(1)`."
+  - "property name grup is invalid"
+  - "ℹ The error happened in location panzoom:grup, in the cell starting `plot(1)`."
   - "ℹ Did you mean group?"
   - 'Field "max-zoom" has value lots, which must instead be a number greater than 0'
   - "ℹ The error happened in location panzoom:max-zoom, in the cell starting `plot(1)`."
@@ -32,8 +32,8 @@ expect-errors:
   - "ℹ The error happened in location toolbar, on the image ../../images/mv-3.jpg."
   - 'Field "hint" has value maybe, which must instead be `true`, `false`, `show`, or `hide`'
   - "ℹ The error happened in location hint, on the image ../../images/mv-3.jpg."
-  - "property name gruop is invalid"
-  - "ℹ The error happened in location panzoom:gruop, in the cell starting `plot(3)`."
+  - "property name grup is invalid"
+  - "ℹ The error happened in location panzoom:grup, in the cell starting `plot(3)`."
   - "ℹ Did you mean group?"
   - 'Field "description" has 3 items, which must instead be at most 2, one for each plot'
   - "ℹ The error happened in location panzoom:description, in the cell starting `plot(4)`."
@@ -52,7 +52,7 @@ and `hint` attributes. The last cell sets `keys`, a document option.
 
 ```{r}
 #| panzoom:
-#|   gruop: a
+#|   grup: a
 #|   max-zoom: lots
 #|   hint: "true"
 #|   fit: sideways
@@ -82,7 +82,7 @@ plot(2)
 ::: {.panzoom}
 ```{r}
 #| panzoom:
-#|   gruop: b
+#|   grup: b
 
 plot(3)
 ```

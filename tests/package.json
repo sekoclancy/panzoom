@@ -21,6 +21,7 @@
     "bench:save": "node bench.mjs --save",
     "offline": "node standalone.mjs --offline && node browser.mjs --offline ../docs/examples/*.html standalone/*.html",
     "options": "node options.mjs",
+    "suggest": "node suggest.mjs",
     "api": "node api.mjs",
     "share": "node share.mjs",
     "zoom": "node zoom.mjs",

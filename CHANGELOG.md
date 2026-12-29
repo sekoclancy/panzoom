@@ -10,6 +10,8 @@
 
 - The tooltips of the caption and hint buttons say what a click does: "Hide
   caption" or "Show caption".
+- "Did you mean …?" for a misspelled option follows Quarto's rule: fewer guesses
+  for short names, and more for `MAX_ZOOM` or other changes of case and hyphens.
 - The list of all controls is at most half as tall as the viewer, and the rest
   scrolls under its title. On a phone, the image moves into the space above the
   list, so a turn or a zoom shows.

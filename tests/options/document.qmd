@@ -17,6 +17,7 @@ panzoom:
   backdrop: "red; } body {"
   panel-color: white
   panel-colour: black
+  link-colur: blue
 expect-errors:
   - 'Field "panel-colour" is the same option as "panel-color", which is also given'
   - "ℹ The error happened in location panzoom:panel-colour."
@@ -34,6 +35,9 @@ expect-errors:
   - "ℹ The error happened in location panzoom:fit."
   - 'Field "hint" has value maybe, which must instead be `true`, `false`, `show`, or `hide`'
   - "ℹ The error happened in location panzoom:hint."
+  - "property name link-colur is invalid"
+  - "ℹ The error happened in location panzoom:link-colur."
+  - "ℹ Did you mean link-color?"
   - 'Field "loop" has value "true", which must instead be `true` or `false`'
   - "ℹ The error happened in location panzoom:loop."
   - "ℹ Quarto uses YAML 1.2, which interprets booleans strictly."

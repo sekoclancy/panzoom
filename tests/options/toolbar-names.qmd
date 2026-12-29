@@ -3,13 +3,18 @@ title: "Bad toolbar-buttons"
 filters:
   - panzoom
 panzoom:
-  toolbar-buttons: [zoom, rotat, save]
+  toolbar-buttons: [zoom, rotat, print, Full_Screen]
 expect-errors:
   - 'Field "toolbar-buttons" has value rotat, which must instead be one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `hint`, `help`, `link`, `full-screen`'
   - "ℹ The error happened in location panzoom:toolbar-buttons."
   - "ℹ Did you mean rotate?"
-  - 'Field "toolbar-buttons" has value save, which must instead be one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `hint`, `help`, `link`, `full-screen`'
+  - 'Field "toolbar-buttons" has value print, which must instead be one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `hint`, `help`, `link`, `full-screen`'
   - "ℹ The error happened in location panzoom:toolbar-buttons."
+  - 'Field "toolbar-buttons" has value Full_Screen, which must instead be one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `hint`, `help`, `link`, `full-screen`'
+  - "ℹ The error happened in location panzoom:toolbar-buttons."
+  - "ℹ Did you mean full-screen?"
 ---
 
-Names `toolbar-buttons:` doesn't know, each reported once.
+Names `toolbar-buttons:` doesn't know, each reported once, with a near one
+suggested as Quarto does: not `hint` for `print` (too short a word for two wrong
+letters), but `full-screen` for `Full_Screen` (case and `_` hardly count).

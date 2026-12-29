@@ -115,28 +115,42 @@ local function problem(lines)
   table.insert(problems, lines)
 end
 
--- Edit distance, for "Did you mean ...?".
+-- "Did you mean ...?" follows Quarto's own YAML errors (its editDistance and
+-- checkForNearbyCorrection). Swapping, adding or dropping a character costs 10,
+-- but only 1 for a hyphen or underscore, another case, or another digit.
 local function distance(a, b)
-  local prev = {}
-  for j = 0, #b do prev[j] = j end
+  local function one(c) return (c == "_" or c == "-") and 1 or 10 end
+  local function swap(c, d)
+    if c == d then return 0 end
+    if one(c) == 1 and one(d) == 1 or c:lower() == d:lower() or c:match("%d") and d:match("%d") then return 1 end
+    return 10
+  end
+  local prev = { [0] = 0 }
+  for j = 1, #b do prev[j] = prev[j - 1] + one(b:sub(j, j)) end
   for i = 1, #a do
-    local cur = { [0] = i }
+    local c = a:sub(i, i)
+    local cur = { [0] = prev[0] + one(c) }
     for j = 1, #b do
-      local cost = a:sub(i, i) == b:sub(j, j) and 0 or 1
-      cur[j] = math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+      local d = b:sub(j, j)
+      cur[j] = math.min(prev[j - 1] + swap(c, d), cur[j - 1] + one(d), prev[j] + one(c))
     end
     prev = cur
   end
   return prev[#b]
 end
 
+-- The known names nearest to `key`, as "a", "a or b", or "a, b, or c"; nil if
+-- they differ in more than 30% of its length.
 local function closest(key, known)
-  local best, best_d = nil, 3
+  local best, best_d = {}, math.huge
   for _, k in ipairs(known) do
-    local d = distance(key, k)
-    if d < best_d then best, best_d = k, d end
+    local d = distance(k, key)
+    if d < best_d then best, best_d = { k }, d
+    elseif d == best_d then table.insert(best, k) end
   end
-  return best
+  if best_d > #key * 3 then return nil end
+  if #best > 2 then best[#best] = "or " .. best[#best] end
+  return table.concat(best, #best == 2 and " or " or ", ")
 end
 
 -- `document_only`: the key is a document option given in a cell or on an
