@@ -133,14 +133,20 @@ function reach(page, selector) {
   }, selector);
 }
 
-// Taps the link and returns the page it opened, or null.
+// Whether tapping the link asks for `file`. The answer is "no content", so
+// the page stays, and nothing waits for the next one to load.
 async function tapOpens(page, spot, file) {
-  await Promise.all([
-    page.waitForNavigation({ timeout: 3000 }).catch(() => {}),
-    page.touchscreen.tap(spot.x, spot.y),
-  ]);
-  // Not the hash: the revealjs page adds one for its slide (#/).
-  return new URL(page.url()).pathname.endsWith(`/${file}`);
+  await page.setRequestInterception(true);
+  const asked = new Promise((resolve) => {
+    page.on("request", (req) => {
+      if (!req.isNavigationRequest()) return req.continue();
+      req.respond({ status: 204 });
+      resolve(new URL(req.url()).pathname);
+    });
+    setTimeout(resolve, 3000, "");
+  });
+  await page.touchscreen.tap(spot.x, spot.y);
+  return (await asked).endsWith(`/${file}`);
 }
 
 async function newPhonePage(browser, base, phone) {
