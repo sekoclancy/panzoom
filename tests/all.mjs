@@ -33,29 +33,9 @@ const AFTER = { nojs: ["standalone"] };
 // throw off: they run last, one at a time.
 const ALONE = ["zoom", "lazy"];
 
-// Longest first, so the pool ends together (seconds, 2026-12-09, one at a
-// time). Suites not listed start last.
-const SECONDS = {
-  a11y: 180,
-  test: 143,
-  standalone: 63,
-  contrast: 42,
-  formats: 40,
-  "mobile-nav": 22,
-  nojs: 20,
-  options: 18,
-  share: 20,
-  zoom: 25,
-  lazy: 10,
-  panel: 15,
-  rotate: 25,
-  toolbar: 10,
-  touch: 15,
-  lightbox: 13,
-  api: 8,
-  loading: 6,
-  order: 0,
-};
+// The long ones start first, so a long one isn't left running alone at the
+// end. The rest follow in the order of package.json.
+const FIRST = ["a11y", "test", "standalone", "contrast", "formats"];
 
 // Suites at once: 2 by default, as CRAN allows and a GitHub runner has; set
 // more on a bigger machine: JOBS=8 WORKERS=32 npm run all. WORKERS is how many
@@ -67,9 +47,9 @@ const { WORKERS } = process.env;
 const { scripts } = JSON.parse(
   fs.readFileSync(new URL("package.json", import.meta.url)),
 );
-const waiting = Object.keys(scripts)
-  .filter((n) => !SKIP.includes(n))
-  .sort((a, b) => (SECONDS[b] ?? -1) - (SECONDS[a] ?? -1));
+const waiting = [...new Set([...FIRST, ...Object.keys(scripts)])].filter(
+  (n) => !SKIP.includes(n),
+);
 const done = new Map(); // name -> { ok, seconds }
 const running = new Set();
 const t0 = Date.now();
