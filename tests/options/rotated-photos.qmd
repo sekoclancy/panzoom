@@ -1,0 +1,20 @@
+---
+title: "Photos turned by their EXIF data"
+filters:
+  - panzoom
+expect-errors: []
+expect-html:
+  - 'turned-little-endian.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 20 / 60;" loading="lazy" width="20"'
+  - 'turned-big-endian.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 20 / 60;" loading="lazy" width="20"'
+  - 'upside-down.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 60 / 20;" loading="lazy" width="60"'
+---
+
+The first image loads at once, without a size.
+
+![](../images/example-screenshot.jpg){.panzoom}
+
+![](../images/turned-little-endian.jpg){.panzoom}
+
+![](../images/turned-big-endian.jpg){.panzoom}
+
+![](../images/upside-down.jpg){.panzoom}
