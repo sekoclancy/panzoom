@@ -1,6 +1,9 @@
 -- Reads the options of a code cell, for panzoom.lua and
 -- panzoom-descriptions.lua, which must read a description the same way.
 
+-- What a value that starts with each of these ends with.
+local CLOSING = { ['"'] = '"', ["["] = "]", ["{"] = "}" }
+
 -- Reads the `#| panzoom: { ... }` attribute. It looks like JSON, but
 -- knitr/Quarto (1.9) write string values unescaped: a description with a
 -- quote or a backslash (`$\theta$`) is invalid JSON, or decodes to the
@@ -10,8 +13,9 @@
 -- A description can itself contain `, "key":` (JSON-like text, say). Quarto
 -- writes its own boundaries with no space after the comma, and a string
 -- value ends in a quote, so a boundary counts only as `,"key":` straight
--- after a complete value: a closing quote if the value is a string. Only
--- a description containing `","key":` exactly is still split there.
+-- after a complete value: one that ends in the quote or bracket it starts
+-- with. Only a description containing `","key":` exactly (in a list,
+-- `],"key":`) is still split there.
 -- Returns the values, their text as written, and the keys in order.
 local function parse_options(value)
   local body = value:match("^%s*{(.*)}%s*$")
@@ -26,7 +30,8 @@ local function parse_options(value)
     if s == nil then break end
     local current = starts[#starts]
     local raw = body:sub(current.e + 1, s - 1):gsub("^%s+", "")
-    local complete = raw ~= "" and (raw:sub(1, 1) ~= '"' or (#raw >= 2 and raw:sub(-1) == '"'))
+    local closing = CLOSING[raw:sub(1, 1)]
+    local complete = raw ~= "" and (closing == nil or (#raw >= 2 and raw:sub(-1) == closing))
     if complete then
       table.insert(starts, { s = s + 1, e = e, key = key })
     end
@@ -155,7 +160,8 @@ end
 
 -- The items of a list of strings written in a cell (`["a","b"]`, the
 -- strings unescaped as in parse_options), or nil if an item isn't a string.
--- An item containing `","` exactly is split there.
+-- Quarto writes no space around the comma, so `"yes", "no"` in an item stays;
+-- one containing `","` exactly is split there.
 local function string_list(raw)
   local body = raw:match("^%[%s*(.-)%s*%]$")
   if body == nil then return nil end
@@ -163,7 +169,7 @@ local function string_list(raw)
   if #body < 2 or body:sub(1, 1) ~= '"' or body:sub(-1) ~= '"' then return nil end
   local items, pos = {}, 2
   while true do
-    local s, e = body:find('"%s*,%s*"', pos)
+    local s, e = body:find('","', pos, true)
     if s == nil then break end
     table.insert(items, body:sub(pos, s - 1))
     pos = e + 1

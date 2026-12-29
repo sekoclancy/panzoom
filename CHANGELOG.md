@@ -27,6 +27,8 @@
   controls, not behind it.
 - In a cell's `description` over several lines, a lone dollar sign ("$5") no
   longer drops words after it, and an equation can take several lines.
+- A list of descriptions can have quoted words with a comma between them ("yes",
+  "no") in an item, which stopped the render.
 
 ## 0.7.0
 
