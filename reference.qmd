@@ -219,8 +219,8 @@ panzoom:
   link-color: lightblue
 ```
 
-See [color options](examples/n-color-options-r.qmd) for examples, [styling with
-CSS](examples/o-css-r.qmd) for the classes of the viewer, [toolbar
+See [color options](examples/n-color-options-r.qmd) for examples, [CSS
+classes](#css-classes) for the classes of the viewer, [toolbar
 styles](#toolbar-styles) for the toolbar, and [CSS variables](#css-variables)
 for the rest.
 
@@ -330,6 +330,44 @@ only.
   | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)                                         | `min(12rem, 32vw)`                                     |
   | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs                                         | `min(22rem, 32vw)`                                     |
 :::
+
+## CSS classes
+
+A stylesheet can style the parts of the viewer by these classes:
+
+::: {.table-responsive}
+  | Class                            | Element                                                           |
+  | --                               | --                                                                |
+  | `.panzoom-overlay`               | The whole viewer                                                  |
+  | `.panzoom-panel`                 | Band or side panel around the caption, description, and hint line |
+  | `.panzoom-caption`               | Caption                                                           |
+  | `.panzoom-caption-parent`        | Caption of the whole figure, under the caption of a subfigure     |
+  | `.panzoom-description`           | Description                                                       |
+  | `.panzoom-hint`                  | Hint line                                                         |
+  | `.panzoom-toolbar`               | Toolbar                                                           |
+  | `.panzoom-toolbar-group`         | Each group of toolbar buttons                                     |
+  | `.panzoom-sheet`                 | List of all controls                                              |
+  | `.panzoom-close`                 | Close button                                                      |
+  | `.panzoom-prev`, `.panzoom-next` | Previous and next buttons                                         |
+  | `.panzoom-counter`               | Counter of a gallery                                              |
+  | `.panzoom-box`                   | Outline drawn with Shift+drag                                     |
+  | `.panzoom-status`                | Messages ("Loading image", "Link copied", errors)                 |
+:::
+
+Start each rule with `.panzoom-overlay`, or with a `css-class` class for some
+documents or images only, so it wins over the default. A few defaults, such as
+those for a side panel or a phone, need a more specific rule.
+
+```css
+.panzoom-overlay .panzoom-caption {
+  font-style: italic;
+}
+.panzoom-overlay .panzoom-sheet {
+  border-radius: 0;
+}
+```
+
+See [styling with CSS](examples/o-css-r.qmd) for examples.
 
 ## Image loading
 
