@@ -404,6 +404,9 @@ a.panzoom-link:focus-visible { outline: none; }
   display: grid; grid-template-columns: fit-content(min(60rem, 100%)); justify-content: center;
   background: var(--panzoom-panel-bg);
 }
+/* The hint, set apart from the text above it, if there is any. Before the
+   side panel's own space for it, below, which wins. */
+:where(.panzoom-caption, .panzoom-description):not([hidden]) ~ .panzoom-hint { margin-top: 0.4rem; }
 /* desc-position (panzoom.js sets the class, and the band's size as
    --panzoom-band-height and --panzoom-band-width): the band above the
    image, or a panel beside it with its text centered up and down, and the
@@ -426,7 +429,7 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-desc-right .panzoom-caption, .panzoom-desc-right .panzoom-description {
   width: auto; max-width: none; margin: 0; max-height: none; min-height: 0; flex: 0 1 auto;
 }
-.panzoom-desc-left .panzoom-hint, .panzoom-desc-right .panzoom-hint { flex: none; margin-top: 0.5rem; text-align: center; }
+.panzoom-desc-left .panzoom-hint, .panzoom-desc-right .panzoom-hint { flex: none; margin-top: 0.75rem; text-align: center; }
 /* In a panel beside the image, one hint part per line, each but the last
    ending in its dot. */
 .panzoom-desc-left .panzoom-hint-sep::after, .panzoom-desc-right .panzoom-hint-sep::after {

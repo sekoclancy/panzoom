@@ -553,6 +553,18 @@ try {
       : "not open before the swipe",
   );
 
+  // Records what the viewer copies, in place of the clipboard.
+  const recordCopies = () =>
+    page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (t) => {
+            window.__copied = t;
+          },
+        },
+      });
+    });
   // The hint line (page F, "Default hint", which has it): the touch
   // gestures after a tap, the mouse controls after a mouse click.
   const hintText = () =>
@@ -562,6 +574,13 @@ try {
     });
   await page.goto(`${base}f-cell-options-r.html`, {
     waitUntil: "networkidle0",
+  });
+  // Without the link button in the toolbar, "Copy link" is in the list.
+  await page.evaluate(() => {
+    window.PANZOOM_OPTIONS = {
+      ...window.PANZOOM_OPTIONS,
+      toolbarButtons: ["zoom", "reset", "caption", "help"],
+    };
   });
   s = await openImage(page, cdp, "section#default-hint img.panzoom");
   const tapped = await hintText();
@@ -649,16 +668,7 @@ try {
   // on it reaches the row below it, so the list stays open.
   await page.setViewport({ ...PHONE, width: 568, height: 320 });
   await settle(page);
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: async (t) => {
-          window.__copied = t;
-        },
-      },
-    });
-  });
+  await recordCopies();
   p = await page.evaluate(() => {
     const b = [...document.querySelectorAll(".panzoom-sheet-rows button")].find(
       (x) => x.textContent.startsWith("Copy link"),
@@ -703,14 +713,12 @@ try {
     Math.abs(scale2 - scale0) < 1e-4,
     `${scale0}, then ${scale2}`,
   );
-  // The same from the toolbar, with the list closed.
-  await page.waitForFunction(
-    () => document.querySelector(".panzoom-status").textContent === "",
-    { timeout: 3000 },
-  );
-  await page.evaluate(() => {
-    window.__copied = null;
-  });
+  // The same from the default toolbar, which has the button.
+  await page.keyboard.press("Escape");
+  await settle(page);
+  await page.reload({ waitUntil: "networkidle0" });
+  await recordCopies();
+  await openImage(page, cdp, "section#default-hint img.panzoom");
   p = await at(".panzoom-share");
   await tap(cdp, p.x, p.y);
   await until(

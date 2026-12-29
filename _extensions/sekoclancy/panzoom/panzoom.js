@@ -538,10 +538,11 @@
       ? "Cmd"
       : "Ctrl";
 
-  // The hint line's parts: how to zoom, pan, and close, and the key that
-  // lists the rest (see the sheet, below). Opened from the keyboard, the
-  // line names the keys for zooming and panning in place of the mouse;
-  // opened by a tap, the touch gestures and no keys.
+  // The hint line's parts: how to zoom, pan, and close, and without a
+  // toolbar, which has a button for it, the key that lists the rest (see the
+  // sheet, below). Opened from the keyboard, the line names the keys for
+  // zooming and panning in place of the mouse; opened by a tap, the touch
+  // gestures and no keys.
   function hintParts() {
     if (touchHint)
       return ["pinch to zoom", "drag to pan", "swipe up or down to close"];
@@ -559,7 +560,7 @@
       else if (zout) parts.push(`${zout} to zoom out`);
       parts.push(`${panKey()}+arrows to pan`);
     }
-    if (all) parts.push(`${keyName(all)} for all controls`);
+    if (all && toolbar.hidden) parts.push(`${keyName(all)} for all controls`);
     if (shut) parts.push(`${shut} to close`);
     return parts;
   }
@@ -1027,7 +1028,10 @@
   // A row: its icon, its name, the action whose keys it shows, what it
   // does, and, if it has them, whether it applies to the image (`shows`),
   // can do anything now (`works`), is on (`on`), and its text at the end
-  // (`state`).
+  // (`state`). Copying the link and full screen have no key to look up, so
+  // they are rows only while the toolbar doesn't show their button.
+  const inToolbar = (button) =>
+    !toolbar.hidden && !button.classList.contains("panzoom-left-out");
   const ROWS = [
     {
       icon: "zoom-in",
@@ -1094,13 +1098,13 @@
       icon: "share",
       name: () => "Copy link",
       run: copyLink,
-      shows: () => !shareBtn.hidden,
+      shows: () => !shareBtn.hidden && !inToolbar(shareBtn),
     },
     {
       icon: "full",
       name: () => fullBtn.getAttribute("aria-label"),
       run: toggleFull,
-      shows: () => !fullBtn.hidden,
+      shows: () => !fullBtn.hidden && !inToolbar(fullBtn),
     },
   ];
 

@@ -15,6 +15,10 @@
 - The list of all controls is at most half as tall as the viewer, and the rest
   scrolls under its title. On a phone, the image moves into the space above the
   list, so a turn or a zoom shows.
+- The list of all controls leaves out "Copy link" and "Full screen" while the
+  toolbar shows their buttons.
+- The hint line names the `?` key only when there is no toolbar, and has more
+  space above it.
 
 ### Fixed
 

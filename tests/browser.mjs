@@ -463,13 +463,14 @@ async function state(page) {
         fit: img.dataset.fit || "",
         format: img.classList.contains("panzoom-vector") ? "svg" : "bitmap",
         hintShown: !pz.querySelector(".panzoom-hint").hidden,
-        // The hint names the key of the list of all controls, or on a page
-        // without one, no list.
+        // The hint names the key of the list of all controls only where no
+        // toolbar shows its button, and the page has such a key.
         hintCaptionOk:
           / for all controls/.test(
             pz.querySelector(".panzoom-hint-keys").textContent,
           ) ===
-          (window.PANZOOM_OPTIONS?.keys?.help !== false),
+          (window.PANZOOM_OPTIONS?.keys?.help !== false &&
+            pz.querySelector(".panzoom-toolbar").hidden),
         overlayClass: pz.className,
         overlayBg: getComputedStyle(pz).backgroundColor,
         bandBg: getComputedStyle(pz.querySelector(".panzoom-panel"))
@@ -1337,15 +1338,19 @@ async function checkKeyboard(page, handle) {
     (bound[a] === false ? [] : bound[a] || dflt)
       .map((k) => (k === "Escape" ? "Esc" : k))
       .join(" or ");
-  const hintText = await page.evaluate(() => {
+  const { hintText, noToolbar } = await page.evaluate(() => {
     const o = document.querySelector(".panzoom-overlay");
-    return o.querySelector(".panzoom-hint-keys").textContent;
+    return {
+      hintText: o.querySelector(".panzoom-hint-keys").textContent,
+      noToolbar: o.querySelector(".panzoom-toolbar").hidden,
+    };
   });
   const shut = named("close", ["Escape"]);
-  // Each bound key is its own item on the hint line.
+  // Each bound key is its own item on the hint line, the list's only where no
+  // toolbar shows its button.
   const items = hintText.split(/\s\u00b7\s/);
   out.hintNamesKeys =
-    (helpKey
+    (helpKey && noToolbar
       ? items.includes(`${helpKey} for all controls`)
       : !hintText.includes("all controls")) &&
     (shut ? items.includes(`${shut} to close`) : !hintText.includes("close"));

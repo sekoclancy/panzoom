@@ -3,7 +3,9 @@
   filter would set it (options.mjs checks the filter):
   - the default, and lists of any order, show the buttons named, in the
     toolbar's own order, with a divider only between two groups;
-  - the hint button always stays, and the panel has every control;
+  - the ? button always stays, and the panel has every control, but for "Copy
+    link" and "Full screen" while the toolbar shows their buttons;
+  - the hint line names the ? key only without a toolbar;
   - the rotate and flip buttons work, and flip shows its state;
   - the caption and hint buttons say "Hide" or "Show" by what they do now, and
     on a phone the hint button is only in the list by default;
@@ -133,19 +135,35 @@ const ALL = [
 ];
 const ZOOM = "Zoom out, Zoom in",
   ROWS =
-    "Zoom in, Zoom out, Reset view, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen";
-const checkList = async ([list, want]) => {
-  const p = await go(list);
+    "Zoom in, Zoom out, Reset view, Rotate right, Rotate left, Flip, Captions, Hint line, Copy link, Full screen".split(
+      ", ",
+    );
+const checkList = async ([list, want, place]) => {
+  const p = await go(list, null, place);
   const got = await shown(p);
-  check(`buttons for ${list}`, got === want, got);
-  await p.click(".panzoom-hint-toggle");
+  const name = place ? `toolbar ${place}` : list;
+  check(`buttons for ${name}`, got === want, got);
+  const hint = await p.$eval(".panzoom-hint-keys", (h) => h.textContent);
+  check(
+    `the hint line and the ? key for ${name}`,
+    hint.includes("to pan") &&
+      hint.includes("? for all controls") === (place === "none"),
+    hint,
+  );
+  if (place === "none") await p.keyboard.press("?");
+  else await p.click(".panzoom-hint-toggle");
   const rows = await p.$$eval(".panzoom-sheet-rows button", (l) =>
     l
       .filter((b) => b.checkVisibility())
       .map((b) => b.querySelector(".panzoom-sheet-name").textContent)
       .join(", "),
   );
-  check(`every control in the panel for ${list}`, rows === ROWS, rows);
+  const left = ROWS.filter(
+    (r) =>
+      !["Copy link", "Full screen"].includes(r) ||
+      !want.split(", ").includes(r),
+  ).join(", ");
+  check(`the controls in the panel for ${name}`, rows === left, rows);
   await p.close();
 };
 await Promise.all(
@@ -168,6 +186,7 @@ await Promise.all(
     ],
     [["full-screen"], "All controls, |, Full screen"],
     [[], "All controls"],
+    [null, "", "none"],
   ].map(checkList),
 );
 

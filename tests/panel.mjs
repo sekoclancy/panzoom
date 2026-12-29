@@ -14,6 +14,8 @@
     for it. It is at most half the window's height (or about four rows) and
     scrolls if it is longer, with its close button still there;
   - from the keyboard, the last row brings the gestures after it into view;
+  - "Copy link" and "Full screen" are rows only while the toolbar doesn't have
+    their buttons, so most checks here open the viewer without those (LONG);
   - axe finds nothing wrong with it, light and dark. What axe can't decide is
     listed as "needs review" and doesn't fail it.
 
@@ -89,7 +91,9 @@ const browser = await puppeteer.launch({
   executablePath: CHROME,
   args: ["--no-sandbox"],
 });
-const go = async (file, size, sel = "img.panzoom") => {
+// A toolbar without the link and full screen buttons, so the list has every row.
+const LONG = ["zoom", "reset", "caption", "hint", "help"];
+const go = async (file, size, sel = "img.panzoom", buttons = LONG) => {
   const page = await browser.newPage();
   await page.setViewport(size || { width: 1200, height: 800 });
   // Zooms are there at once (zoom.mjs checks the glide).
@@ -100,9 +104,15 @@ const go = async (file, size, sel = "img.panzoom") => {
     check(`script error on ${file}`, false, e.message),
   );
   await page.goto(base + file, { waitUntil: "load" });
-  await page.evaluate((sel) => {
-    window.QuartoPanzoom.open(document.querySelector(sel));
-  }, sel);
+  await page.evaluate(
+    (sel, toolbarButtons) => {
+      if (toolbarButtons)
+        window.PANZOOM_OPTIONS = { ...window.PANZOOM_OPTIONS, toolbarButtons };
+      window.QuartoPanzoom.open(document.querySelector(sel));
+    },
+    sel,
+    buttons,
+  );
   await settle(page);
   return page;
 };
@@ -275,23 +285,22 @@ check(
     up.startsWith("Full screen"),
   { down, down2, up },
 );
-// "Full screen" has the focus.
-const end = await page.evaluate(() => {
-  const x = document.querySelector(".panzoom-sheet-list"),
-    b = document.activeElement.getBoundingClientRect(),
-    l = x.querySelector("li:last-child").getBoundingClientRect(),
-    q = x.getBoundingClientRect();
-  return {
-    scrolls: x.scrollHeight > x.clientHeight + 1,
-    gestures: l.bottom <= q.bottom + 1,
-    row: b.top >= q.top,
-  };
-});
-check(
-  "the last row shows the gestures too",
-  end.scrolls && end.gestures && end.row,
-  end,
-);
+// The last row has the focus.
+const checkEnd = async (p, name) => {
+  const end = await p.evaluate(() => {
+    const x = document.querySelector(".panzoom-sheet-list"),
+      b = document.activeElement.getBoundingClientRect(),
+      l = x.querySelector("li:last-child").getBoundingClientRect(),
+      q = x.getBoundingClientRect();
+    return {
+      scrolls: x.scrollHeight > x.clientHeight + 1,
+      gestures: l.bottom <= q.bottom + 1,
+      row: b.top >= q.top,
+    };
+  });
+  check(name, end.scrolls && end.gestures && end.row, end);
+};
+await checkEnd(page, "the last row shows the gestures too");
 let inside = true;
 for (let i = 0; i < 12; i++) {
   await page.keyboard.press("Tab");
@@ -308,6 +317,28 @@ await settle(page);
 s = await look(page);
 check("closed with the viewer", s.viewer && !s.list && s.loose, s);
 await page.close();
+
+// The default toolbar has the link and full screen buttons, so "Hint line" is
+// the last row.
+{
+  const p = await go(
+    "index.html",
+    { width: 1200, height: 700 },
+    undefined,
+    null,
+  );
+  await p.keyboard.press("?");
+  await p.keyboard.press("ArrowUp");
+  const last = await look(p);
+  check(
+    "last row with the default toolbar",
+    last.focus.startsWith("Hint line") &&
+      Object.keys(last.rows).at(-1) === "Hint line",
+    last,
+  );
+  await checkEnd(p, "the last row with the default toolbar shows the gestures");
+  await p.close();
+}
 
 // On the screen, wherever the toolbar is.
 const fits = async (p, name) => {
@@ -372,9 +403,16 @@ for (const [w, h] of [
   [568, 320],
   [390, 760],
 ]) {
-  const p = await go("index.html", { width: w, height: h });
-  await fits(p, `on a ${w} by ${h} screen`);
-  await p.close();
+  for (const buttons of [LONG, null]) {
+    const p = await go(
+      "index.html",
+      { width: w, height: h },
+      undefined,
+      buttons,
+    );
+    await fits(p, `on a ${w} by ${h} screen, buttons ${buttons}`);
+    await p.close();
+  }
 }
 
 // By the toolbar, and whole in a tall window; in a short one, over the toolbar.

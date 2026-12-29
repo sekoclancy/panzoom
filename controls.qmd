@@ -33,8 +33,10 @@ keeps them.
 ## The list of all controls
 
 The ? button and the ? or / key open a list of all controls, with their keys.
-Each control in it works with a click or a tap. The hint line is the short line
-of controls under the image. Esc closes the list first, then the viewer.
+Each control in it works with a click or a tap. "Copy link" and "Full screen"
+are in the list only while the toolbar doesn't show their buttons. The hint line
+is the short line of controls under the image. Esc closes the list first, then
+the viewer.
 
 The list takes at most half the height of the viewer and scrolls. On a phone,
 the image moves into the space above it.

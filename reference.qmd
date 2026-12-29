@@ -249,9 +249,11 @@ panzoom:
 ```
 
 The buttons keep the order of the table. Controls left out stay in the list of
-all controls, and their keys still work. The ? button opens that list, so it is
-shown even if `help` is left out, with a warning when the page renders. To
-remove the whole toolbar, set `toolbar: none`. See [wide and tall
+all controls, and their keys still work. "Copy link" and "Full screen" are in
+the list only while the toolbar doesn't show their buttons. The ? button opens
+that list, so it is shown even if `help` is left out, with a warning when the
+page renders. To remove the whole toolbar, set `toolbar: none`; the hint line
+then names the `?` key. See [wide and tall
 figures](examples/h-wide-and-tall-r.qmd) for an example.
 
 ## Toolbar styles
