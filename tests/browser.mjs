@@ -346,10 +346,10 @@ async function viewerTransform(page) {
 // step much larger than the one before it): it doesn't jump when it gets
 // small enough to fit, or when it reaches the whole image.
 async function pinchInOut(page) {
-  const pinch = async (dy, n) => {
-    for (let i = 0; i < n; i++) {
-      await page.evaluate(
-        (x, y, d) => {
+  const pinch = (dy, n) =>
+    page.evaluate(
+      async (x, y, d, n) => {
+        for (let i = 0; i < n; i++) {
           document.querySelector(".panzoom-overlay").dispatchEvent(
             new WheelEvent("wheel", {
               deltaY: d,
@@ -360,14 +360,15 @@ async function pinchInOut(page) {
               cancelable: true,
             }),
           );
-        },
-        VIEWPORT.width * 0.9,
-        VIEWPORT.height * 0.375,
-        dy,
-      );
-      await sleep(16);
-    }
-  };
+          // By time instead, a busy machine draws two steps as one jump.
+          await new Promise(requestAnimationFrame);
+        }
+      },
+      VIEWPORT.width * 0.9,
+      VIEWPORT.height * 0.375,
+      dy,
+      n,
+    );
   await pinch(-6, 60);
   await settle(page);
   await page.evaluate(() => {
