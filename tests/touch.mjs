@@ -23,6 +23,8 @@
   - hint: a viewer opened by a tap has a hint line that names the touch
     gestures, and a tap on the hint button hides it; one opened with the
     mouse names the mouse controls.
+  - copy link: from the list and from the toolbar, it copies and the message
+    shows, not covered by the list; a tap on the message leaves the list open;
   - caption position: a caption set beside the image (desc-position left
     or right) shows below it, as lightbox does on narrow screens.
 
@@ -184,6 +186,22 @@ async function openImage(page, cdp, selector) {
   await tap(cdp, b.x + b.width / 2, b.y + b.height / 2);
   await settle(page);
   return state(page);
+}
+
+// The message in the middle of the viewer, whether nothing covers it, and
+// what was copied. Taps can go through it, so it takes them for a moment
+// here, to be found at its place.
+async function message(page) {
+  return page.evaluate(() => {
+    const m = document.querySelector(".panzoom-status"),
+      r = m.getBoundingClientRect(),
+      x = r.left + r.width / 2,
+      y = r.top + r.height / 2;
+    m.style.pointerEvents = "auto";
+    const onTop = r.width > 0 && document.elementFromPoint(x, y) === m;
+    m.style.pointerEvents = "";
+    return { text: m.textContent, onTop, x, y, copied: !!window.__copied };
+  });
 }
 
 // A point on the background: below the image, above the caption band,
@@ -588,6 +606,39 @@ try {
     scale1 > scale0 && (await list()).list,
     `${scale0} to ${scale1}`,
   );
+  // "Link copied" shows over the list, and a tap on it reaches the row below
+  // it, so the list stays open.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (t) => {
+          window.__copied = t;
+        },
+      },
+    });
+  });
+  p = await page.evaluate(() => {
+    const r = [...document.querySelectorAll(".panzoom-sheet-rows button")]
+      .find((b) => b.textContent.startsWith("Copy link"))
+      .getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  await tap(cdp, p.x, p.y);
+  await wait(150);
+  const told = await message(page);
+  check(
+    "Copy link in the list copies, with the message over the list",
+    told.copied && told.text === "Link copied" && told.onTop,
+    JSON.stringify(told),
+  );
+  await tap(cdp, told.x, told.y);
+  await wait(150);
+  check(
+    "a tap on the message leaves the list open",
+    told.text !== "" && (await list()).list,
+    JSON.stringify(await list()),
+  );
   await tap(cdp, 60, 60);
   await settle(page);
   const outside = await list();
@@ -595,6 +646,23 @@ try {
     "a tap outside closes the list, not the viewer",
     outside.viewer && !outside.list,
     JSON.stringify(outside),
+  );
+  // The same from the toolbar, with the list closed.
+  await page.waitForFunction(
+    () => document.querySelector(".panzoom-status").textContent === "",
+    { timeout: 3000 },
+  );
+  await page.evaluate(() => {
+    window.__copied = null;
+  });
+  p = await at(".panzoom-share");
+  await tap(cdp, p.x, p.y);
+  await wait(150);
+  const toldBare = await message(page);
+  check(
+    "Copy link in the toolbar copies and says so",
+    toldBare.copied && toldBare.text === "Link copied" && toldBare.onTop,
+    JSON.stringify(toldBare),
   );
   await page.keyboard.press("Escape");
   await settle(page);

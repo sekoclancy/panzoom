@@ -362,12 +362,15 @@ a.panzoom-link:focus-visible { outline: none; }
    place; "Loading image" (after a moment) or an error shows instead. */
 .panzoom-overlay.panzoom-loading img,
 .panzoom-overlay.panzoom-error img { visibility: hidden; }
+/* Over the list of all controls, which covers this spot on a phone. While the
+   list is open, a press goes through the message to the row under it. */
 .panzoom-status {
-  position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%);
+  position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); z-index: 3;
   border-radius: 4px; padding: 0.4em 0.8em;
   background: var(--panzoom-status-bg); color: var(--panzoom-status-fg); font-size: 1rem;
 }
 .panzoom-status:empty { display: none; }
+.panzoom-overlay:has(.panzoom-sheet:not([hidden])) .panzoom-status { pointer-events: none; }
 /* For screen readers only. */
 .panzoom-spoken {
   position: absolute; width: 1px; height: 1px; overflow: hidden;

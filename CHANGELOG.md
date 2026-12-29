@@ -1,3 +1,10 @@
+## Unreleased
+
+### Fixed
+
+- On a phone, "Link copied" and other messages show over the list of all
+  controls, not behind it.
+
 ## 0.7.0
 
 ### Added
