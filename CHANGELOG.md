@@ -1,40 +1,38 @@
-## Unreleased
+## 0.8.0
 
 ### Added
 
-- A hint button in the toolbar hides or shows the hint line, as the `h` key does
-  (`hint` in `toolbar-buttons`). On a phone it is only in the list of all
-  controls, unless `toolbar-buttons` names it.
-- Shift+drag with the mouse draws a box, and the image zooms to it.
+- A hint button in the toolbar hides or shows the hint line. On a phone, it is
+  in the toolbar only if `toolbar-buttons` includes `hint`.
+- Shift+drag with the mouse zooms to the box you draw.
 
 ### Changed
 
-- The tooltips of the caption and hint buttons say what a click does: "Hide
-  caption" or "Show caption".
-- "Did you mean …?" for a misspelled option follows Quarto's rule: fewer guesses
-  for short names, and more for `MAX_ZOOM` or other changes of case and hyphens.
-- The list of all controls is at most half as tall as the viewer, and the rest
-  scrolls under its title. On a phone, the image moves into the space above the
-  list, so a turn or a zoom shows.
-- The list of all controls leaves out "Copy link" and "Full screen" while the
-  toolbar shows their buttons.
-- The hint line names the `?` key only when there is no toolbar, and has more
+- The tooltips of the caption and hint buttons say "Hide" or "Show", depending
+  on whether the caption or hint line is showing.
+- "Did you mean …?" follows Quarto's rule for misspelled options. It guesses
+  less often for short names and more often for changes of case or hyphens.
+- The list of all controls is at most half as tall as the viewer and scrolls
+  under its title. On a phone, the image moves into the space above the list.
+- The list of all controls leaves out "Copy link" and "Full screen" when they
+  are already in the toolbar.
+- The hint line mentions the `?` key only when there is no toolbar. It has more
   space above it.
 
 ### Fixed
 
 - On a phone, "Link copied" and other messages show over the list of all
-  controls, not behind it.
-- In a cell's `description` over several lines, a lone dollar sign ("$5") no
-  longer drops words after it, and an equation can take several lines.
-- A list of descriptions can have quoted words with a comma between them ("yes",
-  "no") in an item, which stopped the render.
-- A list of descriptions with a number in it is reported as an error, not read
-  as one description.
-- Options in the page's header keep `--` and straight quotes:
-  `panel-color: "var(--my-color)"` had no effect, nor did `'` or `"` as a key.
-- The error for `toolbar-buttons: true` or `fit: yes` no longer suggests `true`,
-  which these options don't take.
+  controls.
+- A lone `$` no longer drops words from a cell's `description` over several
+  lines.
+- An equation in a cell's `description` is allowed to span multiple lines.
+- Quoted words with a comma between them no longer stop the render in a list of
+  descriptions.
+- A number in a list of descriptions is reported as an error.
+- Options in the page's header keep `--` and straight quotes. Before,
+  `var(--my-color)` had no effect as a color.
+- The error for a wrong value suggests `true` or `false` only for options that
+  allow them.
 - Hiding or showing the caption or the hint line no longer moves a zoomed image
   sideways to the middle.
 
