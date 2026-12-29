@@ -35,7 +35,7 @@ const ALONE = ["zoom", "lazy"];
 
 // The long ones start first, so a long one isn't left running alone at the
 // end. The rest follow in the order of package.json.
-const FIRST = ["a11y", "test", "standalone", "contrast", "formats"];
+const FIRST = ["test", "standalone", "contrast", "a11y"];
 
 // Suites at once: 2 by default, as CRAN allows and a GitHub runner has; set
 // more on a bigger machine: JOBS=8 WORKERS=32 npm run all. WORKERS is how many

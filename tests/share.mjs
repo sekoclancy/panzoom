@@ -21,7 +21,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { settle } from "./still.mjs";
+import { settle, until } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -69,12 +69,6 @@ function serve(root) {
 
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
-// Waits until `test` is true on the page. If it never is, goes on after 3 s, for
-// the check that follows to fail.
-const until = (page, test, ...args) =>
-  page
-    .waitForFunction(test, { polling: "raf", timeout: 3000 }, ...args)
-    .catch(() => {});
 let failed = 0;
 function check(name, ok, got) {
   if (ok) return;

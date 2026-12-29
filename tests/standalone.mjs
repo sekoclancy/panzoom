@@ -88,23 +88,30 @@ for (const { page, code, log } of await Promise.all(PAGES.map(render))) {
       warnings.map((w) => `\n  ${w}`).join(""),
   );
 }
-// Formats without JavaScript leave the images alone. One at a time: they
-// share the page and its _files folder.
+// Formats without JavaScript leave the images alone. All in one call, which
+// takes a fifth of the time of one each. The files of an earlier run go first,
+// so each one there is from this run.
 const OTHER = "other-formats.qmd";
-for (const to of ["docx", "epub", "gfm"]) {
-  const r = spawnSync(...quarto(["render", OTHER, "--to", to]), {
-    cwd: DIR,
-    encoding: "utf8",
-  });
-  const log = (r.stdout || "") + (r.stderr || "");
-  const warnings = log.split("\n").filter((l) => /WARN|ERROR/.test(l));
-  if (r.status !== 0 || warnings.length) {
+const FORMATS = { docx: "docx", epub: "epub", gfm: "md" };
+const outputOf = (to) => path.join(DIR, `other-formats.${FORMATS[to]}`);
+for (const to in FORMATS) fs.rmSync(outputOf(to), { force: true });
+const r = spawnSync(
+  ...quarto(["render", OTHER, "--to", Object.keys(FORMATS).join()]),
+  { cwd: DIR, encoding: "utf8" },
+);
+const log = (r.stdout || "") + (r.stderr || "");
+if (r.status !== 0 || /WARN|ERROR/.test(log)) {
+  failed = true;
+  console.log(`${OTHER}: FAILED (exit ${r.status})\n${log}`);
+}
+for (const to in FORMATS) {
+  if (!fs.existsSync(outputOf(to))) {
     failed = true;
-    console.log(`${OTHER} to ${to}: FAILED (exit ${r.status})\n${log}`);
+    console.log(`${OTHER} to ${to}: FAILED, no file`);
     continue;
   }
   if (to === "gfm") {
-    const md = fs.readFileSync(path.join(DIR, "other-formats.md"), "utf8");
+    const md = fs.readFileSync(outputOf(to), "utf8");
     const imgs = (md.match(/<img /g) || []).length;
     const ok =
       imgs === 3 && !/panzoom-link|panzoom\.js|PANZOOM_OPTIONS/.test(md);
@@ -113,7 +120,7 @@ for (const to of ["docx", "epub", "gfm"]) {
       `${OTHER} to ${to}: rendered, ${imgs} plain images${ok ? "" : ", FAILED"}`,
     );
   } else {
-    console.log(`${OTHER} to ${to}: rendered, 0 warnings`);
+    console.log(`${OTHER} to ${to}: rendered`);
   }
 }
 if (failed) process.exit(1);

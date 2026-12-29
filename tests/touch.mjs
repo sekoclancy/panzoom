@@ -42,6 +42,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { settle, steady, until } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -155,16 +156,9 @@ async function state(page) {
       w: o.clientWidth,
       h,
       margin: 0.025 * Math.min(o.clientWidth, h),
-      moving: o.classList.contains("panzoom-moving"),
     };
   });
 }
-async function settle(page) {
-  await wait(250);
-  for (let i = 0; i < 40 && (await state(page)).moving; i++) await wait(50);
-  await wait(100);
-}
-
 // On screen, as the viewer keeps it: where the image is larger than the
 // space along an axis, it covers it to within the margin; where smaller,
 // it is wholly inside.
@@ -182,10 +176,10 @@ function contained(s) {
 async function openImage(page, cdp, selector) {
   const handle = await page.$(selector);
   if (!handle) throw new Error(`no image ${selector}`);
-  await handle.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await wait(300);
+  await steady(page, selector);
   const b = await handle.boundingBox();
   await tap(cdp, b.x + b.width / 2, b.y + b.height / 2);
+  await until(page, () => document.querySelector(".panzoom-overlay.open"));
   await settle(page);
   return state(page);
 }
@@ -327,10 +321,26 @@ try {
         faded: o.classList.contains("panzoom-toolbar-faded"),
         opacity: getComputedStyle(o.querySelector(".panzoom-toolbar")).opacity,
       }));
-    await wait(3600);
+    const fade = () =>
+      page.waitForFunction(
+        () =>
+          document.querySelector(".panzoom-toolbar-faded") &&
+          !document
+            .querySelector(".panzoom-toolbar")
+            .getAnimations()
+            .some((a) => a.playState === "running"),
+        { polling: "raf", timeout: 6000 },
+      );
+    await fade();
     const f0 = await faded();
     await tap(cdp, zin.x, zin.y);
     await settle(page);
+    await until(
+      page,
+      () =>
+        getComputedStyle(document.querySelector(".panzoom-toolbar")).opacity ===
+        "1",
+    );
     const f1 = await faded(),
       s1 = await state(page);
     await tap(cdp, zin.x, zin.y);
@@ -349,7 +359,7 @@ try {
     // A button with keyboard focus keeps the toolbar, faded or not.
     await page.keyboard.press("Shift");
     await page.focus(".panzoom-zoom-in");
-    await wait(3600);
+    await fade();
     const f2 = await faded();
     check(
       "keyboard focus keeps the toolbar",
@@ -658,7 +668,10 @@ try {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   });
   await tap(cdp, p.x, p.y);
-  await wait(150);
+  await until(
+    page,
+    () => document.querySelector(".panzoom-status").textContent !== "",
+  );
   const told = await message(page);
   check(
     "Copy link in the list copies, with the message over the list",
@@ -666,7 +679,7 @@ try {
     JSON.stringify(told),
   );
   await tap(cdp, told.x, told.y);
-  await wait(150);
+  await settle(page);
   check(
     "a tap on the message leaves the list open",
     told.text !== "" && (await list()).list,
@@ -700,7 +713,10 @@ try {
   });
   p = await at(".panzoom-share");
   await tap(cdp, p.x, p.y);
-  await wait(150);
+  await until(
+    page,
+    () => document.querySelector(".panzoom-status").textContent !== "",
+  );
   const toldBare = await message(page);
   check(
     "Copy link in the toolbar copies and says so",

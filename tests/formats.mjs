@@ -31,6 +31,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { steady, still, until } from "./still.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..", "docs");
@@ -78,9 +79,28 @@ function serve(root) {
   );
 }
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const isOpen = (page) =>
   page.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
+// Wait for the viewer to open or close, for full screen to start or end, and
+// for a slide or a gallery image. A check then says whether it did.
+const opened = (page) =>
+  until(page, () => document.querySelector(".panzoom-overlay.open"));
+const closed = (page) =>
+  until(page, () => !document.querySelector(".panzoom-overlay.open"));
+const full = (page, on) =>
+  until(page, (on) => !!document.fullscreenElement === on, on);
+const slideIs = (page, h) =>
+  until(page, (h) => window.Reveal.getIndices().h === h, h);
+const imageIs = (page, i) =>
+  until(
+    page,
+    (i) =>
+      document
+        .querySelector(".panzoom-overlay")
+        ?.getAttribute("aria-label")
+        .includes(`image ${i} of`),
+    i,
+  );
 // The viewer's label names the image's place in a gallery.
 const label = (page) =>
   page.evaluate(() =>
@@ -102,28 +122,17 @@ function check(name, ok, detail) {
 // checks that only mean something on an open viewer (that it closes, or has
 // no history entry).
 async function open(page, selector) {
-  const img = await page.$(selector);
-  await img.evaluate((el) => el.scrollIntoView({ block: "center" }));
-  await wait(200);
-  await img.click();
-  const opened = await page
-    .waitForFunction(() => document.querySelector(".panzoom-overlay.open"), {
-      timeout: 3000,
-    })
-    .then(() => true)
-    .catch(() => false);
-  await wait(300);
-  return opened;
+  await steady(page, selector);
+  await (await page.$(selector)).click();
+  await opened(page);
+  await still(page);
+  return isOpen(page);
 }
 
 async function close(page) {
   await page.keyboard.press("Escape");
-  await page
-    .waitForFunction(() => !document.querySelector(".panzoom-overlay.open"), {
-      timeout: 3000,
-    })
-    .catch(() => {});
-  await wait(300);
+  await closed(page);
+  await still(page);
 }
 
 // Every image is marked for panzoom and has alt text.
@@ -166,7 +175,7 @@ async function checkDeck(browser, base) {
       ].findIndex((s) => s.id === id);
       window.Reveal.slide(i);
     }, id);
-    await wait(500);
+    await still(page);
   };
   const slide = () => page.evaluate(() => window.Reveal.getIndices().h);
 
@@ -211,7 +220,7 @@ async function checkDeck(browser, base) {
   check(`${name}: toolbar buttons 2rem wide`, button === 2, button);
   for (const key of ["ArrowRight", "ArrowLeft", " ", "PageDown", "o"]) {
     await page.keyboard.press(key);
-    await wait(200);
+    await still(page);
   }
   check(
     `${name}: keys stay in the viewer`,
@@ -225,7 +234,7 @@ async function checkDeck(browser, base) {
     !(await page.evaluate(() => window.Reveal.isOverview())),
   );
   await page.keyboard.press("ArrowRight");
-  await wait(500);
+  await slideIs(page, here + 1);
   check(
     `${name}: arrows move between slides after closing`,
     (await slide()) === here + 1,
@@ -236,7 +245,7 @@ async function checkDeck(browser, base) {
   // sees the key; exitFullscreen() stands in for that.
   await go("single-image");
   await page.keyboard.press("f");
-  await wait(500);
+  await full(page, true);
   const fullOpened = await open(page, "#single-image img");
   check(
     `${name}: opens in full screen`,
@@ -249,7 +258,7 @@ async function checkDeck(browser, base) {
     fullOpened && !(await page.evaluate(() => history.state?.panzoom)),
   );
   await page.evaluate(() => document.exitFullscreen());
-  await wait(500);
+  await closed(page);
   check(
     `${name}: leaving full screen closes`,
     fullOpened && !(await isOpen(page)),
@@ -260,10 +269,11 @@ async function checkDeck(browser, base) {
   // and full screen stays.
   await go("single-image");
   await page.keyboard.press("f");
-  await wait(500);
+  await full(page, true);
   const backOpened = await open(page, "#single-image img");
   await page.evaluate(() => history.back());
-  await wait(600);
+  await closed(page);
+  await still(page);
   check(
     `${name}: Back in full screen closes`,
     backOpened && !(await isOpen(page)),
@@ -273,7 +283,7 @@ async function checkDeck(browser, base) {
     await page.evaluate(() => !!document.fullscreenElement),
   );
   await page.evaluate(() => document.exitFullscreen());
-  await wait(500);
+  await full(page, false);
 
   await go("gallery");
   const gallery = await slide();
@@ -284,14 +294,16 @@ async function checkDeck(browser, base) {
     await label(page),
   );
   await page.keyboard.press("ArrowRight");
-  await wait(400);
+  await imageIs(page, 2);
+  await still(page);
   check(
     `${name}: gallery steps`,
     /image 2 of 3/.test(await label(page)) && (await slide()) === gallery,
     await label(page),
   );
   await page.goBack();
-  await wait(500);
+  await closed(page);
+  await still(page);
   check(`${name}: Back closes`, !(await isOpen(page)));
   check(
     `${name}: Back keeps the slide`,
@@ -321,7 +333,6 @@ async function checkDeck(browser, base) {
   });
   check(`${name}: hidden fragment can't be clicked`, hidden);
   await page.evaluate(() => window.Reveal.next());
-  await wait(500);
   await open(page, "#fragment img");
   check(`${name}: shown fragment opens`, await isOpen(page));
   await close(page);
@@ -337,14 +348,17 @@ async function checkDeck(browser, base) {
       "*",
     );
   }, before + 1);
-  await wait(800);
+  await slideIs(page, before + 1);
+  await closed(page);
+  await still(page);
   check(
     `${name}: speaker view slide change closes the viewer`,
     speakerOpened && (await slide()) === before + 1 && !(await isOpen(page)),
     await slide(),
   );
   await page.goBack();
-  await wait(800);
+  await slideIs(page, before);
+  await still(page);
   check(
     `${name}: Back after it returns to the slide, viewer closed`,
     (await slide()) === before && !(await isOpen(page)),
@@ -365,15 +379,13 @@ async function checkDeck(browser, base) {
   await pane.waitForFunction(() => window.Reveal?.isReady(), {
     timeout: 10000,
   });
-  await wait(500);
-  await open(pane, "#single-image img");
-  const opened = await isOpen(pane);
+  const paneOpened = await open(pane, "#single-image img");
   await pane.evaluate(() => window.Reveal.next());
-  await wait(500);
+  await closed(pane);
   check(
     `${name}: slide pane viewer closes on a slide change`,
-    opened && !(await isOpen(pane)),
-    opened,
+    paneOpened && !(await isOpen(pane)),
+    paneOpened,
   );
   await pane.close();
   return n;
@@ -386,7 +398,6 @@ async function checkDashboard(browser, base) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(`${base}formats/${name}.html`, { waitUntil: "load" });
-  await wait(1000);
   const n = await checkImages(page, name);
   const plot = '.card[data-title="Plot"] img';
 
@@ -416,7 +427,8 @@ async function checkDashboard(browser, base) {
     await label(page),
   );
   await page.keyboard.press("ArrowRight");
-  await wait(400);
+  await imageIs(page, 2);
+  await still(page);
   check(
     `${name}: gallery steps`,
     /image 2 of 3/.test(await label(page)),
@@ -426,20 +438,19 @@ async function checkDashboard(browser, base) {
 
   // The wide figure is on the tab not selected.
   await page.click('a[data-value="Wide figure"]');
-  await wait(500);
   await open(page, 'img[alt^="Eight line plots"]');
   check(`${name}: image on a tab opens`, await isOpen(page));
   await close(page);
 
   // The page scrolls (`scrolling: true`), and the page tabs with it.
   await page.evaluate(() => window.scrollTo(0, 0));
-  await wait(300);
+  await steady(page, "#tab-photos");
   await page.click("#tab-photos");
-  await wait(500);
   await open(page, 'img[alt^="Sunset over a sandy beach"]');
   check(`${name}: image on a second page opens`, await isOpen(page));
   await page.goBack();
-  await wait(500);
+  await closed(page);
+  await still(page);
   const onPhotos = await page.evaluate(() =>
     document.querySelector("#photos").classList.contains("active"),
   );
@@ -468,38 +479,21 @@ async function checkFrame(browser, base) {
     ].findIndex((s) => s.id === "single-image");
     window.Reveal.slide(i);
   });
-  await wait(500);
-  await (await frame.$("#single-image img")).click();
-  await wait(800);
-  check(
-    `${name}: opens in the frame`,
-    await frame.evaluate(
-      () => !!document.querySelector(".panzoom-overlay.open"),
-    ),
-  );
+  check(`${name}: opens in the frame`, await open(frame, "#single-image img"));
   await page.keyboard.press("Escape");
-  await wait(400);
-  check(
-    `${name}: Escape closes`,
-    !(await frame.evaluate(
-      () => !!document.querySelector(".panzoom-overlay.open"),
-    )),
-  );
+  await closed(frame);
+  check(`${name}: Escape closes`, !(await isOpen(frame)));
 
   // The frame in full screen, from this page (what the Full screen button
   // does): only this page sees full screen end, so the viewer in the frame
   // must close along with it. exitFullscreen() stands in for Escape.
-  const inFrame = () =>
-    frame.evaluate(() => !!document.querySelector(".panzoom-overlay.open"));
   await page.evaluate(() =>
     document.getElementById("slides").requestFullscreen(),
   );
-  await wait(500);
-  await (await frame.$("#single-image img")).click();
-  await wait(800);
+  await full(page, true);
   check(
     `${name}: opens in the full-screen frame`,
-    (await inFrame()) &&
+    (await open(frame, "#single-image img")) &&
       (await page.evaluate(() => document.fullscreenElement?.id === "slides")),
   );
   check(
@@ -507,10 +501,10 @@ async function checkFrame(browser, base) {
     !(await frame.evaluate(() => history.state?.panzoom)),
   );
   await page.evaluate(() => document.exitFullscreen());
-  await wait(500);
+  await closed(frame);
   check(
     `${name}: leaving full screen closes the viewer in the frame`,
-    !(await inFrame()),
+    !(await isOpen(frame)),
   );
 
   // Back with the frame in full screen: the slide in the frame changes, and
@@ -518,18 +512,21 @@ async function checkFrame(browser, base) {
   await page.evaluate(() =>
     document.getElementById("slides").requestFullscreen(),
   );
-  await wait(500);
-  await (await frame.$("#single-image img")).click();
-  await wait(800);
+  await full(page, true);
+  const backOpened = await open(frame, "#single-image img");
   await page.evaluate(() => history.back());
-  await wait(600);
-  check(`${name}: Back in the full-screen frame closes`, !(await inFrame()));
+  await closed(frame);
+  await still(frame);
+  check(
+    `${name}: Back in the full-screen frame closes`,
+    backOpened && !(await isOpen(frame)),
+  );
   check(
     `${name}: Back in the full-screen frame keeps full screen`,
     await page.evaluate(() => document.fullscreenElement?.id === "slides"),
   );
   await page.evaluate(() => document.exitFullscreen());
-  await wait(500);
+  await full(page, false);
 
   // Headless Chrome may refuse full screen, so record the request itself.
   await page.evaluate(() => {
@@ -565,20 +562,25 @@ async function checkFrame(browser, base) {
 
 const server = await serve(SITE);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const browser = await puppeteer.launch({
-  executablePath: CHROME,
-  args: ["--no-sandbox"],
-});
-const counts = [
-  await checkDeck(browser, base),
-  await checkDashboard(browser, base),
-];
-await checkFrame(browser, base);
-await browser.close();
+// At once, each in a Chrome of its own: full screen and the focus are the whole
+// browser's.
+const counts = await Promise.all(
+  [checkDeck, checkDashboard, checkFrame].map(async (run) => {
+    const browser = await puppeteer.launch({
+      executablePath: CHROME,
+      args: ["--no-sandbox"],
+    });
+    try {
+      return await run(browser, base);
+    } finally {
+      await browser.close();
+    }
+  }),
+);
 server.close();
 console.log(
   failed
     ? `${failed} check(s) FAILED`
-    : `formats: ok (${counts.join(" + ")} images)`,
+    : `formats: ok (${counts.slice(0, 2).join(" + ")} images)`,
 );
 process.exit(failed ? 1 : 0);
