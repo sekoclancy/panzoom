@@ -29,6 +29,10 @@ const SKIP = [
 // A suite waits for the ones listed here: nojs reads the standalone pages.
 const AFTER = { nojs: ["standalone"] };
 
+// These measure times or what has loaded so far, which other suites can
+// throw off: they run last, one at a time.
+const ALONE = ["zoom", "lazy"];
+
 // Longest first, so the pool ends together (seconds, 2026-12-09, one at a
 // time). Suites not listed start last.
 const SECONDS = {
@@ -53,12 +57,12 @@ const SECONDS = {
   order: 0,
 };
 
-// Suites at once, and pages at once inside a suite that splits its pages
-// (a11y). 2 each by default, as CRAN allows and a GitHub runner has; set
-// more on a bigger machine: JOBS=4 WORKERS=8 npm run all.
-const CORES = os.availableParallelism();
-const JOBS = Number(process.env.JOBS) || Math.min(2, CORES);
-const WORKERS = Number(process.env.WORKERS) || Math.min(2, CORES);
+// Suites at once: 2 by default, as CRAN allows and a GitHub runner has; set
+// more on a bigger machine: JOBS=8 WORKERS=32 npm run all. WORKERS is how many
+// Chromes a suite that shares out its work may use (the main one, a11y); each
+// has its own default.
+const JOBS = Number(process.env.JOBS) || Math.min(2, os.availableParallelism());
+const { WORKERS } = process.env;
 
 const { scripts } = JSON.parse(
   fs.readFileSync(new URL("package.json", import.meta.url)),
@@ -77,7 +81,6 @@ function run(name) {
     const child = spawn("npm", ["run", "-s", name], {
       env: {
         ...process.env,
-        WORKERS: String(WORKERS),
         FORCE_COLOR: process.stdout.isTTY ? "1" : "0",
       },
     });
@@ -98,9 +101,11 @@ await new Promise((finish) => {
     if (!waiting.length && !running.size) return finish();
     while (running.size < JOBS) {
       const i = waiting.findIndex((n) =>
-        (AFTER[n] ?? []).every(
-          (d) => done.has(d) || !waiting.concat([...running]).includes(d),
-        ),
+        ALONE.includes(n)
+          ? !running.size && waiting.every((w) => ALONE.includes(w))
+          : (AFTER[n] ?? []).every(
+              (d) => done.has(d) || !waiting.concat([...running]).includes(d),
+            ),
       );
       if (i < 0) break;
       const [name] = waiting.splice(i, 1);
@@ -123,6 +128,6 @@ for (const [name, { ok, seconds }] of done)
 const failed = [...done].filter(([, r]) => !r.ok).map(([n]) => n);
 console.log(
   `\n${failed.length ? `${failed.length} failed: ${failed.join(", ")}` : "All passed"}` +
-    ` in ${((Date.now() - t0) / 1000).toFixed(0)} s (${JOBS} suites, ${WORKERS} workers)`,
+    ` in ${((Date.now() - t0) / 1000).toFixed(0)} s (JOBS=${JOBS}${WORKERS ? ` WORKERS=${WORKERS}` : ""})`,
 );
 process.exit(failed.length ? 1 : 0);
