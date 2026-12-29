@@ -33,6 +33,8 @@
   as one description.
 - Options in the page's header keep `--` and straight quotes:
   `panel-color: "var(--my-color)"` had no effect, nor did `'` or `"` as a key.
+- The error for `toolbar-buttons: true` or `fit: yes` no longer suggests `true`,
+  which these options don't take.
 - Hiding or showing the caption or the hint line no longer moves a zoomed image
   sideways to the middle.
 

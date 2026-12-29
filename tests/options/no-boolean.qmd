@@ -1,0 +1,15 @@
+---
+title: "True and yes for options that don't take them"
+filters:
+  - panzoom
+panzoom:
+  toolbar-buttons: true
+  fit: yes
+expect-errors:
+  - 'Field "fit" has value yes, which must instead be one of: `auto`, `contain`, `height`, `width`'
+  - "ℹ The error happened in location panzoom:fit."
+  - 'Field "toolbar-buttons" has value true, which must instead be a list of one of: `zoom`, `reset`, `rotate`, `flip`, `caption`, `hint`, `help`, `link`, `full-screen`'
+  - "ℹ The error happened in location panzoom:toolbar-buttons."
+---
+
+Neither option can be `true`, so the message doesn't suggest it.

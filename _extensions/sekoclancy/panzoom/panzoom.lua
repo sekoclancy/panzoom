@@ -179,8 +179,9 @@ end
 local function bad_value(key, shown, expected, where, text)
   local lines = { 'Field "' .. key .. '" has value ' .. shown .. ", which must instead be " .. expected,
     "\u{2139} The error happened in location " .. where .. "." }
-  -- Words YAML 1.1 read as booleans, or a quoted boolean.
-  local word = text and text:lower()
+  -- Words YAML 1.1 read as booleans, or a quoted boolean, for an option that
+  -- takes booleans.
+  local word = text and expected:find("`true`", 1, true) and text:lower()
   if word == "true" or word == "yes" or word == "on" or word == "false" or word == "no" or word == "off" then
     table.insert(lines, "\u{2139} Quarto uses YAML 1.2, which interprets booleans strictly.")
     local b = (word == "true" or word == "yes" or word == "on") and "true" or "false"
