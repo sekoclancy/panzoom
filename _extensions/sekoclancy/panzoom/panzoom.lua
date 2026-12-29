@@ -40,7 +40,7 @@
 if not quarto.doc.is_format("html:js") then return {} end
 
 local cell_reader = dofile(quarto.utils.resolve_path("panzoom-cell.lua"))
-local parse_options, line_breaks = cell_reader.parse_options, cell_reader.line_breaks
+local parse_options, take_option = cell_reader.parse_options, cell_reader.take_option
 local jupyter_option, string_list = cell_reader.jupyter_option, cell_reader.string_list
 
 local match_auto = false
@@ -798,14 +798,8 @@ local EACH_DESCRIPTION = {}
 -- "true"/"false", or JSON for the nested form. Returns false to opt the cell
 -- out, otherwise true plus the per-image data attributes for its options.
 local function cell_option(el)
-  local value = el.attributes["panzoom"]
-  if value == nil then
-    local k
-    k, value = jupyter_option(el, "panzoom")
-    if k == nil then return nil end
-    el.attributes[k] = nil
-  end
-  el.attributes["panzoom"] = nil
+  local value = take_option(el)
+  if value == nil then return nil end
   if value == "false" then return false end
   local attrs = {}
   if value ~= "true" and value:sub(1, 1) ~= "{" then
@@ -816,6 +810,11 @@ local function cell_option(el)
   end
   if value:sub(1, 1) == "{" then
     local cfg, raws, order = parse_options(value)
+    if cfg == nil then
+      problem({ 'Field "panzoom" has options that can\'t be read: ' .. value,
+        "\u{2139} The error happened in location panzoom, in " .. place(el) .. "." })
+      return true, attrs
+    end
     validate_cell(cfg, raws, order, el)
     local keys = { "max-zoom", "hint", "caption", "group", "fit", "desc-position", "toolbar" }
     for _, key in ipairs(STYLE_NAMES) do table.insert(keys, key) end
@@ -826,7 +825,7 @@ local function cell_option(el)
       end
     end
     if type(cfg.description) == "string" and cfg.description ~= "" then
-      attrs["data-panzoom-desc"] = add_description(line_breaks(cfg.description))
+      attrs["data-panzoom-desc"] = add_description(cell_reader.description(cfg.description))
     elseif type(cfg.description) == "table" then
       -- One description per plot, in order (as `fig-cap` lists).
       attrs[EACH_DESCRIPTION] = { texts = cfg.description, used = 0 }
@@ -887,7 +886,7 @@ local function mark_all(el, attrs)
             v.used = v.used + 1
             local text = v.texts[v.used]
             if text ~= nil and text ~= "" and img.attributes["data-panzoom-desc"] == nil then
-              img.attributes["data-panzoom-desc"] = add_description(line_breaks(text))
+              img.attributes["data-panzoom-desc"] = add_description(cell_reader.description(text))
             end
           -- A div's group yields to an image's own `group="..."`.
           elseif not (k == "data-panzoom-group" and own_group) then

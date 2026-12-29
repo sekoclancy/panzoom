@@ -1,0 +1,80 @@
+---
+title: "Math in descriptions (knitr)"
+filters:
+  - panzoom
+expect-errors: []
+expect-descriptions:
+  - 'The norm \(\norm{x}\) and \(\nicefrac{1}{2}\).'
+  - 'Energy: \[ e = mc^2 \] and the rest.'
+  - 'Lines: \[ u = \nu + \norm{x} \\ i = \ni \\ eq \neq \nabla f \] and the rest.'
+  - '\[\nu = 1\]'
+  - '\[ u = 1 \]'
+  - 'First, with \(\norm{a}\), “yes”,“no”.'
+---
+
+TeX commands that start with n, and lines that start with letters which would
+make one after a line break's `\n`, as knitr passes them.
+
+```{r}
+#| panzoom:
+#|   description: 'The norm $\norm{x}$ and $\nicefrac{1}{2}$.'
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description: |
+#|     Energy:
+#|     $$
+#|     e = mc^2
+#|     $$
+#|     and the rest.
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description: |
+#|     Lines:
+#|     $$
+#|     u = \nu + \norm{x} \\
+#|     i = \ni \\
+#|     eq \neq \nabla f
+#|     $$
+#|     and the rest.
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description: '$$\nu = 1$$'
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description: |
+#|     $$
+#|     u = 1
+#|     $$
+#|   hint: false
+
+plot(1)
+```
+
+```{r}
+#| panzoom:
+#|   description:
+#|     - 'First, with $\norm{a}$, "yes","no".'
+#|   hint: false
+
+plot(1)
+```

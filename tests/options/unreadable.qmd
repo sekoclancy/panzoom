@@ -1,0 +1,11 @@
+---
+title: "Options that can't be read"
+filters:
+  - _unreadable.lua
+  - panzoom
+expect-errors:
+  - 'Field "panzoom" has options that can''t be read: {"description":"Say "hi"."}'
+  - "ℹ The error happened in location panzoom, in the cell starting `plot(1)`."
+---
+
+The filter adds a cell whose options have quotes that aren't escaped.

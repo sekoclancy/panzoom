@@ -1,0 +1,93 @@
+---
+title: "Math in descriptions (Jupyter)"
+filters:
+  - panzoom
+jupyter: python3
+expect-errors: []
+expect-descriptions:
+  - 'The norm \(\norm{x}\) and \(\nicefrac{1}{2}\).'
+  - 'Energy: \[ e = mc^2 \] and the rest.'
+  - 'Lines: \[ u = \nu + \norm{x} \\ i = \ni \\ eq \neq \nabla f \] and the rest.'
+  - '\[\nu = 1\]'
+  - '\[ u = 1 \]'
+  - 'First, with \(\norm{a}\), “yes”,“no”.'
+---
+
+TeX commands that start with n, and lines that start with letters which would
+make one after a line break's `\n`, as Jupyter passes them.
+
+```{python}
+#| panzoom:
+#|   description: 'The norm $\norm{x}$ and $\nicefrac{1}{2}$.'
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description: |
+#|     Energy:
+#|     $$
+#|     e = mc^2
+#|     $$
+#|     and the rest.
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description: |
+#|     Lines:
+#|     $$
+#|     u = \nu + \norm{x} \\
+#|     i = \ni \\
+#|     eq \neq \nabla f
+#|     $$
+#|     and the rest.
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description: '$$\nu = 1$$'
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description: |
+#|     $$
+#|     u = 1
+#|     $$
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```
+
+```{python}
+#| panzoom:
+#|   description:
+#|     - 'First, with $\norm{a}$, "yes","no".'
+#|   hint: false
+
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2])
+```

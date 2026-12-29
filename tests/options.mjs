@@ -20,10 +20,15 @@
                        like `, "hint":`, which must come through whole,
                        and with dollar signs and equations over several
                        lines
+    descriptions-math-r.qmd, descriptions-math-python.qmd
+                       TeX commands that start with n (\norm, \nu), and lines
+                       that start with letters which would make one after \n
     filter-before-r.qmd, filter-before-python.qmd,
     filter-after-r.qmd, filter-after-python.qmd
                        another filter (_upper.lua), listed before or after
                        panzoom, which must reach the descriptions either way
+    unreadable.qmd     another filter (_unreadable.lua) that makes a cell with
+                       options panzoom can't read
     annotations-r.qmd  a description on a cell with code annotations, which
                        must keep working
     nopanzoom-figure.qmd
