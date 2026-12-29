@@ -411,7 +411,3 @@ contour(volcano)
 contour(volcano)
 ```
 :::
-
-## License
-
-[MIT](https://github.com/sekoclancy/panzoom/blob/main/LICENSE). 2026
