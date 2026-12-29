@@ -15,7 +15,7 @@
   Left out: what a page does after a click takes it to another page, and tabs
   that a page opens itself.
 
-  Usage, from tests/ (about 6 minutes on 40 cores):
+  Usage, from tests/:
     JOBS=8 WORKERS=32 npm run coverage
 */
 import { spawn } from "node:child_process";

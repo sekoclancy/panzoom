@@ -58,6 +58,27 @@ panache format .                  # fix the Markdown and Quarto formatting
 Biome's version is pinned in `tests/package.json`; its settings are in
 `biome.json`.
 
+## Coverage
+
+After adding a feature or tests, record which lines of the extension the suites
+run. It measures the last commit, so commit first:
+
+```bash
+(cd tests && npm run coverage)
+```
+
+It renders the site and runs every suite on a copy. On a machine with more
+cores, set `JOBS` and `WORKERS` to speed it up (see
+[tests/README.md](tests/README.md)). Commit the changed files in
+`tests/coverage/` as "Record coverage at `<commit>`":
+
+- `runs.csv`: a row for each run
+- `by-file.csv`: the share of each file that ran
+- `uncovered-functions.csv`: the functions with lines that never ran
+
+The uncovered code itself is in `staging/coverage/<date>-<commit>/uncovered.md`,
+which git ignores.
+
 ## Release
 
 1. If the viewer looks or behaves differently since the demo was last recorded,
