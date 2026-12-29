@@ -102,6 +102,13 @@ a.panzoom-link:focus-visible { outline: none; }
    the arrow (text and links in the caption have their own cursors). */
 .panzoom-overlay.dragging { cursor: grabbing !important; }
 .panzoom-counter, .panzoom-status, .panzoom-panel { cursor: default; }
+/* Shift+drag draws a box to zoom to: a white line with a dark one around it,
+   to show on any image, in forced colors too. */
+.panzoom-overlay.panzoom-crosshair, .panzoom-crosshair img { cursor: crosshair !important; }
+.panzoom-box {
+  position: absolute; box-sizing: border-box; pointer-events: none;
+  border: 1px solid #fff; outline: 1px solid #000; forced-color-adjust: none;
+}
 /* will-change keeps panning large bitmaps smooth, but makes the browser
    scale one cached bitmap of an svg, which blurs it when zoomed in. */
 .panzoom-overlay img.panzoom-vector { will-change: auto; }

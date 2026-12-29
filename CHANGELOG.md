@@ -5,6 +5,7 @@
 - A hint button in the toolbar hides or shows the hint line, as the `h` key does
   (`hint` in `toolbar-buttons`). On a phone it is only in the list of all
   controls, unless `toolbar-buttons` names it.
+- Shift+drag with the mouse draws a box, and the image zooms to it.
 
 ### Changed
 

@@ -1179,6 +1179,7 @@
         ]
       : [
           "Scroll or pinch to zoom at the pointer",
+          "Shift+drag a box to zoom to it",
           `Drag, or ${panKey()}+arrows, to pan`,
           "Double-click to zoom in, or back out",
           many && "\u2190 \u2192 for other images",
@@ -1550,6 +1551,66 @@
     });
   }
 
+  // The box being drawn with Shift+drag, or null: its pointer, and where on
+  // the screen it started. `boxed` is its outline.
+  let box = null,
+    boxed = null;
+  // Its sides in the overlay, with the other corner at the pointer.
+  function sides(e) {
+    const o = overlay.getBoundingClientRect();
+    return {
+      l: Math.min(e.clientX, box.x) - o.left,
+      r: Math.max(e.clientX, box.x) - o.left,
+      t: Math.min(e.clientY, box.y) - o.top,
+      b: Math.max(e.clientY, box.y) - o.top,
+    };
+  }
+  function endBox() {
+    box = null;
+    boxed.hidden = true;
+  }
+  // A crosshair while Shift is held or a box is drawn.
+  function crosshair(e) {
+    overlay.classList.toggle("panzoom-crosshair", !!box || e.shiftKey);
+  }
+  // Zooms so that a box (its sides, in the overlay) fills the space for the
+  // image, up to max-zoom. Only its part over the image that shows counts, and
+  // less than a few px of that (a click, a box beside the image) does nothing.
+  function zoomToBox({ l, r, t, b }) {
+    if (!pz) return;
+    stopBounce();
+    const a = area(),
+      d = dims(),
+      s = pz.getScale(),
+      p = pz.getPan(),
+      // The middle of the image.
+      ix = d.w / 2 + s * p.x,
+      iy = d.h / 2 + s * p.y;
+    l = Math.max(l, a.x, ix - (d.across * s) / 2);
+    r = Math.min(r, a.x + a.w, ix + (d.across * s) / 2);
+    t = Math.max(t, a.y, iy - (d.down * s) / 2);
+    b = Math.min(b, a.y + a.h, iy + (d.down * s) / 2);
+    if (r - l < 4 || b - t < 4) return;
+    // No smaller than now, as the box lies within the space.
+    const z = Math.min(
+        pz.getOptions().maxScale,
+        s * Math.min(a.w / (r - l), a.h / (b - t)),
+      ),
+      x = a.x + a.w / 2 + ((ix - (l + r) / 2) * z) / s,
+      y = a.y + a.h / 2 + ((iy - (t + b) / 2) * z) / s;
+    glide(() => {
+      held = {
+        x: d.across * z > a.w ? null : x,
+        y: d.down * z > a.h ? null : y,
+      };
+      pz.zoom(z, { animate: false, force: true });
+      pz.pan((x - d.w / 2) / z, (y - d.h / 2) / z, {
+        animate: false,
+        force: true,
+      });
+    });
+  }
+
   // Tells screen readers what a turn did; on the screen it shows by itself.
   function say(text) {
     spoken.textContent = "";
@@ -1692,6 +1753,7 @@
 
   // Ends the view of the shown image, with its zoom and any turn.
   function clearView() {
+    endBox();
     if (pz) pz.destroy();
     pz = drawn = null;
     turned = { angle: 0, mirror: 1 };
@@ -2033,6 +2095,7 @@
     // `panzoom-exclude`: Panzoom ignores drags that start on these.
     overlay.innerHTML =
       '<img alt="" draggable="false">' +
+      '<div class="panzoom-box" aria-hidden="true" hidden></div>' +
       '<div class="panzoom-counter panzoom-exclude" aria-live="polite"></div>' +
       '<div class="panzoom-status panzoom-exclude" role="status"></div>' +
       '<div class="panzoom-spoken" role="status"></div>' +
@@ -2084,6 +2147,7 @@
       '<ul class="panzoom-sheet-gestures"></ul></div></div>';
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
+    boxed = overlay.querySelector(".panzoom-box");
     closeBtn = overlay.querySelector(".panzoom-close");
     prevBtn = overlay.querySelector(".panzoom-prev");
     nextBtn = overlay.querySelector(".panzoom-next");
@@ -2348,7 +2412,7 @@
     // the same pointer moves with no button down, or presses again. Ends the
     // old press first, here and in Panzoom, which listens for this event too.
     function endLost(e) {
-      if (!press?.ids.includes(e.pointerId)) return;
+      if (e.pointerId !== box?.id && !press?.ids.includes(e.pointerId)) return;
       if (e.type === "pointermove" && e.buttons) return;
       document.dispatchEvent(
         new PointerEvent("pointercancel", {
@@ -2361,6 +2425,42 @@
     }
     document.addEventListener("pointermove", endLost, true);
     overlay.addEventListener("pointerdown", endLost, true);
+
+    // Shift+drag with a mouse or pen draws a box to zoom to. Caught on the way
+    // down, so neither the press above nor Panzoom sees it, nor a second
+    // pointer until the box is done.
+    overlay.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!box) {
+          if (press || !e.shiftKey || e.button !== 0) return;
+          if (e.pointerType === "touch" || e.target.closest(".panzoom-exclude"))
+            return;
+          stopBounce();
+          box = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      true,
+    );
+    document.addEventListener("pointermove", (e) => {
+      crosshair(e);
+      if (e.pointerId !== box?.id) return;
+      const { l, r, t, b } = sides(e);
+      boxed.style.cssText = `left:${l}px;top:${t}px;width:${r - l}px;height:${b - t}px`;
+      boxed.hidden = false;
+    });
+    document.addEventListener("pointerup", (e) => {
+      if (e.pointerId !== box?.id) return;
+      const at = sides(e);
+      endBox();
+      crosshair(e);
+      zoomToBox(at);
+    });
+    document.addEventListener("pointercancel", (e) => {
+      if (e.pointerId === box?.id) endBox();
+    });
 
     // Desktop double-click; see release() above for a double-tap's own path.
     // Some browsers also send "dblclick" after a double-tap: release() has
@@ -2378,6 +2478,8 @@
       resizeFrame = requestAnimationFrame(() => {
         resizeFrame = 0;
         if (!isOpen()) return;
+        // Such as Esc, which the browser took to leave full screen.
+        endBox();
         place();
         showFooter();
         if (!overlay.classList.contains("panzoom-loading")) fit();
@@ -2394,6 +2496,7 @@
   // except Ctrl/Cmd+arrow (pan; see KEYS_PAN below).
   function onKey(e) {
     if (!isOpen()) return;
+    crosshair(e);
     const pan =
       KEYS_PAN.indexOf(e.key) >= 0 && (e.ctrlKey || e.metaKey) && !e.altKey;
     if (!pan && (e.ctrlKey || e.metaKey || e.altKey)) return;
@@ -2420,7 +2523,8 @@
         i = list.indexOf(active),
         n = list.length;
       if (n) list[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
-    } else if (!sheet.hidden && (action === "close" || e.key === "Escape"))
+    } else if (box && e.key === "Escape") endBox();
+    else if (!sheet.hidden && (action === "close" || e.key === "Escape"))
       closeSheet();
     else if (!sheet.hidden && !pan && /^Arrow(Up|Down)$/.test(e.key)) {
       // Up and Down move along the sheet's rows.
