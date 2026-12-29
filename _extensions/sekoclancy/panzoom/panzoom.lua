@@ -214,7 +214,7 @@ local TOOLBARS = {
   "none",
 }
 -- The buttons in it (as in panzoom.js), each a name in a list.
-local TOOLS = { "zoom", "reset", "rotate", "flip", "caption", "help", "link", "full-screen" }
+local TOOLS = { "zoom", "reset", "rotate", "flip", "caption", "hint", "help", "link", "full-screen" }
 local BOOLEAN = "`true` or `false`"
 -- `hint`: true or `show` (the default), `hide` (starts hidden), or false
 -- (no hint line; its key does nothing).

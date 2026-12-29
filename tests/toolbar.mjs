@@ -5,6 +5,8 @@
     toolbar's own order, with a divider only between two groups;
   - the hint button always stays, and the panel has every control;
   - the rotate and flip buttons work, and flip shows its state;
+  - the caption and hint buttons say "Hide" or "Show" by what they do now, and
+    on a phone the hint button is only in the list by default;
   - with every button, the toolbar stays on a phone's screen for each place,
     clear of the close button and the counter;
   - on a wide screen the counter is clear of the toolbar and the caption, for
@@ -124,6 +126,7 @@ const ALL = [
   "rotate",
   "flip",
   "caption",
+  "hint",
   "help",
   "link",
   "full-screen",
@@ -149,11 +152,11 @@ await Promise.all(
   [
     [
       null,
-      `${ZOOM}, Reset view, |, Caption, All controls, |, Copy link, Full screen`,
+      `${ZOOM}, Reset view, |, Hide caption, Hide hint, All controls, |, Copy link, Full screen`,
     ],
     [
       ALL,
-      `${ZOOM}, Reset view, |, Rotate left, Rotate right, Flip, |, Caption, All controls, |, Copy link, Full screen`,
+      `${ZOOM}, Reset view, |, Rotate left, Rotate right, Flip, |, Hide caption, Hide hint, All controls, |, Copy link, Full screen`,
     ],
     [
       ["zoom", "reset", "rotate", "help"],
@@ -197,7 +200,71 @@ const keys = await p.$$eval(".panzoom-toolbar button", (l) =>
     .filter((k) => /r|f/i.test(k || "")),
 );
 check("their keys", keys.join() === "Shift+r,r,f", keys);
+
+// The caption and hint buttons name what a click does, in the tooltip too, and
+// follow the keys.
+const part = (cls, what) =>
+  p.evaluate(
+    (cls, what) => {
+      const b = document.querySelector(cls);
+      return {
+        name: b.getAttribute("aria-label"),
+        tip: getComputedStyle(b, "::before").content,
+        marked: b.classList.contains("panzoom-on"),
+        pressed: b.hasAttribute("aria-pressed"),
+        shown: !document.querySelector(what).hidden,
+      };
+    },
+    cls,
+    what,
+  );
+for (const [cls, what, name, key] of [
+  [".panzoom-caption-toggle", ".panzoom-caption", "caption", "c"],
+  [".panzoom-hint-line", ".panzoom-hint", "hint", "h"],
+]) {
+  const is = (r, on) =>
+    r.shown === on &&
+    r.marked === on &&
+    !r.pressed &&
+    r.name === `${on ? "Hide" : "Show"} ${name}` &&
+    r.tip.includes(`${r.name}`) &&
+    r.tip.includes(`(${key})`);
+  let r = await part(cls, what);
+  check(`${name} button at first`, is(r, true), r);
+  await p.click(cls);
+  r = await part(cls, what);
+  check(`${name} button hides it`, is(r, false), r);
+  await p.keyboard.press(key);
+  r = await part(cls, what);
+  check(`${name} button after the key`, is(r, true), r);
+}
 await p.close();
+
+// On a phone the hint button is only in the list, unless the page asks for it.
+for (const [list, want] of [
+  [null, false],
+  [["zoom", "hint", "help"], true],
+]) {
+  const q = await go(list, {
+    width: 390,
+    height: 760,
+    hasTouch: true,
+    isMobile: true,
+  });
+  const got = await q.$eval(".panzoom-hint-line", (b) => b.checkVisibility());
+  check(`hint button on a phone for ${list}`, got === want, got);
+  const rows = await q.$eval(
+    ".panzoom-toolbar",
+    (t) =>
+      new Set(
+        [...t.querySelectorAll("button")]
+          .filter((b) => b.checkVisibility())
+          .map((b) => Math.round(b.getBoundingClientRect().top)),
+      ).size,
+  );
+  check(`one row on a phone for ${list}`, rows === 1, rows);
+  await q.close();
+}
 
 // The focus ring of a button takes the outline of bare icons, if set.
 {

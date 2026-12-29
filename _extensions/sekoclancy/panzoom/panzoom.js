@@ -65,8 +65,10 @@
     // which reads like a hint.
     caption:
       "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h10M7 15.5h6",
+    // A light bulb.
+    hint: "M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.2 1 1.9h6c0-.7.3-1.3 1-1.9a6.5 6.5 0 0 0-4-11.6z",
     // A question mark.
-    hint: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
+    help: "M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-.9.4-1.5 1.2-1.5 2.2v.6M12 19v.01",
     // Four corners, pointing out, and pointing in to leave full screen.
     full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
     // Two links of a chain.
@@ -93,7 +95,7 @@
     "none",
   ];
   // What `toolbar-buttons` can name, in the toolbar's order, and the buttons
-  // each stands for (classes). The hint button always stays: it opens the
+  // each stands for (classes). The ? button always stays: it opens the
   // list of all controls, which has the ones left out.
   const TOOLS = {
     zoom: ["panzoom-zoom-out", "panzoom-zoom-in"],
@@ -101,6 +103,7 @@
     rotate: ["panzoom-rotate-left", "panzoom-rotate-right"],
     flip: ["panzoom-flip"],
     caption: ["panzoom-caption-toggle"],
+    hint: ["panzoom-hint-line"],
     help: ["panzoom-hint-toggle"],
     link: ["panzoom-share"],
     "full-screen": ["panzoom-full"],
@@ -109,6 +112,7 @@
     "zoom",
     "reset",
     "caption",
+    "hint",
     "help",
     "link",
     "full-screen",
@@ -159,6 +163,7 @@
     zoomInBtn,
     flipBtn,
     captionBtn,
+    hintLineBtn,
     hintBtn,
     fullBtn,
     shareBtn,
@@ -372,6 +377,12 @@
             "panzoom-left-out",
             name !== "help" && !picked.includes(name),
           );
+    // One button more than a phone has room for in a row: there it is only in
+    // the list of all controls, unless the page asks for it.
+    hintLineBtn.classList.toggle(
+      "panzoom-not-on-phone",
+      !window.PANZOOM_OPTIONS?.toolbarButtons,
+    );
   }
   // The button shows only where the page can go full screen (not on an
   // iPhone, nor in a frame that doesn't allow it), and not in a viewer opened
@@ -913,8 +924,8 @@
 
   // Shows or hides the caption band's parts (see hideCaption), and the band
   // itself when all of them are hidden. The caption button shows only for
-  // an image with a caption or description, and the hint button only for
-  // an image with a hint.
+  // an image with a caption or description, and the hint line's only for an
+  // image with a hint.
   function showFooter() {
     const captioned = !!caption.innerHTML || !!desc.innerHTML.trim();
     caption.hidden = hideCaption || !caption.innerHTML;
@@ -926,8 +937,10 @@
         ? "swipe sideways for other images"
         : "\u2190 \u2192 for other images";
     captionBtn.hidden = !captioned;
+    hintLineBtn.hidden = opts.hint === "none";
     showGroups();
-    captionBtn.setAttribute("aria-pressed", String(!hideCaption));
+    nameToggle(captionBtn, "caption", !hideCaption);
+    nameToggle(hintLineBtn, "hint", !hint.hidden);
     footer.hidden = caption.hidden && desc.hidden && hint.hidden;
     // The band's size, for the buttons it would cover (see panzoom.css).
     overlay.style.setProperty(
@@ -940,6 +953,14 @@
     );
     markScrollable();
     fillSheet();
+  }
+
+  // Names a button after what it does now, "Hide caption" or "Show caption",
+  // in its tooltip and for screen readers (so no `aria-pressed`, which would
+  // say it twice). `panzoom-on` marks it while its part shows.
+  function nameToggle(button, what, on) {
+    button.setAttribute("aria-label", `${on ? "Hide" : "Show"} ${what}`);
+    button.classList.toggle("panzoom-on", on);
   }
 
   // Puts the caption band where the image's desc-position says (a class on
@@ -2030,14 +2051,10 @@
       "</span>" +
       '<span class="panzoom-toolbar-sep" aria-hidden="true"></span>' +
       '<span class="panzoom-toolbar-group">' +
+      tool("caption", "Hide caption", "panzoom-caption-toggle") +
+      tool("hint", "Hide hint", "panzoom-hint-line") +
       tool(
-        "caption",
-        "Caption",
-        "panzoom-caption-toggle",
-        'aria-pressed="true"',
-      ) +
-      tool(
-        "hint",
+        "help",
         "All controls",
         "panzoom-hint-toggle",
         'aria-expanded="false" aria-controls="panzoom-sheet" aria-haspopup="dialog"',
@@ -2072,6 +2089,7 @@
     zoomInBtn = overlay.querySelector(".panzoom-zoom-in");
     flipBtn = overlay.querySelector(".panzoom-flip");
     captionBtn = overlay.querySelector(".panzoom-caption-toggle");
+    hintLineBtn = overlay.querySelector(".panzoom-hint-line");
     hintBtn = overlay.querySelector(".panzoom-hint-toggle");
     fullBtn = overlay.querySelector(".panzoom-full");
     shareBtn = overlay.querySelector(".panzoom-share");
@@ -2101,6 +2119,7 @@
     zoomInBtn.addEventListener("click", () => zoomMiddle(1.25));
     resetBtn.addEventListener("click", resetAll);
     captionBtn.addEventListener("click", () => toggleFooter("caption"));
+    hintLineBtn.addEventListener("click", () => toggleFooter("hint"));
     // A click from the keyboard (Enter or Space) has no detail count.
     hintBtn.addEventListener("click", (e) =>
       openSheet(e.detail > 0 && lastPointer === "touch"),
@@ -2119,6 +2138,7 @@
     nameKeys(zoomInBtn, keys()["zoom-in"]);
     nameKeys(resetBtn, keys().reset);
     nameKeys(captionBtn, keys().caption);
+    nameKeys(hintLineBtn, keys().hint);
     nameKeys(hintBtn, keys().help);
     shareBtn.addEventListener("click", copyLink);
     fullBtn.addEventListener("click", toggleFull);

@@ -964,7 +964,7 @@ const ISOLATION_KEYS = [
 
 // The caption button of the toolbar, at the opening view: it shows only
 // for an image with a caption or description, hides and shows them,
-// and says which in aria-pressed. The hint button opens the list of all
+// and says which in its name. The ? button opens the list of all
 // controls and says so in aria-expanded, and Esc closes the list, not the
 // viewer (panel.mjs checks the rest of it). A focused button names itself, and its key, in a
 // tooltip.
@@ -981,7 +981,7 @@ async function checkControls(page, frames) {
           !!q(".panzoom-caption").innerHTML ||
           !!q(".panzoom-description").innerHTML.trim(),
         capBtn: !capBtn.hidden,
-        pressed: capBtn.getAttribute("aria-pressed") === "true",
+        pressed: capBtn.getAttribute("aria-label") === "Hide caption",
         shown:
           !q(".panzoom-caption").hidden || !q(".panzoom-description").hidden,
         hintBtn: !hintBtn.hidden && !q(".panzoom-toolbar").hidden,
@@ -993,7 +993,7 @@ async function checkControls(page, frames) {
   const s0 = await look();
   if (s0.capBtn !== s0.captioned) bad.push("caption button");
   if (s0.capBtn) {
-    if (s0.pressed !== s0.shown) bad.push("aria-pressed");
+    if (s0.pressed !== s0.shown) bad.push("caption button name");
     await page.click(".panzoom-caption-toggle");
     await frames();
     const s1 = await look();
@@ -1040,7 +1040,13 @@ async function checkControls(page, frames) {
     const set = await page.evaluate(() => window.PANZOOM_OPTIONS?.keys || {});
     for (const [sel, name, action, usual, spoken] of [
       [".panzoom-zoom-in", "Zoom in", "zoom-in", ["+", "="], "Plus ="],
-      [".panzoom-caption-toggle", "Caption", "caption", ["c"], "c"],
+      [
+        ".panzoom-caption-toggle",
+        h0.shown ? "Hide caption" : "Show caption",
+        "caption",
+        ["c"],
+        "c",
+      ],
       [".panzoom-hint-toggle", "All controls", "help", ["?", "/"], "? /"],
     ]) {
       if (await page.$eval(sel, (b) => b.hidden)) continue;

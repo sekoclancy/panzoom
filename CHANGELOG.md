@@ -1,7 +1,15 @@
 ## Unreleased
 
+### Added
+
+- A hint button in the toolbar hides or shows the hint line, as the `h` key does
+  (`hint` in `toolbar-buttons`). On a phone it is only in the list of all
+  controls, unless `toolbar-buttons` names it.
+
 ### Changed
 
+- The tooltips of the caption and hint buttons say what a click does: "Hide
+  caption" or "Show caption".
 - The list of all controls is at most half as tall as the viewer, and the rest
   scrolls under its title. On a phone, the image moves into the space above the
   list, so a turn or a zoom shows.

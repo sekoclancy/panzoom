@@ -232,12 +232,15 @@ a.panzoom-link:focus-visible { outline: none; }
     drop-shadow(0 0 1px var(--panzoom-toolbar-outline))
     drop-shadow(0 0 2px var(--panzoom-toolbar-outline));
 }
-/* The groups: zoom and reset, rotate and flip, caption and all controls, and
-   copy link and full screen. */
+/* The groups: zoom and reset; rotate and flip; caption, hint line, and all
+   controls; and copy link and full screen. */
 .panzoom-toolbar-group {
   display: flex; border-radius: var(--panzoom-toolbar-radius); background: var(--panzoom-toolbar-group-bg);
 }
 .panzoom-toolbar .panzoom-left-out { display: none; }
+@media (max-width: 600px) {
+  .panzoom-toolbar .panzoom-not-on-phone { display: none; }
+}
 .panzoom-toolbar-sep {
   display: grid; place-items: center; width: var(--panzoom-toolbar-gap); color: var(--panzoom-toolbar-fg);
 }
@@ -356,9 +359,10 @@ a.panzoom-link:focus-visible { outline: none; }
   .panzoom-sheet-list { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
   .panzoom-sheet button { min-height: 2.75rem; }
 }
-/* A short bar below the icon marks the caption button while the caption
-   shows, the flip button while the image is flipped, and the ? button while
+/* A short bar below the icon marks the caption and hint buttons while the
+   caption and the hint line show, the flip button while the image is flipped, and the ? button while
    the list of controls is open. */
+.panzoom-toolbar .panzoom-on::after,
 .panzoom-toolbar [aria-pressed="true"]::after,
 .panzoom-toolbar [aria-expanded="true"]::after {
   content: ""; position: absolute; left: 30%; right: 30%; bottom: 0.1em;
