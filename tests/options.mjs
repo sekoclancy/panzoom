@@ -12,6 +12,8 @@
     cells-r.qmd        mistakes in knitr cells' #| panzoom:, and a div's panzoom=
     cells-python.qmd   the same in Jupyter cells
     keys.qmd           mistakes in keys:
+    header.qmd         `--`, quotes and other characters that markdown changes,
+                       in the page's options
     keys-defaults.qmd  a key that is the default of an action left out
     aliases.qmd        British spellings (panel-colour) and brand colors,
                        which render

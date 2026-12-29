@@ -1,0 +1,21 @@
+---
+title: "Characters that markdown changes, in the page's header"
+filters:
+  - panzoom
+panzoom:
+  css-class: "my--class it's_a_b"
+  panel-color: "var(--my-color)"
+  backdrop: "color-mix(in srgb, var(--my-color) 50%, #fff)"
+  keys:
+    caption: "'"
+    hint: ['"', "~", "$"]
+expect-errors: []
+expect-html:
+  - '"cssClass":"my--class it''s_a_b"'
+  - '"caption":["''"]'
+  - '"hint":["\"","~","$"]'
+  - "--panzoom-panel-fg: var(--my-color);"
+  - "--panzoom-backdrop: color-mix(in srgb, var(--my-color) 50%, #fff);"
+---
+
+![A photo.](../../images/mv-0.jpg){.panzoom}

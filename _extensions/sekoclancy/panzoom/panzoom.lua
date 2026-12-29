@@ -45,6 +45,15 @@ local jupyter_option, string_list = cell_reader.jupyter_option, cell_reader.stri
 
 local match_auto = false
 
+-- The text of a value in the page's header. Pandoc reads it as markdown, which
+-- makes a long dash of `--` in `var(--my-color)`, and a curly quote of the key
+-- `'`. Its plain writer turns them back.
+local function header_text(v)
+  if pandoc.utils.type(v) ~= "Inlines" then return pandoc.utils.stringify(v) end
+  local text = pandoc.write(pandoc.Pandoc({ pandoc.Plain(v) }), "plain+smart", { wrap_text = "none" })
+  return (text:gsub("%s+$", ""))
+end
+
 -- Color options and the CSS variables they set (see panzoom.css).
 local COLORS = {
   { "backdrop", "--panzoom-backdrop" },
@@ -98,7 +107,7 @@ local function color_rules(cfg)
   for _, pair in ipairs(COLORS) do
     local key, var = pair[1], pair[2]
     if cfg[key] ~= nil then
-      table.insert(decls, var .. ": " .. brand_color(pandoc.utils.stringify(cfg[key])) .. ";")
+      table.insert(decls, var .. ": " .. brand_color(header_text(cfg[key])) .. ";")
     end
   end
   return decls
@@ -308,7 +317,7 @@ local function meta_value(v)
   local t = pandoc.utils.type(v)
   if t == "boolean" then return v, tostring(v), tostring(v) end
   if t == "Inlines" or t == "Blocks" or t == "string" then
-    local s = pandoc.utils.stringify(v)
+    local s = header_text(v)
     -- A boolean written without quotes arrives as a boolean, so this one was
     -- quoted.
     if s == "true" or s == "false" then return s, s, '"' .. s .. '"' end
@@ -316,7 +325,7 @@ local function meta_value(v)
   end
   if t == "List" then
     local items = {}
-    for _, x in ipairs(v) do table.insert(items, pandoc.utils.stringify(x)) end
+    for _, x in ipairs(v) do table.insert(items, header_text(x)) end
     return nil, nil, "[" .. table.concat(items, ", ") .. "]"
   end
   return nil, nil, "a map"
@@ -388,7 +397,7 @@ local function validate_keys(cfg)
       local list = pandoc.utils.type(v) == "List" and v or { v }
       local good = {}
       for _, x in ipairs(list) do
-        local key = pandoc.utils.stringify(x)
+        local key = header_text(x)
         if check_key(action, key, where) then table.insert(good, key) end
       end
       if #good == #list then keys[action] = good end
@@ -438,7 +447,7 @@ local function validate_tools(cfg)
   end
   local good, help = {}, false
   for _, x in ipairs(t == "List" and v or { v }) do
-    local name = pandoc.utils.stringify(x)
+    local name = header_text(x)
     if includes(TOOLS, name) then
       table.insert(good, name)
       help = help or name == "help"
@@ -910,25 +919,25 @@ local function setup(meta)
   local cfg = meta.panzoom
   -- `panzoom:` with nothing under it, such as all its options in comments.
   if cfg ~= nil and type(cfg) ~= "boolean" and pandoc.utils.type(cfg) ~= "table"
-      and pandoc.utils.stringify(cfg) == "" then
+      and header_text(cfg) == "" then
     cfg = nil
   end
   validate_document(cfg)
   if cfg == false then
     off = true
     return
-  elseif cfg == true or (pandoc.utils.type(cfg) == "Inlines" and pandoc.utils.stringify(cfg) == "auto") then
+  elseif cfg == true or (pandoc.utils.type(cfg) == "Inlines" and header_text(cfg) == "auto") then
     match_auto = true
   elseif cfg ~= nil and pandoc.utils.type(cfg) == "table" then
     if cfg.match ~= nil then
-      match_auto = pandoc.utils.stringify(cfg.match) == "auto"
+      match_auto = header_text(cfg.match) == "auto"
     end
     if cfg["max-zoom"] ~= nil then
-      options.maxZoom = tonumber(pandoc.utils.stringify(cfg["max-zoom"]))
+      options.maxZoom = tonumber(header_text(cfg["max-zoom"]))
     end
     if cfg.hint ~= nil then
       local h = cfg.hint
-      if type(h) ~= "boolean" then h = pandoc.utils.stringify(h) end
+      if type(h) ~= "boolean" then h = header_text(h) end
       options.hint = h == "hide" and "hide" or h ~= false
     end
     -- validate_document has checked these, and made the lists plain.
@@ -940,7 +949,7 @@ local function setup(meta)
       ["fit"] = "fit", ["desc-position"] = "descPosition",
       ["toolbar"] = "toolbar", ["css-class"] = "cssClass",
     }) do
-      if cfg[key] ~= nil then options[name] = pandoc.utils.stringify(cfg[key]) end
+      if cfg[key] ~= nil then options[name] = header_text(cfg[key]) end
     end
     colors = color_rules(cfg)
   end
