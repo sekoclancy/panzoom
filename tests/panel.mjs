@@ -12,7 +12,8 @@
   - it is on the screen for each place of the toolbar, and on a small phone
     turned either way, over the toolbar and caption only in a window too short
     for it, and scrolls if it is longer;
-  - axe finds nothing wrong with it, light and dark.
+  - axe finds nothing wrong with it, light and dark. What axe can't decide is
+    listed as "needs review" and doesn't fail it.
 
   Usage, from tests/:
     npm run panel
@@ -378,7 +379,7 @@ for (const dark of [false, true]) {
   }
   await p.keyboard.press("?");
   await p.evaluate(AXE);
-  const bad = await p.evaluate(async () => {
+  const { bad, unsure } = await p.evaluate(async () => {
     const r = await window.axe.run(document.querySelector(".panzoom-sheet"), {
       runOnly: [
         "wcag2a",
@@ -390,11 +391,19 @@ for (const dark of [false, true]) {
         "best-practice",
       ],
     });
-    return r.violations.map(
-      (v) => `${v.id}: ${v.nodes.map((x) => x.target).join(" ")}`,
-    );
+    return {
+      bad: r.violations.map(
+        (v) => `${v.id}: ${v.nodes.map((x) => x.target).join(" ")}`,
+      ),
+      unsure: r.incomplete.map(
+        (v) =>
+          `${v.id}, ${v.nodes.length}x: ${v.help}; e.g. ${v.nodes[0].target}`,
+      ),
+    };
   });
-  check(`axe, ${dark ? "dark" : "light"}`, bad.length === 0, bad);
+  const scheme = dark ? "dark" : "light";
+  check(`axe, ${scheme}`, bad.length === 0, bad);
+  for (const u of unsure) console.log(`  axe, ${scheme}, needs review: ${u}`);
   await p.close();
 }
 
