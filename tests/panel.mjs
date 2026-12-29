@@ -11,7 +11,9 @@
   - h hides and shows the hint line, with the list closed or open;
   - it is on the screen for each place of the toolbar, and on a small phone
     turned either way, over the toolbar and caption only in a window too short
-    for it, and scrolls if it is longer;
+    for it. It is at most half the window's height (or about four rows) and
+    scrolls if it is longer, with its close button still there;
+  - from the keyboard, the last row brings the gestures after it into view;
   - axe finds nothing wrong with it, light and dark. What axe can't decide is
     listed as "needs review" and doesn't fail it.
 
@@ -273,6 +275,23 @@ check(
     up.startsWith("Full screen"),
   { down, down2, up },
 );
+// "Full screen" has the focus.
+const end = await page.evaluate(() => {
+  const x = document.querySelector(".panzoom-sheet-list"),
+    b = document.activeElement.getBoundingClientRect(),
+    l = x.querySelector("li:last-child").getBoundingClientRect(),
+    q = x.getBoundingClientRect();
+  return {
+    scrolls: x.scrollHeight > x.clientHeight + 1,
+    gestures: l.bottom <= q.bottom + 1,
+    row: b.top >= q.top,
+  };
+});
+check(
+  "the last row shows the gestures too",
+  end.scrolls && end.gestures && end.row,
+  end,
+);
 let inside = true;
 for (let i = 0; i < 12; i++) {
   await page.keyboard.press("Tab");
@@ -297,8 +316,9 @@ const fits = async (p, name) => {
   const r = await p.evaluate(() => {
     const x = document.querySelector(".panzoom-sheet"),
       q = x.getBoundingClientRect(),
-      c = x.querySelector(".panzoom-sheet-close").getBoundingClientRect();
-    x.scrollTop = 1e4;
+      y = x.querySelector(".panzoom-sheet-list");
+    y.scrollTop = 1e4;
+    const c = x.querySelector(".panzoom-sheet-close").getBoundingClientRect();
     const l = x.querySelector("li:last-child").getBoundingClientRect();
     const t = document.querySelector(".panzoom-toolbar");
     const b = t.getBoundingClientRect();
@@ -313,7 +333,11 @@ const fits = async (p, name) => {
       end: l.bottom <= q.bottom + 1,
       over: x.classList.contains("panzoom-sheet-over"),
       height: Math.round(q.height),
-      scrolls: x.scrollHeight > x.clientHeight + 1,
+      scrolls: y.scrollHeight > y.clientHeight + 1,
+      most: Math.max(
+        innerHeight / 2,
+        14 * parseFloat(getComputedStyle(document.documentElement).fontSize),
+      ),
       clear:
         innerWidth <= 600 ||
         t.hidden ||
@@ -322,7 +346,7 @@ const fits = async (p, name) => {
         q.top >= b.bottom - 1,
     };
   });
-  check(name, r.on && r.close && r.end && r.clear, r);
+  check(name, r.on && r.close && r.end && r.clear && r.height <= r.most + 1, r);
   await p.keyboard.press("?");
   return r;
 };
@@ -353,18 +377,20 @@ for (const [w, h] of [
   await p.close();
 }
 
-// Beside the toolbar in a tall window; in a short one, over it, and as tall as
-// the window allows.
-for (const [w, h, over] of [
-  [1280, 900, false],
-  [1280, 500, true],
-  [1280, 300, true],
+// By the toolbar, and whole in a tall window; in a short one, over the toolbar.
+for (const [w, h, over, scrolls] of [
+  [1280, 1400, false, false],
+  [1280, 900, false, true],
+  [1280, 500, false, true],
+  [1280, 300, true, true],
 ]) {
   const p = await go("index.html", { width: w, height: h });
   const r = await fits(p, `on a ${w} by ${h} screen`);
   check(
     `place in a ${w} by ${h} window`,
-    r.over === over && r.scrolls === over && (!over || r.height === h - 20),
+    r.over === over &&
+      r.scrolls === scrolls &&
+      (!scrolls || Math.abs(r.height - r.most) <= 1),
     r,
   );
   await p.close();

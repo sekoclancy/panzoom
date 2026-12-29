@@ -1,5 +1,11 @@
 ## Unreleased
 
+### Changed
+
+- The list of all controls is at most half as tall as the viewer, and the rest
+  scrolls under its title. On a phone, the image moves into the space above the
+  list, so a turn or a zoom shows.
+
 ### Fixed
 
 - On a phone, "Link copied" and other messages show over the list of all

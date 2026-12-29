@@ -23,6 +23,8 @@
   - hint: a viewer opened by a tap has a hint line that names the touch
     gestures, and a tap on the hint button hides it; one opened with the
     mouse names the mouse controls.
+  - the list of all controls takes at most half the screen, with the image
+    whole in the space above it, and the image goes back when it closes;
   - copy link: from the list and from the toolbar, it copies and the message
     shows, not covered by the list; a tap on the message leaves the list open;
   - caption position: a caption set beside the image (desc-position left
@@ -606,8 +608,37 @@ try {
     scale1 > scale0 && (await list()).list,
     `${scale0} to ${scale1}`,
   );
-  // "Link copied" shows over the list, and a tap on it reaches the row below
-  // it, so the list stays open.
+  // The image lies above the list, also after a turn, and goes back to its
+  // opening view when the list closes.
+  const above = () =>
+    page.evaluate(() => {
+      const q = (x) => document.querySelector(x).getBoundingClientRect();
+      const i = q(".panzoom-overlay > img"),
+        x = q(".panzoom-sheet");
+      return {
+        ok: i.top >= 0 && i.bottom <= x.top + 1 && i.height > 50,
+        image: [i.top, i.bottom].map(Math.round),
+        list: Math.round(x.top),
+        half: x.height <= innerHeight / 2 + 1,
+      };
+    });
+  await page.keyboard.press("0");
+  await settle(page);
+  const lies = await above();
+  await page.keyboard.press("r");
+  await settle(page);
+  const turnedLies = await above();
+  await page.keyboard.press("0");
+  await settle(page);
+  check(
+    "the list takes half the screen, the image lies above it",
+    lies.ok && lies.half && turnedLies.ok,
+    JSON.stringify({ lies, turnedLies }),
+  );
+  // On a small phone on its side, "Link copied" shows over the list, and a tap
+  // on it reaches the row below it, so the list stays open.
+  await page.setViewport({ ...PHONE, width: 568, height: 320 });
+  await settle(page);
   await page.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -619,9 +650,11 @@ try {
     });
   });
   p = await page.evaluate(() => {
-    const r = [...document.querySelectorAll(".panzoom-sheet-rows button")]
-      .find((b) => b.textContent.startsWith("Copy link"))
-      .getBoundingClientRect();
+    const b = [...document.querySelectorAll(".panzoom-sheet-rows button")].find(
+      (x) => x.textContent.startsWith("Copy link"),
+    );
+    b.scrollIntoView({ block: "center" });
+    const r = b.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   });
   await tap(cdp, p.x, p.y);
@@ -639,6 +672,10 @@ try {
     told.text !== "" && (await list()).list,
     JSON.stringify(await list()),
   );
+  await page.setViewport(PHONE);
+  await settle(page);
+  await page.keyboard.press("0");
+  await settle(page);
   await tap(cdp, 60, 60);
   await settle(page);
   const outside = await list();
@@ -646,6 +683,12 @@ try {
     "a tap outside closes the list, not the viewer",
     outside.viewer && !outside.list,
     JSON.stringify(outside),
+  );
+  const scale2 = (await state(page)).scale;
+  check(
+    "the image is back at its opening view after the list",
+    Math.abs(scale2 - scale0) < 1e-4,
+    `${scale0}, then ${scale2}`,
   );
   // The same from the toolbar, with the list closed.
   await page.waitForFunction(

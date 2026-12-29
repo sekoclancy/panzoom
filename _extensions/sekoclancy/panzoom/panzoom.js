@@ -203,9 +203,10 @@
   // The kind of pointer last pressed: a click doesn't say whether it came
   // from a tap in every browser.
   let lastPointer = "";
-  // The list of all controls (see openSheet()), what had the focus when it
-  // opened, and whether a tap opened it.
+  // The list of all controls (see openSheet()), the part of it that scrolls,
+  // what had the focus when it opened, and whether a tap opened it.
   let sheet = null,
+    sheetList = null,
     sheetFrom = null,
     sheetTouch = false;
   // The zoom being drawn (see glide()): where the image starts from, until
@@ -972,9 +973,14 @@
     if (which === "caption") hideCaption = !hideCaption;
     else if (opts.hint === "none") return;
     else flipHint = !flipHint;
+    keepView(showFooter);
+  }
+
+  // Runs `change`, which changes the space for the image (see area()).
+  function keepView(change) {
     const untouched = atOpening();
-    showFooter();
-    if (untouched) fit();
+    change();
+    if (untouched) fit(true);
     else if (pz) {
       const s = pz.getScale(),
         p = pz.getPan();
@@ -991,9 +997,11 @@
 
   // The sheet: a list of every control, with its keys, and of the gestures.
   // The hint button and the help key open it, over the image, by the toolbar (on a
-  // phone, from the bottom of the screen). Each row does what it says and
-  // leaves the sheet open; the viewer's keys keep working. Esc, its close
-  // button, the help key, or a press outside it closes it, not the viewer.
+  // phone, from the bottom of the screen, with the image in the space above).
+  // It is at most half as tall as the viewer (panzoom.css), and its rows and
+  // gestures scroll under its title. Each row does what it says and leaves the
+  // sheet open; the viewer's keys keep working. Esc, its close button, the help
+  // key, or a press outside it closes it, not the viewer.
   //
   // A row: its icon, its name, the action whose keys it shows, what it
   // does, and, if it has them, whether it applies to the image (`shows`),
@@ -1097,6 +1105,13 @@
     sheet
       .querySelector(".panzoom-sheet-close")
       .addEventListener("click", () => closeSheet());
+    // The gestures, after the last row, are no Tab stop: the last row brings
+    // them into view when the keyboard reaches it.
+    list.addEventListener("focusin", (e) => {
+      const last = ROWS.findLast((r) => !r.button.hidden).button;
+      if (e.target === last && last.matches(":focus-visible"))
+        sheetList.scrollTop = sheetList.scrollHeight;
+    });
     // A press outside the sheet closes it and does nothing else. The rest
     // of the viewer is inert meanwhile, so the press lands on the overlay.
     overlay.addEventListener(
@@ -1152,34 +1167,51 @@
     placeSheet();
   }
 
-  // Beside the toolbar if the whole list fits there, else over the toolbar
-  // and the caption band too (panzoom-sheet-over). A phone has its own place
-  // for it (panzoom.css).
+  // By the toolbar, or, where the window is too short for that, over the
+  // toolbar and the caption band (panzoom-sheet-over) if it is taller there. A
+  // phone has its own place for it (panzoom.css).
   function placeSheet() {
     if (sheet.hidden) return;
     sheet.classList.remove("panzoom-sheet-over");
-    sheet.classList.toggle(
-      "panzoom-sheet-over",
-      sheet.scrollHeight > sheet.clientHeight + 1,
-    );
+    const beside = sheet.offsetHeight;
+    sheet.classList.add("panzoom-sheet-over");
+    if (sheet.offsetHeight <= beside + 1)
+      sheet.classList.remove("panzoom-sheet-over");
+  }
+
+  // The height the sheet takes from the image: on a phone, where it lies along
+  // the bottom of the screen (as in panzoom.css), unless that leaves the image
+  // next to nothing.
+  function sheetSpace() {
+    if (sheet.hidden || !matchMedia("(max-width: 600px)").matches) return 0;
+    const top = side === "top" ? footer.offsetHeight : 0,
+      left = overlay.clientHeight - top - sheet.offsetHeight;
+    return left < 60 ? 0 : sheet.offsetHeight;
   }
 
   // `touch`: opened by a tap, so it lists the touch gestures.
   function openSheet(touch) {
     sheetTouch = touch;
     sheetFrom = document.activeElement;
-    sheet.hidden = false;
-    fillSheet();
+    keepView(() => {
+      sheet.hidden = false;
+      fillSheet();
+    });
     // The messages stay live, for screen readers.
     for (const el of overlay.children)
       if (el !== sheet && el !== status && el !== spoken) el.inert = true;
     hintBtn.setAttribute("aria-expanded", "true");
-    sheet.scrollTop = 0;
+    sheetList.scrollTop = 0;
     sheet.focus({ preventScroll: true });
   }
-  function closeSheet() {
+  // `quiet`: the viewer closes too, so the image stays as it is.
+  function closeSheet(quiet) {
     if (sheet.hidden) return;
-    sheet.hidden = true;
+    const hide = () => {
+      sheet.hidden = true;
+    };
+    if (quiet) hide();
+    else keepView(hide);
     for (const el of overlay.children) el.inert = false;
     hintBtn.setAttribute("aria-expanded", "false");
     const back = overlay.contains(sheetFrom) ? sheetFrom : overlay;
@@ -1187,9 +1219,11 @@
     sheetFrom = null;
   }
 
-  // The space the image is shown in: the overlay less the caption band,
-  // starting at (x, y) in the overlay. The toolbar takes none of it: it
-  // floats over the image where they meet, and fades out (see wake()).
+  // The space the image is shown in: the overlay less the caption band, and
+  // on a phone less the list of all controls while it is open (it covers a
+  // band at the bottom), starting at (x, y) in the overlay. The toolbar takes
+  // none of it: it floats over the image where they meet, and fades out (see
+  // wake()).
   function area() {
     const w = overlay.clientWidth,
       h = overlay.clientHeight;
@@ -1197,8 +1231,11 @@
       const bw = footer.offsetWidth;
       return { x: side === "left" ? bw : 0, y: 0, w: w - bw, h: h };
     }
-    const bh = footer.offsetHeight;
-    return { x: 0, y: side === "top" ? bh : 0, w: w, h: h - bh };
+    const bh = footer.offsetHeight,
+      sh = sheetSpace();
+    return side === "top"
+      ? { x: 0, y: bh, w: w, h: h - bh - sh }
+      : { x: 0, y: 0, w: w, h: h - Math.max(bh, sh) };
   }
 
   // `aria-disabled`, not `disabled`: a focused button keeps the focus, so
@@ -1851,7 +1888,7 @@
         }
       }
     }
-    closeSheet();
+    closeSheet(true);
     stopBounce();
     clearView();
     // Forget the image being loaded (see load()), and stop downloading it.
@@ -2022,8 +2059,8 @@
       '<div class="panzoom-sheet panzoom-exclude" id="panzoom-sheet" role="dialog" aria-modal="true" aria-label="All controls" tabindex="-1" hidden>' +
       '<div class="panzoom-sheet-head"><span>All controls</span>' +
       `<button class="panzoom-sheet-close" aria-label="Close the list">${icon("close")}</button></div>` +
-      '<div class="panzoom-sheet-rows"></div>' +
-      '<ul class="panzoom-sheet-gestures"></ul></div>';
+      '<div class="panzoom-sheet-list"><div class="panzoom-sheet-rows"></div>' +
+      '<ul class="panzoom-sheet-gestures"></ul></div></div>';
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
     closeBtn = overlay.querySelector(".panzoom-close");
@@ -2046,6 +2083,7 @@
     desc = overlay.querySelector(".panzoom-description");
     hint = overlay.querySelector(".panzoom-hint");
     sheet = overlay.querySelector(".panzoom-sheet");
+    sheetList = overlay.querySelector(".panzoom-sheet-list");
     buildSheet();
     closeBtn.addEventListener("click", () => {
       close();
