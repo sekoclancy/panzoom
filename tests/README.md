@@ -21,44 +21,46 @@ quarto render
 cd tests && npm run all
 ```
 
-  | Command              | Checks                                                                                                                                                                                                          | Time   |
-  | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-  | `npm test`           | The front page and the example pages (A–T): the viewer per image, zoom, pan, keys, galleries, captions                                                                                                          | ~2 min |
-  | `npm run touch`      | The viewer on an emulated phone: tap, pinch, drag, swipe                                                                                                                                                        | ~10 s  |
-  | `npm run mobile-nav` | The site's menus on an emulated phone: the sidebar's last link and every navbar Examples item can be reached and tapped                                                                                         | ~10 s  |
-  | `npm run loading`    | Slow and failed images: loading message, late arrivals, error message                                                                                                                                           | ~5 s   |
-  | `npm run nojs`       | Every page with JavaScript off: each marked image links to its file                                                                                                                                             | ~10 s  |
-  | `npm run contrast`   | Text contrast in light and dark mode, and that the viewer follows the theme                                                                                                                                     | ~7 s   |
-  | `npm run lightbox`   | Caption text, band colors, and backdrop the same as lightbox, light and dark                                                                                                                                    | ~5 s   |
-  | `npm run a11y`       | axe-core at WCAG 2.2 AAA plus best practices, on panzoom's own markup in each page and on the open viewer, light and dark. Results axe can't decide are listed ("needs review") and don't fail it               | ~75 s  |
-  | `npm run axe-site`   | Quarto's axe report on every page of the site, light and dark, and alt text that repeats the caption; fails on anything not in its list of exceptions. For a release: needs `quarto render --profile axe` first | ~60 s  |
-  | `npm run standalone` | Renders and checks the pages outside the site (self-contained, math, `panzoom:` forms, other formats)                                                                                                           | ~25 s  |
-  | `npm run offline`    | The standalone and site pages with no network                                                                                                                                                                   | ~70 s  |
-  | `npm run bench`      | Weight and speed against a saved baseline (`bench:save` saves a new one)                                                                                                                                        | ~1 min |
-  | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                         | ~15 s  |
-  | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; the `panzoomopen` and `panzoomclose` events; the hint after the button on the front page; printing with the viewer open            | ~3 s   |
-  | `npm run share`      | Share links: each opens its image in a new tab; the address while stepping, after closing, and on a reload; the copy button; slides                                                                             | ~25 s  |
-  | `npm run zoom`       | Smooth zoom: keys, buttons, double-click, and wheel glide in a straight line in about 200 ms, fast steps add up, a press ends the glide, none with reduced motion                                               | ~25 s  |
-  | `npm run keys`       | Keys, buttons and focus: reset after the caption is hidden or shown, buttons at their limit, held keys, + and -, Caps Lock                                                                                      | ~10 s  |
-  | `npm run lazy`       | Lazy images: which marked images load late, each with its place kept at the right size, far ones not fetched, and none on slides, the dashboard, or self-contained pages                                        | ~10 s  |
-  | `npm run panel`      | The list of all controls: how it opens and closes, each row, its keys, focus, the rest of the viewer meanwhile, its place for each toolbar place, axe in light and dark                                         | ~15 s  |
-  | `npm run rotate`     | Rotate and flip: which way, the fit and pan limits on its side, zooming at the pointer, a turn while zoomed in, reset, the next image, the keys and rows                                                        | ~25 s  |
-  | `npm run toolbar`    | `toolbar-buttons`: the buttons and dividers for several lists, the ? button always there, rotate and flip buttons, every button on a phone at each toolbar place                                                | ~10 s  |
-  | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                              | ~30 s  |
-  | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last; pages with markdown examples list `show-source.lua` first, at `pre-ast`                                            | ~1 s   |
-  | `npm run all`        | Every suite above, except `axe-site`, `offline`, `bench`, and `demo`, a few at a time (below); every suite runs, and a summary lists each one's result                                                          | varies |
+  | Command              | Checks                                                                                                                                                                                                          |
+  | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `npm test`           | The front page and the example pages (A–T): the viewer per image, zoom, pan, keys, galleries, captions                                                                                                          |
+  | `npm run touch`      | The viewer on an emulated phone: tap, pinch, drag, swipe                                                                                                                                                        |
+  | `npm run mobile-nav` | The site's menus on an emulated phone: the sidebar's last link and every navbar Examples item can be reached and tapped                                                                                         |
+  | `npm run loading`    | Slow and failed images: loading message, late arrivals, error message                                                                                                                                           |
+  | `npm run nojs`       | Every page with JavaScript off: each marked image links to its file                                                                                                                                             |
+  | `npm run contrast`   | Text contrast on the page, in the viewer, and in the list of all controls, in light and dark mode, and that the viewer follows the theme                                                                        |
+  | `npm run lightbox`   | Caption text, band colors, and backdrop the same as lightbox, light and dark                                                                                                                                    |
+  | `npm run a11y`       | axe-core at WCAG 2.2 AAA plus best practices, on panzoom's own markup in each page and on the open viewer, light and dark. Results axe can't decide are listed ("needs review") and don't fail it               |
+  | `npm run axe-site`   | Quarto's axe report on every page of the site, light and dark, and alt text that repeats the caption; fails on anything not in its list of exceptions. For a release: needs `quarto render --profile axe` first |
+  | `npm run standalone` | Renders and checks the pages outside the site (self-contained, math, `panzoom:` forms, other formats)                                                                                                           |
+  | `npm run offline`    | The standalone and site pages with no network                                                                                                                                                                   |
+  | `npm run bench`      | Weight and speed against a saved baseline (`bench:save` saves a new one)                                                                                                                                        |
+  | `npm run options`    | Misspelled and wrong options: each mistake reported, as Quarto words it, and the render stopped; descriptions that look like options come through whole                                                         |
+  | `npm run api`        | `window.QuartoPanzoom`: `open`, `onClose` on each way of closing, `observe`; the `panzoomopen` and `panzoomclose` events; the hint after the button on the front page; printing with the viewer open            |
+  | `npm run share`      | Share links: each opens its image in a new tab; the address while stepping, after closing, and on a reload; the copy button; slides                                                                             |
+  | `npm run zoom`       | Smooth zoom: keys, buttons, double-click, and wheel glide in a straight line in about 200 ms, fast steps add up, a press ends the glide, none with reduced motion                                               |
+  | `npm run keys`       | Keys, buttons and focus: reset after the caption is hidden or shown, buttons at their limit, held keys, + and -, Caps Lock                                                                                      |
+  | `npm run lazy`       | Lazy images: which marked images load late, each with its place kept at the right size, far ones not fetched, and none on slides, the dashboard, or self-contained pages                                        |
+  | `npm run panel`      | The list of all controls: how it opens and closes, each row, its keys, focus, the rest of the viewer meanwhile, its place for each toolbar place, axe in light and dark                                         |
+  | `npm run rotate`     | Rotate and flip: which way, the fit and pan limits on its side, zooming at the pointer, a turn while zoomed in, reset, the next image, the keys and rows                                                        |
+  | `npm run toolbar`    | `toolbar-buttons`: the buttons and dividers for several lists, the ? button always there, rotate and flip buttons, every button on a phone at each toolbar place                                                |
+  | `npm run formats`    | The Formats pages: revealjs slides alone and in the U frame, and the dashboard (V)                                                                                                                              |
+  | `npm run order`      | The order of `#\|` options in every `.qmd`: `panzoom` first, the alt text and captions last; pages with markdown examples list `show-source.lua` first, at `pre-ast`                                            |
+  | `npm run all`        | Every suite above, except `axe-site`, `offline`, `bench`, and `demo`, a few at a time (below); every suite runs, and a summary lists each one's result                                                          |
 
-`npm run all` runs 2 suites at a time (`JOBS`), longest first, and
-`npm run a11y` checks 2 pages at a time (`WORKERS`), each in its own Chrome. 2
-is the default because CI runners and CRAN checks assume 2 cores; on a bigger
-machine raise either, and `JOBS=1 WORKERS=1` runs one at a time:
+`npm run all` runs 2 suites at a time, longest first; set `JOBS` for more.
+`WORKERS` is how many Chromes a suite that shares out its work may use at once:
+`npm test` (by default more on a machine with more cores, up to 16), and
+`npm run a11y` and `npm run axe-site` (2). On a big machine:
 
 ```bash
-JOBS=4 WORKERS=8 npm run all
+JOBS=8 WORKERS=32 npm run all
+WORKERS=32 npm test
 ```
 
-`nojs` waits for `standalone`, whose pages it reads. Each suite's output is
-printed whole when it ends.
+`zoom` and `lazy` run last, by themselves: other suites can throw off what they
+measure. `nojs` waits for `standalone`, whose pages it reads. Each suite's
+output is printed whole when it ends.
 
 Each prints one line per page and exits with an error if a check fails. The
 tests read `docs/`, so render again after changing the extension or a page. To
