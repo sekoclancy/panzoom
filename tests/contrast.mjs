@@ -242,7 +242,10 @@ async function checkPage(browser, base, file, dark) {
             return [...sheet.cssRules].some(
               (r) =>
                 r.selectorText &&
+                // The defaults of the viewer, and the gallery panel, which passes
+                // its own colors on.
                 r.selectorText !== ":where(.panzoom-overlay)" &&
+                r.selectorText !== ".panzoom-gallery" &&
                 [...(r.style || [])].some((p) => p.startsWith("--panzoom-")),
             );
           } catch {
