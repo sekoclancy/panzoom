@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- With `toolbar: none`, a double-tap or double-click on a zoomed image also
+  undoes rotation and flip. A touch screen had no other way to do it.
 - The image can be dragged, pinched, and zoomed with Shift+drag while "Link
   copied" shows over it.
 

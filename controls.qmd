@@ -27,8 +27,8 @@ option [changes the keys](reference.qmd#keyboard-options).
   | Close                                  | the × button, a click on the background, a drag up or down on the image, or the browser Back button | the × button, a tap on the background, a swipe up or down, or the browser Back button | Esc                            |
 :::
 
-The reset button and the 0 key also undo rotations and flips. A double-click
-keeps them.
+The reset button and the 0 key also undo rotations and flips. A double-click or
+double-tap keeps them, unless the page has no toolbar (`toolbar: none`).
 
 ## The list of all controls
 

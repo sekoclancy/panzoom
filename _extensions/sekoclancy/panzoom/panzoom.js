@@ -1818,9 +1818,11 @@
   // A double-click or double-tap at (px, py): at the opening view, zooms in
   // DOUBLE_ZOOM times there (up to max-zoom), as photo viewers do on a
   // phone. Once zoomed or panned, back to the opening view. A touch screen
-  // can then zoom without a pinch (WCAG 2.5.1).
+  // can then zoom without a pinch (WCAG 2.5.1). A turn and flip stay, unless
+  // there is no toolbar: a touch screen has no other way to undo them then.
   function doubleZoom(px, py) {
     if (atOpening()) glide(() => zoomAt(DOUBLE_ZOOM, px, py));
+    else if (toolbar.hidden && !isUpright()) resetAll();
     else glide(resetView, BACK_MS);
   }
 

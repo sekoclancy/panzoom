@@ -9,7 +9,8 @@
   - in a window of another size: the same spot in the middle, at the same zoom
     beside the whole image, as far as max-zoom and the image's ends allow;
   - at the opening view, and back there by 0 or the reset button, the link is
-    the short one. A double-click leaves a turn and flip in it. The address
+    the short one. A double-click leaves a turn and flip in it, unless there
+    is no toolbar. The address
     is always short;
   - a hidden caption or hint line isn't in the link: the page's own show;
   - in an opened link, 0 goes to the opening view, and the next image opens at
@@ -774,6 +775,48 @@ jobs.push(async () => {
     check(`${name}, double-click, 0: the short link`, back === plain, back);
   }
   await page.close();
+});
+
+// Without a toolbar, a double-tap undoes a turn and flip too: a phone has no
+// other way.
+jobs.push(async () => {
+  const link = `${base}examples/f-cell-options-r.html`,
+    page = await drive(link);
+  await show(page, "chunk-19-1.png");
+  const plain = await copy(page);
+  await press(page, "r", "f");
+  await still(page);
+  const turned = await copy(page);
+  await WAYS.wheel(page, await look(page));
+  await still(page);
+  const zoomed = await copy(page);
+  await page.close();
+  // Only turned, the first double-tap zooms in.
+  for (const [name, url, taps] of [
+    ["zoomed", zoomed, 1],
+    ["only turned", turned, 2],
+  ]) {
+    const phone = await drive(url, PHONE);
+    check(
+      `no toolbar, ${name}: opens turned`,
+      Math.abs((await look(phone)).m[0]) < 1e-6 &&
+        (await phone.$eval(".panzoom-toolbar", (t) => t.hidden)),
+    );
+    for (let i = 0; i < taps; i++) {
+      const v = await look(phone);
+      for (let k = 0; k < 2; k++) await phone.touchscreen.tap(...v.mid);
+      await still(phone);
+      // Not taken with the next one as a double-tap.
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    const back = await copy(phone);
+    check(
+      `no toolbar, ${name}, double-tap: the short link`,
+      back === plain,
+      back,
+    );
+    await phone.close();
+  }
 });
 
 // No way to copy: a box with the link.
