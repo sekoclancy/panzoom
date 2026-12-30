@@ -387,7 +387,8 @@ This makes the images in the gallery panel larger, on a dark background:
 }
 ```
 
-See [styling with CSS](examples/o-css-r.qmd) for examples.
+See [gallery panel colors](examples/o-css-r.qmd#gallery-panel-colors) and
+[styling with CSS](examples/o-css-r.qmd) for examples.
 
 ## Image loading
 
