@@ -5,6 +5,7 @@
 - A copied link opens the image with the same zoom, position, rotation, and
   flip. Pressing `0` resets all of them. A double-click resets only the zoom and
   position.
+- Home and End show the first and last image of a gallery.
 
 ### Fixed
 

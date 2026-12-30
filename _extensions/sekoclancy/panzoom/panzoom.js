@@ -1981,7 +1981,7 @@
   function step(delta, swiped) {
     let n = gallery.length,
       i = index + delta;
-    if (n < 2) return false;
+    if (n < 2 || !delta) return false;
     if (i < 0 || i >= n) {
       if (!opts.loop || swiped) return false;
       i = (i + n) % n;
@@ -2671,6 +2671,8 @@
     else if (pan && e.key === "ArrowDown") panBy(0, 0.1, e.repeat);
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "Home") step(-index);
+    else if (e.key === "End") step(gallery.length - 1 - index);
     else if (action === "help") {
       if (sheet.hidden) openSheet(false);
       else closeSheet();

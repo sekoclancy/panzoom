@@ -191,7 +191,8 @@ key can serve only one action, but a key you give to another action takes the
 place of a default `?`, `/`, `r`, `R`, or `f`. Turning or flipping lasts until
 the viewer closes or shows another image. Tab, Enter, Space, arrow keys, Page
 Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery
-images; Ctrl/Cmd+arrow pans when the image is larger than the screen.
+images, and Home and End show the first and last. Ctrl/Cmd+arrow pans when the
+image is larger than the screen.
 
 `hint: false` directly under `keys:` switches off the `h` key only. To remove
 the hint line, set `hint: false` directly under `panzoom:`.

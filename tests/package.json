@@ -32,6 +32,7 @@
     "keys": "node keys.mjs",
     "lazy": "node lazy.mjs",
     "panel": "node panel.mjs",
+    "gallery": "node gallery.mjs",
     "rotate": "node rotate.mjs",
     "box": "node box.mjs",
     "toolbar": "node toolbar.mjs",
