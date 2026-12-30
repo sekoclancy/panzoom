@@ -388,6 +388,8 @@ a.panzoom-link:focus-visible { outline: none; }
   background: var(--panzoom-status-bg); color: var(--panzoom-status-fg); font-size: 1rem;
 }
 .panzoom-status:empty { display: none; }
+/* "Link copied" shows over the image, which can be dragged through it. */
+.panzoom-overlay:not(.panzoom-loading, .panzoom-error) .panzoom-status,
 .panzoom-overlay:has(.panzoom-sheet:not([hidden])) .panzoom-status { pointer-events: none; }
 /* For screen readers only. */
 .panzoom-spoken {

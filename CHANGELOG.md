@@ -1,3 +1,10 @@
+## Unreleased
+
+### Fixed
+
+- The image can be dragged, pinched, and zoomed with Shift+drag while "Link
+  copied" shows over it.
+
 ## 0.8.0
 
 ### Added
