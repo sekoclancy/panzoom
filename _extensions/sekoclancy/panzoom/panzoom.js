@@ -1389,8 +1389,8 @@
   }
 
   // The panel of all the gallery's images, which the counter and the gallery
-  // key open: a button for each, with its picture, number, and caption. One of
-  // them at a time is a Tab stop, and the arrow keys move between them.
+  // key open: a button for each, with its picture, number, and caption. Tab and
+  // the arrow keys move between them.
   const thumbs = () => [...gridList.querySelectorAll("button")];
   function openGrid() {
     if (gallery.length < 2) return;
@@ -1456,9 +1456,7 @@
   // Moves the focus to image `i` of the panel and scrolls it into view, or to
   // the middle (`middle`).
   function focusThumb(i, middle) {
-    const all = thumbs(),
-      b = all[i];
-    for (const x of all) x.tabIndex = x === b ? 0 : -1;
+    const b = thumbs()[i];
     b.focus({ preventScroll: true });
     const at = b.getBoundingClientRect(),
       box = gridList.getBoundingClientRect(),
@@ -1481,10 +1479,7 @@
     }
     const all = thumbs(),
       n = all.length,
-      i = Math.max(
-        0,
-        all.findIndex((b) => b.tabIndex === 0),
-      ),
+      i = all.indexOf(active),
       top = all[0].getBoundingClientRect().top,
       below = all.findIndex((b) => b.getBoundingClientRect().top > top + 1),
       row = below < 0 ? n : below;
@@ -1501,7 +1496,9 @@
       End: n - 1,
     }[e.key];
     if (e.ctrlKey || e.metaKey || to === undefined) return;
-    focusThumb(to < 0 || to >= n ? i : to);
+    // From the close button, an arrow goes to the current image.
+    if (i < 0 && e.key.startsWith("Arrow")) focusThumb(index);
+    else focusThumb(to < 0 || to >= n ? i : to);
   }
 
   // The space the image is shown in: the overlay less the caption band, and
@@ -2341,7 +2338,6 @@
       ),
       (x) =>
         x.offsetParent !== null &&
-        x.tabIndex >= 0 &&
         (x === document.activeElement ||
           !sheet.hidden ||
           x.getAttribute("aria-disabled") !== "true"),

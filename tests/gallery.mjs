@@ -9,8 +9,8 @@
   - a button for each image, with its picture, number, and caption, or its alt
     text if it has none, without links or repeated ids;
   - a click or Enter on one shows it;
-  - one Tab stop for the images; the arrows, Home, and End move between them and
-    scroll, and the viewer's own keys do nothing;
+  - Tab, the arrows, Home, and End move between the images and scroll, and the
+    viewer's own keys do nothing;
   - Home and End show the first and last image, a step is read out, and a single
     image has no counter and no panel;
   - it is inside a window of any size, with buttons big enough for a finger;
@@ -161,7 +161,6 @@ const look = (page) =>
       onCounter: a === c,
       onViewer: a === o,
       current: all.findIndex((b) => b.getAttribute("aria-current")) + 1,
-      stops: all.filter((b) => b.tabIndex === 0).length,
       inert: [...(o?.children || [])]
         .filter((e) => e !== x && e.getAttribute("role") !== "status")
         .every((e) => e.inert),
@@ -196,12 +195,7 @@ for (const [name, shut] of Object.entries(closers)) {
   s = await look(page);
   check(
     `the counter opens it, before ${name}`,
-    s.open &&
-      s.inert &&
-      s.images === 3 &&
-      s.focus === 1 &&
-      s.current === 1 &&
-      s.stops === 1,
+    s.open && s.inert && s.images === 3 && s.focus === 1 && s.current === 1,
     s,
   );
   await shut();
@@ -299,10 +293,7 @@ for (const [key, to] of [
   s = await press(page, key);
   check(
     `${key} to image ${to}`,
-    s.focus === to &&
-      s.stops === 1 &&
-      s.count === "12 / 20" &&
-      (await inView()),
+    s.focus === to && s.count === "12 / 20" && (await inView()),
     s,
   );
 }
@@ -314,17 +305,32 @@ check(
   s.open && s.focus === 20 && s.transform === at,
   s,
 );
-await page.keyboard.press("Tab");
-const closes = () =>
-  page.evaluate(() => document.activeElement.className) || "";
-check(
-  "Tab to the close button",
-  (await closes()) === "panzoom-gallery-close",
-  await closes(),
-);
-await page.keyboard.press("Tab");
-s = await look(page);
-check("Tab back to the image", s.focus === 20, s);
+const focusOn = () =>
+  page.evaluate(
+    () =>
+      document.activeElement.querySelector(".panzoom-thumb-number")
+        ?.textContent || document.activeElement.className,
+  );
+// Tab past the last image goes to the close button, then the first image.
+for (const [keys, to] of [
+  [["Tab"], "panzoom-gallery-close"],
+  [["Tab"], "1"],
+  [["Tab"], "2"],
+  [["Shift", "Tab"], "1"],
+  [["Shift", "Tab"], "panzoom-gallery-close"],
+  [["ArrowRight"], "12"],
+  [["Tab"], "13"],
+]) {
+  if (keys.length > 1) await page.keyboard.down("Shift");
+  await page.keyboard.press(keys.at(-1));
+  if (keys.length > 1) await page.keyboard.up("Shift");
+  const on = await focusOn();
+  check(
+    `${keys.join("+")} to ${to}`,
+    on === to && (to.length > 2 || (await inView())),
+    on,
+  );
+}
 const tiles = await page.$$eval(".panzoom-gallery li button", (all) => ({
   names: all.slice(0, 2).map((b) => b.textContent.replace(/\s+/g, " ").trim()),
   hidden: !!all[0].querySelector(".panzoom-thumb-caption"),
