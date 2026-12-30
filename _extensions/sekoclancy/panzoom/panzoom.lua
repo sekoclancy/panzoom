@@ -674,13 +674,30 @@ local function mark(img)
 end
 
 -- Whether a JPEG's EXIF data turns it on its side: browsers then show it
--- with width and height swapped, and pandoc gives them unswapped.
+-- with width and height swapped, and pandoc gives them unswapped. Goes from
+-- segment to segment to the EXIF one, and looks in its first list of tags,
+-- the photo's own (the next one is the thumbnail's). Damaged data turns
+-- nothing.
 local function on_its_side(bytes)
   if bytes:sub(1, 2) ~= "\xFF\xD8" then return false end
-  local head = bytes:sub(1, 65536)
-  local o = head:match("Exif%z%zII.-\x12\x01\x03%z\x01%z%z%z(.)")
-    or head:match("Exif%z%zMM.-\x01\x12%z\x03%z%z%z\x01%z(.)")
-  return o ~= nil and o:byte() >= 5
+  local at = 3
+  -- 0xDA: the picture itself starts.
+  while at + 9 < #bytes and bytes:byte(at) == 0xFF and bytes:byte(at + 1) ~= 0xDA do
+    if bytes:byte(at + 1) == 0xE1 and bytes:sub(at + 4, at + 9) == "Exif\0\0" then
+      local start = at + 10
+      local order = bytes:sub(start, start + 1) == "II" and "<" or ">"
+      local ok, turned = pcall(function()
+        local list = start + string.unpack(order .. "I4", bytes, start + 4)
+        for i = 0, string.unpack(order .. "I2", bytes, list) - 1 do
+          local tag, _, _, value = string.unpack(order .. "I2I2I4I2", bytes, list + 2 + 12 * i)
+          if tag == 0x0112 then return value >= 5 and value <= 8 end
+        end
+      end)
+      return ok and turned or false
+    end
+    at = at + 2 + string.unpack(">I2", bytes, at + 2)
+  end
+  return false
 end
 
 -- The size of a bitmap image in px, or nil: from the web, not found, or of

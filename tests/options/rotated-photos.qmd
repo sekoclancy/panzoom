@@ -7,6 +7,8 @@ expect-html:
   - 'turned-little-endian.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 20 / 60;" loading="lazy" width="20"'
   - 'turned-big-endian.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 20 / 60;" loading="lazy" width="20"'
   - 'upside-down.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 60 / 20;" loading="lazy" width="60"'
+  - 'turned-late.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 20 / 60;" loading="lazy" width="20"'
+  - 'turned-thumbnail-only.jpg" class="panzoom nolightbox img-fluid" style="aspect-ratio: auto 60 / 20;" loading="lazy" width="60"'
 ---
 
 The first image loads at once, without a size.
@@ -18,3 +20,7 @@ The first image loads at once, without a size.
 ![](../images/turned-big-endian.jpg){.panzoom}
 
 ![](../images/upside-down.jpg){.panzoom}
+
+![](../images/turned-late.jpg){.panzoom}
+
+![](../images/turned-thumbnail-only.jpg){.panzoom}

@@ -12,6 +12,7 @@
   undoes rotation and flip. A touch screen had no other way to do it.
 - The image can be dragged, pinched, and zoomed with Shift+drag while "Link
   copied" shows over it.
+- The page no longer jumps when some photos with EXIF orientation data load.
 
 ## 0.8.0
 

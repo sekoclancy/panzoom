@@ -40,8 +40,9 @@
     linked-image.qmd   an image with a link in a `.panzoom` div, with
                        lightbox on, which must keep the link
     rotated-photos.qmd JPEGs that their EXIF data turns on their side (in
-                       both byte orders) or upside down, which must keep
-                       the place of the photo as shown
+                       both byte orders, and after 64 KB of other data) or
+                       upside down, or that turns only their thumbnail, which
+                       must keep the place of the photo as shown
     toolbar-buttons.qmd, toolbar-names.qmd
                        toolbar-buttons: without `help`, which renders with a
                        warning, and with names it doesn't know
