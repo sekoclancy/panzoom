@@ -14,6 +14,11 @@
   On page H, the image with `full-size`:
   - the page loads only the small file, and the viewer opens the larger one;
   - with the larger file refused, the small one opens, with no error.
+  In a gallery of five photos made on page M:
+  - once the open image is there, the next and previous ones load, and no
+    others; they wrap around with `loop`;
+  - a step to one of them shows it with no new request;
+  - closing the viewer stops them, and with "save data" on, none load.
 
   Usage, from tests/:
     npm run loading
@@ -340,6 +345,105 @@ try {
   );
   await close(page);
   refused.delete(large);
+
+  // The next and previous images, loaded early.
+  const PHOTOS = [
+    "mv-0.jpg",
+    "mv-1.jpg",
+    "mv-2.jpg",
+    "mv-3.jpg",
+    "mv-4.jpg",
+  ].map((f) => `/images/${f}`);
+  const photos = () =>
+    asked
+      .filter((p) => PHOTOS.includes(p))
+      .map((p) => PHOTOS.indexOf(p) + 1)
+      .sort()
+      .join(" ");
+  const stopped = [];
+  page.on("requestfailed", (r) => stopped.push(new URL(r.url()).pathname));
+  // Opens image `i` (from 1) on a fresh page; its photos are full-size files,
+  // so nothing else on the page asks for them.
+  const gallery = async (i, loop, saveData) => {
+    await page.goto(`${base}m-figures-python.html`, {
+      waitUntil: "networkidle0",
+    });
+    asked.length = stopped.length = 0;
+    await page.evaluate(
+      (files, i, loop, saveData) => {
+        window.PANZOOM_OPTIONS = { ...window.PANZOOM_OPTIONS, loop };
+        Object.defineProperty(navigator, "connection", {
+          value: { saveData },
+        });
+        const small = document.querySelector("img.panzoom").src;
+        const all = files.map((f) => {
+          const img = document.createElement("img");
+          img.src = small;
+          img.className = "panzoom";
+          img.dataset.panzoomGroup = "near";
+          img.dataset.panzoomFullSize = f;
+          document.querySelector("main").append(img);
+          return img;
+        });
+        window.QuartoPanzoom.open(all[i - 1]);
+      },
+      PHOTOS,
+      i,
+      loop,
+      saveData,
+    );
+  };
+  hold(PHOTOS[2]);
+  await gallery(3, false);
+  await wait(300);
+  const alone = photos();
+  release(PHOTOS[2]);
+  await fitted(page);
+  await wait(200);
+  check(
+    "the next and previous images load after the open one",
+    alone === "3" && photos() === "2 3 4",
+    `first ${alone}, then ${photos()}`,
+  );
+  await page.keyboard.press("ArrowRight");
+  s = await fitted(page);
+  await wait(200);
+  check(
+    "...a step shows one with no new request, and loads the next",
+    s.src === PHOTOS[3] && photos() === "2 3 4 5",
+    `showing ${s.src}, requested ${photos()}`,
+  );
+  for (const [i, loop, want] of [
+    [1, false, "1 2"],
+    [1, true, "1 2 5"],
+    [5, false, "4 5"],
+    [5, true, "1 4 5"],
+  ]) {
+    await gallery(i, loop);
+    await fitted(page);
+    await wait(200);
+    check(
+      `...from the ${i === 1 ? "first" : "last"} image, loop ${loop}`,
+      photos() === want,
+      `requested ${photos()}`,
+    );
+  }
+  hold(PHOTOS[1]);
+  await gallery(1, false);
+  await fitted(page);
+  await wait(200);
+  await close(page);
+  await wait(200);
+  check(
+    "...closing the viewer stops them",
+    stopped.join() === PHOTOS[1],
+    `stopped ${stopped.join() || "none"}`,
+  );
+  release(PHOTOS[1]);
+  await gallery(3, true, true);
+  await fitted(page);
+  await wait(200);
+  check("...none with save data on", photos() === "3", `requested ${photos()}`);
 
   check("no page errors", errors.length === 0, errors.join("; ") || "none");
 } finally {

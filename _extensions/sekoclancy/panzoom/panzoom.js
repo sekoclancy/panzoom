@@ -181,6 +181,8 @@
   // "Loading image" while it takes long (see load()).
   let loadId = 0,
     loadTimer = null;
+  // The next and previous images, loaded early (see loadNear()).
+  let near = [];
   let pz = null,
     opts,
     press = null,
@@ -2048,8 +2050,7 @@
     clearView();
     img.alt = el.alt || "";
     img.style.backgroundColor = backdropOf(el);
-    const inline = el.currentSrc || el.src;
-    load(fullSizeOf(el) || inline, inline);
+    load(sourceOf(el), el.currentSrc || el.src);
     const link = linkTo(el);
     shareBtn.hidden = !link;
     showGroups();
@@ -2064,6 +2065,38 @@
   function fullSizeOf(el) {
     const file = el.dataset.panzoomFullSize;
     return file && (el.closest("a.panzoom-link[href]")?.href || file);
+  }
+
+  // The file the viewer shows for an image.
+  const sourceOf = (el) => fullSizeOf(el) || el.currentSrc || el.src;
+
+  // Loads the next and previous images of the gallery once the open one is
+  // there, so a step shows them at once. Only those two: any other still loading
+  // is stopped. None if the reader asked the browser to save data, nor one in the
+  // page itself.
+  function loadNear() {
+    const n = gallery.length,
+      save = navigator.connection?.saveData;
+    const files = [index + 1, index - 1]
+      .map((i) => gallery[opts.loop ? (i + n) % n : i])
+      .filter((el) => el && el !== gallery[index] && !save)
+      .map((el) => new URL(sourceOf(el), document.baseURI).href)
+      .filter((src) => !src.startsWith("data:"));
+    stopNear(files);
+    for (const src of new Set(files))
+      if (!near.some((x) => x.src === src)) {
+        const x = new Image();
+        x.src = src;
+        near.push(x);
+      }
+  }
+  // Drops the images loaded early, except those in `keep`.
+  function stopNear(keep = []) {
+    near = near.filter((x) => {
+      if (keep.includes(x.src)) return true;
+      x.removeAttribute("src");
+      return false;
+    });
   }
 
   // Loads `src` into the viewer and fits it once it has loaded. Each load
@@ -2107,6 +2140,7 @@
     status.textContent = "";
     fit();
     if (asked) setView(asked);
+    loadNear();
   }
 
   function failed() {
@@ -2254,6 +2288,7 @@
     clearTimeout(loadTimer);
     img.onload = img.onerror = null;
     img.removeAttribute("src");
+    stopNear();
     overlay.classList.remove("open", "panzoom-loading", "panzoom-error");
     wake();
     restyle(null);

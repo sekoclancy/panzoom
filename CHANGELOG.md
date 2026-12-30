@@ -9,6 +9,8 @@
   their captions. Click one to open it. `keys: gallery` changes the key. The
   `--panzoom-gallery-*` CSS variables change its colors and sizes.
 - Home and End show the first and last image of a gallery.
+- The next and previous images of a gallery load early, so stepping to them is
+  quicker.
 
 ### Fixed
 

@@ -398,6 +398,9 @@ with the page: the first such image, SVG and WebP images, images from other
 websites, and a markdown image with `loading="eager"`. Slides, dashboards, and
 self-contained documents are left as they are.
 
+In a gallery, the viewer loads the next and previous images early, so stepping
+to them is quick. It doesn't if the browser is set to save data.
+
 ## Self-contained documents
 
 panzoom works in a self-contained document with no internet access:
