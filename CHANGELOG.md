@@ -6,7 +6,8 @@
   flip. Pressing `0` resets all of them. A double-click resets only the zoom and
   position.
 - Clicking the counter of a gallery, or pressing `g`, shows all its images with
-  their captions. Click one to open it. `keys: gallery` changes the key.
+  their captions. Click one to open it. `keys: gallery` changes the key. The
+  `--panzoom-gallery-*` CSS variables change its colors and sizes.
 - Home and End show the first and last image of a gallery.
 
 ### Fixed

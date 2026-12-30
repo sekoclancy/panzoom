@@ -72,6 +72,13 @@ a.panzoom-link:focus-visible { outline: none; }
      `none` to keep it. */
   --panzoom-toolbar-fade-delay: 3s;
   --panzoom-hint-fg: color-mix(in srgb, var(--panzoom-panel-fg) 80%, var(--panzoom-panel-bg));
+  /* The gallery panel: its colors, the outline of the current image, the least
+     width of an image in it, and its own greatest width. */
+  --panzoom-gallery-bg: var(--panzoom-panel-bg);
+  --panzoom-gallery-fg: var(--panzoom-panel-fg);
+  --panzoom-gallery-current: var(--panzoom-link);
+  --panzoom-gallery-image-size: 10rem;
+  --panzoom-gallery-max-width: 60rem;
   /* A side panel (desc-position left or right) is as wide as its text
      needs, between these. */
   --panzoom-panel-min-width: min(12rem, 32vw);
@@ -370,16 +377,19 @@ a.panzoom-link:focus-visible { outline: none; }
    the viewer, as wide as its images need, or on a phone along the bottom of
    the screen. */
 .panzoom-gallery {
+  /* For what it shares with the list of all controls, such as the shadows at
+     its ends. */
+  --panzoom-panel-bg: var(--panzoom-gallery-bg); --panzoom-panel-fg: var(--panzoom-gallery-fg);
   position: absolute; z-index: 2; inset: 0; margin: auto; box-sizing: border-box; cursor: default;
   display: flex; flex-direction: column;
-  width: clamp(20rem, var(--pz-count) * 13rem, 60rem); max-width: calc(100% - 20px);
+  width: max(20rem, var(--pz-count) * (var(--panzoom-gallery-image-size) + 3rem)); max-width: min(var(--panzoom-gallery-max-width), 100% - 20px);
   height: fit-content; max-height: calc(100% - 20px);
   overflow: hidden; border-radius: 8px; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
   background: var(--panzoom-panel-bg); color: var(--panzoom-panel-fg);
   font-size: 0.95rem; line-height: 1.4; text-align: start;
 }
 .panzoom-gallery ol {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10rem, 40%), 1fr)); gap: 0.5rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--panzoom-gallery-image-size), 40%), 1fr)); gap: 0.5rem;
   margin: 0; padding: 0.25rem 0; list-style: none;
 }
 .panzoom-gallery li { display: grid; min-width: 0; margin: 0; }
@@ -401,7 +411,7 @@ a.panzoom-link:focus-visible { outline: none; }
 .panzoom-thumb-number { font-weight: 600; }
 .panzoom-thumb-caption :is(p, div) { display: inline; }
 /* The image in the viewer now. */
-.panzoom-gallery [aria-current] .panzoom-thumb { outline: 3px solid var(--panzoom-link); outline-offset: 1px; }
+.panzoom-gallery [aria-current] .panzoom-thumb { outline: 3px solid var(--panzoom-gallery-current); outline-offset: 1px; }
 .panzoom-gallery [aria-current] .panzoom-thumb-number { text-decoration: underline; }
 .panzoom-gallery button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 @media (hover: hover) {

@@ -329,6 +329,10 @@ only.
   | `--panzoom-counter-bg`, `--panzoom-counter-fg` | Counter background and text                                                            | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-status-bg`, `--panzoom-status-fg`   | Status ("Loading image", errors) background and text                                   | `var(--panzoom-button-bg)`, `var(--panzoom-button-fg)` |
   | `--panzoom-hint-fg`                            | Hint line text, and the small text in the list of all controls                         | 80% `--panzoom-panel-fg`                               |
+  | `--panzoom-gallery-bg`, `--panzoom-gallery-fg` | Gallery panel background and text                                                      | `var(--panzoom-panel-bg)`, `var(--panzoom-panel-fg)`   |
+  | `--panzoom-gallery-current`                    | Outline of the current image in the gallery panel                                      | `var(--panzoom-link)`                                  |
+  | `--panzoom-gallery-image-size`                 | Smallest width of an image in the gallery panel                                        | `10rem`                                                |
+  | `--panzoom-gallery-max-width`                  | Largest width of the gallery panel                                                     | `60rem`                                                |
   | `--panzoom-panel-min-width`                    | Side panel (`desc-position` `left` or `right`)                                         | `min(12rem, 32vw)`                                     |
   | `--panzoom-panel-max-width`                    | Side panel, which is as wide as its text needs                                         | `min(22rem, 32vw)`                                     |
 :::
@@ -369,6 +373,17 @@ those for a side panel or a phone, need a more specific rule.
 }
 .panzoom-overlay .panzoom-sheet {
   border-radius: 0;
+}
+```
+
+This makes the images in the gallery panel larger, on a dark background:
+
+```css
+.panzoom-overlay {
+  --panzoom-gallery-bg: #1b1b1b;
+  --panzoom-gallery-fg: #eee;
+  --panzoom-gallery-current: orange;
+  --panzoom-gallery-image-size: 16rem;
 }
 ```
 

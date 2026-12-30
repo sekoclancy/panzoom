@@ -14,6 +14,7 @@
   - Home and End show the first and last image, a step is read out, and a single
     image has no counter and no panel;
   - it is inside a window of any size, with buttons big enough for a finger;
+  - the --panzoom-gallery-* variables change its colors and sizes;
   - axe finds nothing wrong with the viewer with the panel open and closed, light
     and dark. What axe can't decide is listed as "needs review" and doesn't fail
     it.
@@ -391,6 +392,42 @@ for (const [width, height, touch] of [
     await page.close();
   }
 }
+
+// Its CSS variables.
+page = await go({ many: true });
+await page.addStyleTag({
+  content: `.panzoom-overlay {
+    --panzoom-gallery-bg: rgb(1, 2, 3); --panzoom-gallery-fg: rgb(250, 251, 252);
+    --panzoom-gallery-current: rgb(200, 0, 0);
+    --panzoom-gallery-image-size: 300px; --panzoom-gallery-max-width: 700px;
+  }`,
+});
+await page.keyboard.press("g");
+const styled = await page.evaluate(() => {
+  const css = (x) => getComputedStyle(document.querySelector(x)),
+    g = css(".panzoom-gallery");
+  return {
+    bg: g.backgroundColor,
+    list: css(".panzoom-gallery .panzoom-sheet-list").backgroundColor,
+    fg: css(".panzoom-thumb-number").color,
+    current: css("[aria-current] .panzoom-thumb").outlineColor,
+    width: g.width,
+    columns: css(".panzoom-gallery ol").gridTemplateColumns.split(" ").length,
+    band: css(".panzoom-panel").backgroundColor,
+  };
+});
+check(
+  "its CSS variables",
+  styled.bg === "rgb(1, 2, 3)" &&
+    styled.list === styled.bg &&
+    styled.fg === "rgb(250, 251, 252)" &&
+    styled.current === "rgb(200, 0, 0)" &&
+    styled.width === "700px" &&
+    styled.columns === 2 &&
+    styled.band !== styled.bg,
+  styled,
+);
+await page.close();
 
 // A single image.
 page = await browser.newPage();
