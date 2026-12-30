@@ -47,7 +47,8 @@ the image moves into the space above it.
 
 The counter and the g key open the gallery, a panel with a small copy of each
 image, its number, and its caption. The current image has an outline. Click or
-tap an image to show it. Esc closes the panel first, then the viewer.
+tap an image to show it. Esc closes the panel first, then the viewer. See [an
+example with twelve plots](examples/i-wide-galleries-r.qmd#sec-gallery-panel).
 
 ## Trackpad
 

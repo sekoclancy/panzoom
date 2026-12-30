@@ -371,3 +371,78 @@ collage(seed = 10, n = 12)
 collage(seed = 11, n = 15)
 collage(seed = 12, n = 9)
 ```
+
+## Gallery panel {#sec-gallery-panel expect-open="panzoom" expect-steps="true"}
+
+Twelve 10 × 4 inch plots as subfigures, which form a gallery. Click the counter
+at the top left of the viewer ("1 / 12"), or press g, to see all of them with
+their captions, then click one to open it. Home and End go to the first and last
+plot.
+
+```{r}
+#| panzoom: true
+#| label: fig-gallery-panel
+#| fig-width: 10
+#| fig-height: 4
+#| layout-ncol: 3
+#| fig-alt:
+#|   - >-
+#|     Line plot of the annual flow of the Nile, 1871 to 1970, lower after 1898
+#|   - >-
+#|     Line plot of the level of Lake Huron, 1875 to 1972, falling and then recovering
+#|   - >-
+#|     Line plot of the Canadian lynx trapped each year, 1821 to 1934, with a peak about every 10 years
+#|   - >-
+#|     Line plot of the yearly sunspot numbers, 1700 to 1988, with a peak about every 11 years
+#|   - >-
+#|     Line plot of the yearly mean temperature in New Haven, 1912 to 1971, rising slightly
+#|   - >-
+#|     Line plot of the monthly temperature in Nottingham, 1920 to 1939, with a regular yearly cycle
+#|   - >-
+#|     Line plot of the monthly carbon dioxide at Mauna Loa, 1959 to 1997, rising with a yearly cycle
+#|   - >-
+#|     Line plot of the monthly airline passengers, 1949 to 1960, rising with growing yearly peaks
+#|   - >-
+#|     Line plot of the quarterly gas consumption in the UK, 1960 to 1986, with yearly swings that widen
+#|   - >-
+#|     Line plot of the quarterly earnings of Johnson & Johnson, 1960 to 1980, rising ever faster
+#|   - >-
+#|     Line plot of the monthly deaths from lung diseases in the UK, 1974 to 1979, highest each winter
+#|   - >-
+#|     Line plot of the great discoveries each year, 1860 to 1959, between none and 12
+#| fig-cap: "Twelve time series that come with R."
+#| fig-subcap:
+#|   - "Nile flow"
+#|   - "Lake Huron level"
+#|   - "Lynx trappings"
+#|   - "Sunspots"
+#|   - "New Haven temperature"
+#|   - "Nottingham temperature"
+#|   - "Mauna Loa CO2"
+#|   - "Airline passengers"
+#|   - "UK gas consumption"
+#|   - "Johnson & Johnson earnings"
+#|   - "UK lung deaths"
+#|   - "Great discoveries"
+
+series <- list(
+  Nile,
+  LakeHuron,
+  lynx,
+  sunspot.year,
+  nhtemp,
+  nottem,
+  co2,
+  AirPassengers,
+  UKgas,
+  JohnsonJohnson,
+  ldeaths,
+  discoveries
+)
+colors <- hcl.colors(n = length(series), palette = "Dark 3")
+
+par(mar = c(3, 3, 1, 1))
+for (i in seq_along(series)) {
+  plot(x = series[[i]], xlab = "", ylab = "", col = colors[i], lwd = 2)
+}
+```
