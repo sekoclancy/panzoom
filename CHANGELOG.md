@@ -1,5 +1,11 @@
 ## Unreleased
 
+### Added
+
+- A copied link opens the image with the same zoom, position, rotation, and
+  flip. Pressing `0` resets all of them. A double-click resets only the zoom and
+  position.
+
 ### Fixed
 
 - The image can be dragged, pinched, and zoomed with Shift+drag while "Link

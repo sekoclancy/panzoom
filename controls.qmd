@@ -54,6 +54,12 @@ work as usual. It names the image by the id of its figure (such as `fig-map`),
 else by its gallery and place, else by its number among the images of the page.
 Give a figure an id to keep its links working when images are added or moved.
 
+If the image is zoomed, panned, rotated, or flipped, the copied link opens it
+the same way, with the same spot in the middle on a screen of any size. The 0
+key goes back to the opening view, and to the plain link. The address of the
+page never includes the zoom, and a hidden caption or hint line isn't in the
+link.
+
 ## Tab and focus
 
 In the viewer, Tab moves between the buttons, links, and any caption or

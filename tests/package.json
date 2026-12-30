@@ -27,6 +27,7 @@
     "suggest": "node suggest.mjs",
     "api": "node api.mjs",
     "share": "node share.mjs",
+    "view": "node view.mjs",
     "zoom": "node zoom.mjs",
     "keys": "node keys.mjs",
     "lazy": "node lazy.mjs",

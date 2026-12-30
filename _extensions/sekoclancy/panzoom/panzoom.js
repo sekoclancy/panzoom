@@ -275,6 +275,10 @@
   // of its width and height ({ el, fx, fy }), or null (opened from the
   // keyboard).
   let clicked = null;
+  // The view a link asked for (see viewIn()), until another image shows, and
+  // where setView() put it.
+  let asked = null,
+    askedAt = null;
   let gallery = [],
     index = 0;
   // Back closes the viewer: opening adds a history entry (same URL), which
@@ -710,7 +714,8 @@
   // The link to `el`, or null if none leads back to it (an image a script
   // opened, not marked) or the page has no address (a frame's `srcdoc`).
   // Slides keep the slide in the hash, so there the link is in the query.
-  function linkTo(el) {
+  // `view` is what viewNamed() gives, to open the image zoomed or turned.
+  function linkTo(el, view) {
     if (!/^(https?|file):$/.test(location.protocol)) return null;
     const tries = [];
     // Not the id of a section or a tab, where a second image may come later.
@@ -722,11 +727,107 @@
     tries.push({ panzoom: marked(document).indexOf(el) + 1 });
     const found = tries.find((t) => linked(new URLSearchParams(t)) === el);
     if (!found) return null;
+    Object.assign(found, view);
     const url = new URL(location.href);
     if (isSlides()) {
       for (const k in found) url.searchParams.set(k, found[k]);
     } else url.hash = new URLSearchParams(found);
     return url.href;
+  }
+
+  // The view as a link names it, empty at the opening view:
+  // - `zoom`: times the size at which the whole image fits the space;
+  // - `x`, `y`: the spot in the middle of the space, as fractions of the
+  //   image's width and height before any turn. Outside 0 to 1 if a small
+  //   image is held off to a side;
+  // - `rotate` (degrees clockwise), then `flip` (left to right).
+  const VIEW = ["zoom", "x", "y", "rotate", "flip"];
+  function viewNamed() {
+    const view = {};
+    if (!pz) return view;
+    if (!atOpening()) {
+      const a = area(),
+        d = dims(),
+        s = pz.getScale(),
+        now = pz.getPan(),
+        p = contained(now.x, now.y, s),
+        at = spin(
+          ((a.x + a.w / 2 - d.w / 2) / s - p.x) * turned.mirror,
+          (a.y + a.h / 2 - d.h / 2) / s - p.y,
+          -turned.angle,
+        );
+      view.zoom = +(s / pz.getOptions().minScale).toFixed(5);
+      view.x = +(0.5 + at.x / d.w).toFixed(5);
+      view.y = +(0.5 + at.y / d.h).toFixed(5);
+    }
+    const angle = ((turned.angle % 360) + 360) % 360;
+    if (angle) view.rotate = angle;
+    if (turned.mirror < 0) view.flip = 1;
+    return view;
+  }
+  // (x, y) turned clockwise around (0, 0).
+  function spin(x, y, degrees) {
+    const r = (degrees * Math.PI) / 180,
+      c = Math.cos(r),
+      s = Math.sin(r);
+    return { x: x * c - y * s, y: x * s + y * c };
+  }
+
+  // The view in a link's parameters, or null. A value that makes no sense
+  // counts as left out, and `x` and `y` only count with a zoom.
+  function viewIn(params) {
+    const number = (name, or) => {
+      const text = params.get(name);
+      return text?.trim() && Number.isFinite(+text) ? +text : or;
+    };
+    const zoom = number("zoom", 0),
+      rotate = number("rotate", 0),
+      view = {
+        zoom: Math.max(zoom, 0),
+        x: number("x", 0.5),
+        y: number("y", 0.5),
+        angle: rotate % 90 === 0 ? rotate % 360 : 0,
+        mirror: params.get("flip") === "1" ? -1 : 1,
+      };
+    return view.zoom || view.angle || view.mirror < 0 ? view : null;
+  }
+
+  // Goes to the view a link asked for, as far as the zoom limits and the ends
+  // of the image allow.
+  function setView(view) {
+    turned = { angle: view.angle, mirror: view.mirror };
+    fit(true);
+    if (view.zoom) {
+      const o = pz.getOptions(),
+        a = area(),
+        d = dims(),
+        s = Math.min(o.maxScale, Math.max(o.minScale, o.minScale * view.zoom)),
+        at = spin((view.x - 0.5) * d.w, (view.y - 0.5) * d.h, view.angle),
+        // The middle of the image on the screen.
+        x = a.x + a.w / 2 - at.x * view.mirror * s,
+        y = a.y + a.h / 2 - at.y * s,
+        whole = s <= o.minScale + 1e-9;
+      held = {
+        x: whole || d.across * s > a.w ? null : x,
+        y: whole || d.down * s > a.h ? null : y,
+      };
+      const p = contained((x - d.w / 2) / s, (y - d.h / 2) / s, s);
+      pz.zoom(s, { animate: false, force: true });
+      pz.pan(p.x, p.y, { animate: false, force: true });
+      // A new Panzoom goes to its start once more a moment later (see fit()).
+      pz.setOptions({ startX: p.x, startY: p.y });
+    }
+    askedAt = { s: pz.getScale(), ...pz.getPan() };
+  }
+  // Whether the view is still the one a link asked for.
+  function atAsked() {
+    if (!asked || !askedAt || !pz) return false;
+    const p = pz.getPan();
+    return (
+      Math.abs(pz.getScale() - askedAt.s) < 1e-6 &&
+      Math.abs(p.x - askedAt.x) < 0.5 &&
+      Math.abs(p.y - askedAt.y) < 0.5
+    );
   }
 
   // Not every page may change its address (a sandboxed frame).
@@ -738,9 +839,10 @@
     }
   }
 
-  // Copies the link to the image shown, and says so for a moment.
+  // Copies the link to the image as it shows, zoom and turns included, and
+  // says so for a moment. The address keeps the link to the image alone.
   async function copyLink() {
-    const url = linkTo(gallery[index]);
+    const url = linkTo(gallery[index], viewNamed());
     if (!url) return;
     let copied = true;
     try {
@@ -784,17 +886,18 @@
       inHash = new URLSearchParams(url.hash.slice(1)),
       params = inHash.has("panzoom") ? inHash : url.searchParams;
     if (!params.has("panzoom")) return;
-    const el = linked(params);
+    // Read before the link comes off the address, which empties `params`.
+    const el = linked(params),
+      view = viewIn(params);
     if (params === inHash) url.hash = "";
     else {
-      url.searchParams.delete("panzoom");
-      url.searchParams.delete("slide");
+      for (const k of ["panzoom", "slide", ...VIEW]) url.searchParams.delete(k);
     }
     setAddress(null, url.href);
     if (!el) return;
     el.scrollIntoView({ block: "center", behavior: "instant" });
     if (matchMedia("(hover: none)").matches) lastPointer = "touch";
-    open(el, null, true);
+    open(el, null, true, view);
     returnFocus = el.closest("a.panzoom-link") || el;
   }
 
@@ -905,9 +1008,11 @@
   function refit() {
     if (!pz || !isOpen()) return;
     if (bandSize() === fittedTo) return;
-    const untouched = atOpening();
+    const linked = atAsked(),
+      untouched = atOpening();
     showFooter();
-    if (untouched) fit(true);
+    if (linked) setView(asked);
+    else if (untouched) fit(true);
   }
 
   // Whether the view is still the opening one: not zoomed or panned. The
@@ -1856,6 +1961,7 @@
     overlay.classList.remove("panzoom-loading");
     status.textContent = "";
     fit();
+    if (asked) setView(asked);
   }
 
   function failed() {
@@ -1878,7 +1984,7 @@
       if (!opts.loop || swiped) return false;
       i = (i + n) % n;
     }
-    clicked = null;
+    clicked = asked = null;
     show(i);
     return true;
   }
@@ -1893,8 +1999,9 @@
     );
   }
 
-  function open(el, point, pointer) {
+  function open(el, point, pointer, view) {
     if (!overlay) build();
+    asked = view || null;
     openScroll = { x: window.scrollX, y: window.scrollY };
     clicked = point ? { el: el, fx: point.fx, fy: point.fy } : null;
     returnFocus = document.activeElement;
