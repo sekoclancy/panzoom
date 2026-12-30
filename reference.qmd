@@ -176,6 +176,7 @@ of keys, or `false` to disable its binding. Omitted actions keep their defaults.
   | `rotate-right` | `r`          | Turn the image a quarter clockwise.                       |
   | `rotate-left`  | `R`          | Turn the image a quarter counterclockwise.                |
   | `flip`         | `f`          | Flip the image left to right, or back.                    |
+  | `gallery`      | `g`          | Show or close the gallery panel.                          |
 :::
 
 ```yaml
@@ -188,11 +189,11 @@ panzoom:
 
 A key is one character, or `Escape`, `Backspace`, `Delete`, or `Insert`. Each
 key can serve only one action, but a key you give to another action takes the
-place of a default `?`, `/`, `r`, `R`, or `f`. Turning or flipping lasts until
-the viewer closes or shows another image. Tab, Enter, Space, arrow keys, Page
-Up, Page Down, Home, and End have fixed behavior. Left and Right change gallery
-images, and Home and End show the first and last. Ctrl/Cmd+arrow pans when the
-image is larger than the screen.
+place of a default `?`, `/`, `r`, `R`, `f`, or `g`. Turning or flipping lasts
+until the viewer closes or shows another image. Tab, Enter, Space, arrow keys,
+Page Up, Page Down, Home, and End have fixed behavior. Left and Right change
+gallery images, and Home and End show the first and last. Ctrl/Cmd+arrow pans
+when the image is larger than the screen.
 
 `hint: false` directly under `keys:` switches off the `h` key only. To remove
 the hint line, set `hint: false` directly under `panzoom:`.
@@ -337,22 +338,25 @@ only.
 A stylesheet can style the parts of the viewer by these classes:
 
 ::: {.table-responsive}
-  | Class                            | Element                                                           |
-  | --                               | --                                                                |
-  | `.panzoom-overlay`               | The whole viewer                                                  |
-  | `.panzoom-panel`                 | Band or side panel around the caption, description, and hint line |
-  | `.panzoom-caption`               | Caption                                                           |
-  | `.panzoom-caption-parent`        | Caption of the whole figure, under the caption of a subfigure     |
-  | `.panzoom-description`           | Description                                                       |
-  | `.panzoom-hint`                  | Hint line                                                         |
-  | `.panzoom-toolbar`               | Toolbar                                                           |
-  | `.panzoom-toolbar-group`         | Each group of toolbar buttons                                     |
-  | `.panzoom-sheet`                 | List of all controls                                              |
-  | `.panzoom-close`                 | Close button                                                      |
-  | `.panzoom-prev`, `.panzoom-next` | Previous and next buttons                                         |
-  | `.panzoom-counter`               | Counter of a gallery                                              |
-  | `.panzoom-box`                   | Outline drawn with Shift+drag                                     |
-  | `.panzoom-status`                | Messages ("Loading image", "Link copied", errors)                 |
+  | Class                                             | Element                                                           |
+  | --                                                | --                                                                |
+  | `.panzoom-overlay`                                | The whole viewer                                                  |
+  | `.panzoom-panel`                                  | Band or side panel around the caption, description, and hint line |
+  | `.panzoom-caption`                                | Caption                                                           |
+  | `.panzoom-caption-parent`                         | Caption of the whole figure, under the caption of a subfigure     |
+  | `.panzoom-description`                            | Description                                                       |
+  | `.panzoom-hint`                                   | Hint line                                                         |
+  | `.panzoom-toolbar`                                | Toolbar                                                           |
+  | `.panzoom-toolbar-group`                          | Each group of toolbar buttons                                     |
+  | `.panzoom-sheet`                                  | List of all controls                                              |
+  | `.panzoom-close`                                  | Close button                                                      |
+  | `.panzoom-prev`, `.panzoom-next`                  | Previous and next buttons                                         |
+  | `.panzoom-counter`                                | Counter of a gallery, which opens the gallery panel               |
+  | `.panzoom-gallery`                                | Gallery panel                                                     |
+  | `.panzoom-thumb`                                  | Each image in the gallery panel                                   |
+  | `.panzoom-thumb-number`, `.panzoom-thumb-caption` | Number and caption under each image                               |
+  | `.panzoom-box`                                    | Outline drawn with Shift+drag                                     |
+  | `.panzoom-status`                                 | Messages ("Loading image", "Link copied", errors)                 |
 :::
 
 Start each rule with `.panzoom-overlay`, or with a `css-class` class for some

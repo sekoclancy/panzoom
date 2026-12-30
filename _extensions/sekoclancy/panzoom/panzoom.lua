@@ -335,7 +335,7 @@ end
 -- The viewer's actions that `keys:` can rebind, in the order they are
 -- reported, and their default keys (as in panzoom.js). Keys are named as in
 -- KeyboardEvent.key: one character, or one of NAMED_KEYS.
-local ACTIONS = { "caption", "hint", "help", "close", "reset", "zoom-in", "zoom-out", "rotate-right", "rotate-left", "flip" }
+local ACTIONS = { "caption", "hint", "help", "close", "reset", "zoom-in", "zoom-out", "rotate-right", "rotate-left", "flip", "gallery" }
 local DEFAULT_KEYS = {
   ["caption"] = { "c" },
   ["hint"] = { "h" },
@@ -347,10 +347,11 @@ local DEFAULT_KEYS = {
   ["rotate-right"] = { "r" },
   ["rotate-left"] = { "R" },
   ["flip"] = { "f" },
+  ["gallery"] = { "g" },
 }
 -- Actions added after `keys:` was: their default keys give way to a page
 -- that already uses the key for something else (as in panzoom.js).
-local YIELDS = { ["help"] = true, ["rotate-right"] = true, ["rotate-left"] = true, ["flip"] = true }
+local YIELDS = { ["help"] = true, ["rotate-right"] = true, ["rotate-left"] = true, ["flip"] = true, ["gallery"] = true }
 local NAMED_KEYS = { "Escape", "Backspace", "Delete", "Insert" }
 -- Keys the viewer keeps for itself: focus, buttons, panning, gallery
 -- steps, and scrolling a long caption. (Function keys pass through to the

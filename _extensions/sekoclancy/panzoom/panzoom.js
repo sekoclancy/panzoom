@@ -80,6 +80,8 @@
     "rotate-left": "M4 12a8 8 0 1 0 2.34-5.66L4 9M4 4.5V9h4.5M12 12v.01",
     // Two triangles, mirrored across a line.
     flip: "M12 4v16M8.5 7v10H3zM15.5 7v10H21z",
+    // Four small squares.
+    gallery: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
     "full-exit": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
   };
   // Where the toolbar (zoom, reset, caption, hint, full screen) goes: in a corner of the
@@ -146,10 +148,11 @@
     "rotate-right": ["r"],
     "rotate-left": ["R"],
     flip: ["f"],
+    gallery: ["g"],
   };
   // Actions added after `keys:` was: their default keys give way to a page
   // that already uses the key for something else (as in panzoom.lua).
-  const YIELDS = ["help", "rotate-right", "rotate-left", "flip"];
+  const YIELDS = ["help", "rotate-right", "rotate-left", "flip", "gallery"];
 
   // Parts of the viewer, made the first time it opens (see build()).
   let overlay,
@@ -214,6 +217,11 @@
     sheetList = null,
     sheetFrom = null,
     sheetTouch = false;
+  // The panel of all the gallery's images (see openGrid()), the part of it that
+  // scrolls, and what had the focus when it opened.
+  let grid = null,
+    gridList = null,
+    gridFrom = null;
   // The zoom being drawn (see glide()): where the image starts from, until
   // the next paint(), and its animation.
   let glideFrom = null,
@@ -1211,6 +1219,13 @@
       on: () => !hint.hidden,
     },
     {
+      icon: "gallery",
+      name: () => "Gallery",
+      keys: "gallery",
+      run: openGrid,
+      shows: () => gallery.length > 1,
+    },
+    {
       icon: "share",
       name: () => "Copy link",
       run: copyLink,
@@ -1253,15 +1268,18 @@
       if (e.target === last && last.matches(":focus-visible"))
         sheetList.scrollTop = sheetList.scrollHeight;
     });
-    // A press outside the sheet closes it and does nothing else. The rest
-    // of the viewer is inert meanwhile, so the press lands on the overlay.
+    // A press outside the sheet, or the panel of all images, closes it and does
+    // nothing else. The rest of the viewer is inert meanwhile, so the press
+    // lands on the overlay.
     overlay.addEventListener(
       "pointerdown",
       (e) => {
-        if (sheet.hidden || sheet.contains(e.target)) return;
+        const on = dialog();
+        if (!on || on.contains(e.target)) return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        closeSheet();
+        if (on === sheet) closeSheet();
+        else closeGrid();
       },
       true,
     );
@@ -1331,6 +1349,15 @@
     return left < 60 ? 0 : sheet.offsetHeight;
   }
 
+  // The panel open over the viewer: the sheet, the one of all images, or null.
+  const dialog = () => [sheet, grid].find((d) => !d.hidden) || null;
+  // Makes the rest of the viewer inert while `on` is open (null: nothing is).
+  // The messages stay live, for screen readers.
+  function only(on) {
+    for (const el of overlay.children)
+      el.inert = !!on && el !== on && el !== status && el !== spoken;
+  }
+
   // `touch`: opened by a tap, so it lists the touch gestures.
   function openSheet(touch) {
     sheetTouch = touch;
@@ -1339,9 +1366,7 @@
       sheet.hidden = false;
       fillSheet();
     });
-    // The messages stay live, for screen readers.
-    for (const el of overlay.children)
-      if (el !== sheet && el !== status && el !== spoken) el.inert = true;
+    only(sheet);
     hintBtn.setAttribute("aria-expanded", "true");
     sheetList.scrollTop = 0;
     sheet.focus({ preventScroll: true });
@@ -1354,11 +1379,127 @@
     };
     if (quiet) hide();
     else keepView(hide);
-    for (const el of overlay.children) el.inert = false;
+    only(null);
     hintBtn.setAttribute("aria-expanded", "false");
     const back = overlay.contains(sheetFrom) ? sheetFrom : overlay;
     back.focus({ preventScroll: true });
     sheetFrom = null;
+  }
+
+  // The panel of all the gallery's images, which the counter and the gallery
+  // key open: a button for each, with its picture, number, and caption. One of
+  // them at a time is a Tab stop, and the arrow keys move between them.
+  const thumbs = () => [...gridList.querySelectorAll("button")];
+  function openGrid() {
+    if (gallery.length < 2) return;
+    closeSheet();
+    gridFrom = document.activeElement;
+    const list = gridList.firstElementChild;
+    list.textContent = "";
+    gallery.forEach((el, i) => {
+      list.appendChild(document.createElement("li")).appendChild(thumb(el, i));
+    });
+    grid.style.setProperty("--pz-count", gallery.length);
+    grid.hidden = false;
+    only(grid);
+    focusThumb(index, true);
+  }
+  // `quiet`: the viewer closes or opens another image.
+  function closeGrid(quiet) {
+    if (grid.hidden) return;
+    grid.hidden = true;
+    gridList.firstElementChild.textContent = "";
+    only(null);
+    const back = overlay.contains(gridFrom) ? gridFrom : overlay;
+    if (!quiet) back.focus({ preventScroll: true });
+    gridFrom = null;
+  }
+
+  // Its name is its text: "Image", for screen readers only, the number, and the
+  // caption, or for screen readers the alt text if no caption shows.
+  function thumb(el, i) {
+    const b = document.createElement("button");
+    b.innerHTML =
+      '<img class="panzoom-thumb" alt="" loading="lazy" draggable="false">' +
+      '<span class="panzoom-thumb-text"><span class="panzoom-unseen">Image </span>' +
+      '<span class="panzoom-thumb-number"></span> ' +
+      '<span class="panzoom-thumb-caption"></span></span>';
+    const pic = b.querySelector("img"),
+      text = b.querySelector(".panzoom-thumb-caption"),
+      html = options(el).caption ? figcaption(el.closest("figure")) : "";
+    pic.style.backgroundColor = backdropOf(el);
+    pic.src = el.currentSrc || el.src;
+    b.querySelector(".panzoom-thumb-number").textContent = i + 1;
+    if (html) {
+      // No links in a button, and no id twice on the page (math drawn as an
+      // SVG needs its own).
+      text.innerHTML = html;
+      for (const a of text.querySelectorAll("a"))
+        a.replaceWith(...a.childNodes);
+      for (const x of text.querySelectorAll("[id]:not(svg, svg *)"))
+        x.removeAttribute("id");
+    } else {
+      text.className = "panzoom-unseen";
+      text.textContent = el.alt;
+    }
+    if (i === index) b.setAttribute("aria-current", "true");
+    b.addEventListener("click", () => {
+      // First, so the counter has the new number when it gets the focus.
+      if (i !== index) goTo(i);
+      closeGrid();
+    });
+    return b;
+  }
+
+  // Moves the focus to image `i` of the panel and scrolls it into view, or to
+  // the middle (`middle`).
+  function focusThumb(i, middle) {
+    const all = thumbs(),
+      b = all[i];
+    for (const x of all) x.tabIndex = x === b ? 0 : -1;
+    b.focus({ preventScroll: true });
+    const at = b.getBoundingClientRect(),
+      box = gridList.getBoundingClientRect(),
+      over = at.top - box.top - 8,
+      under = at.bottom - box.bottom + 8;
+    if (middle) gridList.scrollTop += (over + under) / 2;
+    else if (over < 0) gridList.scrollTop += over;
+    else if (under > 0) gridList.scrollTop += under;
+  }
+
+  // The keys while that panel is open. The image is behind it, so the others
+  // do nothing.
+  function gridKey(e, action) {
+    const active = document.activeElement;
+    if (e.key === "Escape" || action === "close" || action === "gallery")
+      return closeGrid();
+    if (e.key === "Enter" || e.key === " ") {
+      if (grid.contains(active)) active.click();
+      return;
+    }
+    const all = thumbs(),
+      n = all.length,
+      i = Math.max(
+        0,
+        all.findIndex((b) => b.tabIndex === 0),
+      ),
+      top = all[0].getBoundingClientRect().top,
+      below = all.findIndex((b) => b.getBoundingClientRect().top > top + 1),
+      row = below < 0 ? n : below;
+    const to = {
+      ArrowLeft: i - 1,
+      ArrowRight: i + 1,
+      ArrowUp: i - row,
+      // From the row above a shorter last one, its last image.
+      ArrowDown:
+        Math.floor(i / row) < Math.floor((n - 1) / row)
+          ? Math.min(i + row, n - 1)
+          : i,
+      Home: 0,
+      End: n - 1,
+    }[e.key];
+    if (e.ctrlKey || e.metaKey || to === undefined) return;
+    focusThumb(to < 0 || to >= n ? i : to);
   }
 
   // The space the image is shown in: the overlay less the caption band, and
@@ -1727,7 +1868,8 @@
     });
   }
 
-  // Tells screen readers what a turn did; on the screen it shows by itself.
+  // Tells screen readers what a turn or a step to another image did; on the
+  // screen it shows by itself.
   function say(text) {
     spoken.textContent = "";
     setTimeout(() => {
@@ -1891,7 +2033,8 @@
     prevBtn.hidden = nextBtn.hidden = counter.hidden = !many;
     greyOut(prevBtn, !opts.loop && i === 0);
     greyOut(nextBtn, !opts.loop && i === n - 1);
-    counter.textContent = `${i + 1} / ${n}`;
+    counter.firstElementChild.textContent = `${i + 1} / ${n}`;
+    counter.setAttribute("aria-label", `${i + 1} / ${n}, show gallery`);
     caption.innerHTML = opts.caption ? captionOf(el) : "";
     desc.innerHTML = opts.caption ? descriptionOf(el) : "";
     overlay.querySelector(".panzoom-hint-gallery").hidden = !many;
@@ -1976,8 +2119,6 @@
   // Steps through the gallery; returns false at either end without `loop`,
   // and for a swipe (`swiped`) with it too: as in lightbox, a swipe stops
   // at the first and last image, so a strong drag can't wrap around.
-  // Stepping away from the clicked image drops its remembered click spot,
-  // so coming back to it also fits afresh, like every other image.
   function step(delta, swiped) {
     let n = gallery.length,
       i = index + delta;
@@ -1986,9 +2127,17 @@
       if (!opts.loop || swiped) return false;
       i = (i + n) % n;
     }
+    goTo(i);
+    say(`Image ${i + 1} of ${n}`);
+    return true;
+  }
+
+  // Shows image `i` of the gallery. Going away from the clicked image drops its
+  // remembered click spot, so coming back to it also fits afresh, like every
+  // other image.
+  function goTo(i) {
     clicked = asked = null;
     show(i);
-    return true;
   }
 
   // Tells the page the viewer opened or closed: a `panzoomopen` or
@@ -2003,6 +2152,7 @@
 
   function open(el, point, pointer, view) {
     if (!overlay) build();
+    closeGrid(true);
     asked = view || null;
     openScroll = { x: window.scrollX, y: window.scrollY };
     clicked = point ? { el: el, fx: point.fx, fy: point.fy } : null;
@@ -2096,6 +2246,7 @@
       }
     }
     closeSheet(true);
+    closeGrid(true);
     stopBounce();
     clearView();
     // Forget the image being loaded (see load()), and stop downloading it.
@@ -2150,11 +2301,12 @@
   // the focused one), caption links, and a caption or description panel that scrolls (see markScrollable()).
   function focusables() {
     return Array.prototype.filter.call(
-      (sheet.hidden ? overlay : sheet).querySelectorAll(
+      (dialog() || overlay).querySelectorAll(
         "button, a[href], .panzoom-scrollable",
       ),
       (x) =>
         x.offsetParent !== null &&
+        x.tabIndex >= 0 &&
         (x === document.activeElement ||
           !sheet.hidden ||
           x.getAttribute("aria-disabled") !== "true"),
@@ -2216,7 +2368,8 @@
     overlay.innerHTML =
       '<img alt="" draggable="false">' +
       '<div class="panzoom-box" aria-hidden="true" hidden></div>' +
-      '<div class="panzoom-counter panzoom-exclude" aria-live="polite"></div>' +
+      '<button class="panzoom-counter panzoom-exclude" data-tip="Show gallery" ' +
+      `aria-haspopup="dialog"><span></span>${icon("gallery")}</button>` +
       '<div class="panzoom-status panzoom-exclude" role="status"></div>' +
       '<div class="panzoom-spoken" role="status"></div>' +
       `<button class="panzoom-close panzoom-exclude" aria-label="Close">${icon("close")}</button>` +
@@ -2264,7 +2417,11 @@
       '<div class="panzoom-sheet-head"><span>All controls</span>' +
       `<button class="panzoom-sheet-close" aria-label="Close the list">${icon("close")}</button></div>` +
       '<div class="panzoom-sheet-list"><div class="panzoom-sheet-rows"></div>' +
-      '<ul class="panzoom-sheet-gestures"></ul></div></div>';
+      '<ul class="panzoom-sheet-gestures"></ul></div></div>' +
+      '<div class="panzoom-gallery panzoom-exclude" role="dialog" aria-modal="true" aria-label="Gallery" tabindex="-1" hidden>' +
+      '<div class="panzoom-sheet-head"><span>Gallery</span>' +
+      `<button class="panzoom-gallery-close" aria-label="Close gallery">${icon("close")}</button></div>` +
+      '<div class="panzoom-sheet-list"><ol role="list"></ol></div></div>';
     document.body.appendChild(overlay);
     img = overlay.querySelector("img");
     boxed = overlay.querySelector(".panzoom-box");
@@ -2290,7 +2447,14 @@
     hint = overlay.querySelector(".panzoom-hint");
     sheet = overlay.querySelector(".panzoom-sheet");
     sheetList = overlay.querySelector(".panzoom-sheet-list");
+    grid = overlay.querySelector(".panzoom-gallery");
+    gridList = grid.querySelector(".panzoom-sheet-list");
     buildSheet();
+    nameKeys(counter, keys().gallery);
+    counter.addEventListener("click", openGrid);
+    grid
+      .querySelector(".panzoom-gallery-close")
+      .addEventListener("click", () => closeGrid());
     closeBtn.addEventListener("click", () => {
       close();
     });
@@ -2382,7 +2546,7 @@
     overlay.addEventListener(
       "wheel",
       (e) => {
-        if (footer.contains(e.target) || sheet.contains(e.target)) return;
+        if ([footer, sheet, grid].some((x) => x.contains(e.target))) return;
         e.preventDefault();
         if (e.ctrlKey && gesture) return;
         const unit = e.deltaMode === 1 ? 16 : 1;
@@ -2643,7 +2807,8 @@
         i = list.indexOf(active),
         n = list.length;
       if (n) list[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
-    } else if (box && e.key === "Escape") endBox();
+    } else if (!grid.hidden) gridKey(e, action);
+    else if (box && e.key === "Escape") endBox();
     else if (!sheet.hidden && (action === "close" || e.key === "Escape"))
       closeSheet();
     else if (!sheet.hidden && !pan && /^Arrow(Up|Down)$/.test(e.key)) {
